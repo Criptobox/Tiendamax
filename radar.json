@@ -1,6 +1,6 @@
 {
-  "actualizado": "2026-11-28T18:42:02.337442+00:00",
-  "fecha": "2026-11-28",
+  "actualizado": "2026-11-29T19:01:21.567841+00:00",
+  "fecha": "2026-11-29",
   "fuentes": [
     "revolico",
     "porlalivre",
@@ -96,6 +96,12 @@
         },
         {
           "fecha": "2026-11-28",
+          "mediana": 700.0,
+          "min": 600.0,
+          "tu": 620.0
+        },
+        {
+          "fecha": "2026-11-29",
           "mediana": 700.0,
           "min": 600.0,
           "tu": 620.0
@@ -363,6 +369,12 @@
           "mediana": 115.0,
           "min": 115.0,
           "tu": 115.0
+        },
+        {
+          "fecha": "2026-11-29",
+          "mediana": 115.0,
+          "min": 115.0,
+          "tu": 115.0
         }
       ],
       "muestras": [
@@ -396,10 +408,10 @@
       "convertidos": 0,
       "mercado": {
         "min": 51.0,
-        "mediana": 100.0,
-        "n": 17
+        "mediana": 125.0,
+        "n": 18
       },
-      "deltaAyerMediana": -12.5,
+      "deltaAyerMediana": 25.0,
       "estado": "competitivo",
       "sugerencia": {
         "texto": "Precio competitivo respecto al mercado"
@@ -474,6 +486,12 @@
           "mediana": 100.0,
           "min": 51.0,
           "tu": 75.0
+        },
+        {
+          "fecha": "2026-11-29",
+          "mediana": 125.0,
+          "min": 51.0,
+          "tu": 75.0
         }
       ],
       "muestras": [
@@ -491,15 +509,6 @@
           "titulo": "75 USD Controlador MPPT Boost 1200W · 12V a 60V DC",
           "precio": 75.0,
           "url": "https://www.revolico.com/item/controlador-mppt-boost-1200w-12v-a-60v-dc-58583389",
-          "dias": null,
-          "moneda": "USD",
-          "orig": 75.0
-        },
-        {
-          "fuente": "revolico",
-          "titulo": "75 USD CONTROLADOR SOLAR BOOST MPPT 1200W (baterías de 48v, 60v y 72v)",
-          "precio": 75.0,
-          "url": "https://www.revolico.com/item/controlador-solar-boost-mppt-1200w-baterias-de-48v-60v-y-72v-58981113",
           "dias": null,
           "moneda": "USD",
           "orig": 75.0
@@ -587,6 +596,15 @@
         },
         {
           "fuente": "revolico",
+          "titulo": "130 USD Controlador Solar Boost Q7-LUMINA MPPT 1200W  ✅ Potencia máxima: 1200W en 130 usd",
+          "precio": 130.0,
+          "url": "https://www.revolico.com/item/controlador-solar-boost-q7-lumina-mppt-1200w-potencia-maxima-1200w-en-140-usd-56279997",
+          "dias": null,
+          "moneda": "USD",
+          "orig": 130.0
+        },
+        {
+          "fuente": "revolico",
           "titulo": "135 USD Controlador Solar Boost Q7-LUMINA MPPT 1200W",
           "precio": 135.0,
           "url": "https://www.revolico.com/item/controlador-solar-boost-q7-lumina-mppt-1200w-58514161",
@@ -599,6 +617,15 @@
           "titulo": "135 USD Controlador solar Boost Q7 Lumina Mppt 1200w",
           "precio": 135.0,
           "url": "https://www.revolico.com/item/controlador-solar-boost-q7-lumina-mppt-1200w-58408912",
+          "dias": null,
+          "moneda": "USD",
+          "orig": 135.0
+        },
+        {
+          "fuente": "revolico",
+          "titulo": "135 USD Controlador Solar Boost Q7-LUMINA MPPT 1200W nuevo con mensajería !",
+          "precio": 135.0,
+          "url": "https://www.revolico.com/item/controlador-solar-boost-q7-lumina-mppt-1200w-nuevo-con-mensajeria-56299820",
           "dias": null,
           "moneda": "USD",
           "orig": 135.0
@@ -717,6 +744,12 @@
         },
         {
           "fecha": "2026-11-28",
+          "mediana": 115.0,
+          "min": 85.0,
+          "tu": 105.0
+        },
+        {
+          "fecha": "2026-11-29",
           "mediana": 115.0,
           "min": 85.0,
           "tu": 105.0
@@ -939,6 +972,12 @@
           "mediana": 60.0,
           "min": 60.0,
           "tu": 45.0
+        },
+        {
+          "fecha": "2026-11-29",
+          "mediana": 60.0,
+          "min": 60.0,
+          "tu": 45.0
         }
       ],
       "muestras": [
@@ -963,10 +1002,10 @@
       "convertidos": 0,
       "mercado": {
         "min": 45.0,
-        "mediana": 65.0,
+        "mediana": 67.0,
         "n": 16
       },
-      "deltaAyerMediana": 0.0,
+      "deltaAyerMediana": 2.0,
       "estado": "competitivo",
       "sugerencia": {
         "texto": "Precio competitivo respecto al mercado"
@@ -1041,18 +1080,15 @@
           "mediana": 65.0,
           "min": 45.0,
           "tu": 65.0
+        },
+        {
+          "fecha": "2026-11-29",
+          "mediana": 67.0,
+          "min": 45.0,
+          "tu": 65.0
         }
       ],
       "muestras": [
-        {
-          "fuente": "revolico",
-          "titulo": "45 USD Interruptor de Transferencia Automática ATS 63A y 100A Red y Generador 45 USD la Un",
-          "precio": 45.0,
-          "url": "https://www.revolico.com/item/interruptor-transferencia-automatica-ats-63a-red-y-generador-37000-cup-la-habana-57355089",
-          "dias": null,
-          "moneda": "USD",
-          "orig": 45.0
-        },
         {
           "fuente": "revolico",
           "titulo": "45 USD interruptor de transferencia automática",
@@ -1187,6 +1223,15 @@
           "dias": null,
           "moneda": "USD",
           "orig": 100.0
+        },
+        {
+          "fuente": "revolico",
+          "titulo": "190 USD Tablero de Transferencia Automática SACO (ATS) para Planta / 190 USD",
+          "precio": 190.0,
+          "url": "https://www.revolico.com/item/tablero-de-transferencia-automatica-saco-ats-para-planta-190-usd-59188232",
+          "dias": null,
+          "moneda": "USD",
+          "orig": 190.0
         }
       ],
       "busqueda": "interruptor transferencia automática ats lsp",
@@ -1199,11 +1244,11 @@
       "tuPrecio": 110.0,
       "convertidos": 0,
       "mercado": {
-        "min": 97.0,
-        "mediana": 105.5,
-        "n": 10
+        "min": 96.96,
+        "mediana": 101.0,
+        "n": 11
       },
-      "deltaAyerMediana": 4.5,
+      "deltaAyerMediana": -4.5,
       "estado": "competitivo",
       "sugerencia": {
         "texto": "Precio competitivo respecto al mercado"
@@ -1278,9 +1323,24 @@
           "mediana": 105.5,
           "min": 97.0,
           "tu": 110.0
+        },
+        {
+          "fecha": "2026-11-29",
+          "mediana": 101.0,
+          "min": 96.96,
+          "tu": 110.0
         }
       ],
       "muestras": [
+        {
+          "fuente": "revolico",
+          "titulo": "96.96 USD Smartphone ITEL A100C (3+64GB) 6.6\" Android Go — $96.96",
+          "precio": 96.96,
+          "url": "https://www.revolico.com/item/smartphone-itel-a100c-364gb-66-android-go-9696-59175367",
+          "dias": null,
+          "moneda": "USD",
+          "orig": 96.96
+        },
         {
           "fuente": "revolico",
           "titulo": "97 USD Celular nuevo iTel Acity A100C",
@@ -1458,6 +1518,12 @@
         },
         {
           "fecha": "2026-11-28",
+          "mediana": 120.0,
+          "min": 115.0,
+          "tu": 120.0
+        },
+        {
+          "fecha": "2026-11-29",
           "mediana": 120.0,
           "min": 115.0,
           "tu": 120.0
