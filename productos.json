@@ -11402,7 +11402,7 @@
     "precioActual": 65,
     "precioOriginal": 0,
     "descuento": 0,
-    "stock": 9,
+    "stock": 8,
     "comision": 5,
     "comisionMoneda": "USD",
     "categoria": "ENERGIA",
@@ -11512,7 +11512,7 @@
       "1× Guía básica con diagrama de cableado y especificaciones técnicas"
     ],
     "slug": "interruptor-m2r63-110-3-3",
-    "rev": 1795575418095,
+    "rev": 1796055553265,
     "seoTitle": "Interruptor de Transferencia Automática (ATS)… | TiendaMax",
     "seoDescription": "El LSP M2R63-110/3 es un interruptor de transferencia automática (ATS) de 3 polos y 63 amperios de clase PC, diseñado para alternar de forma continua…",
     "descripcion": "El LSP M2R63-110/3 es un interruptor de transferencia automática (ATS) de 3 polos y 63 amperios de clase PC, diseñado para alternar de forma continua, segura y confiable entre dos fuentes de alimentación eléctrica independientes: una fuente primaria (Main Power A) y una fuente de respaldo (Standby Power B). Es el componente clave para garantizar la continuidad del servicio eléctrico en instalaciones que combinan la red pública con inversores solares híbridos, plantas eléctricas generadoras o bancos de respaldo."
