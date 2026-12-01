@@ -7343,7 +7343,7 @@
     "precioActual": 35,
     "precioOriginal": 0,
     "descuento": 0,
-    "stock": 23,
+    "stock": 22,
     "comision": 1.75,
     "comisionMoneda": "USD",
     "categoria": "MOTOS",
@@ -7404,7 +7404,7 @@
       "1x Cargador de Batería de Litio BIEN 48V 5A"
     ],
     "slug": "cargador-litio-bien-48v-5a",
-    "rev": 1796095993017,
+    "rev": 1796152067130,
     "descripcion": "Cargador de batería de litio de alta eficiencia y corriente estable, diseñado específicamente para acumuladores de movilidad eléctrica o sistemas de almacenamiento. Cuenta con carcasa robusta de disipación térmica, indicador LED de estado de carga y clavija de conexión tipo US."
   },
   {
