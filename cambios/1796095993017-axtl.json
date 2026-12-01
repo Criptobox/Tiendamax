@@ -1,0 +1,206 @@
+{
+  "v": 1,
+  "creado": "2026-12-01T03:33:13.017Z",
+  "productos": [
+    {
+      "id": 1778906455757,
+      "nombre": "Cargador de Litio BIEN 72V 5A (Salida 84V)",
+      "precioActual": 35,
+      "imagen": "https://tiendamax.org/imagenes/img_1778906453441.webp",
+      "categoria": "MOTOS",
+      "subcategoria": "CARGADORES",
+      "stock": 15,
+      "masVendido": false,
+      "usado": false,
+      "garantia": "",
+      "devolucion": false,
+      "descuento": 0,
+      "slug": "cargador-litio-bien-72v-5a",
+      "comision": 1.75,
+      "seoTitle": "Cargador de Litio BIEN 72V 5A (Salida 84V) | TiendaMax",
+      "seoDescription": "Mantén tu moto eléctrica siempre lista para rodar con la máxima seguridad que te ofrece el cargador de baterías de litio de la marca BIEN. Este equipo…",
+      "ficha": [
+        {
+          "k": "Marca",
+          "v": "BIEN"
+        },
+        {
+          "k": "Voltajes",
+          "v": "72V / 84V"
+        },
+        {
+          "k": "Capacidad / Corriente",
+          "v": "5A"
+        },
+        {
+          "k": "Potencia",
+          "v": "420W máximo de salida (84V × 5A)",
+          "nota": "Calculado con la salida declarada del cargador: 84V y 5A"
+        },
+        {
+          "k": "Conector",
+          "v": "US Pin"
+        }
+      ],
+      "idealPara": [
+        "Mantenimiento preventivo, recarga y protección de vehículos para prolongar la vida útil del motor y sistema eléctrico."
+      ],
+      "incluye": [
+        "1x Cargador de Batería de Litio BIEN 72V 5A (Salida 84V) | Conector us Pin"
+      ],
+      "specs": [
+        "⚡ Voltajes: 72V / 84V",
+        "⚡ Capacidad / Corriente: 5A"
+      ],
+      "slugsAnteriores": [
+        "cargador-bien-72v-5a-84v"
+      ],
+      "rev": 1796095993017,
+      "descripcion": "Cargador de batería de litio marca BIEN, modelo 72V5A con salida de 84V, conector US Pin. Para baterías de litio de patinetas o bicicletas eléctricas de 72V.",
+      "precioOriginal": 0,
+      "comisionMoneda": "USD",
+      "imagenes": [
+        "https://tiendamax.org/imagenes/img_1778906453441.webp"
+      ]
+    },
+    {
+      "id": 1778907072353,
+      "nombre": "Espejos Stealth Poligonal",
+      "precioActual": 15,
+      "imagen": "https://tiendamax.org/imagenes/img_1778907067761.webp",
+      "categoria": "MOTOS",
+      "subcategoria": "ACCESORIOS",
+      "stock": 0,
+      "masVendido": false,
+      "usado": false,
+      "garantia": "",
+      "devolucion": false,
+      "descuento": 0,
+      "slug": "espejos-stealth-poligonal",
+      "comision": 0.75,
+      "seoTitle": "Espejos Stealth Poligonal en Cuba | TiendaMax",
+      "seoDescription": "Espejos retrovisores deportivos tipo Stealth, diseño poligonal aerodinámico premium, cristal con tinte. Incluye tornillería para instalación.",
+      "ficha": [
+        {
+          "k": "✨ Diseño",
+          "v": "Poligonal aerodinámico (alerón Stealth)"
+        },
+        {
+          "k": "🕶️ Cristal",
+          "v": "Con tinte"
+        },
+        {
+          "k": "🔩 Instalación",
+          "v": "Incluye tornillería"
+        }
+      ],
+      "idealPara": [
+        "Mantenimiento preventivo, recarga y protección de vehículos para prolongar la vida útil del motor y sistema eléctrico."
+      ],
+      "incluye": [
+        "1x Par de espejos retrovisores poligonales",
+        "1x Juego de tornillería"
+      ],
+      "caracteristicas": [
+        {
+          "d": "Cristal con tinte, que corta el reflejo de los faros de atrás por la noche."
+        },
+        {
+          "d": "Viene con la tornillería, así que no hay que conseguirla aparte para montarlos."
+        }
+      ],
+      "specs": [
+        "🕶️ Cristal: Con tinte",
+        "🔩 Instalación: Incluye tornillería"
+      ],
+      "rev": 1796095993017,
+      "descripcion": "Espejos retrovisores deportivos tipo Stealth, diseño poligonal aerodinámico premium, cristal con tinte. Incluye tornillería para instalación.",
+      "precioOriginal": 0,
+      "comisionMoneda": "USD",
+      "imagenes": [
+        "https://tiendamax.org/imagenes/img_1778907067761.webp"
+      ]
+    },
+    {
+      "id": 1785866159148,
+      "nombre": "Cargador de Batería de Litio BIEN 48V 5A",
+      "imagen": "https://tiendamax.org/imagenes/img_1785866153002.webp",
+      "imagenes": [
+        "https://tiendamax.org/imagenes/img_1785866153002.webp",
+        "https://tiendamax.org/imagenes/img_1785866155608.webp",
+        "https://tiendamax.org/imagenes/img_1785866157414.webp"
+      ],
+      "precioActual": 35,
+      "precioOriginal": 0,
+      "descuento": 0,
+      "stock": 23,
+      "comision": 1.75,
+      "comisionMoneda": "USD",
+      "categoria": "MOTOS",
+      "subcategoria": "CARGADORES",
+      "masVendido": false,
+      "usado": false,
+      "garantia": "",
+      "devolucion": false,
+      "specs": [
+        "⚡ Salida de 48V / 5A (54.6V)",
+        "🔌 Conector Tipo US Pin",
+        "🔋 Carga Rápida para Litio-Ion"
+      ],
+      "fechaAgregado": "2026-08-04T17:55:59.149Z",
+      "seoTitle": "Cargador de Batería de Litio BIEN 48V 5A en Cuba | TiendaMax",
+      "seoDescription": "Cargador de batería de litio de alta eficiencia y corriente estable, diseñado específicamente para acumuladores de movilidad eléctrica o sistemas de…",
+      "ficha": [
+        {
+          "k": "Marca",
+          "v": "BIEN"
+        },
+        {
+          "k": "Potencia",
+          "v": "275W"
+        },
+        {
+          "k": "Voltajes",
+          "v": "48V / 110V / 54.6V"
+        },
+        {
+          "k": "Capacidad / Corriente",
+          "v": "5A / 5.0A"
+        },
+        {
+          "k": "Modelo",
+          "v": "48V 5A (54.6V) US PIN"
+        },
+        {
+          "k": "Tecnología / Tipo",
+          "v": "Cargador para baterías de litio"
+        }
+      ],
+      "caracteristicas": [
+        {
+          "d": "Voltaje de entrada de corriente alterna de 110V a 60Hz con una potencia máxima de 275W."
+        },
+        {
+          "d": "Tensión de salida nominal de 54.6V con una corriente de carga continua de 5.0A optimizada para baterías de litio de 48V."
+        },
+        {
+          "d": "Incorpora advertencias operativas para uso exclusivo en interiores, ventilación adecuada y protección contra sobrecargas o cortocircuitos."
+        }
+      ],
+      "idealPara": [
+        "Mantenimiento preventivo, recarga y protección de vehículos para prolongar la vida útil del motor y sistema eléctrico."
+      ],
+      "incluye": [
+        "1x Cargador de Batería de Litio BIEN 48V 5A"
+      ],
+      "slug": "cargador-litio-bien-48v-5a",
+      "rev": 1796095993017,
+      "descripcion": "Cargador de batería de litio de alta eficiencia y corriente estable, diseñado específicamente para acumuladores de movilidad eléctrica o sistemas de almacenamiento. Cuenta con carcasa robusta de disipación térmica, indicador LED de estado de carga y clavija de conexión tipo US."
+    }
+  ],
+  "eliminados": [
+    "1778601740203",
+    "1778634719053"
+  ],
+  "posiciones": {}
+}
