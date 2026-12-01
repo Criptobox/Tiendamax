@@ -265,22 +265,10 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://tiendamax.org/p/aceite-20w50-4t-ff6208-1l</loc>
-    <lastmod>2026-12-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
     <loc>https://tiendamax.org/p/fanfaro-2t-1l</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://tiendamax.org/p/capa-moto</loc>
-    <lastmod>2026-12-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
   </url>
   <url>
     <loc>https://tiendamax.org/p/kit-4-camaras-zosi</loc>
@@ -310,7 +298,7 @@
     <loc>https://tiendamax.org/p/cargador-litio-bien-72v-5a</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://tiendamax.org/p/espejos-shenao-winglet</loc>
@@ -544,7 +532,7 @@
     <loc>https://tiendamax.org/p/cargador-litio-bien-48v-5a</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://tiendamax.org/p/protector-tomzn-tovpd1-60</loc>
