@@ -15654,9 +15654,7 @@
       "2× Tornillos banjo con arandelas de sellado instalados en las salidas hidráulicas"
     ],
     "slug": "juego-freno-embrague",
-    "rev": 1796094442381,
-    "seoTitle": "Juego de Manillas Hidráulicas de Freno y Embrague",
-    "seoDescription": "El Juego de Manillas Hidráulicas de Freno y Embrague (\"Bomba-Bomba\") es un conjunto completo de accionamiento hidráulico para el manillar de la…"
+    "rev": 1796095140741
   },
   {
     "id": 1796094189403,
@@ -15761,9 +15759,7 @@
       "1× Caja de presentación original"
     ],
     "slug": "sistema-luces-led-rgb-moto",
-    "rev": 1796094442381,
-    "seoTitle": "Sistema de Luces LED RGB para Moto con Control Bluetooth",
-    "seoDescription": "El Sistema de Luces LED RGB para Moto con Control Bluetooth es un kit completo de iluminación decorativa y de visibilidad diseñado para personalizar el…"
+    "rev": 1796095140741
   },
   {
     "id": 1796094438193,
@@ -15855,8 +15851,109 @@
       "2× Posapiés / Estriberas abatibles de aluminio plateado (Par izquierdo y derecho)"
     ],
     "slug": "par-moto-traseros-90",
-    "rev": 1796094442381,
-    "seoTitle": "Par de Posapiés / Estriberas Abatibles de… | TiendaMax",
-    "seoDescription": "El Par de Posapiés / Estriberas Abatibles de Aluminio es un juego de reposapiés de repuesto o mejora diseñado para brindar un punto de apoyo firme, seguro…"
+    "rev": 1796095140741
+  },
+  {
+    "id": 1796095136377,
+    "nombre": "Par de Elevadores / Extensores de Amortiguador Trasero para Moto",
+    "descripcion": "El Par de Elevadores / Extensores de Amortiguador Trasero para Moto es un juego de alzas mecánicas diseñado para aumentar la altura de la parte posterior de la motocicleta y mejorar la distancia libre al suelo (ground clearance). Fabricados en aleación de aluminio mecanizado con acabado anodizado dorado, ofrecen una estructura sólida, ligera y altamente resistente a la torsión, el desgaste y la corrosión frente a la lluvia, el barro y las vibraciones del camino.",
+    "imagen": "https://tiendamax.org/imagenes/img_1796095134139.webp",
+    "imagenes": [
+      "https://tiendamax.org/imagenes/img_1796095134139.webp"
+    ],
+    "precioActual": 4,
+    "precioOriginal": 0,
+    "descuento": 0,
+    "stock": 53,
+    "comision": 0.2,
+    "comisionMoneda": "USD",
+    "categoria": "MOTOS",
+    "subcategoria": "ACCESORIOS",
+    "masVendido": false,
+    "usado": false,
+    "garantia": "",
+    "devolucion": false,
+    "specs": [
+      "🔩 Aleación de Aluminio Anodizado Dorado",
+      "📏 Elevación de Suspensión Trasera (Aprox. 5 cm / 2\")",
+      "🛡️ Incluye Par de Tornillos Allen y Tuercas de Fijación"
+    ],
+    "fechaAgregado": "2026-12-01T03:18:56.377Z",
+    "ficha": [
+      {
+        "k": "Tipo de Producto",
+        "v": "Par de elevadores / extensores de altura para amortiguador trasero",
+        "nota": "Shock Absorber Height Extender / Riser"
+      },
+      {
+        "k": "Color",
+        "v": "🔴 y cromado"
+      },
+      {
+        "k": "Configuración",
+        "v": "Juego de 2 piezas",
+        "nota": "para doble amortiguador trasero"
+      },
+      {
+        "k": "Material",
+        "v": "Aleación de aluminio de alta resistencia mecanizado"
+      },
+      {
+        "k": "Acabado / Color",
+        "v": "Dorado anodizado",
+        "nota": "Gold"
+      },
+      {
+        "k": "Elevación Aproximada",
+        "v": "~5 cm",
+        "nota": "2 pulgadas"
+      },
+      {
+        "k": "Diámetro de Orificio de Montaje",
+        "v": "Estándar universal",
+        "nota": "8 mm / 10 mm según aplicación"
+      },
+      {
+        "k": "Tipo de Anclaje",
+        "v": "Base inferior tipo horquilla en \"U\" y cabezal superior sólido perforado"
+      },
+      {
+        "k": "Tornillería Incluida",
+        "v": "2× Tornillos roscados cabeza Allen + 2× Tuercas hexagonales con valona"
+      }
+    ],
+    "caracteristicas": [
+      {
+        "t": "Mayor Altura y Distancia al Suelo",
+        "d": "eleva la suspensión trasera para evitar que la parte baja del motor, el escape o el guardabarros rocen en baches y terrenos irregulares."
+      },
+      {
+        "t": "Construcción Robusta en Aluminio",
+        "d": "soporta cargas elevadas y el trabajo continuo de la suspensión sin doblarse ni deformarse."
+      },
+      {
+        "t": "Estética Deportiva Anodizada",
+        "d": "acabado dorado brillante resistente a la corrosión que aporta un detalle visual personalizado a la suspensión trasera."
+      },
+      {
+        "t": "Mejora en Conducción con Pasajero",
+        "d": "compensa la compresión excesiva del amortiguador cuando se transporta acompañante o equipaje pesado."
+      },
+      {
+        "t": "Kit Completo de Instalación",
+        "d": "incorpora tornillos y tuercas de ajuste directo sin requerir modificaciones estructurales en el chasis."
+      }
+    ],
+    "idealPara": [
+      "Motocicletas de calle, trabajo, scooters, naked y enduro equipadas con doble amortiguador trasero que requieran ganar altura posterior.",
+      "Conducción en calles irregulares, caminos rurales o trayectos frecuentes con pasajero donde se busque evitar topes de suspensión."
+    ],
+    "incluye": [
+      "2× Elevadores / Extensores de amortiguador trasero de aluminio dorado",
+      "2× Tornillos de fijación cabeza Allen",
+      "2× Tuercas hexagonales con arandela integrada"
+    ],
+    "slug": "par-extensores-trasero-moto",
+    "rev": 1796095140741
   }
 ]
