@@ -15550,12 +15550,11 @@
   {
     "id": 1796093866640,
     "nombre": "Juego de Manillas Hidráulicas de Freno y Embrague",
-    "descripcion": "El Juego de Manillas Hidráulicas de Freno y Embrague (\"Bomba-Bomba\") es un conjunto completo de accionamiento hidráulico para el manillar de la motocicleta, compuesto por ambas manetas (derecha de freno delantero e izquierda de embrague) equipadas con sus respectivas bombas maestras y depósitos de líquido integrados. Fabricado en aleación de aluminio con acabado negro resistente, ofrece una respuesta de frenado y embrague mucho más suave, precisa y progresiva que los sistemas convencionales de cable mecánico.",
     "imagen": "https://tiendamax.org/imagenes/img_1796093854955.webp",
     "imagenes": [
       "https://tiendamax.org/imagenes/img_1796093854955.webp",
-      "https://tiendamax.org/imagenes/img_1796093862533.webp",
-      "https://tiendamax.org/imagenes/img_1796093864375.webp"
+      "https://tiendamax.org/imagenes/img_1796093864375.webp",
+      "https://tiendamax.org/imagenes/img_1796095400656.webp"
     ],
     "precioActual": 40,
     "precioOriginal": 0,
@@ -15654,7 +15653,8 @@
       "2× Tornillos banjo con arandelas de sellado instalados en las salidas hidráulicas"
     ],
     "slug": "juego-freno-embrague",
-    "rev": 1796095140741,
+    "rev": 1796095415679,
+    "descripcion": "El Juego de Manillas Hidráulicas de Freno y Embrague (\"Bomba-Bomba\") es un conjunto completo de accionamiento hidráulico para el manillar de la motocicleta, compuesto por ambas manetas (derecha de freno delantero e izquierda de embrague) equipadas con sus respectivas bombas maestras y depósitos de líquido integrados. Fabricado en aleación de aluminio con acabado negro resistente, ofrece una respuesta de frenado y embrague mucho más suave, precisa y progresiva que los sistemas convencionales de cable mecánico.",
     "seoTitle": "Juego de Manillas Hidráulicas de Freno y Embrague",
     "seoDescription": "El Juego de Manillas Hidráulicas de Freno y Embrague (\"Bomba-Bomba\") es un conjunto completo de accionamiento hidráulico para el manillar de la…"
   },
