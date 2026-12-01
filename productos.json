@@ -15654,8 +15654,203 @@
       "2× Tornillos banjo con arandelas de sellado instalados en las salidas hidráulicas"
     ],
     "slug": "juego-freno-embrague",
-    "rev": 1796093877920,
-    "seoTitle": "Juego de Manillas Hidráulicas de Freno y Embrague",
-    "seoDescription": "El Juego de Manillas Hidráulicas de Freno y Embrague (\"Bomba-Bomba\") es un conjunto completo de accionamiento hidráulico para el manillar de la…"
+    "rev": 1796094442381
+  },
+  {
+    "id": 1796094189403,
+    "nombre": "Sistema de Luces LED RGB para Moto con Control Bluetooth",
+    "descripcion": "El Sistema de Luces LED RGB para Moto con Control Bluetooth es un kit completo de iluminación decorativa y de visibilidad diseñado para personalizar el chasis, motor, guardabarros y carenado de motocicletas de 12V DC. Incluye múltiples tiras LED flexibles de alta luminosidad selladas contra el agua (IP68 Waterproof) con cinta adhesiva industrial de doble cara en el reverso, acompañadas de toallitas promotoras de adherencia (Adhesion Promoter / Primer) para garantizar una fijación firme y duradera sobre superficies plásticas o metálicas curvas",
+    "imagen": "https://tiendamax.org/imagenes/img_1796094187421.webp",
+    "imagenes": [
+      "https://tiendamax.org/imagenes/img_1796094187421.webp"
+    ],
+    "precioActual": 15,
+    "precioOriginal": 0,
+    "descuento": 0,
+    "stock": 13,
+    "comision": 0.75,
+    "comisionMoneda": "USD",
+    "categoria": "MOTOS",
+    "subcategoria": "ACCESORIOS",
+    "masVendido": false,
+    "usado": false,
+    "garantia": "",
+    "devolucion": false,
+    "specs": [
+      "📱 Control por App Bluetooth (QR Integrado)",
+      "🎵 Sincronización con Música (Music SYNC) y Luz Multicolor (Colorful Light)",
+      "🛡️ Impermeable IP68 + Toallitas Promotoras de Adhesión (Primer)"
+    ],
+    "fechaAgregado": "2026-12-01T03:03:09.404Z",
+    "ficha": [
+      {
+        "k": "Tipo de Producto",
+        "v": "Kit de tiras de luces LED RGB ambientales para motocicleta",
+        "nota": "Motorcycle LED Light Strip Kit"
+      },
+      {
+        "k": "Conectividad y Control",
+        "v": "Módulo controlador Bluetooth mediante App móvil",
+        "nota": "código QR en el controlador"
+      },
+      {
+        "k": "Voltaje de Alimentación",
+        "v": "12V DC",
+        "nota": "batería estándar de motocicleta"
+      },
+      {
+        "k": "Tipo de LED",
+        "v": "Tiras flexibles SMD RGB multicolor de alta intensidad"
+      },
+      {
+        "k": "Funciones de Iluminación",
+        "v": "Selección de colores sólidos (Colorful Light), efectos dinámicos (strobe, fade, jump) y sincronización con audio",
+        "nota": "Music SYNC"
+      },
+      {
+        "k": "Grado de Protección Ambiental",
+        "v": "IP68 Waterproof",
+        "nota": "resistente al agua, lluvia, lavado y polvo"
+      },
+      {
+        "k": "Fijación",
+        "v": "Adhesivo posterior de alta resistencia + sobres de Adhesion Promoter (Primer) incluidos"
+      },
+      {
+        "k": "Cableado",
+        "v": "Mazos de cables largos con conectores rápidos y línea de alimentación DC"
+      },
+      {
+        "k": "Origen",
+        "v": "Hecho en China",
+        "nota": "Made in China"
+      }
+    ],
+    "caracteristicas": [
+      {
+        "t": "Control Inteligente por Bluetooth",
+        "d": "gestiona colores, intensidad, velocidad y patrones luminosos directamente desde el teléfono móvil sin depender de controles remotos físicos."
+      },
+      {
+        "t": "Modo Music SYNC",
+        "d": "sincroniza los destellos y cambios de tonalidad de las tiras LED con el ritmo de la música o el sonido del entorno."
+      },
+      {
+        "t": "Diseño Flexible e Impermeable (IP68)",
+        "d": "tiras delgadas encapsuladas que se adaptan a curvas y rincones del cuadro de la moto, soportando lluvia y salpicaduras sin filtraciones."
+      },
+      {
+        "t": "Instalación Segura y Duradera",
+        "d": "incluye sobres de Primer (promotor de adherencia) para preparar la superficie antes de pegar las tiras, evitando desprendimientos por vibración o calor."
+      },
+      {
+        "t": "Mayor Visibilidad Nocturna",
+        "d": "además de realzar la estética de la motocicleta, incrementa la presencia visual del vehículo en la vía durante la noche."
+      }
+    ],
+    "idealPara": [
+      "Personalización estética (underglow / iluminación de motor y chasis) en motocicletas deportivas, naked, custom/chopper, scooters y cuadriciclos (ATV) de 12V.",
+      "Conducción nocturna y exhibiciones donde se busque iluminación multicolor configurable desde el celular."
+    ],
+    "incluye": [
+      "1× Juego completo de tiras LED flexibles RGB impermeables con adhesivo posterior",
+      "1× Módulo controlador Bluetooth con código QR para App y cableado de distribución",
+      "1× Juego de sobres de promotor de adherencia (Primer Adhesion Promoter)",
+      "1× Caja de presentación original"
+    ],
+    "slug": "sistema-luces-led-rgb-moto",
+    "rev": 1796094442381
+  },
+  {
+    "id": 1796094438193,
+    "nombre": "Par de Posapiés / Estriberas Abatibles de Aluminio para Moto | Reposapiés Traseros Antideslizantes Plegables a 90°",
+    "descripcion": "El Par de Posapiés / Estriberas Abatibles de Aluminio es un juego de reposapiés de repuesto o mejora diseñado para brindar un punto de apoyo firme, seguro y cómodo al pasajero o conductor de la motocicleta. Fabricados en aleación de aluminio fundido/mecanizado de alta resistencia con acabado plateado metálico, ofrecen una estructura ligera pero sumamente robusta capaz de soportar el peso y las vibraciones constantes de la conducción diaria o en carretera.",
+    "imagen": "https://tiendamax.org/imagenes/img_1796094436470.webp",
+    "imagenes": [
+      "https://tiendamax.org/imagenes/img_1796094436470.webp"
+    ],
+    "precioActual": 7,
+    "precioOriginal": 0,
+    "descuento": 0,
+    "stock": 23,
+    "comision": 0.35,
+    "comisionMoneda": "USD",
+    "categoria": "MOTOS",
+    "subcategoria": "ACCESORIOS",
+    "masVendido": false,
+    "usado": false,
+    "garantia": "",
+    "devolucion": false,
+    "specs": [
+      "🔩 Construcción en Aleación de Aluminio",
+      "🔄 Diseño Abatible / Plegable a 90°",
+      "🛡️ Superficie Estriada Antideslizante de Alto Agarre"
+    ],
+    "fechaAgregado": "2026-12-01T03:07:18.194Z",
+    "ficha": [
+      {
+        "k": "Tipo de Producto",
+        "v": "Par de posapiés / estriberas abatibles para motocicleta",
+        "nota": "Folding Footpegs / Footrests"
+      },
+      {
+        "k": "Configuración",
+        "v": "Juego de 2 piezas",
+        "nota": "lado izquierdo y lado derecho"
+      },
+      {
+        "k": "Material",
+        "v": "Aleación de aluminio de alta resistencia"
+      },
+      {
+        "k": "Acabado / Color",
+        "v": "Plateado metálico natural",
+        "nota": "Silver"
+      },
+      {
+        "k": "Mecanismo de Plegado",
+        "v": "Articulación abatible de 90° con base en forma de \"T\" para fijación directa al soporte/chasis"
+      },
+      {
+        "k": "Superficie de Apoyo",
+        "v": "Plana con grabado texturizado antideslizante",
+        "nota": "knurled / grooved grip"
+      },
+      {
+        "k": "Posición de Instalación",
+        "v": "Trasera (pasajero) o delantera según compatibilidad del anclaje de la motocicleta"
+      }
+    ],
+    "caracteristicas": [
+      {
+        "t": "Plegado Práctico a 90°",
+        "d": "se pliegan fácilmente hacia arriba cuando no están en uso, mejorando la aerodinámica y reduciendo el ancho de la moto al estacionar o filtrar entre el tráfico."
+      },
+      {
+        "t": "Agarre Antideslizante Seguro",
+        "d": "el labrado metálico profundo evita que la suela del zapato o bota resbale durante frenadas, aceleraciones o trayectos con lluvia."
+      },
+      {
+        "t": "Alta Durabilidad y Resistencia a la Corrosión",
+        "d": "la aleación de aluminio resiste la oxidación, los impactos y el desgaste mecánico sin deformarse."
+      },
+      {
+        "t": "Base de Anclaje Reforzada",
+        "d": "cabezal superior ancho tipo \"T\" diseñado para acoplarse con firmeza en los soportes de estriberas estándar."
+      },
+      {
+        "t": "Acabado Plateado Clásico",
+        "d": "combina fácilmente con chasis, basculantes y componentes metálicos originales de cualquier estilo de moto."
+      }
+    ],
+    "idealPara": [
+      "Reemplazo de posapiés traseros de pasajero desgastados, doblados o rotos en motocicletas de calle, trabajo, naked, custom y scooters.",
+      "Motocicletas eléctricas, ciclomotores y motos de baja y media cilindrada que utilicen anclajes abatibles de base plana en \"T\"."
+    ],
+    "incluye": [
+      "2× Posapiés / Estriberas abatibles de aluminio plateado (Par izquierdo y derecho)"
+    ],
+    "slug": "par-moto-traseros-90",
+    "rev": 1796094442381
   }
 ]
