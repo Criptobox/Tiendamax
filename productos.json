@@ -2794,55 +2794,6 @@
     "descripcion": "Aceite de motor MANNOL DEFENDER (código 7507), 10W-40, sintético, API SP, ACEA A3/B4. Envase de 5 litros."
   },
   {
-    "id": 1778601740203,
-    "nombre": "20W50 s - 4T Aceite de Motor Mineral FF6208 1L",
-    "precioActual": 10,
-    "imagen": "https://tiendamax.org/imagenes/img_1778601683067.webp",
-    "categoria": "MOTOS",
-    "subcategoria": "ACEITES Y LUBRICANTES",
-    "stock": 0,
-    "masVendido": false,
-    "usado": false,
-    "garantia": "",
-    "devolucion": false,
-    "descuento": 0,
-    "slug": "aceite-20w50-4t-ff6208-1l",
-    "seoTitle": "20W50 s - 4T Aceite de Motor Mineral FF6208 1L | TiendaMax",
-    "seoDescription": "20W50 S - 4T ACEITE DE MOTOR MINERAL FF6208 1L disponible en TiendaMax · Motos. Compra en Cuba con pago contra entrega.",
-    "ficha": [
-      {
-        "k": "Marca",
-        "v": "FANFARO"
-      },
-      {
-        "k": "Viscosidad (SAE)",
-        "v": "20W-50"
-      },
-      {
-        "k": "Categoría",
-        "v": "Aceites y lubricantes"
-      },
-      {
-        "k": "Estado",
-        "v": "Nuevo en caja original"
-      }
-    ],
-    "idealPara": [
-      "Mantenimiento preventivo, recarga y protección de vehículos para prolongar la vida útil del motor y sistema eléctrico."
-    ],
-    "incluye": [
-      "1x 20W50 s - 4T Aceite de Motor Mineral FF6208 1L"
-    ],
-    "specs": [
-      "⚙ Viscosidad (SAE): 20W-50"
-    ],
-    "slugsAnteriores": [
-      "20w50-s-4t-motor-ff6208-1l"
-    ],
-    "rev": 1795575418095,
-    "descripcion": "Aceite de motor mineral FANFARO S-4T+ 20W-50 (código 6208), API SN+, JASO MA/MA2, mezcla sintética para motos y equipos de mototécnica. Envase de 1 litro."
-  },
-  {
     "id": 1778602314518,
     "nombre": "Fanfaro 2T 1L",
     "precioActual": 8,
@@ -2888,46 +2839,6 @@
       "https://tiendamax.org/imagenes/img_1778602312238.webp"
     ],
     "descripcion": "Aceite FANFARO M-2T (código G2102) para motores de 2 tiempos, API TC, JASO FB. Envase de 1 litro."
-  },
-  {
-    "id": 1778634719053,
-    "nombre": "Capa para Moto",
-    "precioActual": 12,
-    "imagen": "https://tiendamax.org/imagenes/img_1778634712732.webp",
-    "categoria": "MOTOS",
-    "subcategoria": "ACCESORIOS",
-    "stock": 0,
-    "masVendido": false,
-    "usado": false,
-    "garantia": "",
-    "devolucion": false,
-    "descuento": 0,
-    "slug": "capa-moto",
-    "comision": 2,
-    "seoTitle": "Capa para Moto en Cuba | TiendaMax",
-    "seoDescription": "Talla XL ideal para estos tiempos de lluvia 😏",
-    "ficha": [
-      {
-        "k": "Marca",
-        "v": "Junlang"
-      },
-      {
-        "k": "Categoría",
-        "v": "Accesorios"
-      },
-      {
-        "k": "Estado",
-        "v": "Nuevo en caja original"
-      }
-    ],
-    "idealPara": [
-      "Mantenimiento preventivo, recarga y protección de vehículos para prolongar la vida útil del motor y sistema eléctrico."
-    ],
-    "incluye": [
-      "1x Capa Para Moto"
-    ],
-    "rev": 1795575418095,
-    "descripcion": "Cubre-moto (funda protectora) 100% polietileno, impermeable, marca Junlang. Protege del sol, la lluvia y el polvo cuando la moto está parqueada. Disponible en varias tallas según el tamaño de la moto (S/M/L/XL/XXL)."
   },
   {
     "id": 1778636088295,
@@ -3220,18 +3131,18 @@
   {
     "id": 1778906455757,
     "nombre": "Cargador de Litio BIEN 72V 5A (Salida 84V)",
-    "precioActual": 40,
+    "precioActual": 35,
     "imagen": "https://tiendamax.org/imagenes/img_1778906453441.webp",
     "categoria": "MOTOS",
-    "subcategoria": "PARTES Y PIEZAS",
-    "stock": 0,
+    "subcategoria": "CARGADORES",
+    "stock": 15,
     "masVendido": false,
     "usado": false,
     "garantia": "",
     "devolucion": false,
     "descuento": 0,
     "slug": "cargador-litio-bien-72v-5a",
-    "comision": 2.8,
+    "comision": 1.75,
     "seoTitle": "Cargador de Litio BIEN 72V 5A (Salida 84V) | TiendaMax",
     "seoDescription": "Mantén tu moto eléctrica siempre lista para rodar con la máxima seguridad que te ofrece el cargador de baterías de litio de la marca BIEN. Este equipo…",
     "ficha": [
@@ -3270,8 +3181,13 @@
     "slugsAnteriores": [
       "cargador-bien-72v-5a-84v"
     ],
-    "rev": 1795575418095,
-    "descripcion": "Cargador de batería de litio marca BIEN, modelo 72V5A con salida de 84V, conector US Pin. Para baterías de litio de patinetas o bicicletas eléctricas de 72V."
+    "rev": 1796095993017,
+    "descripcion": "Cargador de batería de litio marca BIEN, modelo 72V5A con salida de 84V, conector US Pin. Para baterías de litio de patinetas o bicicletas eléctricas de 72V.",
+    "precioOriginal": 0,
+    "comisionMoneda": "USD",
+    "imagenes": [
+      "https://tiendamax.org/imagenes/img_1778906453441.webp"
+    ]
   },
   {
     "id": 1778906733513,
@@ -3366,7 +3282,7 @@
   {
     "id": 1778907072353,
     "nombre": "Espejos Stealth Poligonal",
-    "precioActual": 25,
+    "precioActual": 15,
     "imagen": "https://tiendamax.org/imagenes/img_1778907067761.webp",
     "categoria": "MOTOS",
     "subcategoria": "ACCESORIOS",
@@ -3377,7 +3293,7 @@
     "devolucion": false,
     "descuento": 0,
     "slug": "espejos-stealth-poligonal",
-    "comision": 1.8,
+    "comision": 0.75,
     "seoTitle": "Espejos Stealth Poligonal en Cuba | TiendaMax",
     "seoDescription": "Espejos retrovisores deportivos tipo Stealth, diseño poligonal aerodinámico premium, cristal con tinte. Incluye tornillería para instalación.",
     "ficha": [
@@ -3413,8 +3329,13 @@
       "🕶️ Cristal: Con tinte",
       "🔩 Instalación: Incluye tornillería"
     ],
-    "rev": 1795575418095,
-    "descripcion": "Espejos retrovisores deportivos tipo Stealth, diseño poligonal aerodinámico premium, cristal con tinte. Incluye tornillería para instalación."
+    "rev": 1796095993017,
+    "descripcion": "Espejos retrovisores deportivos tipo Stealth, diseño poligonal aerodinámico premium, cristal con tinte. Incluye tornillería para instalación.",
+    "precioOriginal": 0,
+    "comisionMoneda": "USD",
+    "imagenes": [
+      "https://tiendamax.org/imagenes/img_1778907067761.webp"
+    ]
   },
   {
     "id": 1778907260915,
@@ -7419,11 +7340,11 @@
       "https://tiendamax.org/imagenes/img_1785866155608.webp",
       "https://tiendamax.org/imagenes/img_1785866157414.webp"
     ],
-    "precioActual": 50,
+    "precioActual": 35,
     "precioOriginal": 0,
     "descuento": 0,
-    "stock": 0,
-    "comision": 5,
+    "stock": 23,
+    "comision": 1.75,
     "comisionMoneda": "USD",
     "categoria": "MOTOS",
     "subcategoria": "CARGADORES",
@@ -7483,7 +7404,7 @@
       "1x Cargador de Batería de Litio BIEN 48V 5A"
     ],
     "slug": "cargador-litio-bien-48v-5a",
-    "rev": 1795575418095,
+    "rev": 1796095993017,
     "descripcion": "Cargador de batería de litio de alta eficiencia y corriente estable, diseñado específicamente para acumuladores de movilidad eléctrica o sistemas de almacenamiento. Cuenta con carcasa robusta de disipación térmica, indicador LED de estado de carga y clavija de conexión tipo US."
   },
   {
