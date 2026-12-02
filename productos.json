@@ -2691,7 +2691,7 @@
     "imagen": "https://tiendamax.org/imagenes/img_1783919083218.webp",
     "categoria": "LUBRICANTES",
     "subcategoria": "ACEITE DE MOTOR",
-    "stock": 52,
+    "stock": 53,
     "masVendido": false,
     "usado": false,
     "garantia": "",
@@ -2737,7 +2737,7 @@
     "slugsAnteriores": [
       "mannol-ts-4-15w40-7104-5l"
     ],
-    "rev": 1795709849819,
+    "rev": 1796234138641,
     "descripcion": "Aceite de motor MANNOL TS-4 SHPD (código 7104), 15W-40, API CI-4 Plus/CH-4/SL, ACEA E7, especial para camiones. Envase de 5 litros."
   },
   {
@@ -7343,7 +7343,7 @@
     "precioActual": 35,
     "precioOriginal": 0,
     "descuento": 0,
-    "stock": 22,
+    "stock": 23,
     "comision": 1.75,
     "comisionMoneda": "USD",
     "categoria": "MOTOS",
@@ -7404,7 +7404,7 @@
       "1x Cargador de Batería de Litio BIEN 48V 5A"
     ],
     "slug": "cargador-litio-bien-48v-5a",
-    "rev": 1796152067130,
+    "rev": 1796234138641,
     "descripcion": "Cargador de batería de litio de alta eficiencia y corriente estable, diseñado específicamente para acumuladores de movilidad eléctrica o sistemas de almacenamiento. Cuenta con carcasa robusta de disipación térmica, indicador LED de estado de carga y clavija de conexión tipo US."
   },
   {
