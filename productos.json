@@ -16188,9 +16188,7 @@
       "1× Caja de empaque original SCT Germany"
     ],
     "slug": "filtro-aceite-sct-sm165",
-    "rev": 1796230145242,
-    "seoTitle": "Filtro de Aceite Automotriz SCT Germany SM165 | TiendaMax",
-    "seoDescription": "El SCT Germany SM165 es un filtro de aceite automotriz tipo roscado (Spin-On Filter) fabricado bajo estándares de calidad de equipo original (Original…"
+    "rev": 1796230319717
   },
   {
     "id": 1796229973600,
@@ -16293,9 +16291,7 @@
       "1× Caja de empaque original SCT Germany"
     ],
     "slug": "filtro-aceite-sct-sm142",
-    "rev": 1796230145242,
-    "seoTitle": "Filtro de Aceite Automotriz SCT Germany SM142 | TiendaMax",
-    "seoDescription": "El SCT Germany SM142 es un filtro de aceite automotriz tipo roscado (Spin-On Filter) fabricado bajo estándares de calidad de equipo original (Original…"
+    "rev": 1796230319717
   },
   {
     "id": 1796230141457,
@@ -16392,8 +16388,112 @@
       "1× Caja de empaque original SCT Germany"
     ],
     "slug": "filtro-aceite-sct-sh4035p",
-    "rev": 1796230145242,
-    "seoTitle": "Filtro de Aceite Tipo Cartucho / Elemento SCT… | TiendaMax",
-    "seoDescription": "El SCT Germany SH4035P es un filtro de aceite tipo cartucho o elemento (Filter Insert) fabricado bajo estándares de calidad de equipo original (Original…"
+    "rev": 1796230319717
+  },
+  {
+    "id": 1796230315993,
+    "nombre": "Filtro de Combustible / Diésel SCT Germany ST307",
+    "descripcion": "El SCT Germany ST307 es un filtro de combustible roscado (Spin-On Fuel Filter) fabricado bajo estándares de calidad de equipo original (Original Equipment Quality) con tecnología Microflow BIO. Diseñado especialmente para sistemas de inyección diésel (incluyendo combustibles con mezcla biodiésel), su medio filtrante plisado de alta precisión retiene eficazmente impurezas sólidas, partículas de óxido, sedimentos y agua antes de que lleguen a la bomba de inyección y los inyectores, protegiendo los componentes más delicados del sistema de alimentación.",
+    "imagen": "https://tiendamax.org/imagenes/img_1796230311741.webp",
+    "imagenes": [
+      "https://tiendamax.org/imagenes/img_1796230311741.webp"
+    ],
+    "precioActual": 12,
+    "precioOriginal": 0,
+    "descuento": 0,
+    "stock": 15,
+    "comision": 0.6,
+    "comisionMoneda": "USD",
+    "categoria": "LUBRICANTES",
+    "subcategoria": "FILTROS",
+    "masVendido": false,
+    "usado": false,
+    "garantia": "",
+    "devolucion": false,
+    "specs": [
+      "🔩 Rosca Entrada / Salida: M20 × 1.5 / M36 × 1.5",
+      "📏 Dimensiones: 93 mm Diámetro × 140 mm Altura",
+      "🛡️ Tecnología Microflow BIO | Calidad Equipo Original (Original Equipment Quality)"
+    ],
+    "fechaAgregado": "2026-12-02T16:51:55.993Z",
+    "ficha": [
+      {
+        "k": "Marca",
+        "v": "SCT Germany"
+      },
+      {
+        "k": "Modelo / Referencia",
+        "v": "ST307"
+      },
+      {
+        "k": "Línea / Tecnología",
+        "v": "Microflow BIO",
+        "nota": "Original Equipment Quality"
+      },
+      {
+        "k": "Tipo de Filtro",
+        "v": "Filtro de combustible / diésel roscado",
+        "nota": "Spin-On Fuel Filter"
+      },
+      {
+        "k": "Tamaño de Rosca (Entrada)",
+        "v": "M20 × 1.5"
+      },
+      {
+        "k": "Tamaño de Rosca (Salida / Sensor inferior)",
+        "v": "M36 × 1.5"
+      },
+      {
+        "k": "Diámetro Exterior",
+        "v": "93 mm"
+      },
+      {
+        "k": "Diámetro Interior Junta",
+        "v": "63 mm"
+      },
+      {
+        "k": "Altura",
+        "v": "140 mm"
+      },
+      {
+        "k": "Peso Aproximado",
+        "v": "0.46 kg"
+      },
+      {
+        "k": "Código de Barras (EAN / GTIN)",
+        "v": "4036021030708"
+      },
+      {
+        "k": "Referencias Cruzadas / Equivalencias",
+        "v": "ISUZU 5-87310-452-0, UFI 24.366.00, SOFIMA S 9310 NR, WIX WF8058, VALEO 587707 / 587716, BALDWIN BF7534, FLEETGUARD FF5160"
+      }
+    ],
+    "caracteristicas": [
+      {
+        "t": "Tecnología Microflow BIO",
+        "d": "medio filtrante optimizado para combustibles diésel y biodiésel modernos, ofreciendo alta resistencia química y máxima separación de contaminantes."
+      },
+      {
+        "t": "Protección Integral del Sistema de Inyección",
+        "d": "retiene partículas microscópicas y ayuda a aislar el agua del combustible para evitar el desgaste prematuro de inyectores y bombas."
+      },
+      {
+        "d": "Doble Rosca de Precisión (M20 × 1.5 y M36 × 1.5): compatible con cabezales estándar y con acople inferior para sensor de presencia de agua o válvula de purga."
+      },
+      {
+        "t": "Base Sellada de Fábrica",
+        "d": "junta hermética protegida con película plástica que impide la entrada de polvo antes de su instalación."
+      }
+    ],
+    "idealPara": [
+      "Mantenimiento preventivo y reemplazo de filtro de combustible en vehículos diésel, camionetas pick-up, utilitarios y camiones ligeros (especialmente Isuzu, Hyundai, Kia, Mitsubishi y maquinaria agrícola/industrial) que utilicen filtro equivalente a ST307 / UFI 24.366.00 / WIX WF8058.",
+      "Talleres mecánicos y propietarios que buscan protección confiable para sistemas de inyección diésel."
+    ],
+    "incluye": [
+      "1× Filtro de Combustible SCT Germany ST307 sellado en base",
+      "1× Caja de empaque original SCT Germany"
+    ],
+    "slug": "filtro-diesel-sct-st307",
+    "rev": 1796230319717
   }
 ]
