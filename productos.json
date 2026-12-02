@@ -1283,7 +1283,7 @@
     "imagen": "https://tiendamax.org/imagenes/img_1778212384991.webp",
     "categoria": "LUBRICANTES",
     "subcategoria": "REFRIGERANTES",
-    "stock": 29,
+    "stock": 28,
     "masVendido": false,
     "usado": false,
     "garantia": "",
@@ -1316,7 +1316,7 @@
     "slugsAnteriores": [
       "mannol-ag13-40-c-4014-5l"
     ],
-    "rev": 1795575418095,
+    "rev": 1796180190465,
     "precioOriginal": 0,
     "comision": 0.75,
     "comisionMoneda": "USD",
@@ -11072,7 +11072,7 @@
     "precioActual": 55,
     "precioOriginal": 0,
     "descuento": 0,
-    "stock": 2,
+    "stock": 3,
     "comision": 5,
     "comisionMoneda": "USD",
     "categoria": "UTILES",
@@ -11177,7 +11177,7 @@
       "1× Manual de usuario e instrucciones de uso"
     ],
     "slug": "binoculares-vision-4k-36mp",
-    "rev": 1795827352976,
+    "rev": 1796180190465,
     "seoTitle": "Binoculares de Visión Nocturna Digital 4K 36MP | TiendaMax",
     "seoDescription": "Estos binoculares de visión nocturna digital 4K y 36MP son un dispositivo óptico y de grabación avanzado diseñado para la observación nítida en…",
     "descripcion": "Estos binoculares de visión nocturna digital 4K y 36MP son un dispositivo óptico y de grabación avanzado diseñado para la observación nítida en condiciones de oscuridad absoluta o a plena luz del día. Equipados con un sensor CMOS de alta sensibilidad y una potente luz infrarroja integrada de 850 nm, permiten identificar personas, animales u objetos a distancias de hasta 300 metros en plena noche sin ser detectado."
@@ -12695,7 +12695,7 @@
     "precioActual": 15,
     "precioOriginal": 0,
     "descuento": 0,
-    "stock": 15,
+    "stock": 14,
     "comision": 1500,
     "comisionMoneda": "MN",
     "categoria": "UTILES",
@@ -12787,7 +12787,7 @@
       "1× Cuerda/soporte para la estructura del mosquitero (según modelo)"
     ],
     "slug": "hamaca-camping-2en1",
-    "rev": 1795990149227,
+    "rev": 1796180190465,
     "seoTitle": "Hamaca de Camping 2 en 1 con Mosquitero en Cuba | TiendaMax",
     "seoDescription": "Ideal para los apagones , terrazas, excursiones y campismos..ligera, resistente y en los 3 colores de las fotos. Viene con su soga de nylon tipo linga y 2…",
     "descripcion": "Ideal para los apagones , terrazas, excursiones y campismos..ligera, resistente y en los 3 colores de las fotos. Viene con su soga de nylon tipo linga y 2 mosquetones metálicos para facilitar su fácil colocación y viene con bolsillo también para las pertenencias y el celular."
@@ -14724,7 +14724,7 @@
     "precioActual": 210,
     "precioOriginal": 0,
     "descuento": 0,
-    "stock": 7,
+    "stock": 6,
     "comision": 10,
     "comisionMoneda": "USD",
     "categoria": "ENERGIA",
@@ -14836,7 +14836,7 @@
     ],
     "slug": "bateria-lifepo4-12-8v-100ah",
     "almacenId": "alm_1795330728691",
-    "rev": 1796173122789,
+    "rev": 1796180190465,
     "seoTitle": "Batería Recargable de Litio LiFePO4 POERUNI… | TiendaMax",
     "seoDescription": "La POERUNI 12.8V 100Ah es una batería recargable de fosfato de hierro y litio (LiFePO4) de ciclo profundo que entrega 1280Wh de energía utilizable…",
     "descripcion": "La POERUNI 12.8V 100Ah es una batería recargable de fosfato de hierro y litio (LiFePO4) de ciclo profundo que entrega 1280Wh de energía utilizable. Diseñada para reemplazar baterías tradicionales de plomo-ácido con aproximadamente la mitad de peso (alrededor de 10.9 kg / 24 lbs) y una capacidad aprovechable del 100%, ofrece un rendimiento estable y libre de mantenimiento para instalaciones solares, respaldo energético en el hogar, vehículos recreativos (RV) y aplicaciones marinas."
