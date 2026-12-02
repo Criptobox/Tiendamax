@@ -1,10 +1,10 @@
 {
-  "generado": "2026-11-30T21:50:11.737453+00:00",
-  "productos": 182,
-  "urgentes": 30,
+  "generado": "2026-12-02T06:23:54.049912+00:00",
+  "productos": 184,
+  "urgentes": 32,
   "advertencias": 0,
-  "info": 6,
-  "resumen": "Anoche revisé tus 182 productos y encontré 30 urgente(s), 6 de info.",
+  "info": 5,
+  "resumen": "Anoche revisé tus 184 productos y encontré 32 urgente(s), 5 de info.",
   "detalle": [
     {
       "tipo": "nombre",
@@ -40,11 +40,6 @@
       "tipo": "nombre",
       "nombre": "Timbre Inteligente con Cámara HD y WiFi",
       "detalle": "→ Timbre Inteligente Con Cámara HD y WiFi"
-    },
-    {
-      "tipo": "nombre",
-      "nombre": "Capa para Moto",
-      "detalle": "→ Capa Para Moto"
     },
     {
       "tipo": "nombre",
@@ -157,6 +152,21 @@
       "detalle": "→ Aceite Sintético Para Moto 4T FANFARO M-4T+ 6201 SAE 10W-40 (1 Litro)"
     },
     {
+      "tipo": "nombre",
+      "nombre": "Sistema de Luces LED RGB para Moto con Control Bluetooth",
+      "detalle": "→ Sistema de Luces LED RGB Para Moto Con Control Bluetooth"
+    },
+    {
+      "tipo": "nombre",
+      "nombre": "Par de Posapiés / Estriberas Abatibles de Aluminio para Moto | Reposapiés Traseros Antideslizantes Plegables a 90°",
+      "detalle": "→ Par de Posapiés / Estriberas Abatibles de Aluminio Para Moto | Reposapiés Traseros Antideslizantes Plegables a 90°"
+    },
+    {
+      "tipo": "nombre",
+      "nombre": "Par de Elevadores / Extensores de Amortiguador Trasero para Moto",
+      "detalle": "→ Par de Elevadores / Extensores de Amortiguador Trasero Para Moto"
+    },
+    {
       "tipo": "stock_bajo",
       "nombre": "Gorro de Buceo / Capucha de Neopreno Gianso 3MM",
       "detalle": "quedan 2"
@@ -169,7 +179,7 @@
     {
       "tipo": "stock_bajo",
       "nombre": "Binoculares de Visión Nocturna Digital 4K 36MP",
-      "detalle": "quedan 2"
+      "detalle": "quedan 3"
     },
     {
       "tipo": "stock_bajo",
@@ -177,14 +187,9 @@
       "detalle": "quedan 2"
     },
     {
-      "tipo": "stock_bajo",
-      "nombre": "Compresor de Aire Portátil Digital ST-221 (Air Compressor)",
-      "detalle": "quedan 1"
-    },
-    {
       "tipo": "agotados",
-      "nombre": "123 agotados",
-      "detalle": "Inversor Tataliken 4000W, Switch Gigabit de 8 Puertos, Báscula Digital de Alta Definición y 120 más"
+      "nombre": "120 agotados",
+      "detalle": "Inversor Tataliken 4000W, Switch Gigabit de 8 Puertos, Báscula Digital de Alta Definición y 117 más"
     }
   ]
 }
