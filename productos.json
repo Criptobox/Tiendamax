@@ -16188,9 +16188,7 @@
       "1× Caja de empaque original SCT Germany"
     ],
     "slug": "filtro-aceite-sct-sm165",
-    "rev": 1796229978226,
-    "seoTitle": "Filtro de Aceite Automotriz SCT Germany SM165 | TiendaMax",
-    "seoDescription": "El SCT Germany SM165 es un filtro de aceite automotriz tipo roscado (Spin-On Filter) fabricado bajo estándares de calidad de equipo original (Original…"
+    "rev": 1796230145242
   },
   {
     "id": 1796229973600,
@@ -16293,8 +16291,103 @@
       "1× Caja de empaque original SCT Germany"
     ],
     "slug": "filtro-aceite-sct-sm142",
-    "rev": 1796229978226,
-    "seoTitle": "Filtro de Aceite Automotriz SCT Germany SM142 | TiendaMax",
-    "seoDescription": "El SCT Germany SM142 es un filtro de aceite automotriz tipo roscado (Spin-On Filter) fabricado bajo estándares de calidad de equipo original (Original…"
+    "rev": 1796230145242
+  },
+  {
+    "id": 1796230141457,
+    "nombre": "Filtro de Aceite Tipo Cartucho / Elemento SCT Germany SH4035P",
+    "descripcion": "El SCT Germany SH4035P es un filtro de aceite tipo cartucho o elemento (Filter Insert) fabricado bajo estándares de calidad de equipo original (Original Equipment Quality) con tecnología ecológica Microflow ECO. Su diseño libre de carcasa metálica externa reduce significativamente los residuos sólidos en cada servicio de mantenimiento, utilizando un medio filtrante plisado de celulosa y fibras sintéticas de alta densidad que retiene eficientemente partículas abrasivas, hollín y sedimentos del lubricante.",
+    "imagen": "https://tiendamax.org/imagenes/img_1796230138133.webp",
+    "imagenes": [
+      "https://tiendamax.org/imagenes/img_1796230138133.webp"
+    ],
+    "precioActual": 7,
+    "precioOriginal": 0,
+    "descuento": 0,
+    "stock": 11,
+    "comision": 0.35,
+    "comisionMoneda": "USD",
+    "categoria": "LUBRICANTES",
+    "subcategoria": "FILTROS",
+    "masVendido": false,
+    "usado": false,
+    "garantia": "",
+    "devolucion": false,
+    "specs": [
+      "🔩 Tipo: Elemento Filtrante (Filter Insert)",
+      "📏 Dimensiones: 64 mm Diámetro Exterior × 69 mm Altura",
+      "🛡️ Tecnología Microflow ECO | Calidad Equipo Original (Original Equipment Quality)"
+    ],
+    "fechaAgregado": "2026-12-02T16:49:01.457Z",
+    "ficha": [
+      {
+        "k": "Marca",
+        "v": "SCT Germany"
+      },
+      {
+        "k": "Modelo / Referencia",
+        "v": "SH4035P",
+        "nota": "SH 4035 P"
+      },
+      {
+        "k": "Línea / Tecnología",
+        "v": "Microflow ECO",
+        "nota": "Original Equipment Quality"
+      },
+      {
+        "k": "Tipo de Filtro",
+        "v": "Filtro de aceite tipo cartucho / inserto",
+        "nota": "Filter Insert"
+      },
+      {
+        "k": "Diámetro Exterior",
+        "v": "64 mm"
+      },
+      {
+        "k": "Diámetro Interior",
+        "v": "24 mm / 29 mm",
+        "nota": "según extremo de acople"
+      },
+      {
+        "k": "Altura",
+        "v": "69 mm"
+      },
+      {
+        "k": "Código de Barras (EAN / GTIN)",
+        "v": "4036021040356"
+      },
+      {
+        "k": "Referencias Cruzadas / Equivalencias",
+        "v": "MAHLE OX 339/2D, MANN-FILTER HU 711/51 x, BOSCH 1 457 429 249, SOFIMA S 5060 PE / S 5057 PE, TECNOCAR OP234, UFI 25.060.00, PEUGEOT / CITROËN 1109.AH / 1109.CK / 98 189 149 80, FORD 6C1Q-6744-BA / 1 727 561, BMW / MINI 11 42 7 622 446, LAND ROVER LR001247"
+      }
+    ],
+    "caracteristicas": [
+      {
+        "t": "Tecnología Microflow ECO",
+        "d": "construcción ecológica sin carcasa metálica desechable que facilita el reciclaje y reduce el impacto ambiental en cada cambio de aceite."
+      },
+      {
+        "t": "Alta Capacidad de Retención",
+        "d": "papel filtrante plisado de precisión que captura contaminantes microscópicos sin restringir el flujo de lubricante."
+      },
+      {
+        "t": "Estabilidad Estructural y Térmica",
+        "d": "tapas extremas selladas de alta resistencia que soportan variaciones bruscas de temperatura y presión en motores modernos de gasolina y diésel."
+      },
+      {
+        "t": "Amplia Compatibilidad Multimarcas",
+        "d": "reemplazo directo de equipo original para una extensa gama de motores europeos y asiáticos (Peugeot, Citroën, Ford, Mini, BMW, Volvo, Land Rover, Opel y Toyota)."
+      }
+    ],
+    "idealPara": [
+      "Mantenimiento preventivo y cambios de aceite en automóviles, monovolúmenes y furgonetas (como Peugeot 206/207/307/407/Boxer, Citroën C2/C3/C4, Ford Focus/Mondeo/Galaxy/S-Max, Mini Cooper R56, Volvo V50 y Land Rover Freelander 2) que utilicen cartucho filtrante equivalente a SH4035P / OX 339/2D / HU 711/51 x.",
+      "Talleres mecánicos y propietarios que buscan filtración precisa con ajuste exacto en el portafiltros original."
+    ],
+    "incluye": [
+      "1× Elemento filtrante de aceite SCT Germany SH4035P",
+      "1× Caja de empaque original SCT Germany"
+    ],
+    "slug": "filtro-aceite-sct-sh4035p",
+    "rev": 1796230145242
   }
 ]
