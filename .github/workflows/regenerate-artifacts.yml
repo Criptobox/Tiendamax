@@ -63,6 +63,7 @@ jobs:
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           publicado=0
+          intento=0
           for i in 1 2 3 4; do
             python scripts/aplicar_cambios.py
             python scripts/build-productos-lite.py
@@ -77,6 +78,7 @@ jobs:
             # [skip ci] como en el resto del repo: evita volver a disparar los
             # workflows de push. Pages NO se dispara solo con un commit del
             # bot, así que se pide a mano justo debajo.
+            intento=1
             git commit -q -m "chore: aplicar cambios del panel y regenerar productos-lite.json [skip ci]"
             if git push; then publicado=1; break; fi
             echo "Entró otro commit en main: se rehace desde el principio."
@@ -85,12 +87,17 @@ jobs:
             sleep $((i * 2))
           done
           if [ "$publicado" != "1" ]; then
-            # Sin nada que publicar está bien; con cambios del panel aún en
-            # main, no: el gestor los cree publicados. Que se vea en rojo.
-            git fetch -q origin main
-            if [ -n "$(git ls-tree --name-only origin/main cambios/)" ]; then
-              echo "❌ Quedan cambios del panel sin aplicar en main." >&2
-              exit 1
+            # Solo se marca en rojo si ESTA corrida intentó publicar y no
+            # pudo. Si no intentó nada (no tenía nada que aplicar, p. ej.
+            # solo subió una foto), no es un atasco: los cambios pendientes
+            # los aplica la corrida del propio push del panel, que es la que
+            # sí tiene que fallar en rojo si no puede.
+            if [ "$intento" = "1" ]; then
+              git fetch -q origin main
+              if [ -n "$(git ls-tree --name-only origin/main cambios/)" ]; then
+                echo "❌ Quedan cambios del panel sin aplicar en main." >&2
+                exit 1
+              fi
             fi
             exit 0
           fi
