@@ -1507,7 +1507,7 @@
     "imagen": "https://tiendamax.org/imagenes/img_1783918626441.webp",
     "categoria": "LUBRICANTES",
     "subcategoria": "ACEITE DE MOTOR",
-    "stock": 50,
+    "stock": 49,
     "masVendido": false,
     "usado": false,
     "garantia": "",
@@ -1550,7 +1550,7 @@
     "incluye": [
       "1x Mannol Safari 20W - 50 7404 5L"
     ],
-    "rev": 1796093877920,
+    "rev": 1796173122789,
     "descripcion": "Aceite de motor MANNOL SAFARI 20W-50 (código 7404), API SN/CH-4, con tecnología ESTER. Envase de 5 litros. Recomendado para motores que requieren viscosidad alta, típico de autos más viejos o climas cálidos."
   },
   {
@@ -14731,7 +14731,7 @@
     "subcategoria": "BATERÍAS",
     "masVendido": false,
     "usado": false,
-    "garantia": "",
+    "garantia": "1 mes",
     "devolucion": false,
     "specs": [
       "⚡ Capacidad: 100Ah / 1280Wh (12.8V)",
@@ -14836,7 +14836,7 @@
     ],
     "slug": "bateria-lifepo4-12-8v-100ah",
     "almacenId": "alm_1795330728691",
-    "rev": 1795575418095,
+    "rev": 1796173122789,
     "seoTitle": "Batería Recargable de Litio LiFePO4 POERUNI… | TiendaMax",
     "seoDescription": "La POERUNI 12.8V 100Ah es una batería recargable de fosfato de hierro y litio (LiFePO4) de ciclo profundo que entrega 1280Wh de energía utilizable…",
     "descripcion": "La POERUNI 12.8V 100Ah es una batería recargable de fosfato de hierro y litio (LiFePO4) de ciclo profundo que entrega 1280Wh de energía utilizable. Diseñada para reemplazar baterías tradicionales de plomo-ácido con aproximadamente la mitad de peso (alrededor de 10.9 kg / 24 lbs) y una capacidad aprovechable del 100%, ofrece un rendimiento estable y libre de mantenimiento para instalaciones solares, respaldo energético en el hogar, vehículos recreativos (RV) y aplicaciones marinas."
