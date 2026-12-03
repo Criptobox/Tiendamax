@@ -55,10 +55,10 @@ body{color:var(--text);font-family:Inter,system-ui,-apple-system,'Segoe UI',Robo
 h1{font:800 clamp(22px,6vw,26px)/1.2 'Playfair Display',Georgia,serif;letter-spacing:-.01em}
 h1 em{font-style:italic;color:var(--accent)}
 .sub{color:var(--muted);font-size:14px;line-height:1.45;margin-top:6px}
-.estrellas{display:flex;justify-content:space-between;gap:6px;margin:20px 0 6px}
-.estrella{flex:1;height:76px;max-width:76px;border:0;background:var(--card2);border-radius:16px;cursor:pointer;
+.estrellas{display:flex;justify-content:space-between;gap:6px;margin:20px -18px 6px}
+.estrella{flex:1;height:84px;max-width:76px;border:0;background:var(--card2);border-radius:16px;cursor:pointer;
           display:flex;align-items:center;justify-content:center;transition:transform .15s ease,background .15s ease}
-.estrella svg{width:68%;height:68%;fill:none;stroke:var(--muted);stroke-width:1.6;transition:fill .15s,stroke .15s}
+.estrella svg{width:72%;height:72%;fill:none;stroke:var(--muted);stroke-width:1.6;transition:fill .15s,stroke .15s}
 .estrella.on{background:rgba(255,200,61,.14)}
 .estrella.on svg{fill:var(--gold);stroke:var(--gold)}
 .estrella:active{transform:scale(.92)}
@@ -67,7 +67,6 @@ h1 em{font-style:italic;color:var(--accent)}
               display:block;margin:14px auto 0;padding:8px 4px}
 .paso{display:none;margin-top:16px}
 .paso.ver{display:block;animation:sube .25s ease}
-@supports (aspect-ratio:1){.estrella{height:auto;aspect-ratio:1}}
 @keyframes sube{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .lbl{font-size:13px;font-weight:700;color:var(--muted);margin:0 0 8px}
 .chips{display:flex;flex-direction:column;gap:8px}
@@ -275,12 +274,17 @@ function textoFinal() { return $('texto').value.trim(); }
   }
   $('texto').addEventListener('input', validar);
   $('autor').addEventListener('input', validar);
-  $('autor').value = NOMBRE;
+  $('autor').value = NOMBRE; if (NOMBRE.trim()) { $('autor').type = 'hidden'; $('autor').parentNode.style.display = 'none'; }
 
   // El producto: su ficha de redirección trae nombre, imagen y URL en las og:tags.
   function meta(html, prop) {
     var m = new RegExp('<meta property="' + prop + '" content="([^"]*)"').exec(html);
     if (!m) return '';
+    var t = document.createElement('textarea'); t.innerHTML = m[1]; return t.value;
+      }
+  function metaNombre(html, nombre) {
+    var m = new RegExp('<meta name=" + nombre + " content="([^"]*)").exec(html);
+                       if (!m) return '';
     var t = document.createElement('textarea'); t.innerHTML = m[1]; return t.value;
   }
   function pintarProducto() {
@@ -313,7 +317,7 @@ function textoFinal() { return $('texto').value.trim(); }
         if (st < 200 || st >= 300 || !html) return;
         // Sin \p{L} ni /u: en navegadores sin property escapes es un error de sintaxis y corta TODO el script.
         prod.nombre = meta(html, 'og:title').replace(/\s*\|\s*TiendaMax\s*$/, '').replace(/^[^A-Za-z0-9\u00C0-\u024F]+/, '').replace(/^\s+|\s+$/g, '');
-        var img = meta(html, 'og:image'), url = meta(html, 'og:url');
+        var img = metaNombre(html, 'tiendamax:foto') || meta(html, 'og:image'), url = meta(html, 'og:url');
         if (url) prod.url = url.replace(/^https:\/\/tiendamax\.org/, '');
         if (img) { var el = $('img'); el.src = img.replace(/^https:\/\/tiendamax\.org/, ''); el.alt = prod.nombre; el.onload = function () { el.classList.remove('vacia'); }; }
         pintarProducto();
