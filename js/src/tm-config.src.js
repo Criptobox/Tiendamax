@@ -977,8 +977,6 @@ function guardarResena() {
     const texto = (document.getElementById('resenaTexto')?.value || '').trim();
     if (!autor) { mostrarNotificacion('⚠️ Escribe tu nombre', 'error'); return; }
     if (_estrellasSeleccionadas === 0) { mostrarNotificacion('⚠️ Selecciona una calificación', 'error'); return; }
-    if (!texto) { mostrarNotificacion('⚠️ Escribe tu reseña', 'error'); return; }
-    if (texto.length < 10) { mostrarNotificacion('⚠️ La reseña es muy corta', 'error'); return; }
 
     const pid = String(_detalleProductoActual.id);
     const ts  = Date.now();
@@ -1197,7 +1195,7 @@ function _renderTestimoniosPage(show) {
                 '</div>' +
                 '<span class="resena-estrellas">' + starChars(estrellas) + '</span>' +
             '</div>' +
-            '<p class="resena-texto">' + escapeHtml(r.texto.substring(0, 250)) + '</p>' +
+            (r.texto ? '<p class="resena-texto">' + escapeHtml(r.texto.substring(0, 250)) + '</p>' : '') +
             tmResenaProductoChip(r) +
         '</div>';
     }).join('');
