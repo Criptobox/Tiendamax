@@ -1,0 +1,115 @@
+{
+  "v": 1,
+  "creado": "2026-12-03T15:37:54.362Z",
+  "productos": [
+    {
+      "id": 1793392327732,
+      "nombre": "Hamaca de Camping 2 en 1 con Mosquitero",
+      "imagen": "https://tiendamax.org/imagenes/img_1793392322767.webp",
+      "imagenes": [
+        "https://tiendamax.org/imagenes/img_1793392322767.webp"
+      ],
+      "precioActual": 15,
+      "precioOriginal": 0,
+      "descuento": 0,
+      "stock": 13,
+      "comision": 1500,
+      "comisionMoneda": "MN",
+      "categoria": "UTILES",
+      "subcategoria": "SALUD Y BIENESTAR",
+      "masVendido": false,
+      "usado": false,
+      "garantia": "",
+      "devolucion": false,
+      "specs": [
+        "🪰 Mosquitero Integrado Antimosquitos",
+        "🧵 Nylon de Paracaídas 210T (Capacidad 200–300 kg)",
+        "🎒 Diseño Ultra Portátil con Kit Completo"
+      ],
+      "fechaAgregado": "2026-10-30T20:32:07.733Z",
+      "ficha": [
+        {
+          "k": "Tipo de Producto",
+          "v": "Hamaca táctica/de camping multifuncional 2 en 1"
+        },
+        {
+          "k": "Material Principal",
+          "v": "Nylon de paracaídas 210T de alta densidad",
+          "nota": "transpirable y resistente a rasgaduras"
+        },
+        {
+          "k": "Red de Protección",
+          "v": "Malla fina de poliéster B3 antimosquitos e insectos con cierre de cremallera doble"
+        },
+        {
+          "k": "Capacidad de Carga Máxima",
+          "v": "200 kg – 300 kg",
+          "nota": "~440 – 660 lbs"
+        },
+        {
+          "k": "Modos de Uso",
+          "v": "Modo Protección (con mosquitero desplegado) y Modo Tradicional",
+          "nota": "girada sin mosquitero"
+        },
+        {
+          "k": "Accesorios de Fijación",
+          "v": "Correas planas para árboles de alta resistencia y mosquetones de acero"
+        },
+        {
+          "k": "Bolsa de Transporte",
+          "v": "Funda compacta integrada",
+          "nota": "almacena la hamaca y sus accesorios en un solo bulto"
+        },
+        {
+          "k": "Peso Total del Kit",
+          "v": "Léger",
+          "nota": "~700g – 900g, ideal para mochileros"
+        }
+      ],
+      "caracteristicas": [
+        {
+          "t": "Diseño 2 en 1 Reversible",
+          "d": "pasa de un refugio totalmente sellado contra insectos a una hamaca abierta simplemente volteándola."
+        },
+        {
+          "t": "Malla Mosquitera de Alta Densidad",
+          "d": "red fina integrada con cremallera lateral para entrar y salir cómodamente evitando la entrada de insectos."
+        },
+        {
+          "t": "Nylon 210T Transpirable y Robusto",
+          "d": "tejido suave al tacto, fresco en climas cálidos y de secado rápido si se expone a la humedad."
+        },
+        {
+          "t": "Correas Amplias para Árboles",
+          "d": "sistema de amarre seguro que no daña la corteza de los árboles y facilita un montaje en minutos."
+        },
+        {
+          "t": "Bolsa de Guardado Cosida (Storage Bag)",
+          "d": "sirve como bolsillo lateral para guardar el teléfono o linterna mientras descansas y como funda de transporte al empacar."
+        },
+        {
+          "t": "Mosquetones de Acero Reforzados",
+          "d": "herrajes metálicos de gran resistencia para una fijación estable y segura."
+        }
+      ],
+      "idealPara": [
+        "Dormir fresco y sin mosquitos cuando se va la luz",
+        "Terraza, patio, playa o campismo",
+        "Mochila de emergencia"
+      ],
+      "incluye": [
+        "1× Hamaca de camping 2 en 1 con mosquitero e integrada con su bolsa de guardado",
+        "2× Correas reforzadas de sujeción para árboles",
+        "2× Mosquetones metálicos de alta resistencia",
+        "1× Cuerda/soporte para la estructura del mosquitero (según modelo)"
+      ],
+      "slug": "hamaca-camping-2en1",
+      "rev": 1796312274362,
+      "seoTitle": "Hamaca de Camping 2 en 1 con Mosquitero en Cuba | TiendaMax",
+      "seoDescription": "Ideal para los apagones , terrazas, excursiones y campismos..ligera, resistente y en los 3 colores de las fotos. Viene con su soga de nylon tipo linga y 2…",
+      "descripcion": "Ideal para los apagones , terrazas, excursiones y campismos..ligera, resistente y en los 3 colores de las fotos. Viene con su soga de nylon tipo linga y 2 mosquetones metálicos para facilitar su fácil colocación y viene con bolsillo también para las pertenencias y el celular."
+    }
+  ],
+  "eliminados": [],
+  "posiciones": {}
+}
