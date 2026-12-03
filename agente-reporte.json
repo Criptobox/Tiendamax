@@ -1,10 +1,10 @@
 {
-  "generado": "2026-12-02T06:23:54.049912+00:00",
-  "productos": 184,
-  "urgentes": 32,
+  "generado": "2026-12-03T10:51:43.220406+00:00",
+  "productos": 191,
+  "urgentes": 35,
   "advertencias": 0,
   "info": 5,
-  "resumen": "Anoche revisé tus 184 productos y encontré 32 urgente(s), 5 de info.",
+  "resumen": "Anoche revisé tus 191 productos y encontré 35 urgente(s), 5 de info.",
   "detalle": [
     {
       "tipo": "nombre",
@@ -167,6 +167,21 @@
       "detalle": "→ Par de Elevadores / Extensores de Amortiguador Trasero Para Moto"
     },
     {
+      "tipo": "nombre",
+      "nombre": "Líquido de Frenos Sintético MANNOL DOT-4 Brake Fluid 3002 (450 ml)",
+      "detalle": "→ Líquido de Frenos Sintético Mannol DOT-4 Brake Fluid 3002 (450 ml)"
+    },
+    {
+      "tipo": "nombre",
+      "nombre": "Aflojatodo y Disolvente de Óxido con Disulfuro de Molibdeno MANNOL 9932 Rust Dissolver (450 ml)",
+      "detalle": "→ Aflojatodo y Disolvente de Óxido Con Disulfuro de Molibdeno Mannol 9932 Rust Dissolver (450 ml)"
+    },
+    {
+      "tipo": "nombre",
+      "nombre": "Grasa Multipropósito MANNOL 8028 EP2 Ester (400 g)",
+      "detalle": "→ Grasa Multipropósito Mannol 8028 EP2 Ester (400 g)"
+    },
+    {
       "tipo": "stock_bajo",
       "nombre": "Gorro de Buceo / Capucha de Neopreno Gianso 3MM",
       "detalle": "quedan 2"
@@ -188,8 +203,8 @@
     },
     {
       "tipo": "agotados",
-      "nombre": "120 agotados",
-      "detalle": "Inversor Tataliken 4000W, Switch Gigabit de 8 Puertos, Báscula Digital de Alta Definición y 117 más"
+      "nombre": "121 agotados",
+      "detalle": "Inversor Tataliken 4000W, Switch Gigabit de 8 Puertos, Báscula Digital de Alta Definición y 118 más"
     }
   ]
 }
