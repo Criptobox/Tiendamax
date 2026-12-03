@@ -336,6 +336,7 @@ REDIRECCION_TEMPLATE = """<!DOCTYPE html>
 <meta property="og:title" content="{og_title}">
 <meta property="og:description" content="{og_desc}">
 <meta property="og:image" content="{og_image}">
+<meta name="tiendamax:foto" content="{foto_real}">
 <meta property="og:image:secure_url" content="{og_image}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -1429,7 +1430,7 @@ def regenerate_pages(products: list[dict], wa_num: str = "5354320170",
 
         # Las direcciones viejas saltan a la nueva (ver preparar_rutas).
         if slug:
-            stub = REDIRECCION_TEMPLATE.format(
+            stub = REDIRECCION_TEMPLATE.format( foto_real=image,
                 og_title=og_title, og_desc=og_desc, og_image=og_image,
                 og_image_type=og_image_type, url=escape(page_url, quote=True),
                 url_json=_js_seguro(page_url))
