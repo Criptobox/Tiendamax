@@ -111,23 +111,26 @@ textarea:focus,input:focus{border-color:var(--accent)}
       <div class="estrellas" role="radiogroup" aria-label="Tu calificación" id="estrellas"></div>
       <div class="etq" id="etq" aria-live="polite"></div>
 
+      <div id="malo" class="aviso" style="display:none">
+        Sentimos que no haya ido bien. Escríbenos y lo resolvemos: preferimos saberlo.
+        <a class="btn btn-wa" id="waMalo" target="_blank" rel="noopener">Escribir por WhatsApp</a>
+      </div>
+        <div class="fila">
+          <p class="lbl">Tu nombre</p>
+          <input id="autor" maxlength="50" autocomplete="given-name" placeholder="Ej: Mario">
+      </div>
+      <button class="btn btn-p" id="enviar" type="button" disabled>Publicar mi opinión</button> 
+    <p class="priv">Solo con las estrellas ya se puede publicar. El comentario es opcional.</p>   
+    <button class="opcional" id="toggleComentario" type="button">＋ Añadir un comentario (opcional)</button>
+      
       <div class="paso" id="paso2">
         <p class="lbl" id="lblChips">Toca la que diga lo que piensas (luego puedes cambiarla)</p>
         <div class="chips" id="chips"></div>
         <textarea id="texto" maxlength="400" placeholder="O escríbelo con tus palabras…"></textarea>
         <div class="cuenta"><span id="cuenta">0</span>/400</div>
-        <div id="malo" class="aviso" style="display:none">
-          Sentimos que no haya ido bien. Escríbenos y lo resolvemos: preferimos saberlo.
-          <a class="btn btn-wa" id="waMalo" target="_blank" rel="noopener">Escribir por WhatsApp</a>
-        </div>
-        <div class="fila">
-          <p class="lbl">Tu nombre</p>
-          <input id="autor" maxlength="50" autocomplete="given-name" placeholder="Ej: Mario">
-        </div>
-        <button class="btn btn-p" id="enviar" type="button" disabled>Publicar mi opinión</button>
-        <div class="err" id="err" role="alert"></div>
-        <p class="priv">Se publica con tu nombre de pila. No pedimos teléfono ni correo.</p>
       </div>
+      <div class="err" id="err" role="alert"></div>
+      <p class="priv">Se publica con tu nombre de pila. No pedimos teléfono ni correo.</p>
     </div>
   </section>
 
@@ -230,7 +233,6 @@ textarea:focus,input:focus{border-color:var(--accent)}
     }
     $('lblChips').textContent = n >= 4 ? 'Toca la que diga lo que piensas (luego puedes cambiarla)' : 'Toca la que se parezca a lo que pasó (luego puedes cambiarla)';
     $('malo').style.display = n <= 3 ? 'block' : 'none';
-    $('paso2').classList.add('ver');
     validar();
   }
 
@@ -259,10 +261,14 @@ textarea:focus,input:focus{border-color:var(--accent)}
     pintarSugerencias(); validar();
   });
 
-  function textoFinal() { return $('texto').value.trim(); }
+    $('toggleComentario').addEventListener('click', function () {     
+      var p = $('paso2'), abierto = p.classList.toggle('ver');
+    $('toggleComentario').textContent = abierto ? '－ Ocultar comentario' : '＋ Añadir un comentario (opcional)';
+    if (abierto && !orden.length) { orden = mezclar(BUENAS); pintarSugerencias(); }   });
+function textoFinal() { return $('texto').value.trim(); }
   function validar() {
-    var t = textoFinal(); $('cuenta').textContent = $('texto').value.length;
-    var listo = estrellas > 0 && t.length >= 10 && $('autor').value.trim().length >= 1;
+    $('cuenta').textContent = $('texto').value.length;
+    var listo = estrellas > 0 && $('autor').value.trim().length >= 1;
     $('enviar').disabled = !listo;
     $('err').textContent = '';
     return listo;
