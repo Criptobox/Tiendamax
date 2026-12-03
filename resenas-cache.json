@@ -1,6 +1,6 @@
 {
-  "actualizado": "2026-12-03T11:16:41.408394+00:00",
-  "total": 7,
+  "actualizado": "2026-12-03T16:33:47.763762+00:00",
+  "total": 8,
   "por_producto": {
     "1777924173211": [
       {
@@ -77,6 +77,19 @@
         "fecha": "23 nov 2026",
         "productoId": "1790963608288",
         "productoNombre": "Binoculares de Visión Nocturna Digital 4K 36MP",
+        "comprador": false
+      }
+    ],
+    "1793392327732": [
+      {
+        "id": 1796308998865,
+        "ts": 1796308999925,
+        "autor": "Marcell",
+        "texto": "La compré para dormir en la terraza cuando se va la luz y de verdad resuelve: el mosquitero cierra bien y no entra ni un mosquito. Es ligera y se guarda en su bolsita, la llevo para todos lados. Por el precio vale la pena.",
+        "estrellas": 5,
+        "fecha": "3 dic 2026",
+        "productoId": "1793392327732",
+        "productoNombre": "Hamaca de Camping 2 en 1 con Mosquitero",
         "comprador": false
       }
     ],
