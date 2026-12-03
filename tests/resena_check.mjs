@@ -5,8 +5,8 @@
  * Aquí se comprueba, en un navegador, lo que una lectura del código no ve:
  *
  *  · resena.html nombra al cliente y al producto (sacado de su ficha de
- *    redirección, no del catálogo), no deja publicar sin estrellas ni texto,
- *    y con dos toques (5 ★ + una frase) publica en /resenas/<id>/<ts> lo que
+ *    redirección, no del catálogo), no deja publicar sin estrellas (el texto
+ *    es opcional), y con dos toques (5 ★ + una frase) publica en /resenas/<id>/<ts> lo que
  *    la regla de Firebase acepta, marcado como compra;
  *  · no descarga el bundle ni el catálogo: es la página ligera que se promete;
  *  · con pocas estrellas ofrece WhatsApp para resolverlo;
@@ -43,7 +43,7 @@ const REGLA = JSON.parse(readFileSync(join(RAIZ, 'firebase-rules.json'), 'utf8')
 // La regla, en JS: lo que Firebase aceptaría (ts lo pone el servidor).
 const cumpleRegla = r => r && ['autor','texto','estrellas','fecha','ts'].every(k => k in r)
     && Number.isInteger(r.estrellas) && r.estrellas >= 1 && r.estrellas <= 5
-    && r.texto.length >= 10 && r.texto.length <= 400 && r.autor.length >= 1 && r.autor.length <= 50
+    && r.texto.length >= 0 && r.texto.length <= 400 && r.autor.length >= 1 && r.autor.length <= 50
     && (typeof r.ts === 'number' || (r.ts && r.ts['.sv'] === 'timestamp'));
 ok(/estrellas/.test(REGLA) && /texto/.test(REGLA), 'no encontré la regla de /resenas');
 
@@ -81,6 +81,8 @@ const nuevoCtx = async (vp) => {
     ok(!pedidos.some(u => /tm-bundle|productos(-lite)?\.json|bundle\.css/.test(u)), 'no baja el bundle ni el catálogo: ' + pedidos.filter(u => /bundle|productos/.test(u)).join(' '));
     // Dos toques: 5 estrellas y una frase completa (no una etiqueta suelta).
     await p.click('.estrella[data-n="5"]');
+    ok(await p.evaluate(() => !document.getElementById('enviar').disabled), 'con 5 ★ ya se puede publicar sin escribir nada');
+    await p.click('#toggleComentario');
     const sugs = await p.evaluate(() => [...document.querySelectorAll('#chips .sug')].map(b => b.textContent));
     ok(sugs.length === 3 && sugs.every(t => t.length > 25 && /[.]$/.test(t)), 'ofrece 3 frases completas: ' + JSON.stringify(sugs));
     ok(await p.evaluate(() => document.getElementById('texto').value === ''), 'el cuadro empieza vacío: la frase se elige, no viene puesta');
@@ -111,6 +113,25 @@ const nuevoCtx = async (vp) => {
     ok(await p.evaluate(() => !document.getElementById('gracias').hidden && document.getElementById('form').hidden), 'al volver al enlace no pide otra vez la misma reseña');
     await ctx.close();
 }
+// Solo estrellas, sin texto: publica y la regla lo acepta.
+{
+    const ctx = await nuevoCtx();
+    const p = await ctx.newPage();
+    p.on('pageerror', e => erroresJs.push('resena solo estrellas: ' + String(e).slice(0, 160)));
+    await p.goto(`http://localhost:${PUERTO}/resena.html?p=${PID}&n=Mario&v=1`, { waitUntil: 'networkidle' });
+    await p.click('.estrella[data-n="5"]');
+    ok(await p.evaluate(() => !document.getElementById('enviar').disabled), 'con 5 ★ y sin texto el botón ya está activo');
+    const antes = PUTS.length;
+    await p.click('#enviar');
+    await p.waitForFunction(() => !document.getElementById('gracias').hidden, null, { timeout: 8000 }).catch(() => {});
+    const put = PUTS.slice(antes).find(x => x.url.includes('/resenas/' + PID + '/'));
+    ok(put, 'no se publicó nada en /resenas con solo estrellas');
+    if (put) {
+        ok(cumpleRegla(put.body), 'solo estrellas no pasa la regla de Firebase: ' + JSON.stringify(put.body));
+        ok(put.body.texto === '' && put.body.estrellas === 5 && put.body.autor === 'Mario', 'contenido solo estrellas: ' + JSON.stringify(put.body));
+    }
+    await ctx.close();
+}
 // Pocas estrellas: frases de queja y salida a WhatsApp. Y a 320 px, nada se sale.
 {
     const ctx = await nuevoCtx({ width: 320, height: 640 });
@@ -118,6 +139,7 @@ const nuevoCtx = async (vp) => {
     p.on('pageerror', e => erroresJs.push('resena(2): ' + String(e).slice(0, 160)));
     await p.goto(`http://localhost:${PUERTO}/resena.html?p=${PID}`, { waitUntil: 'networkidle' });
     await p.click('.estrella[data-n="2"]');
+    await p.click('#toggleComentario');
     const r = await p.evaluate(() => ({ malo: getComputedStyle(document.getElementById('malo')).display !== 'none',
         wa: document.getElementById('waMalo').href, chips: [...document.querySelectorAll('#chips .sug')].map(c => c.textContent),
         h1: document.getElementById('titulo').textContent, ancho: document.documentElement.scrollWidth }));
