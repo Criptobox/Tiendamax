@@ -56,13 +56,15 @@ h1{font:800 clamp(22px,6vw,26px)/1.2 'Playfair Display',Georgia,serif;letter-spa
 h1 em{font-style:italic;color:var(--accent)}
 .sub{color:var(--muted);font-size:14px;line-height:1.45;margin-top:6px}
 .estrellas{display:flex;justify-content:space-between;gap:6px;margin:20px 0 6px}
-.estrella{flex:1;height:56px;max-width:64px;border:0;background:var(--card2);border-radius:16px;cursor:pointer;
+.estrella{flex:1;height:76px;max-width:76px;border:0;background:var(--card2);border-radius:16px;cursor:pointer;
           display:flex;align-items:center;justify-content:center;transition:transform .15s ease,background .15s ease}
-.estrella svg{width:62%;height:62%;fill:none;stroke:var(--muted);stroke-width:1.6;transition:fill .15s,stroke .15s}
+.estrella svg{width:68%;height:68%;fill:none;stroke:var(--muted);stroke-width:1.6;transition:fill .15s,stroke .15s}
 .estrella.on{background:rgba(255,200,61,.14)}
 .estrella.on svg{fill:var(--gold);stroke:var(--gold)}
 .estrella:active{transform:scale(.92)}
-.etq{text-align:center;font-weight:700;font-size:15px;min-height:22px;color:var(--gold)}
+.etq{text-align:center;font-weight:700;font-size:17px;min-height:24px;color:var(--gold)} 
+  .opcional{background:none;border:0;color:var(--accent);font:600 15px Inter,system-ui,sans-serif;cursor:pointer;   
+              display:block;margin:14px auto 0;padding:8px 4px}
 .paso{display:none;margin-top:16px}
 .paso.ver{display:block;animation:sube .25s ease}
 @supports (aspect-ratio:1){.estrella{height:auto;aspect-ratio:1}}
