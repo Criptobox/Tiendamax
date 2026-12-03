@@ -230,6 +230,7 @@ await ficha('ficha con localStorage lleno (setItem lanza)', { init: () => { Stor
     p.on('pageerror', e => erroresJs.push('resena sin APIs: ' + String(e).slice(0, 140)));
     await p.goto(`${BASE}/resena.html?p=${INVERSOR.id}&n=Ana`, { waitUntil: 'networkidle' });
     ok(/Ana/.test(await p.textContent('#titulo')), 'resena.html lee el nombre sin URLSearchParams');
+  ok(await p.locator('#autor').isHidden(), 'con ?n= la fila "Tu nombre" no se duplica');
     ok(/Inversor/.test(await p.textContent('#titulo')), 'resena.html saca el nombre del producto sin fetch');
     await p.locator('.estrella').nth(4).click(); 
   await p.locator('#toggleComentario').click();
