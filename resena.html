@@ -56,13 +56,15 @@ h1{font:800 clamp(22px,6vw,26px)/1.2 'Playfair Display',Georgia,serif;letter-spa
 h1 em{font-style:italic;color:var(--accent)}
 .sub{color:var(--muted);font-size:14px;line-height:1.45;margin-top:6px}
 .estrellas{display:flex;justify-content:space-between;gap:6px;margin:20px 0 6px}
-.estrella{flex:1;height:56px;max-width:64px;border:0;background:var(--card2);border-radius:16px;cursor:pointer;
+.estrella{flex:1;height:76px;max-width:76px;border:0;background:var(--card2);border-radius:16px;cursor:pointer;
           display:flex;align-items:center;justify-content:center;transition:transform .15s ease,background .15s ease}
-.estrella svg{width:62%;height:62%;fill:none;stroke:var(--muted);stroke-width:1.6;transition:fill .15s,stroke .15s}
+.estrella svg{width:68%;height:68%;fill:none;stroke:var(--muted);stroke-width:1.6;transition:fill .15s,stroke .15s}
 .estrella.on{background:rgba(255,200,61,.14)}
 .estrella.on svg{fill:var(--gold);stroke:var(--gold)}
 .estrella:active{transform:scale(.92)}
-.etq{text-align:center;font-weight:700;font-size:15px;min-height:22px;color:var(--gold)}
+.etq{text-align:center;font-weight:700;font-size:17px;min-height:24px;color:var(--gold)} 
+  .opcional{background:none;border:0;color:var(--accent);font:600 15px Inter,system-ui,sans-serif;cursor:pointer;   
+              display:block;margin:14px auto 0;padding:8px 4px}
 .paso{display:none;margin-top:16px}
 .paso.ver{display:block;animation:sube .25s ease}
 @supports (aspect-ratio:1){.estrella{height:auto;aspect-ratio:1}}
@@ -109,23 +111,26 @@ textarea:focus,input:focus{border-color:var(--accent)}
       <div class="estrellas" role="radiogroup" aria-label="Tu calificación" id="estrellas"></div>
       <div class="etq" id="etq" aria-live="polite"></div>
 
+      <div id="malo" class="aviso" style="display:none">
+        Sentimos que no haya ido bien. Escríbenos y lo resolvemos: preferimos saberlo.
+        <a class="btn btn-wa" id="waMalo" target="_blank" rel="noopener">Escribir por WhatsApp</a>
+      </div>
+        <div class="fila">
+          <p class="lbl">Tu nombre</p>
+          <input id="autor" maxlength="50" autocomplete="given-name" placeholder="Ej: Mario">
+      </div>
+      <button class="btn btn-p" id="enviar" type="button" disabled>Publicar mi opinión</button> 
+    <p class="priv">Solo con las estrellas ya se puede publicar. El comentario es opcional.</p>   
+    <button class="opcional" id="toggleComentario" type="button">＋ Añadir un comentario (opcional)</button>
+      
       <div class="paso" id="paso2">
         <p class="lbl" id="lblChips">Toca la que diga lo que piensas (luego puedes cambiarla)</p>
         <div class="chips" id="chips"></div>
         <textarea id="texto" maxlength="400" placeholder="O escríbelo con tus palabras…"></textarea>
         <div class="cuenta"><span id="cuenta">0</span>/400</div>
-        <div id="malo" class="aviso" style="display:none">
-          Sentimos que no haya ido bien. Escríbenos y lo resolvemos: preferimos saberlo.
-          <a class="btn btn-wa" id="waMalo" target="_blank" rel="noopener">Escribir por WhatsApp</a>
-        </div>
-        <div class="fila">
-          <p class="lbl">Tu nombre</p>
-          <input id="autor" maxlength="50" autocomplete="given-name" placeholder="Ej: Mario">
-        </div>
-        <button class="btn btn-p" id="enviar" type="button" disabled>Publicar mi opinión</button>
-        <div class="err" id="err" role="alert"></div>
-        <p class="priv">Se publica con tu nombre de pila. No pedimos teléfono ni correo.</p>
       </div>
+      <div class="err" id="err" role="alert"></div>
+      <p class="priv">Se publica con tu nombre de pila. No pedimos teléfono ni correo.</p>
     </div>
   </section>
 
@@ -228,7 +233,6 @@ textarea:focus,input:focus{border-color:var(--accent)}
     }
     $('lblChips').textContent = n >= 4 ? 'Toca la que diga lo que piensas (luego puedes cambiarla)' : 'Toca la que se parezca a lo que pasó (luego puedes cambiarla)';
     $('malo').style.display = n <= 3 ? 'block' : 'none';
-    $('paso2').classList.add('ver');
     validar();
   }
 
@@ -257,10 +261,14 @@ textarea:focus,input:focus{border-color:var(--accent)}
     pintarSugerencias(); validar();
   });
 
-  function textoFinal() { return $('texto').value.trim(); }
+    $('toggleComentario').addEventListener('click', function () {     
+      var p = $('paso2'), abierto = p.classList.toggle('ver');
+    $('toggleComentario').textContent = abierto ? '－ Ocultar comentario' : '＋ Añadir un comentario (opcional)';
+    if (abierto && !orden.length) { orden = mezclar(BUENAS); pintarSugerencias(); }   });
+function textoFinal() { return $('texto').value.trim(); }
   function validar() {
-    var t = textoFinal(); $('cuenta').textContent = $('texto').value.length;
-    var listo = estrellas > 0 && t.length >= 10 && $('autor').value.trim().length >= 1;
+    $('cuenta').textContent = $('texto').value.length;
+    var listo = estrellas > 0 && $('autor').value.trim().length >= 1;
     $('enviar').disabled = !listo;
     $('err').textContent = '';
     return listo;

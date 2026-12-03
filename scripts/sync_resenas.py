@@ -103,8 +103,8 @@ def main() -> int:
         for ts, r in entries.items():
             if not isinstance(r, dict):
                 continue
-            # Validación mínima: debe tener autor y texto
-            if not r.get("autor") or not r.get("texto"):
+            # Validación mínima: debe tener autor (el texto es opcional desde que se puede publicar solo con estrellas)
+            if not r.get("autor"):
                 continue
             lista.append({
                 "id": r.get("id") or int(ts) if str(ts).isdigit() else ts,
