@@ -1144,7 +1144,7 @@ async function renderizarResenas(productoId) {
                     '</div>' +
                     '<span class="resena-estrellas">' + '★'.repeat(e) + '☆'.repeat(5 - e) + '</span>' +
                 '</div>' +
-                '<p class="resena-texto">' + escapeHtml(r.texto) + '</p>' +
+                (r.texto ? '<p class="resena-texto">' + escapeHtml(r.texto) + '</p>' : '') +
                 (r.imagen && /^data:image\//.test(String(r.imagen))
                     ? '<img class="resena-foto" src="' + escapeAttr(r.imagen) + '" alt="Foto de la reseña" loading="lazy">'
                     : '') +
