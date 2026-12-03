@@ -283,7 +283,7 @@ function textoFinal() { return $('texto').value.trim(); }
     var t = document.createElement('textarea'); t.innerHTML = m[1]; return t.value;
       }
   function metaNombre(html, nombre) {
-    var m = new RegExp('<meta name=" + nombre + " content="([^"]*)").exec(html);
+    var m = new RegExp('<meta name="' + nombre + '" content="([^"]*)"').exec(html);
                        if (!m) return '';
     var t = document.createElement('textarea'); t.innerHTML = m[1]; return t.value;
   }
