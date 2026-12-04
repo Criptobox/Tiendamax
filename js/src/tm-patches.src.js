@@ -884,6 +884,16 @@ function getMargenMN() {
     const m = parseFloat(localStorage.getItem('margenMN'));
     return isNaN(m) ? 10 : m;   // 0 se respeta; solo cae a 10 si nunca se configuró
 }
+function getMargenMoto() {
+     const m = parseFloat(localStorage.getItem('margenMoto'));
+     return isNaN(m) ? 30 : m;   // 0 se respeta; solo cae a 30 si nunca se configuró
+}
+function getTasaMNPara(p) {
+     const base = parseFloat(localStorage.getItem('tasaMN') || '0');
+     if (base === 0) return 0;
+     if (p && p.categoria === 'MOTOS' && p.subcategoria) return base + getMargenMoto();
+     return base + getMargenMN();
+}
 
 function getTasaMN() {
     const base = parseFloat(localStorage.getItem('tasaMN') || '0');
@@ -903,7 +913,8 @@ async function guardarTasaEnGitHub(tasaBase) {
         ).then(r => r.ok ? r.json() : {}).catch(() => ({}));
         existing.tasaMN      = tasaBase;
         existing.margenMN    = getMargenMN();
-        // Sin esto, el número de WhatsApp que el admin cambia solo quedaba en su
+             existing.margenMoto  = getMargenMoto();
+               // Sin esto, el número de WhatsApp que el admin cambia solo quedaba en su
         // propio localStorage: ningún cliente real lo recibía, para siempre,
         // sin ningún error visible — todos los pedidos seguían yendo al número
         // hardcodeado de fallback.
@@ -942,10 +953,14 @@ async function cargarTasaDesdeGitHub() {
         if (cfg) {
             // Cargar margen MN (puede ser 0). Solo si viene definido en config.
             if (cfg.margenMN !== undefined && cfg.margenMN !== null && cfg.margenMN !== '' && !isNaN(parseFloat(cfg.margenMN))) {
-                localStorage.setItem('margenMN', String(parseFloat(cfg.margenMN)));
-            }
-            // Cargar tasa MN
-            if (cfg.tasaMN && parseFloat(cfg.tasaMN) > 0) {
+                       localStorage.setItem('margenMN', String(parseFloat(cfg.margenMN)));
+                           }
+         // Cargar margen moto (puede ser 0). Solo si viene definido en config.
+         if (cfg.margenMoto !== undefined && cfg.margenMoto !== null && cfg.margenMoto !== '' && !isNaN(parseFloat(cfg.margenMoto))) {
+                            localStorage.setItem('margenMoto', String(parseFloat(cfg.margenMoto)));
+                 }
+           // Cargar tasa MN
+                       if (cfg.tasaMN && parseFloat(cfg.tasaMN) > 0) {
                 localStorage.setItem('tasaMN', String(cfg.tasaMN));
                 if (_monedaActual === 'MN') actualizarPreciosMostrados();
                 if (typeof actualizarBurbujaTasa === 'function') actualizarBurbujaTasa();
@@ -1058,9 +1073,9 @@ function tmPrecioAntesAttrs(p) {
     return tmEsMN(p) ? '' : ' data-usd-antes="' + (Number(p.precioOriginal) || 0) + '"';
 }
 
-function formatPrecio(usd) {
+function formatPrecio(usd, p) {
     if (_monedaActual === 'MN') {
-        const tasa = getTasaMN();
+        const tasa = (p && p.categoria === 'MOTOS' && p.subcategoria) ? getTasaMNPara(p) : getTasaMN();
         if (tasa > 0) return `${tmMN(usd * tasa)} MN`;
     }
     return `$${parseFloat(usd).toFixed(2)} USD`;

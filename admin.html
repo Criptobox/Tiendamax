@@ -252,6 +252,12 @@ try{var _piel=localStorage.getItem('tm_piel');
   .hero-inv .hi-pie b { font-size:13px; font-weight:800; color:var(--text); font-variant-numeric:tabular-nums; text-align:right; }
   @media (max-width:400px) { .hero-inv .hi-gan b { font-size:23px; } }
   @media (max-width:480px) { .hero-inv .hi-val { font-size:30px; } }
+   /* Precios por cantidad (editor del producto): una fila por tramo. */
+   .pedit-tramo{display:flex;gap:8px;align-items:center;margin-top:8px;}
+   .pedit-tramo .form-input{flex:1;min-width:0;}
+   .pedit-tramo-sep{color:var(--muted);flex:0 0 auto;}
+   .pedit-tramo-quitar{flex:0 0 auto;}
+   @media(max-width:480px){.pedit-tramo{flex-wrap:wrap;}.pedit-tramo .pedit-tramo-precio{flex:1 1 100%;}}
 
   .kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; margin-bottom:16px; }
   .kpi { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:14px; position:relative; overflow:hidden; }
@@ -2101,6 +2107,7 @@ try{var _piel=localStorage.getItem('tm_piel');
             <h3>💱 Tasa MN</h3>
             <div class="form-group"><label class="form-label" for="adminTasaMN">Tasa MN (base elTOQUE)</label><input class="form-input" id="adminTasaMN" type="number"></div>
             <div class="form-group" style="margin-top:10px"><label class="form-label" for="adminMargenMN">Margen MN sobre la tasa (0 = sin margen)</label><input class="form-input" id="adminMargenMN" type="number" min="0" step="1" placeholder="10"></div>
+             <div class="form-group" style="margin-top:10px"><label class="form-label" for="adminMargenMoto">Margen piezas de moto sobre la tasa (0 = sin margen)</label><input class="form-input" id="adminMargenMoto" type="number" min="0" step="1" placeholder="30"></div>
             <div class="form-group" style="margin-top:10px"><label class="form-label" for="adminWhatsappNum">2do WhatsApp (opcional)</label><input class="form-input" id="adminWhatsappNum" type="tel" placeholder="535…"></div>
             <button class="btn btn-primary" style="width:100%;margin-top:12px" onclick="guardarTasaMNAdmin()">💾 Guardar tasa</button>
             <p id="tasaMNStatus" style="font-size:12px;color:var(--muted);margin-top:8px"></p>
@@ -2444,6 +2451,7 @@ try{var _piel=localStorage.getItem('tm_piel');
         <div class="form-group" style="margin:0"><label class="form-label" for="pedit-subcat">Subcategoría</label><select class="form-select" id="pedit-subcat"><option value="">—</option></select></div>
       </div>
     </div>
+     <div class="form-group" style="margin-top:10px"><label class="form-label">Precios por cantidad</label><div id="pedit-tramos"></div><button type="button" class="btn" style="margin-top:8px" onclick="_peditTramoAgregar()">+ Agregar tramo</button><p style="color:var(--muted);font-size:11px;margin:6px 0 0">Desde y hasta en unidades; el «hasta» vacío significa sin límite. El primer tramo empieza en 1 y los tramos no pueden solaparse ni dejar huecos.</p></div>
     <div class="grid-2" style="margin-top:10px">
       <div class="form-group"><label class="form-label" for="pedit-comision">Comisión</label><input class="form-input" id="pedit-comision" type="number" step="0.01"></div>
       <div class="form-group"><label class="form-label" for="pedit-comision-moneda">Moneda comisión</label><select class="form-select" id="pedit-comision-moneda"><option value="USD">USD</option><option value="MN">MN</option></select></div>
@@ -2485,7 +2493,7 @@ try{var _piel=localStorage.getItem('tm_piel');
      agregarProductoForm, sincronizarTodoConGitHub, registrarVenta, etc. -->
 <!-- Bundle único (mismo orden: config→data→state→admin→product→catalog→init→ui→toast→iife→patches),
      generado por scripts/build_js_bundle.py a partir de js/src/*.src.js -->
-<script src="js/tm-bundle.js?v=ac1adc76"></script>
+<script src="js/tm-bundle.js?v=7f941a8f"></script>
 <script>
 // Las pestañas se escriben con emoji para que el HTML se lea, pero se pintan
 // con el ícono de línea de tm-iconos, que es el mismo dibujo que usa la
@@ -3624,6 +3632,7 @@ function fillConfig(){
     tmTokenPintarEstado();
   }
   const m=localStorage.getItem('margenMN'); const mEl=$('#adminMargenMN'); if(mEl && !mEl.value && m!=null) mEl.value=m;
+   const mm=localStorage.getItem('margenMoto'); const mmEl=$('#adminMargenMoto'); if(mmEl &&!mmEl.value && mm!=null) mmEl.value=mm;
   // Ojo: 'adminWhatsappNum' es el id del INPUT, no una clave de localStorage.
   // Había aquí un `|| localStorage.getItem('adminWhatsappNum')` que parecía leer
   // lo que guarda ese input, pero ese input guarda en 'whatsappNumero'
@@ -5854,8 +5863,63 @@ function apSpecsDeTexto(raw){
   for(const t of trozos){ if(out.length && !conEmoji(t)) out[out.length-1]+=', '+t; else out.push(t); }
   return out.slice(0,6);
 }
-function apEdit(id){ const p=apFind(id); if(!p) return; $('#pedit-id').value=id; $('#pedit-nombre').value=p.nombre||''; if($('#pedit-slug')){ $('#pedit-slug').value=slugValido(p.slug)?p.slug:slugProponer(p.nombre, slugsOcupados(id)); apSlugInput(); } $('#pedit-precio').value=p.precioActual||''; if($('#pedit-moneda')) $('#pedit-moneda').value=(p.moneda==='MN'?'MN':'USD'); $('#pedit-original').value=(Number(p.precioOriginal)>0?p.precioOriginal:''); $('#pedit-stock').value=Number(p.stock)||0; $('#pedit-comision').value=(Number(p.comision)>0?p.comision:''); $('#pedit-comision-moneda').value=p.comisionMoneda||'USD'; $('#pedit-desc').value=p.descripcion||''; $('#pedit-fav').checked=!!p.masVendido; $('#pedit-specs').value=(Array.isArray(p.specs)?p.specs.join(', '):''); $('#pedit-garantia').value=p.garantia||''; $('#pedit-usado').checked=!!p.usado; $('#pedit-devolucion').checked=!!p.devolucion; const cs=$('#pedit-cat'); if(cs){ const cats=apCatsParaSelect(p.categoria).sort((a,b)=>a.localeCompare(b,'es')); cs.innerHTML=cats.map(c=>`<option value="${esc(c)}" ${c===p.categoria?'selected':''}>${esc(c)}</option>`).join(''); }
+// Precios por cantidad del editor: una fila por tramo {desde, hasta, precio}.
+   // El «hasta» vacío significa sin límite; se lee y se valida en apEditSave.
+   function _peditTramoFila(d, h, pr){
+        const w=document.createElement('div');
+      w.className='pedit-tramo';
+      w.innerHTML=`<input class="form-input pedit-tramo-desde" type="number" min="1" step="1" placeholder="Desde" value="${d==null?'':d}"><span class="pedit-tramo-sep">–</span><input class="form-input pedit-tramo-hasta" type="number" min="1" step="1" placeholder="Hasta (vacío = sin límite)" value="${h==null?'':h}"><input class="form-input pedit-tramo-precio" type="number" min="0" step="0.01" placeholder="Precio USD" value="${pr==null?'':pr}"><button type="button" class="btn pedit-tramo-quitar" title="Quitar tramo">✕</button>`;
+      w.querySelector('.pedit-tramo-quitar').onclick=function(){ w.remove(); };
+      return w;
+      }
+      function _peditTramoAgregar(){
+        const c=$('#pedit-tramos'); if(c) c.appendChild(_peditTramoFila('', '', ''));
+        }
+        function _peditTramosSet(tramos){
+          const c=$('#pedit-tramos'); if(!c) return;
+          c.innerHTML='';
+          const lista=(Array.isArray(tramos) && tramos.length)? tramos : [null];
+          lista.forEach(function(t){ c.appendChild(_peditTramoFila(t? t.desde : '', t? t.hasta : '', t? t.precio : '')); });
+          }
+          function _peditTramosLeer(){
+            const c=$('#pedit-tramos'); if(!c) return [];
+            return Array.prototype.map.call(c.querySelectorAll('.pedit-tramo'), function(f){
+              const g=function(s){ const el=f.querySelector(s); return el? el.value : ''; };
+              return {desde:g('.pedit-tramo-desde'), hasta:g('.pedit-tramo-hasta'), precio:g('.pedit-tramo-precio'), _fila:f};
+              });
+              }
+              function _peditTramosValidar(){
+                const c=$('#pedit-tramos');
+                if(c) c.querySelectorAll('.pedit-tramo').forEach(function(w){ w.style.border=''; });
+                const stock=Math.max(0, Number($('#pedit-stock').value)||0);
+                const errores=[];
+                const tramos=[];
+                let esperado=1;
+                const filas=_peditTramosLeer().filter(function(r){ return r.desde!=='' || r.hasta!=='' || r.precio!==''; });
+                filas.forEach(function(r, i){
+                  const f=r._fila;
+                  const desde=Number(r.desde);
+                  const hasta=(r.hasta==='' || r.hasta==null)? null : Number(r.hasta);
+                  const precio=Number(r.precio);
+                  const mala=function(){ f.style.border='1px solid red'; f.style.borderRadius='8px'; };
+                  if(!(desde>=1) || Math.floor(desde)!==desde){ errores.push('Fila '+(i+1)+': el «desde» debe ser un número entero mayor o igual a 1.'); mala(); return; }
+                  if(desde!==esperado){ errores.push('Fila '+(i+1)+': el tramo debe empezar en '+esperado+' (sin huecos ni solapes).'); mala(); return; }
+                  if(hasta!==null && (!(hasta>=desde) || Math.floor(hasta)!==hasta)){ errores.push('Fila '+(i+1)+': el «hasta» debe ser mayor o igual al «desde».'); mala(); return; }
+                      if(hasta===null && i<filas.length-1){ errores.push('Fila '+(i+1)+': solo el último tramo puede ser sin límite.'); mala(); return; }
+                      if(!(precio>0)){ errores.push('Fila '+(i+1)+': el precio debe ser mayor a 0.'); mala(); return; }
+                      if(desde>stock){ errores.push('Fila '+(i+1)+': el tramo empieza en '+desde+', por encima del stock ('+stock+').'); mala(); return; }
+                      tramos.push({desde:desde, hasta:(hasta===null? '': hasta), precio:precio});
+                      esperado=(hasta===null)? Infinity: hasta+1;
+                      });
+                      return {tramos:tramos, errores:errores};
+                      }
+                      
+                      
+                  
+   function apEdit(id){ const p=apFind(id); if(!p) return; $('#pedit-id').value=id; $('#pedit-nombre').value=p.nombre||''; if($('#pedit-slug')){ $('#pedit-slug').value=slugValido(p.slug)?p.slug:slugProponer(p.nombre, slugsOcupados(id)); apSlugInput(); } $('#pedit-precio').value=p.precioActual||''; if($('#pedit-moneda')) $('#pedit-moneda').value=(p.moneda==='MN'?'MN':'USD'); $('#pedit-original').value=(Number(p.precioOriginal)>0?p.precioOriginal:''); $('#pedit-stock').value=Number(p.stock)||0; $('#pedit-comision').value=(Number(p.comision)>0?p.comision:''); $('#pedit-comision-moneda').value=p.comisionMoneda||'USD'; $('#pedit-desc').value=p.descripcion||''; $('#pedit-fav').checked=!!p.masVendido; $('#pedit-specs').value=(Array.isArray(p.specs)?p.specs.join(', '):''); $('#pedit-garantia').value=p.garantia||''; $('#pedit-usado').checked=!!p.usado; $('#pedit-devolucion').checked=!!p.devolucion; const cs=$('#pedit-cat'); if(cs){ const cats=apCatsParaSelect(p.categoria).sort((a,b)=>a.localeCompare(b,'es')); cs.innerHTML=cats.map(c=>`<option value="${esc(c)}" ${c===p.categoria?'selected':''}>${esc(c)}</option>`).join(''); }
+                    _peditTramosSet(Array.isArray(p.preciosCantidad) ? p.preciosCantidad : []);
   apEditFillSubcats(p.subcategoria); const as=$('#pedit-almacen'); if(as){ as.innerHTML='<option value="">Sin asignar</option>'+Object.keys(ALMACENES).map(aid=>`<option value="${aid}" ${p.almacenId===aid?'selected':''}>${esc(ALMACENES[aid].nombre||aid)}</option>`).join(''); }
+        
   // Cargar fotos actuales al working array y renderizar
   _peditFotos = Array.isArray(p.imagenes) && p.imagenes.length
     ? p.imagenes.slice()
@@ -5993,6 +6057,8 @@ function apEditFillSubcats(seleccion){
 async function apEditSave(){ const id=$('#pedit-id').value; const p=apFind(id); if(!p) return;
   const nuevoPrecio=Number($('#pedit-precio').value);
   if(!(nuevoPrecio>0)){ showToast('❌ El precio debe ser mayor a 0'); return; }
+                            const _tramos=_peditTramosValidar();
+                            if(_tramos.errores.length){ showToast('❌ Precios por cantidad', _tramos.errores.join(' ')); return; }
   if($('#pedit-slug')){
     const sl=slugLimpio($('#pedit-slug').value), err=slugError(sl, id);
     if(err){ showToast('❌ Enlace corto: '+err); $('#pedit-slug').focus(); return; }
@@ -6006,6 +6072,7 @@ async function apEditSave(){ const id=$('#pedit-id').value; const p=apFind(id); 
   const orig=Number($('#pedit-original').value)||0; p.precioOriginal=orig>0?orig:0;
   // orig>0 evita división por cero (precio "antes" vacío = sin descuento)
   p.descuento = (orig>0 && orig>p.precioActual) ? Math.round((orig-p.precioActual)/orig*100) : 0;
+                            if(_tramos.tramos.length) p.preciosCantidad=_tramos.tramos; else delete p.preciosCantidad;
   p.stock=Math.max(0,Number($('#pedit-stock').value)||0);
   p.categoria=$('#pedit-cat').value||p.categoria;
   const _sub=($('#pedit-subcat') && $('#pedit-subcat').value || '').trim();

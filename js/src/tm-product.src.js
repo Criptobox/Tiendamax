@@ -161,7 +161,7 @@ function renderizarProductos(isLoadMore = false) {
         const _tieneDesc = producto.precioOriginal > 0 && producto.precioOriginal > producto.precioActual;
         const _pctDesc = _tieneDesc ? Math.round((1 - producto.precioActual/producto.precioOriginal) * 100) : 0;
         const _precioTxt = typeof formatPrecio === 'function'
-            ? formatPrecio(producto.precioActual)
+            ? formatPrecio(producto.precioActual, producto)
             : '$' + Number(producto.precioActual||0).toFixed(2) + ' USD';
         // separa el importe de "USD" para dar acento tipográfico
         const _precioMatch = String(_precioTxt).match(/^(.*?)(\s*USD)?$/i);
@@ -175,8 +175,12 @@ function renderizarProductos(isLoadMore = false) {
         const _pedirBtn = _esAgotado
             ? '<button class="btn-pedir-card pv2-aviso" type="button" onclick="event.stopPropagation();abrirDetalleProducto(' + _id + ')">' + tmIcoUI('🔔') + ' Avísame</button>'
             : '<button class="btn-pedir-card pv2-pedir" onclick="event.stopPropagation();tmComprar(event,' + _id + ',this.dataset.nombre)" data-nombre="' + _nombre + '" type="button"><span class="btn-pedir-wa-icon-sm"><svg viewBox="0 0 24 24" width="14" height="14" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></span> Pedir</button>';
+       const _tramosCard = Array.isArray(producto.preciosCantidad) ? producto.preciosCantidad : [];
+       const _minTramoCard = _tramosCard.length ? Math.min.apply(null, _tramosCard.map(t => parseFloat(t && t.precio) || 0)) : 0;
+       const _tramosFoto = _tramosCard.length ? '<span style="position:absolute;top:' + ((_tieneDesc || _tmVendidosCount(_id) >= 3 || producto.masVendido) ? '48' : '10') + 'px;left:10px;z-index:3;background:#FF6B35;color:#fff;padding:4px 9px;border-radius:20px;font-weight:700;font-size:11px">Desde $' + _minTramoCard.toFixed(2) + '</span>' : '';
         card.innerHTML = `
             <div class="pv2-photo">
+            ${_tramosFoto}
                 <img src="${_img}" alt="${_nombre}" loading="${idx < 6 ? 'eager' : 'lazy'}" decoding="async"${idx < 6 ? ' fetchpriority="high"' : ''} onerror="this.style.display='none'">
             </div>
             <div class="pv2-veil"></div>
@@ -198,7 +202,7 @@ function renderizarProductos(isLoadMore = false) {
                             : `<span class="pv2-old pv2-oldrow-ghost" aria-hidden="true">&nbsp;</span>`}
                         <span class="precio-actual" data-usd="${safeNum(producto.precioActual)}">${_precioNum}${_precioCur}</span>
                         <span class="pv2-tax">Impuestos incluidos</span>
-                    </div>
+               </div>
                     ${_pedirBtn}
                 </div>
                 <span class="stock-count">${_esAgotado ? 0 : _stock}</span>
@@ -345,7 +349,118 @@ function detalleQtyDelta(delta) {
     const mas   = document.querySelector('#detailQtyRow .detail-qty-stepper button:last-child');
     if (menos) menos.disabled = nueva <= 1;
     if (mas)   mas.disabled   = nueva >= _detalleMaxStock;
+   _tmPintarPreciosDetalle();
+   _tmPintarTramosDetalle();
 }
+function precioPorCantidad(p, cant) {
+     const base = parseFloat(p && p.precioActual) || 0;
+   const tramos = (p && Array.isArray(p.preciosCantidad))? p.preciosCantidad: [];
+   if (!tramos.length) return base;
+   const n = Math.max(1, parseFloat(cant) || 1);
+   let anterior = null;
+   for (let i = 0; i < tramos.length; i++) {
+        const t = tramos[i] || {};
+      const desde = parseFloat(t.desde) || 0;
+      const hasta = parseFloat(t.hasta);
+      if (n >= desde && (isNaN(hasta) || n <= hasta)) return parseFloat(t.precio) || base;
+      if (desde <= n) anterior = t;
+   }
+     if (anterior) return parseFloat(anterior.precio) || base;
+   return base;
+}
+function _tmTramoDe(p, cant) {
+     const tramos = (p && Array.isArray(p.preciosCantidad))? p.preciosCantidad: [];
+   const n = Math.max(1, parseFloat(cant) || 1);
+   for (let i = 0; i < tramos.length; i++) {
+        const t = tramos[i] || {};
+      const desde = parseFloat(t.desde) || 0;
+      const hasta = parseFloat(t.hasta);
+      if (n >= desde && (isNaN(hasta) || n <= hasta)) return i;
+   }
+   return -1;
+}
+function _tmPintarPreciosDetalle() {
+     const p = _detalleProductoActual;
+   if (!p) return;
+   const cant = Math.max(1, safeNum(_detalleCantidad) || 1);
+   const precioUnit = precioPorCantidad(p, cant);
+   const total = precioUnit * cant;
+   const esMN = (typeof tmEsMN === 'function') && tmEsMN(p);
+   const _detailPrecioEl = document.getElementById('detailPriceActual');
+   if (_detailPrecioEl) {
+        _detailPrecioEl.innerHTML = esMN
+      ? `<span class="dp-num">${tmMN(Number(precioUnit || 0))}</span><span class="dp-cur">MN</span>`
+           : `<span class="dp-sym">$</span><span class="dp-num">${Number(precioUnit || 0).toFixed(2)}</span><span class="dp-cur">USD</span>`;
+   }
+   const _detailPrecioMNEl = document.getElementById('detailPriceMN');
+   if (_detailPrecioMNEl) {
+      const tasa = typeof getTasaMNPara === 'function'? getTasaMNPara(p): (typeof getTasaMN === 'function'? getTasaMN(): 0);
+      const hasOrig = p.precioOriginal > 0 && parseFloat(p.precioOriginal) > parseFloat(p.precioActual);
+      if (esMN || !tasa) {
+         _detailPrecioMNEl.style.display = 'none';
+      } else {
+         _detailPrecioMNEl.textContent = `≈ ${tmMN(precioUnit * tasa)} MN` + (hasOrig? ` ·`: '');
+         _detailPrecioMNEl.style.display = 'inline';
+      }
+   }
+   const stickyPrice = document.getElementById('detailStickyPrice');
+   const stickyPriceSub = document.getElementById('detailStickyPriceSub');
+   if (stickyPrice || stickyPriceSub) {
+        const _stickyMN = p.moneda === 'MN';
+      const tasa = typeof getTasaMNPara === 'function'? getTasaMNPara(p): (typeof getTasaMN === 'function'? getTasaMN(): 0);
+      if (stickyPrice) stickyPrice.textContent = _stickyMN? `${tmMN(total)} MN`: `$${Number(total || 0).toFixed(2)}`;
+      if (stickyPriceSub) {
+           stickyPriceSub.textContent = (!_stickyMN && tasa > 0)? `≈ ${tmMN(total * tasa)} MN`: '';
+      }
+   }
+}
+function _tmFijarCantidadDetalle(nueva) {
+     _detalleCantidad = Math.max(1, Math.min(safeNum(nueva) || 1, _detalleMaxStock));
+   detalleQtyDelta(0);
+}
+function _tmPintarTramosDetalle() {
+     const p = _detalleProductoActual;
+   let wrap = document.getElementById('detailTramosWrap');
+   const tramos = (p && Array.isArray(p.preciosCantidad)) ? p.preciosCantidad : [];
+   if (!tramos.length) {
+        if (wrap) wrap.remove();
+      return;
+   }
+   const fila = document.getElementById('detailQtyRow');
+   if (!fila) return;
+   if (!wrap) {
+        wrap = document.createElement('div');
+      wrap.id = 'detailTramosWrap';
+      wrap.addEventListener('click', function (ev) {
+           const b = ev.target.closest('button[data-desde]');
+         if (b) _tmFijarCantidadDetalle(parseFloat(b.getAttribute('data-desde')) || 1);
+      });
+   }
+   if (!wrap.isConnected) fila.after(wrap);
+   const cant = Math.max(1, safeNum(_detalleCantidad) || 1);
+   const activo = _tmTramoDe(p, cant);
+   let html = '<div>PRECIO POR CANTIDAD</div><div>';
+   for (let i = 0; i < tramos.length; i++) {
+        const t = tramos[i] || {};
+      const desde = parseFloat(t.desde) || 0;
+      const precio = parseFloat(t.precio) || 0;
+          html += `<button type="button" class="categoria-btn${i === activo ? ' active' : ''}" data-desde="${desde}">${desde}+ · $${precio.toFixed(2)} c/u</button>`;
+   }
+   html += '</div>';
+   const sig = tramos.findIndex(function (t) { return (parseFloat(t && t.desde) || 0) > cant; });
+   if (sig < 0) {
+        html += '<button type="button" class="detail-ahorro" disabled>Ya tienes el mejor precio</button>';
+   } else {
+        const tSig = tramos[sig] || {};
+      const desdeSig = parseFloat(tSig.desde) || 0;
+      const precioSig = parseFloat(tSig.precio) || 0;
+      const unit = precioPorCantidad(p, cant);
+      const ahorro = Math.max(0, (unit - precioSig) * desdeSig);
+        html += `<button type="button" class="detail-ahorro" data-desde="${desdeSig}">Lleva ${desdeSig - cant} más y paga $${precioSig.toFixed(2)} c/u · ahorra $${ahorro.toFixed(2)}</button>`;
+   }
+   wrap.innerHTML = html;
+}
+   
 
 // Corazón de favoritos del modal (reusa la wishlist existente)
 function _tmDetalleHeartSvg(liked) {
@@ -496,12 +611,13 @@ const _detailPrecioOldEl = document.getElementById('detailPriceOriginal');
 const _detailPrecioMNEl = document.getElementById('detailPriceMN');
 // USD siempre visible en el modal — $ y USD chicos, número grande (acento tipográfico)
 const _esMN = (typeof tmEsMN === 'function') && tmEsMN(p);
+   const precioUnit = precioPorCantidad(p, _detalleCantidad);
 if (_detailPrecioEl) {
     // En un producto de precio fijo en MN el número va sin decimales y con
     // separador de miles: "13,760" se lee, "13760.00" no.
     _detailPrecioEl.innerHTML = _esMN
-        ? `<span class="dp-num">${tmMN(Number(p.precioActual||0))}</span><span class="dp-cur">MN</span>`
-        : `<span class="dp-sym">$</span><span class="dp-num">${Number(p.precioActual||0).toFixed(2)}</span><span class="dp-cur">USD</span>`;
+        ? `<span class="dp-num">${tmMN(Number(precioUnit||0))}</span><span class="dp-cur">MN</span>`
+        : `<span class="dp-sym">$</span><span class="dp-num">${Number(precioUnit||0).toFixed(2)}</span><span class="dp-cur">USD</span>`;
 }
 const _hasPrecioOrigLinea = p.precioOriginal > 0 && parseFloat(p.precioOriginal) > parseFloat(p.precioActual);
 if (_detailPrecioOldEl) {
@@ -518,14 +634,14 @@ if (_detailPrecioOldEl) {
 }
 // Equivalente MN dinámico — en la misma línea que "Antes $X" (separador "·" solo si hay ambos)
 if (_detailPrecioMNEl) {
-    const _tasaModal = typeof getTasaMN === 'function' ? getTasaMN() : 0;
+    const _tasaModal = typeof getTasaMNPara === 'function'? getTasaMNPara(p): (typeof getTasaMN === 'function'? getTasaMN(): 0);
     // El "≈ N MN" es la conversión del precio en USD. En un producto que YA
     // está en MN sobra —y engañaría, porque insinuaría que el de arriba es otra
     // moneda—, así que se oculta.
     if (_esMN) {
         _detailPrecioMNEl.style.display = 'none';
     } else if (_tasaModal > 0) {
-        const _mnTxt = `≈ ${tmMN(p.precioActual * _tasaModal)} MN`;
+        const _mnTxt = `≈ ${tmMN(precioUnit * _tasaModal)} MN`;
         _detailPrecioMNEl.textContent = _hasPrecioOrigLinea ? `${_mnTxt} ·` : _mnTxt;
         _detailPrecioMNEl.style.display = 'inline';
     } else {
@@ -602,6 +718,8 @@ if (_detailPrecioMNEl) {
         if (_qtyMenos) _qtyMenos.disabled = true;
         if (_qtyMas)   _qtyMas.disabled   = _stockN <= 1;
     }
+   _tmPintarPreciosDetalle();
+   _tmPintarTramosDetalle();
 
     // Badges extra: usado (devolución se movió a la tarjeta de confianza de arriba,
     // #detailTrustBadges — mostrarla acá también sería repetir el mismo dato dos veces)
@@ -887,10 +1005,11 @@ if (_detailPrecioMNEl) {
         // Un producto con precio fijo en MN se muestra en MN: «$280.00 ≈ 267.400 MN»
         // leía 267 mil pesos por un cable de 280.
         const _stickyMN = p.moneda === 'MN';
-        if (stickyPrice) stickyPrice.textContent = _stickyMN ? `${tmMN(p.precioActual)} MN` : `$${Number(p.precioActual || 0).toFixed(2)}`;
+       const _stickyTotal = precioPorCantidad(p, _detalleCantidad) * _detalleCantidad;
+        if (stickyPrice) stickyPrice.textContent = _stickyMN ? `${tmMN(_stickyTotal)} MN` : `$${Number(_stickyTotal || 0).toFixed(2)}`;
         if (stickyPriceSub) {
-            const _tasaSticky = typeof getTasaMN === 'function' ? getTasaMN() : 0;
-            stickyPriceSub.textContent = (!_stickyMN && _tasaSticky > 0) ? `≈ ${tmMN(p.precioActual * _tasaSticky)} MN` : '';
+            const _tasaSticky = typeof getTasaMNPara === 'function'? getTasaMNPara(p): (typeof getTasaMN === 'function'? getTasaMN(): 0);
+            stickyPriceSub.textContent = (!_stickyMN && _tasaSticky > 0) ? `≈ ${tmMN(_stickyTotal * _tasaSticky)} MN` : '';
         }
         if (stickyBuyText) { if (p.stock === 0) stickyBuyText.innerHTML = tmIcoUI('🔔') + ' Avísame'; else stickyBuyText.textContent = 'Pedir'; }
         if (stickyBuyBtn) {
@@ -1222,7 +1341,7 @@ function contactarProducto(nombre) {
     // Cantidad elegida en el modal (tope = stock); por defecto 1
     const cant = p ? Math.max(1, Math.min(safeNum(_detalleCantidad) || 1, safeNum(p.stock) || 1)) : 1;
     const item = p
-        ? { id: p.id, nombre: p.nombre, precio: parseFloat(p.precioActual) || 0, moneda: (typeof tmMoneda === 'function') ? tmMoneda(p) : 'USD', antes: parseFloat(p.precioOriginal) || 0, cantidad: cant }
+        ? { id: p.id, nombre: p.nombre, precio: precioPorCantidad(p, cant), moneda: (typeof tmMoneda === 'function') ? tmMoneda(p) : 'USD', antes: parseFloat(p.precioOriginal) || 0, cantidad: cant }
         : { nombre: nombre || 'Producto', precio: 0, cantidad: 1 };
     if (p) tmRegistrarInteresWhatsApp(p, 'detalle');
     // Generar vale/pedido para seguimiento

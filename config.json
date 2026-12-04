@@ -20,6 +20,7 @@
   },
   "actualizado": "2026-12-02T11:32:03.948116+00:00",
   "margenMN": 20,
+  "margenMoto": 30,
   "tasaMNAnterior": 985.0,
   "tasaFuente": "elTOQUE API",
   "tasaActualizada": "2026-12-02",
