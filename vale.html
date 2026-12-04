@@ -90,6 +90,9 @@ input[readonly]{color:var(--muted)}
 .alm-opt span{font-size:12px;color:var(--muted);line-height:1.4}
 .alm-opt .sug{color:var(--green-light);font-size:11px;font-weight:600}
 .alm-opt.sel{border-color:var(--orange);background:rgba(255,107,53,.1)}
+.alm-chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.alm-chip{border:1px solid var(--border);background:var(--bg2);color:var(--text);border-radius:999px;padding:6px 12px;font-size:12.5px;cursor:pointer}
+.alm-chip.sel{border-color:var(--gold);color:var(--gold);font-weight:700}
 .alm-actual{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
 .alm-actual .dir{font-size:13px;color:#e9dfcd;line-height:1.45}
 .alm-actual .dir b{display:block;font-size:14px;color:var(--text)}
@@ -396,7 +399,10 @@ let tasa = parseInt(localStorage.getItem('tasaMax')||'0')||0;
 // Margen sobre la tasa elToque (igual que la tienda: getTasaMN = tasaMN + margenMN).
 // Se lee de config.json (margenMN); por defecto 10, como la tienda.
 let margenMN = (function(){ const m=parseInt(localStorage.getItem('margenMN')); return isNaN(m)?10:m; })();
+   let margenMoto = (function(){ const m=parseInt(localStorage.getItem('margenMoto')); return isNaN(m)?30:m; })();
+   function margenAlm(){ return (_valeAlm && /moto/i.test(_valeAlm.nombre||'')) ? margenMoto : margenMN; }
 let _ubi = null;
+
 
 // Carga la tasa base (elToque) y el margen desde tu tienda principal (config.json),
 // que ya los actualiza solos. El vale calcula tasa + margenMN, igual que la tienda.
@@ -410,6 +416,8 @@ async function cargarTasaAuto(){
     const cfg = await r.json();
     const mrg = parseInt(cfg.margenMN);
     if(!isNaN(mrg) && mrg>=0){ margenMN = mrg; localStorage.setItem('margenMN', margenMN); }
+     const mrgM = parseInt(cfg.margenMoto);
+     if(!isNaN(mrgM) && mrgM>=0){ margenMoto = mrgM; localStorage.setItem('margenMoto', margenMoto); }
     const base = parseInt(cfg.tasaMN);
     if(base && base>=50){
       tasa = base;
@@ -422,10 +430,10 @@ async function cargarTasaAuto(){
 }
 
 function renderTasa(){
-  document.getElementById('tasaDisp').textContent = tasa||'—';
-  document.getElementById('tasaHdr').textContent = tasa||'—';
-  const mb=document.getElementById('margenTxtBox'); if(mb) mb.textContent = margenMN;
-  const mm=document.getElementById('margenTxtModal'); if(mm) mm.textContent = margenMN;
+  document.getElementById('tasaDisp').textContent = (tasa? tasa+margenAlm() : '—');
+  document.getElementById('tasaHdr').textContent = (tasa? tasa+margenAlm() : '—');
+  const mb=document.getElementById('margenTxtBox'); if(mb) mb.textContent = margenAlm();
+  const mm=document.getElementById('margenTxtModal'); if(mm) mm.textContent = margenAlm();
 }
 function abrirTasa(){
   document.getElementById('tasaInput').value = tasa||''
@@ -447,7 +455,7 @@ function getMens(){
 }
 function calcular(){
   const usd=parseFloat(document.getElementById('vUSD').value)||0;
-  if(usd&&tasa) document.getElementById('vCUP').value=Math.round(usd*(tasa+margenMN));
+  if(usd&&tasa) document.getElementById('vCUP').value=Math.round(usd*(tasa+margenAlm()));
   recalc();
 }
 function recalc(){
@@ -459,7 +467,7 @@ function recalc(){
   // Equivalente en USD de referencia (usando la tasa + margen)
   const usdRef=document.getElementById('vTotalUsd');
   if(cup && tasa){
-    const usdEq=(totalCup/(tasa+margenMN));
+    const usdEq=(totalCup/(tasa+margenAlm()));
     usdRef.textContent='≈ $'+usdEq.toFixed(2)+' USD'+(mens?' (incl. mensajería)':'');
   } else {
     usdRef.textContent='';
@@ -1527,7 +1535,14 @@ function lineaRecogida(){
     +(_valeAlm.ubicacion?'\n🗺️ Ubicación del almacén: '+_valeAlm.ubicacion:'');
 }
 const _escA=s=>String(s==null?'':s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
-function renderAlm(){
+function almChips(){
+   const lista=listaAlmacenes(); if(!lista.length) return '';
+   let h='<div class="alm-chips">';
+   h+=lista.map(a=>'<button class="alm-chip"+((_valeAlm && _valeAlm.id===a.id)?' sel':'')" onclick="elegirAlm(\''+_escA(a.id)+\'')">'+_escA(a.nombre)+'</button>').join('');
+      h+='<button class="alm-chip"+(_valeAlm===null?' sel':'')" onclick="elegirAlm(\'\')">🛵 Sin dirección</button></div>';
+   return h;
+}
+   function renderAlm(){
   const box=document.getElementById('almBody'); if(!box) return;
   let h;
   if(_valeAlm===undefined){
@@ -1538,7 +1553,7 @@ function renderAlm(){
     h='<div class="alm-actual"><div class="dir"><b>'+_escA(_valeAlm.nombre)+'</b>'+(_valeAlm.direccion?_escA(_valeAlm.direccion):'<span style="color:var(--orange)">Sin dirección guardada en 🏭 Almacenes</span>')
       +(_valeAlm.ubicacion?'<div style="font-size:11px;color:var(--muted);margin-top:3px;word-break:break-all">🗺️ '+_escA(_valeAlm.ubicacion)+'</div>':'')+'</div></div>';
   }
-  box.innerHTML=h+'<button class="btn-act" onclick="abrirAlm()">'+(_valeAlm===undefined?'📍 Elegir almacén':'✏️ Cambiar')+'</button>';
+  box.innerHTML=h+'<button class="btn-act" onclick="abrirAlm()">'+(_valeAlm===undefined?'📍 Elegir almacén':'✏️ Cambiar')+'</button>'+almChips();
 }
 function abrirAlm(){
   document.getElementById('modalAlm').classList.add('open');
@@ -1582,6 +1597,7 @@ function elegirAlm(id){
   const pendiente=_almPendiente; _almPendiente=null;
   document.getElementById('modalAlm').classList.remove('open');
   renderAlm();
+   renderAtencion(false); renderTasa();
   drawValeImg();
   // Se ejecuta aquí, dentro del toque: compartir y abrir WhatsApp lo exigen.
   if(pendiente) pendiente();
@@ -1606,12 +1622,22 @@ const ATEN_DEF={titulo:'🚨 ATENCIÓN 🚨', lineas:[
   'Pagos en CUP con denominación de 50 en adelante',
   'Solo billetes en buen estado (ni rotos ni manchados)'
 ], ts:0};
-function leerAten(){
+function atenClave(){ return (_valeAlm && _valeAlm.id) ? 'valeAtencion_'+_valeAlm.id : 'valeAtencion'; }
+   const ATEN_MOTO={titulo:'🚨 ATENCIÓN 🚨', lineas:['Horarios de atención: lunes a viernes, 9:00am — 3:00pm','Tasa: elTOQUE + $30 por USD','Solo aceptamos hasta cinco billetes de 1 USD por compra','Pagos en CUP con denominación de 50 en adelante','Solo billetes en buen estado (ni rotos ni manchados)'], ts:0};
+   function leerAten(){
+   const clave=atenClave();
   try{
-    const a=JSON.parse(localStorage.getItem('valeAtencion')||'null');
+    const a=JSON.parse(localStorage.getItem(clave)||'null');
     if(a && Array.isArray(a.lineas) && a.lineas.length) return {titulo:String(a.titulo||''), lineas:a.lineas.map(String), ts:Number(a.ts)||0};
   }catch(e){}
-  return JSON.parse(JSON.stringify(ATEN_DEF));
+  if(clave!==='valeAtencion'){
+     try{
+        const g=JSON.parse(localStorage.getItem('valeAtencion')||'null');
+        if(g && Array.isArray(g.lineas) && g.lineas.length && Number(g.ts)>0) return {titulo:String(g.titulo||''), lineas:g.lineas.map(String), ts:Number(g.ts)||0};
+     }catch(e){}
+     if(_valeAlm && /moto/i.test(_valeAlm.nombre||'')) return JSON.parse(JSON.stringify(ATEN_MOTO));
+  }
+   return JSON.parse(JSON.stringify(ATEN_DEF));
 }
 function textoAtencion(){
   const a=leerAten();
@@ -1633,12 +1659,12 @@ function renderAtencion(editando){
     +'<ul class="aten-lista">'+a.lineas.map(l=>'<li>'+_escA(l)+'</li>').join('')+'</ul>';
 }
 function _guardarAtenLocal(a){
-  try{ localStorage.setItem('valeAtencion', JSON.stringify(a)); return true; }
+  try{ localStorage.setItem(atenClave(), JSON.stringify(a)); return true; }
   catch(e){ toast('❌ No pude guardar las condiciones (navegador sin espacio)'); return false; }
 }
 function _subirAten(a){
   if(typeof TMAuth==='undefined') return;
-  TMAuth.fetchPrivado('/privado/vale_config/atencion.json',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(a)})
+  TMAuth.fetchPrivado('/privado/vale_config/atencion'+((_valeAlm && _valeAlm.id)?'_'+_valeAlm.id:'')+'.json',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(a)})
     .then(r=>{ if(!r.ok && !r.sinSesion) toast('⚠️ Las condiciones se guardaron solo en este teléfono: '+(r.msg||'')); })
     .catch(()=>{});
 }
@@ -1654,8 +1680,9 @@ function guardarAten(){
   renderAtencion(false);
   toast('✅ Condiciones guardadas');
 }
-function restablecerAten(){
-  const a=Object.assign(JSON.parse(JSON.stringify(ATEN_DEF)),{ts:Date.now()});
+function leerAtenBase(){ if(_valeAlm && /moto/i.test(_valeAlm.nombre||'')) return JSON.parse(JSON.stringify(ATEN_MOTO)); return JSON.parse(JSON.stringify(ATEN_DEF)); }
+   function restablecerAten(){
+  const a=Object.assign(leerAtenBase(),{ts:Date.now()});
   if(!_guardarAtenLocal(a)) return;
   _subirAten(a);
   renderAtencion(false);
@@ -1664,7 +1691,7 @@ function restablecerAten(){
 let _atenSinc=false;
 async function sincronizarAtencion(){
   if(typeof TMAuth==='undefined') return;
-  const r=await TMAuth.fetchPrivado('/privado/vale_config/atencion.json');
+  const r=await TMAuth.fetchPrivado('/privado/vale_config/atencion'+((_valeAlm && _valeAlm.id)?'_'+_valeAlm.id:'')+'.json');
   if(!r.ok) return;
   const remoto=r.dato, local=leerAten();
   const tsR=remoto && Number(remoto.ts)||0;
