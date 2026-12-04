@@ -346,6 +346,69 @@ function detalleQtyDelta(delta) {
     if (menos) menos.disabled = nueva <= 1;
     if (mas)   mas.disabled   = nueva >= _detalleMaxStock;
 }
+function precioPorCantidad(p, cant) {
+     const base = parseFloat(p && p.precioActual) || 0;
+   const tramos = (p && Array.isArray(p.preciosCantidad))? p.preciosCantidad: [];
+   if (!tramos.length) return base;
+   const n = Math.max(1, parseFloat(cant) || 1);
+   let anterior = null;
+   for (let i = 0; i < tramos.length; i++) {
+        const t = tramos[i] || {};
+      const desde = parseFloat(t.desde) || 0;
+      const hasta = parseFloat(t.hasta);
+      if (n >= desde && (isNaN(hasta) || n <= hasta)) return parseFloat(t.precio) || base;
+      if (desde <= n) anterior = t;
+   }
+     if (anterior) return parseFloat(anterior.precio) || base;
+   return base;
+}
+function _tmTramoDe(p, cant) {
+     const tramos = (p && Array.isArray(p.preciosCantidad))? p.preciosCantidad: [];
+   const n = Math.max(1, parseFloat(cant) || 1);
+   for (let i = 0; i < tramos.length; i++) {
+        const t = tramos[i] || {};
+      const desde = parseFloat(t.desde) || 0;
+      const hasta = parseFloat(t.hasta);
+      if (n >= desde && (isNaN(hasta) || n <= hasta)) return i;
+   }
+   return -1;
+}
+function _tmPintarPreciosDetalle() {
+     const p = _detalleProductoActual;
+   if (!p) return;
+   const cant = Math.max(1, safeNum(_detalleCantidad) || 1);
+   const precioUnit = precioPorCantidad(p, cant);
+   const total = precioUnit * cant;
+   const esMN = (typeof tmEsMN === 'function') && tmEsMN(p);
+   const _detailPrecioEl = document.getElementById('detailPriceActual');
+   if (_detailPrecioEl) {
+        _detailPrecioEl.innerHTML = esMN
+      ? `<span class="dp-num">${tmMN(Number(precioUnit || 0))}</span><span class="dp-cur">MN</span>`
+           : `<span class="dp-sym">$</span><span class="dp-num">${Number(precioUnit || 0).toFixed(2)}</span><span class="dp-cur">USD</span>`;
+   }
+   const _detailPrecioMNEl = document.getElementById('detailPriceMN');
+   if (_detailPrecioMNEl) {
+      const tasa = typeof getTasaMNPara === 'function'? getTasaMNPara(p): (typeof getTasaMN === 'function'? getTasaMN(): 0);
+      const hasOrig = p.precioOriginal > 0 && parseFloat(p.precioOriginal) > parseFloat(p.precioActual);
+      if (esMN || !tasa) {
+         _detailPrecioMNEl.style.display = 'none';
+      } else {
+         _detailPrecioMNEl.textContent = `≈ ${tmMN(precioUnit * tasa)} MN` + (hasOrig? ` ·`: '');
+         _detailPrecioMNEl.style.display = 'inline';
+      }
+   }
+   const stickyPrice = document.getElementById('detailStickyPrice');
+   const stickyPriceSub = document.getElementById('detailStickyPriceSub');
+   if (stickyPrice || stickyPriceSub) {
+        const _stickyMN = p.moneda === 'MN';
+      const tasa = typeof getTasaMNPara === 'function'? getTasaMNPara(p): (typeof getTasaMN === 'function'? getTasaMN(): 0);
+      if (stickyPrice) stickyPrice.textContent = _stickyMN? `${tmMN(total)} MN`: `$${Number(total || 0).toFixed(2)}`;
+      if (stickyPriceSub) {
+           stickyPriceSub.textContent = (!_stickyMN && tasa > 0)? `≈ ${tmMN(total * tasa)} MN`: '';
+      }
+   }
+}
+   
 
 // Corazón de favoritos del modal (reusa la wishlist existente)
 function _tmDetalleHeartSvg(liked) {
