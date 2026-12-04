@@ -4993,7 +4993,7 @@ function comisResumen(){
                +'<span style="display:flex;align-items:center;gap:8px"><b style="color:var(--gold)">'+dosMonedas({usd:gPend.usd,mn:gPend.mn})+'</b><span class="chev">▾</span></span></summary>'
           +'<div style="margin-top:10px">';
 h+=pend.length? pend.map(v=>_comisFila(v,false)).join('') : '<div class="empty">Sin comisiones pendientes este mes.'+(grupo==='moto'?'<br>Cuando haya una venta de piezas de moto, cae aquí.':'')+'</div>';
-  if(grupo!==='otros'){
+  if(grupo!=='otros'){
   const nm=grupo==='lub'?'lubricantes':'piezas de moto';
        const nmCap=grupo==='lub'?'Lubricantes pagados':'Piezas de moto pagadas';
        let label, dis='';
