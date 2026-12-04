@@ -559,12 +559,13 @@ const _detailPrecioOldEl = document.getElementById('detailPriceOriginal');
 const _detailPrecioMNEl = document.getElementById('detailPriceMN');
 // USD siempre visible en el modal — $ y USD chicos, número grande (acento tipográfico)
 const _esMN = (typeof tmEsMN === 'function') && tmEsMN(p);
+   const precioUnit = precioPorCantidad(p, _detalleCantidad);
 if (_detailPrecioEl) {
     // En un producto de precio fijo en MN el número va sin decimales y con
     // separador de miles: "13,760" se lee, "13760.00" no.
     _detailPrecioEl.innerHTML = _esMN
-        ? `<span class="dp-num">${tmMN(Number(p.precioActual||0))}</span><span class="dp-cur">MN</span>`
-        : `<span class="dp-sym">$</span><span class="dp-num">${Number(p.precioActual||0).toFixed(2)}</span><span class="dp-cur">USD</span>`;
+        ? `<span class="dp-num">${tmMN(Number(precioUnit||0))}</span><span class="dp-cur">MN</span>`
+        : `<span class="dp-sym">$</span><span class="dp-num">${Number(precioUnit||0).toFixed(2)}</span><span class="dp-cur">USD</span>`;
 }
 const _hasPrecioOrigLinea = p.precioOriginal > 0 && parseFloat(p.precioOriginal) > parseFloat(p.precioActual);
 if (_detailPrecioOldEl) {
@@ -581,14 +582,14 @@ if (_detailPrecioOldEl) {
 }
 // Equivalente MN dinámico — en la misma línea que "Antes $X" (separador "·" solo si hay ambos)
 if (_detailPrecioMNEl) {
-    const _tasaModal = typeof getTasaMN === 'function' ? getTasaMN() : 0;
+    const _tasaModal = typeof getTasaMNPara === 'function'? getTasaMNPara(p): (typeof getTasaMN === 'function'? getTasaMN(): 0);
     // El "≈ N MN" es la conversión del precio en USD. En un producto que YA
     // está en MN sobra —y engañaría, porque insinuaría que el de arriba es otra
     // moneda—, así que se oculta.
     if (_esMN) {
         _detailPrecioMNEl.style.display = 'none';
     } else if (_tasaModal > 0) {
-        const _mnTxt = `≈ ${tmMN(p.precioActual * _tasaModal)} MN`;
+        const _mnTxt = `≈ ${tmMN(precioUnit * _tasaModal)} MN`;
         _detailPrecioMNEl.textContent = _hasPrecioOrigLinea ? `${_mnTxt} ·` : _mnTxt;
         _detailPrecioMNEl.style.display = 'inline';
     } else {
@@ -950,10 +951,11 @@ if (_detailPrecioMNEl) {
         // Un producto con precio fijo en MN se muestra en MN: «$280.00 ≈ 267.400 MN»
         // leía 267 mil pesos por un cable de 280.
         const _stickyMN = p.moneda === 'MN';
-        if (stickyPrice) stickyPrice.textContent = _stickyMN ? `${tmMN(p.precioActual)} MN` : `$${Number(p.precioActual || 0).toFixed(2)}`;
+       const _stickyTotal = precioPorCantidad(p, _detalleCantidad) * _detalleCantidad;
+        if (stickyPrice) stickyPrice.textContent = _stickyMN ? `${tmMN(_stickyTotal)} MN` : `$${Number(_stickyTotal || 0).toFixed(2)}`;
         if (stickyPriceSub) {
-            const _tasaSticky = typeof getTasaMN === 'function' ? getTasaMN() : 0;
-            stickyPriceSub.textContent = (!_stickyMN && _tasaSticky > 0) ? `≈ ${tmMN(p.precioActual * _tasaSticky)} MN` : '';
+            const _tasaSticky = typeof getTasaMNPara === 'function'? getTasaMNPara(p): (typeof getTasaMN === 'function'? getTasaMN(): 0);
+            stickyPriceSub.textContent = (!_stickyMN && _tasaSticky > 0) ? `≈ ${tmMN(_stickyTotal * _tasaSticky)} MN` : '';
         }
         if (stickyBuyText) { if (p.stock === 0) stickyBuyText.innerHTML = tmIcoUI('🔔') + ' Avísame'; else stickyBuyText.textContent = 'Pedir'; }
         if (stickyBuyBtn) {
