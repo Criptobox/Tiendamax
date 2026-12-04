@@ -202,8 +202,7 @@ function renderizarProductos(isLoadMore = false) {
                             : `<span class="pv2-old pv2-oldrow-ghost" aria-hidden="true">&nbsp;</span>`}
                         <span class="precio-actual" data-usd="${safeNum(producto.precioActual)}">${_precioNum}${_precioCur}</span>
                         <span class="pv2-tax">Impuestos incluidos</span>
-                  
-                  </div>
+               </div>
                     ${_pedirBtn}
                 </div>
                 <span class="stock-count">${_esAgotado ? 0 : _stock}</span>
