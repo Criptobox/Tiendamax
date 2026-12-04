@@ -1527,7 +1527,7 @@ renderizarProductos = function() {
         const _dig = typeof tmEsDigital === 'function' && tmEsDigital(producto);
        const _tramosCard = Array.isArray(producto.preciosCantidad) ? producto.preciosCantidad : [];
        const _minTramoCard = _tramosCard.length ? Math.min.apply(null, _tramosCard.map(function(t){ return parseFloat(t && t.precio) || 0; })) : 0;
-       const _tramosFoto = (!_dig && _tramosCard.length) ? '<span style="position:absolute;top:' + (_tag ? '48' : '12') + 'px;left:12px;z-index:3;background:#FF6B35;color:#fff;padding:5px 12px;border-radius:20px;font-weight:700;font-size:12px">Desde $' + _minTramoCard.toFixed(2) + ' c/u</span>' : '';
+       const _tramosFoto = (!_dig && _tramosCard.length) ? '<span style="position:absolute;top:' + (_tag ? '48' : '10') + 'px;left:10px;z-index:3;background:#FF6B35;color:#fff;padding:4px 9px;border-radius:20px;font-weight:700;font-size:11px">Desde $' + _minTramoCard.toFixed(2) + '</span>' : '';
         // Botón Pedir / Avísame (ancho completo). Agotado: texto corto + color distinto.
         const _btn = _dig
             ? '<button class="btn-pedir-card pv2-pedir" type="button" onclick="event.stopPropagation();abrirDetalleProducto(' + _id + ')">' + tmIcoUI('⚡') + ' Pedir</button>'
