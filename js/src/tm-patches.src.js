@@ -956,7 +956,7 @@ async function cargarTasaDesdeGitHub() {
                        localStorage.setItem('margenMN', String(parseFloat(cfg.margenMN)));
                            }
          // Cargar margen moto (puede ser 0). Solo si viene definido en config.
-         if (cfg.margenMoto !== undefined && cfg.margenMoto !== null && cfg.margenMoto !== '' && !isNaN(parseFloat(cfg.margenMoto)) {
+         if (cfg.margenMoto !== undefined && cfg.margenMoto !== null && cfg.margenMoto !== '' && !isNaN(parseFloat(cfg.margenMoto))) {
                             localStorage.setItem('margenMoto', String(parseFloat(cfg.margenMoto)));
                  }
            // Cargar tasa MN
