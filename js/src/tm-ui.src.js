@@ -1527,7 +1527,7 @@ renderizarProductos = function() {
         const _dig = typeof tmEsDigital === 'function' && tmEsDigital(producto);
        const _tramosCard = Array.isArray(producto.preciosCantidad) ? producto.preciosCantidad : [];
        const _minTramoCard = _tramosCard.length ? Math.min.apply(null, _tramosCard.map(function(t){ return parseFloat(t && t.precio) || 0; })) : 0;
-       const _tramosHtmlCard = (!_dig && _tramosCard.length) ? '<div style="margin-top:6px"><span style="display:inline-block;background:#FF6B35;color:#fff;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:700">Desde $' + _minTramoCard.toFixed(2) + ' c/u</span></div>' : '';
+       const _tramosFoto = (!_dig && _tramosCard.length) ? '<span style="position:absolute;top:' + (_tag ? '48' : '12') + 'px;left:12px;z-index:3;background:#FF6B35;color:#fff;padding:5px 12px;border-radius:20px;font-weight:700;font-size:12px">Desde $' + _minTramoCard.toFixed(2) + ' c/u</span>' : '';
         // Botón Pedir / Avísame (ancho completo). Agotado: texto corto + color distinto.
         const _btn = _dig
             ? '<button class="btn-pedir-card pv2-pedir" type="button" onclick="event.stopPropagation();abrirDetalleProducto(' + _id + ')">' + tmIcoUI('⚡') + ' Pedir</button>'
@@ -1540,6 +1540,7 @@ renderizarProductos = function() {
         card.innerHTML =
             '<div class="pv2-photo">' +
                 _tag +
+           _tramosFoto +
                 getMeGustaHTML(_id) +
                 '<img' + _imgAttrs + '>' +
             '</div>' +
@@ -1574,7 +1575,7 @@ renderizarProductos = function() {
                         (typeof tmEsMN === 'function' && tmEsMN(producto)
                             ? '<span class="precio-actual" data-mn="1">' + tmPrecioTexto(producto) + '</span>'
                             : '<span class="precio-actual" data-usd="' + safeNum(producto.precioActual) + '">$' + Number(producto.precioActual).toFixed(2) + ' USD</span>') +
-                    _tramosHtmlCard + '</div>') +
+'</div>') +
                     (esAgotado || _dig ? '' : '<div class="pv2-trust">' + tmIcoUI('🔒') + ' Pago al recibir' + (_tieneGarantia ? ' · ' + tmIcoUI('🛡') + ' Garantía' : '') + '</div>') +
                     _btn +
                 '</div>' +
