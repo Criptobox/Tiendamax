@@ -49,7 +49,9 @@ class ContratosTest(unittest.TestCase):
         self.assertIn("tm_almacenes_borrados", cuerpo("listaAlmacenes"))
 
     def test_las_condiciones_van_a_privado(self):
-        self.assertIn("/privado/vale_config/atencion.json", VALE)
+        # Por almacén: la ruta lleva el sufijo del almacén elegido.
+        self.assertIn("/privado/vale_config/atencion", VALE)
+        self.assertIn("'_'+_valeAlm.id", VALE)
         self.assertIn("textoAtencion()", cuerpo("construirTextoVale"))
         self.assertNotIn("•   Horarios de atención al cliente:", VALE,
                          "las condiciones del texto no pueden seguir escritas a mano: no saldrían las editadas")
