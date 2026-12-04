@@ -1538,8 +1538,8 @@ const _escA=s=>String(s==null?'':s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt
 function almChips(){
    const lista=listaAlmacenes(); if(!lista.length) return '';
    let h='<div class="alm-chips">';
-   h+=lista.map(a=>'<button class="alm-chip"+((_valeAlm && _valeAlm.id===a.id)?' sel':'')" onclick="elegirAlm(\''+_escA(a.id)+\'')">'+_escA(a.nombre)+'</button>').join('');
-      h+='<button class="alm-chip"+(_valeAlm===null?' sel':'')" onclick="elegirAlm(\'\')">🛵 Sin dirección</button></div>';
+   h+=lista.map(a=>'<button class="alm-chip'+((_valeAlm && _valeAlm.id===a.id)?' sel':'')'" onclick="elegirAlm(\''+_escA(a.id)+\'')">'+_escA(a.nombre)+'</button>').join('');
+      h+='<button class="alm-chip'+(_valeAlm===null?' sel':'')'" onclick="elegirAlm(\'\')">🛵 Sin dirección</button></div>';
    return h;
 }
    function renderAlm(){
@@ -1630,7 +1630,7 @@ function atenClave(){ return (_valeAlm && _valeAlm.id) ? 'valeAtencion_'+_valeAl
     const a=JSON.parse(localStorage.getItem(clave)||'null');
     if(a && Array.isArray(a.lineas) && a.lineas.length) return {titulo:String(a.titulo||''), lineas:a.lineas.map(String), ts:Number(a.ts)||0};
   }catch(e){}
-  if(clave!==='valeAtencion'){
+  if(clave!=='valeAtencion'){
      try{
         const g=JSON.parse(localStorage.getItem('valeAtencion')||'null');
         if(g && Array.isArray(g.lineas) && g.lineas.length && Number(g.ts)>0) return {titulo:String(g.titulo||''), lineas:g.lineas.map(String), ts:Number(g.ts)||0};
