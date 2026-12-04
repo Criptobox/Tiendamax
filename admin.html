@@ -4989,7 +4989,7 @@ function comisResumen(){
         const done=pend.length===0 && paid.length>0;
         const cnt=pend.length? pend.length+ ' pendiente'+(pend.length!==1?'s':'') : (paid.length? 'al día ✓' : 'sin pendientes');
         let h='<details class="grp'+(done?' done':'')+'">'
-          +'<summary><span><b style="font-size:14px'>+def.icon+' '+def.nombre+'</b> <small style="color:var(--muted)">· <span class="cnt">'+cnt+'</span> · '+def.nota+'</small></span>'
+          +'<summary><span><b style="font-size:14px">'+def.icon+' '+def.nombre+'</b> <small style="color:var(--muted)">· <span class="cnt">'+cnt+'</span> · '+def.nota+'</small></span>'
                +'<span style="display:flex;align-items:center;gap:8px"><b style="color:var(--gold)">'+dosMonedas({usd:gPend.usd,mn:gPend.mn})+'</b><span class="chev">▾</span></span></summary>'
           +'<div style="margin-top:10px">';
 h+=pend.length? pend.map(v=>_comisFila(v,false)).join('') : '<div class="empty">Sin comisiones pendientes este mes.'+(grupo==='moto'?'<br>Cuando haya una venta de piezas de moto, cae aquí.':'')+'</div>';
