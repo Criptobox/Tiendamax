@@ -437,6 +437,7 @@ function _tmPintarTramosDetalle() {
          if (b) _tmFijarCantidadDetalle(parseFloat(b.getAttribute('data-desde')) || 1);
       });
    }
+   if (!wrap.isConnected) fila.after(wrap);
    const cant = Math.max(1, safeNum(_detalleCantidad) || 1);
    const activo = _tmTramoDe(p, cant);
    let html = '<div>PRECIO POR CANTIDAD</div><div>';
