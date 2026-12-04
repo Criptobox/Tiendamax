@@ -1,6 +1,6 @@
 {
-  "actualizado": "2026-12-04T16:51:51.747266+00:00",
-  "total": 8,
+  "actualizado": "2026-12-04T23:46:56.297703+00:00",
+  "total": 9,
   "por_producto": {
     "1777924173211": [
       {
@@ -52,6 +52,19 @@
         "productoId": "1778104924836",
         "productoNombre": "Generador Solar Portátil BLUETTI AC180",
         "comprador": false
+      }
+    ],
+    "1778212195565": [
+      {
+        "id": 1796411923624,
+        "ts": 1796408397730,
+        "autor": "Jorge",
+        "texto": "",
+        "estrellas": 5,
+        "fecha": "4 dic 2026",
+        "productoId": "1778212195565",
+        "productoNombre": "Mannol 5W30 5L LONGLIFE",
+        "comprador": true
       }
     ],
     "1785866159148": [
