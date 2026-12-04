@@ -1456,6 +1456,19 @@ try{var _piel=localStorage.getItem('tm_piel');
 .chip-rejilla .chip-sel.on{background:var(--o,#FF6B35);border-color:var(--o,#FF6B35);color:#fff}
 .chip-rejilla .chip-sel.on b{opacity:.9}
 .chip-vacio{font-size:12.5px;color:var(--muted,#9a9aa8);padding:6px 2px}
+
+details.grp { border:1px solid var(--border); border-left:3px solid var(--border); border-radius:10px; margin-bottom:8px; background:var(--card2); padding:10px 12px; }
+details.grp summary { cursor:pointer; list-style:none; display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; }
+details.grp summary::-webkit-details-marker { display:none; }
+details.grp .chev { color:var(--muted); font-size:12px; display:inline-block; transition:transform .15s; }
+details.grp[open] .chev { transform:rotate(180deg); }
+details.grp.done { border-left-color:var(--green); }
+details.grp.done .cnt { color:var(--green); }
+details.grp .empty { color:var(--muted); font-size:12.5px; line-height:1.55; padding:2px 9px 6px; }
+details.grp .cob-h { font-size:12px; font-weight:800; color:var(--green); margin:12px 2px 6px; }
+details.grp .note { font-size:12px; color:var(--muted); line-height:1.5; margin:8px 0 0; }
+.cobrado-line { font-size:12.5px; color:var(--muted); margin:-4px 0 12px; }
+.cobrado-line b { color:var(--green); }
 </style>
 <style>
 /* 🧾 Historial de ventas en fichas */
@@ -5032,20 +5045,22 @@ function renderComisPorCobrar(){
   comisPublicarResumen();
   const box=document.getElementById('comis-box'); if(!box) return;
   const R=comisResumen();
+   const hoyK=new Date().toISOString().slice(0,7);
+   const cobMes=gananciasDe((R.cobradas.find(x=>x.k===hoyK)||{ventas:[]}).ventas);
   const hayCobradas=R.cobradas.length;
   let h='<div class="section"><h3>💵 Comisión por cobrar</h3>';
   if(!R.meses.length){
     h+='<p style="color:var(--muted);font-size:13px;line-height:1.55;margin:0">Estás al día: el dueño no te debe ninguna comisión.</p>';
   } else {
     h+='<div style="font-size:22px;font-weight:800;color:var(--gold);margin:2px 0 2px">'+dosMonedas({usd:R.pend.usd,mn:R.pend.mn})+'</div>'
-      +'<div style="font-size:12.5px;color:var(--muted);margin-bottom:12px">en '+R.pend.n+' venta'+(R.pend.n!==1?'s':'')+' que el dueño aún no te ha pagado</div>';
+      +'<div style="font-size:12.5px;color:var(--muted);margin-bottom:12px">en '+R.pend.n+' venta'+(R.pend.n!==1?'s':'')+' que el dueño aún no te ha pagado</div>'
+     +'<div class="cobrado-line">✓ Cobrado este mes: <b>'+dosMonedas(cobMes)+'</b></div>';
     h+=R.meses.map(m=>{
       return '<details style="border:1px solid '+(m.cerrado?'rgba(245,176,65,.5)':'var(--border)')+';border-left:3px solid '+(m.cerrado?'var(--gold)':'var(--border)')+';border-radius:10px;margin-bottom:8px;background:var(--card2);padding:10px 12px">'
         +'<summary style="cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">'
         +'<span><b style="font-size:14px">'+comisMesNombre(m.k)+'</b> <small style="color:var(--muted)">· '+m.ventas.length+' venta'+(m.ventas.length!==1?'s':'')+' · '+(m.cerrado?'mes cerrado: ya te lo deben':'mes en curso: se sigue acumulando')+'</small></span>'
         +'<b style="color:var(--gold)">'+dosMonedas({usd:m.g.usd,mn:m.g.mn})+'</b></summary>'
-        +'<div style="margin-top:10px">'+m.ventas.map(v=>_comisFila(v,false)).join('')
-        +'<button class="btn btn-success" style="width:100%;justify-content:center;margin-top:6px" onclick="comisMes(\''+m.k+'\',true)">✅ Me pagaron '+comisMesNombre(m.k).toLowerCase()+'</button></div></details>';
+        +'<div style="margin-top:10px">'+_comisGrupoHTML(R,m,'lub')+_comisGrupoHTML(R,m,'moto')+_comisGrupoHTML(R,m,'otros')+'</div></details>';
     }).join('');
     const cerr=R.meses.filter(m=>m.cerrado).sort((a,b)=>a.k<b.k?-1:1);
     if(cerr.length>=2){
