@@ -5868,7 +5868,7 @@ function apSpecsDeTexto(raw){
    function _peditTramoFila(d, h, pr){
         const w=document.createElement('div');
       w.className='pedit-tramo';
-      w.innerHTML=`<input class="form-input pedit-tramo-desde" type="number" min="1" step="1" placeholder="Desde" value="${d==null?'':d}"><span class="pedit-tramo-sep">–</span><input class="form-input pedit-tramo-hasta" type="number" min="1" step="1" placeholder="Hasta (vacío = sin límite)" value="${h==null?'':h}"><input class="form-input pedit-tramo-precio" type="number" min="0" step="0.01" placeholder="Precio USD" value="${pr==null?'':pr}"><button type="button" class="btn pedit-tramo-quitar" title="Quitar tramo">✕</button>;
+      w.innerHTML=`<input class="form-input pedit-tramo-desde" type="number" min="1" step="1" placeholder="Desde" value="${d==null?'':d}"><span class="pedit-tramo-sep">–</span><input class="form-input pedit-tramo-hasta" type="number" min="1" step="1" placeholder="Hasta (vacío = sin límite)" value="${h==null?'':h}"><input class="form-input pedit-tramo-precio" type="number" min="0" step="0.01" placeholder="Precio USD" value="${pr==null?'':pr}"><button type="button" class="btn pedit-tramo-quitar" title="Quitar tramo">✕</button>`;
       w.querySelector('.pedit-tramo-quitar').onclick=function(){ w.remove(); };
       return w;
       }
@@ -5918,7 +5918,7 @@ function apSpecsDeTexto(raw){
                   
    function apEdit(id){ const p=apFind(id); if(!p) return; $('#pedit-id').value=id; $('#pedit-nombre').value=p.nombre||''; if($('#pedit-slug')){ $('#pedit-slug').value=slugValido(p.slug)?p.slug:slugProponer(p.nombre, slugsOcupados(id)); apSlugInput(); } $('#pedit-precio').value=p.precioActual||''; if($('#pedit-moneda')) $('#pedit-moneda').value=(p.moneda==='MN'?'MN':'USD'); $('#pedit-original').value=(Number(p.precioOriginal)>0?p.precioOriginal:''); $('#pedit-stock').value=Number(p.stock)||0; $('#pedit-comision').value=(Number(p.comision)>0?p.comision:''); $('#pedit-comision-moneda').value=p.comisionMoneda||'USD'; $('#pedit-desc').value=p.descripcion||''; $('#pedit-fav').checked=!!p.masVendido; $('#pedit-specs').value=(Array.isArray(p.specs)?p.specs.join(', '):''); $('#pedit-garantia').value=p.garantia||''; $('#pedit-usado').checked=!!p.usado; $('#pedit-devolucion').checked=!!p.devolucion; const cs=$('#pedit-cat'); if(cs){ const cats=apCatsParaSelect(p.categoria).sort((a,b)=>a.localeCompare(b,'es')); cs.innerHTML=cats.map(c=>`<option value="${esc(c)}" ${c===p.categoria?'selected':''}>${esc(c)}</option>`).join(''); }
                     _peditTramosSet(Array.isArray(p.preciosCantidad) ? p.preciosCantidad : []);
-  apEditFillSubcats.subcategoria); const as=$('#pedit-almacen'); if(as){ as.innerHTML='<option value="">Sin asignar</option>'+Object.keys(ALMACENES).map(aid=>`<option value="${aid}" ${p.almacenId===aid?'selected':''}>${esc(ALMACENES[aid].nombre||aid)}</option>`).join(''); }
+  apEditFillSubcats(p.subcategoria); const as=$('#pedit-almacen'); if(as){ as.innerHTML='<option value="">Sin asignar</option>'+Object.keys(ALMACENES).map(aid=>`<option value="${aid}" ${p.almacenId===aid?'selected':''}>${esc(ALMACENES[aid].nombre||aid)}</option>`).join(''); }
         
   // Cargar fotos actuales al working array y renderizar
   _peditFotos = Array.isArray(p.imagenes) && p.imagenes.length
