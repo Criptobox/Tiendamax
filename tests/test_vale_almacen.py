@@ -56,11 +56,19 @@ class ContratosTest(unittest.TestCase):
         self.assertNotIn("•   Horarios de atención al cliente:", VALE,
                          "las condiciones del texto no pueden seguir escritas a mano: no saldrían las editadas")
 
+    def test_moto_lo_decide_el_dato_no_el_nombre(self):
+        """Si Yan renombra «Piezas de moto», el vale no debe cambiar de tasa
+        ni de políticas: lo decide el dato esMoto del almacén, no el nombre."""
+        self.assertEqual(VALE.count("esAlmMoto()"), 4)  # definición + 3 usos
+        self.assertIn("function margenAlm(){ return esAlmMoto() ? margenMoto : margenMN; }", VALE)
+        self.assertEqual(VALE.count("if(esAlmMoto()) return JSON.parse(JSON.stringify(ATEN_MOTO))"), 2)
+        self.assertIn("esMoto:!!a.esMoto", VALE)
+        self.assertIn("typeof _valeAlm.esMoto", VALE)
+
     def test_cancelar_compartir_por_el_nombre_del_error(self):
         """Chrome rechaza con un DOMException llamado AbortError cuyo mensaje
         es «Share canceled»: mirando solo el mensaje, cancelar descargaba."""
         self.assertIn("e.name==='AbortError'", cuerpo("_enviarValeImagenWA"))
-
 
 if __name__ == "__main__":
     unittest.main()
