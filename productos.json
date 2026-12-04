@@ -14615,6 +14615,23 @@
       "https://tiendamax.org/imagenes/img_1794935274872.webp"
     ],
     "precioActual": 2,
+    "preciosCantidad": [
+        {
+            "desde": 1,
+          "hasta": 9,
+          "precio": 2
+        },
+      {
+          "desde": 10,
+        "hasta": 49,
+        "precio": 1.75
+      },
+      {
+          "desde": 50,
+        "hasta": "",
+        "precio": 1.5
+      }
+    ],
     "precioOriginal": 0,
     "descuento": 0,
     "stock": 60,
