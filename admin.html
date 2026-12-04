@@ -5000,7 +5000,7 @@ h+=pend.length? pend.map(v=>_comisFila(v,false)).join('') : '<div class="empty">
    if(!pend.length && paid.length){ label='✅ '+nmCap+' · '+dosMonedas({usd:gPaid.usd,mn:gPaid.mn})+' · '+comisMesNombre(m.k).toLowerCase(); dis=' disabled'; }
        else if(!pend.length){ label='✅ '+nmCap+' · '+comisMesNombre(m.k).toLowerCase(); dis=' disabled'; }
        else { label='✅ Me pagaron '+nm+' · '+dosMonedas({usd:gPend.usd,mn:gPend.mn})+' · '+comisMesNombre(m.k).toLowerCase(); }
-       h+='<button class="btn btn-success" style="width:100%;justify-content:center;margin-top:6px"'+dis+' onclick="comisGrupo(\''+m.k+'\','\''+grupo+'\')"'>+label+'</button>';
+       h+='<button class="btn btn-success" style="width:100%;justify-content:center;margin-top:6px"'+dis+' onclick="comisGrupo(\''+m.k+'\',\''+grupo+'\')">' +label+'</button>';
 } else {
        h+='<p class="note">Estos los cobras al momento: se marcan uno por uno con el ✅ de cada venta, no llevan botón mensual.</p>';
 }
