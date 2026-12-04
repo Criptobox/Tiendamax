@@ -1847,7 +1847,8 @@ details.grp .note { font-size:12px; color:var(--muted); line-height:1.5; margin:
             <input class="form-input" id="alm-nombre" placeholder="Nombre (ej: Almacén Habana)" style="flex:1;min-width:150px">
             <input class="form-input" id="alm-direccion" placeholder="Dirección" style="flex:2;min-width:180px">
             <input class="form-input" id="alm-ubicacion" placeholder="Ubicación (ej: link de Maps, opcional)" style="flex:2;min-width:180px">
-            <button class="btn btn-primary" onclick="almAgregar()">Agregar</button>
+            <label style="display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);cursor:pointer"><input type="checkbox" id="alm-esmoto" style="width:15px;height:15px;accent-color:var(--o)"> 🏍️ Es almacén de moto (tasa +30 y políticas de moto)</label>
+             <button class="btn btn-primary" onclick="almAgregar()">Agregar</button>
           </div>
         </div>
         <div class="section"><h3>Tus almacenes</h3><div id="alm-list"></div></div>
@@ -6816,21 +6817,22 @@ function almAgregar(){
   const nombre=($('#alm-nombre')&&$('#alm-nombre').value||'').trim();
   const direccion=($('#alm-direccion')&&$('#alm-direccion').value||'').trim();
   const ubicacion=almUbicacionSegura($('#alm-ubicacion')&&$('#alm-ubicacion').value||'');
+   const esMoto = !!($('#alm-esmoto') && $('#alm-esmoto').checked);
   if(!nombre){ showToast('⚠️ Ponle un nombre al almacén'); return; }
   const base=rtdbBase(); if(!base){ showToast('⚠️ Configura Firebase primero','En ⚙️ Configuración'); return; }
   const id='alm_'+Date.now();
-  const payload=_almPayload(nombre,direccion,ubicacion);
+  const payload=_almPayload(nombre,direccion,ubicacion,esMoto);
   almEscribir('/almacenes/'+id+'.json',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)})
-    .then(r=>{ if(!r.ok) throw new Error(r.msg||'no se guardó'); ALMACENES[id]={nombre,direccion,ubicacion}; $('#alm-nombre').value=''; $('#alm-direccion').value=''; $('#alm-ubicacion').value=''; renderAlmacen(); showToast('✅ Almacén agregado', nombre); })
+    .then(r=>{ if(!r.ok) throw new Error(r.msg||'no se guardó'); ALMACENES[id]={nombre,direccion,ubicacion}; if(esMoto) ALMACENES[id].esMoto=true; $('#alm-nombre').value=''; $('#alm-direccion').value=''; $('#alm-ubicacion').value=''; $('#alm-esmoto').checked=false; renderAlmacen(); showToast('✅ Almacén agregado', nombre); })
     .catch(e=>showToast('❌ No se pudo agregar', e.message||''));
 }
-function _almPayload(nombre,direccion,ubicacion){
+function _almPayload(nombre,direccion,ubicacion,esMoto){
   // Sin prueba de admin a proposito. Se probo mandarla para satisfacer la
   // regla, y era peor el remedio: almacenes es de lectura publica, asi que el
   // hash del admin quedaba a la vista de cualquiera — y con ese hash se forjan
   // escrituras en admin_push_requests, o sea notificaciones a todos los
   // clientes. La regla ya no la pide.
-  return {nombre,direccion,ubicacion};
+  const p={nombre,direccion,ubicacion}; if(esMoto) p.esMoto=true; return p;
 }
 
 function almBorrar(id, nombre){
@@ -6853,18 +6855,19 @@ function almRenombrar(id){
   const nombre=(prompt('Nombre del almacén:', a.nombre)||'').trim(); if(!nombre) return;
   const direccion=(prompt('Dirección:', a.direccion||'')||'').trim();
   const ubicacion=almUbicacionSegura(prompt('Ubicación (link de Maps, opcional, empieza por https://):', a.ubicacion||'')||'');
+   const esMoto = confirm('¿Es almacén de moto?\n\nSí = tasa +30 (1010) y políticas de moto (lun–vie 9:00–15:00).\nNo = tasa +20 (1000) y políticas generales.');
   // Campo a campo, no al nodo entero. Dos razones: un PUT al nodo se llevaba
   // por delante /productos (el respaldo de que producto esta en que almacen), y
   // la regla solo concede escritura en los campos — al nodo solo deja crearlo.
   const base=rtdbBase();
   if(base){
-    const campos={nombre:nombre, direccion:direccion, ubicacion:ubicacion};
+    const campos={nombre:nombre, direccion:direccion, ubicacion:ubicacion, esMoto:esMoto};
     Promise.all(Object.entries(campos).map(([k,v]) =>
       almEscribir('/almacenes/'+id+'/'+k+'.json',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(v)})
         .then(r=>r.ok).catch(()=>false)
     )).then(oks=>{ if(oks.some(x=>!x)) showToast('⚠️ Algún campo no se guardó en Firebase'); });
   }
-  ALMACENES[id]=Object.assign({}, ALMACENES[id], {nombre,direccion,ubicacion}); renderAlmacen();
+  ALMACENES[id]=Object.assign({}, ALMACENES[id], {nombre,direccion,ubicacion, esMoto:esMoto}); renderAlmacen();
   showToast('✏️ Almacén actualizado');
 }
 // Productos asignables a un almacén: los que ya son suyos (para poder
@@ -6926,7 +6929,7 @@ function renderAlmacen(){
       <div style="display:flex;align-items:center;gap:10px">
         <div style="font-size:22px;width:38px;height:38px;background:rgba(255,255,255,0.05);border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0">🏭</div>
         <div style="flex:1;min-width:0">
-          <div style="font-size:13px;font-weight:700;color:#fff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(a.nombre||'—')}</div>
+          <div style="font-size:13px;font-weight:700;color:#fff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(a.nombre||'—')}${a.esMoto?' 🏍️ moto':''}</div>
           <div style="font-size:11px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(a.direccion||'')}${a.ubicacion?' · <a href="'+esc(a.ubicacion)+'" target="_blank" rel="noopener" style="color:var(--o)">Ver ubicación</a>':''}</div>
         </div>
         <span style="font-size:10px;padding:3px 8px;border-radius:8px;background:rgba(var(--o-rgb),0.12);color:var(--o);font-weight:700;flex-shrink:0">${countFor(id)} prod.</span>
