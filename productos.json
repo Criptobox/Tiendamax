@@ -3135,7 +3135,7 @@
     "imagen": "https://tiendamax.org/imagenes/img_1778906453441.webp",
     "categoria": "MOTOS",
     "subcategoria": "CARGADORES",
-    "stock": 14,
+    "stock": 13,
     "masVendido": false,
     "usado": false,
     "garantia": "",
@@ -3181,7 +3181,7 @@
     "slugsAnteriores": [
       "cargador-bien-72v-5a-84v"
     ],
-    "rev": 1796342256754,
+    "rev": 1796363263263,
     "precioOriginal": 0,
     "comisionMoneda": "USD",
     "imagenes": [
