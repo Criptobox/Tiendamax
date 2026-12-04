@@ -345,6 +345,8 @@ function detalleQtyDelta(delta) {
     const mas   = document.querySelector('#detailQtyRow .detail-qty-stepper button:last-child');
     if (menos) menos.disabled = nueva <= 1;
     if (mas)   mas.disabled   = nueva >= _detalleMaxStock;
+   _tmPintarPreciosDetalle();
+   _tmPintarTramosDetalle();
 }
 function precioPorCantidad(p, cant) {
      const base = parseFloat(p && p.precioActual) || 0;
@@ -407,6 +409,51 @@ function _tmPintarPreciosDetalle() {
            stickyPriceSub.textContent = (!_stickyMN && tasa > 0)? `≈ ${tmMN(total * tasa)} MN`: '';
       }
    }
+}
+function _tmFijarCantidadDetalle(nueva) {
+     _detalleCantidad = Math.max(1, Math.min(safeNum(nueva) || 1, _detalleMaxStock));
+   detalleQtyDelta(0);
+}
+function _tmPintarTramosDetalle() {
+     const p = _detalleProductoActual;
+   let wrap = document.getElementById('detailTramosWrap');
+   const tramos = (p && Array.isArray(p.preciosCantidad)) ? p.preciosCantidad : [];
+   if (!tramos.length) {
+        if (wrap) wrap.remove();
+      return;
+   }
+   const fila = document.getElementById('detailQtyRow');
+   if (!fila) return;
+   if (!wrap) {
+        wrap = document.createElement('div');
+      wrap.id = 'detailTramosWrap';
+      wrap.addEventListener('click', function (ev) {
+           const b = ev.target.closest('button[data-desde]');
+         if (b) _tmFijarCantidadDetalle(parseFloat(b.getAttribute('data-desde')) || 1);
+      });
+   }
+   const cant = Math.max(1, safeNum(_detalleCantidad) || 1);
+   const activo = _tmTramoDe(p, cant);
+   let html = '<div>PRECIO POR CANTIDAD</div><div>';
+   for (let i = 0; i < tramos.length; i++) {
+        const t = tramos[i] || {};
+      const desde = parseFloat(t.desde) || 0;
+      const precio = parseFloat(t.precio) || 0;
+          html += `<button type="button" class="categoria-btn${i === activo ? ' active' : ''}" data-desde="${desde}">${desde}+ · $${precio.toFixed(2)} c/u</button>`;
+   }
+   html += '</div>';
+   const sig = tramos.findIndex(function (t) { return (parseFloat(t && t.desde) || 0) > cant; });
+   if (sig < 0) {
+        html += '<button type="button" class="detail-ahorro" disabled>Ya tienes el mejor precio</button>';
+   } else {
+        const tSig = tramos[sig] || {};
+      const desdeSig = parseFloat(tSig.desde) || 0;
+      const precioSig = parseFloat(tSig.precio) || 0;
+      const unit = precioPorCantidad(p, cant);
+      const ahorro = Math.max(0, (unit - precioSig) * desdeSig);
+        html += `<button type="button" class="detail-ahorro" data-desde="${desdeSig}">Lleva ${desdeSig - cant} más y paga $${precioSig.toFixed(2)} c/u · ahorra $${ahorro.toFixed(2)}</button>`;
+   }
+   wrap.innerHTML = html;
 }
    
 
@@ -666,6 +713,8 @@ if (_detailPrecioMNEl) {
         if (_qtyMenos) _qtyMenos.disabled = true;
         if (_qtyMas)   _qtyMas.disabled   = _stockN <= 1;
     }
+   _tmPintarPreciosDetalle();
+   _tmPintarTramosDetalle();
 
     // Badges extra: usado (devolución se movió a la tarjeta de confianza de arriba,
     // #detailTrustBadges — mostrarla acá también sería repetir el mismo dato dos veces)
