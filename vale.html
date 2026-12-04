@@ -1538,7 +1538,7 @@ const _escA=s=>String(s==null?'':s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt
 function almChips(){
    const lista=listaAlmacenes(); if(!lista.length) return '';
    let h='<div class="alm-chips">';
-   h+=lista.map(a=>'<button class="alm-chip'+((_valeAlm && _valeAlm.id===a.id)?' sel':'')+'" onclick="elegirAlm(\''+_escA(a.id)+'\)">'+_escA(a.nombre)+'</button>').join('');
+   h+=lista.map(a=>'<button class="alm-chip'+((_valeAlm && _valeAlm.id===a.id)?' sel':'')+'" onclick="elegirAlm(\''+_escA(a.id)+'\')">'+_escA(a.nombre)+'</button>').join('');
       h+='<button class="alm-chip'+(_valeAlm===null?' sel':'')+'" onclick="elegirAlm(\'\')">🛵 Sin dirección</button></div>';
    return h;
 }
