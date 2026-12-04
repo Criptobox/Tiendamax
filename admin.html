@@ -1456,6 +1456,19 @@ try{var _piel=localStorage.getItem('tm_piel');
 .chip-rejilla .chip-sel.on{background:var(--o,#FF6B35);border-color:var(--o,#FF6B35);color:#fff}
 .chip-rejilla .chip-sel.on b{opacity:.9}
 .chip-vacio{font-size:12.5px;color:var(--muted,#9a9aa8);padding:6px 2px}
+
+details.grp { border:1px solid var(--border); border-left:3px solid var(--border); border-radius:10px; margin-bottom:8px; background:var(--card2); padding:10px 12px; }
+details.grp summary { cursor:pointer; list-style:none; display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; }
+details.grp summary::-webkit-details-marker { display:none; }
+details.grp .chev { color:var(--muted); font-size:12px; display:inline-block; transition:transform .15s; }
+details.grp[open] .chev { transform:rotate(180deg); }
+details.grp.done { border-left-color:var(--green); }
+details.grp.done .cnt { color:var(--green); }
+details.grp .empty { color:var(--muted); font-size:12.5px; line-height:1.55; padding:2px 9px 6px; }
+details.grp .cob-h { font-size:12px; font-weight:800; color:var(--green); margin:12px 2px 6px; }
+details.grp .note { font-size:12px; color:var(--muted); line-height:1.5; margin:8px 0 0; }
+.cobrado-line { font-size:12.5px; color:var(--muted); margin:-4px 0 12px; }
+.cobrado-line b { color:var(--green); }
 </style>
 <style>
 /* 🧾 Historial de ventas en fichas */
@@ -4961,7 +4974,65 @@ function comisResumen(){
   const arma=(m)=>Object.keys(m).sort().reverse().map(k=>({k, ventas:m[k].sort((a,b)=>(ventaFecha(b)||0)-(ventaFecha(a)||0)), g:gananciasDe(m[k]), cerrado:k<hoyK}));
   return {pend, meses:arma(porMes), cobradas:arma(cobr)};
 }
-function _comisFila(v, pagada){
+// Grupo de una venta según su primer producto: lub (LUBRICANTES), moto (MOTOS), otros.
+   // La venta con varios productos de grupos distintos cae en el grupo de su primer ítem.
+   function comisGrupoVenta(v){
+        const items=(v.productos||v.items||[]);
+        let it=items[0];
+        if(!it && (v.producto||v.nombre)) it={producto:v.producto||v.nombre, productoId:v.productoId};
+        if(!it) return 'otros';
+        const nm=it.producto||it.nombre||it.nm||'';
+        const prod=PRODUCTOS.find(x=>String(x.id)===String(it.productoId))||PRODUCTOS.find(x=>norm(x.nombre)===norm(nm))||{};
+        const cat=prod.categoria||'';
+        if(cat==='LUBRICANTES') return 'lub';
+        if(cat==='MOTOS') return 'moto';
+        return 'otros';
+   }
+   function comisGrupoDef(g){
+        return g==='lub'?{icon:'🛢️',nombre:'Lubricantes',nota:'cobro mensual o semanal'}
+               : g==='moto'?{icon:'🏍️',nombre:'Piezas de moto',nota:'cobro mensual o semanal'}
+               : {icon:'📦',nombre:'Otros productos',nota:'cobro al momento'};
+           }
+   function _comisGrupoHTML(R, m, grupo){
+     const def=comisGrupoDef(grupo);
+        const cob=R.cobradas.find(x=>x.k===m.k);
+        const pend=m.ventas.filter(v=>comisGrupoVenta(v)===grupo);
+        const paid=cob?cob.ventas.filter(v=>comisGrupoVenta(v)===grupo):[];
+        const gPend=gananciasDe(pend), gPaid=gananciasDe(paid);
+        const done=pend.length===0 && paid.length>0;
+        const cnt=pend.length? pend.length+ ' pendiente'+(pend.length!==1?'s':'') : (paid.length? 'al día ✓' : 'sin pendientes');
+        let h='<details class="grp'+(done?' done':'')+'">'
+          +'<summary><span><b style="font-size:14px">'+def.icon+' '+def.nombre+'</b> <small style="color:var(--muted)">· <span class="cnt">'+cnt+'</span> · '+def.nota+'</small></span>'
+               +'<span style="display:flex;align-items:center;gap:8px"><b style="color:var(--gold)">'+dosMonedas({usd:gPend.usd,mn:gPend.mn})+'</b><span class="chev">▾</span></span></summary>'
+          +'<div style="margin-top:10px">';
+h+=pend.length? pend.map(v=>_comisFila(v,false)).join('') : '<div class="empty">Sin comisiones pendientes este mes.'+(grupo==='moto'?'<br>Cuando haya una venta de piezas de moto, cae aquí.':'')+'</div>';
+  if(grupo!=='otros'){
+  const nm=grupo==='lub'?'lubricantes':'piezas de moto';
+       const nmCap=grupo==='lub'?'Lubricantes pagados':'Piezas de moto pagadas';
+       let label, dis='';
+   if(!pend.length && paid.length){ label='✅ '+nmCap+' · '+dosMonedas({usd:gPaid.usd,mn:gPaid.mn})+' · '+comisMesNombre(m.k).toLowerCase(); dis=' disabled'; }
+       else if(!pend.length){ label='✅ '+nmCap+' · '+comisMesNombre(m.k).toLowerCase(); dis=' disabled'; }
+       else { label='✅ Me pagaron '+nm+' · '+dosMonedas({usd:gPend.usd,mn:gPend.mn})+' · '+comisMesNombre(m.k).toLowerCase(); }
+       h+='<button class="btn btn-success" style="width:100%;justify-content:center;margin-top:6px"'+dis+' onclick="comisGrupo(\''+m.k+'\',\''+grupo+'\')">' +label+'</button>';
+} else {
+       h+='<p class="note">Estos los cobras al momento: se marcan uno por uno con el ✅ de cada venta, no llevan botón mensual.</p>';
+}
+        if(paid.length){
+               h+='<div class="cob-h">✓ Cobrado</div>'+paid.map(v=>_comisFila(v,true)).join('');
+                                                                                            }
+        return h+'</div></details>';
+   }
+   // «Me pagaron» de un grupo (solo lub y moto): marca sus pendientes como cobradas.
+   function comisGrupo(k, grupo){
+        const R=comisResumen(), m=R.meses.find(x=>x.k===k);
+        if(!m) return;
+      const vs=m.ventas.filter(v=>comisGrupoVenta(v)===grupo);
+        if(!vs.length) return;
+        const def=comisGrupoDef(grupo), g=gananciasDe(vs);
+        if(!confirm('¿Te pagaron toda la comisión de '+def.nombre.toLowerCase()+' de '+comisMesNombre(k).toLowerCase()+' ('+vs.length+' venta'+(vs.length!==1?'s':'')+', '+dosMonedas({usd:g.usd,mn:g.mn})+')?')) return;
+        comisMarcar(vs.map(v=>v.id), true);
+   }
+   function _comisFila(v, pagada){
   const g=gananciasDe([v]), d=ventaFecha(v), idq=String(v.id).replace(/[^\w-]/g,'');
   const items=((v.productos||v.items||[]).map(it=>esc(it.producto||it.nombre||it.nm||'')).filter(Boolean).join(', '))||esc(v.producto||v.nombre||'—');
   return '<div style="display:flex;align-items:center;gap:9px;padding:7px 9px;background:rgba(255,255,255,.03);border-radius:9px;margin-bottom:5px;font-size:12.5px">'
@@ -4974,20 +5045,22 @@ function renderComisPorCobrar(){
   comisPublicarResumen();
   const box=document.getElementById('comis-box'); if(!box) return;
   const R=comisResumen();
+   const hoyK=new Date().toISOString().slice(0,7);
+   const cobMes=gananciasDe((R.cobradas.find(x=>x.k===hoyK)||{ventas:[]}).ventas);
   const hayCobradas=R.cobradas.length;
   let h='<div class="section"><h3>💵 Comisión por cobrar</h3>';
   if(!R.meses.length){
     h+='<p style="color:var(--muted);font-size:13px;line-height:1.55;margin:0">Estás al día: el dueño no te debe ninguna comisión.</p>';
   } else {
     h+='<div style="font-size:22px;font-weight:800;color:var(--gold);margin:2px 0 2px">'+dosMonedas({usd:R.pend.usd,mn:R.pend.mn})+'</div>'
-      +'<div style="font-size:12.5px;color:var(--muted);margin-bottom:12px">en '+R.pend.n+' venta'+(R.pend.n!==1?'s':'')+' que el dueño aún no te ha pagado</div>';
+      +'<div style="font-size:12.5px;color:var(--muted);margin-bottom:12px">en '+R.pend.n+' venta'+(R.pend.n!==1?'s':'')+' que el dueño aún no te ha pagado</div>'
+     +'<div class="cobrado-line">✓ Cobrado este mes: <b>'+dosMonedas(cobMes)+'</b></div>';
     h+=R.meses.map(m=>{
       return '<details style="border:1px solid '+(m.cerrado?'rgba(245,176,65,.5)':'var(--border)')+';border-left:3px solid '+(m.cerrado?'var(--gold)':'var(--border)')+';border-radius:10px;margin-bottom:8px;background:var(--card2);padding:10px 12px">'
         +'<summary style="cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">'
         +'<span><b style="font-size:14px">'+comisMesNombre(m.k)+'</b> <small style="color:var(--muted)">· '+m.ventas.length+' venta'+(m.ventas.length!==1?'s':'')+' · '+(m.cerrado?'mes cerrado: ya te lo deben':'mes en curso: se sigue acumulando')+'</small></span>'
         +'<b style="color:var(--gold)">'+dosMonedas({usd:m.g.usd,mn:m.g.mn})+'</b></summary>'
-        +'<div style="margin-top:10px">'+m.ventas.map(v=>_comisFila(v,false)).join('')
-        +'<button class="btn btn-success" style="width:100%;justify-content:center;margin-top:6px" onclick="comisMes(\''+m.k+'\',true)">✅ Me pagaron '+comisMesNombre(m.k).toLowerCase()+'</button></div></details>';
+        +'<div style="margin-top:10px">'+_comisGrupoHTML(R,m,'lub')+_comisGrupoHTML(R,m,'moto')+_comisGrupoHTML(R,m,'otros')+'</div></details>';
     }).join('');
     const cerr=R.meses.filter(m=>m.cerrado).sort((a,b)=>a.k<b.k?-1:1);
     if(cerr.length>=2){
@@ -5010,7 +5083,7 @@ function renderComisPorCobrar(){
 }
 
 // El panel vive dentro de una función: lo que llaman los onclick (y la prueba) tiene que colgar de window.
-window.comisResumenParaCuenta=comisResumenParaCuenta; window.comisMarcar=comisMarcar; window.comisHasta=comisHasta; window.comisUna=comisUna; window.comisMes=comisMes; window.comisFusionar=comisFusionar; window.comisResumen=comisResumen; window.renderComisPorCobrar=renderComisPorCobrar; window.comisSincronizar=comisSincronizar;
+window.comisResumenParaCuenta=comisResumenParaCuenta; window.comisMarcar=comisMarcar; window.comisHasta=comisHasta; window.comisUna=comisUna; window.comisMes=comisMes; window.comisFusionar=comisFusionar; window.comisResumen=comisResumen; window.renderComisPorCobrar=renderComisPorCobrar; window.comisSincronizar=comisSincronizar; window.comisGrupo=comisGrupo;
 
 /* ============ INICIO ============ */
 /* ── 🤖 Agenda de Inicio ────────────────────────────────────────────────────
