@@ -617,15 +617,22 @@ function _mensajeOrdenWA(items, opts) {
         L.push(SEP);
     }
     L.push('');
+   // Producto del catálogo por id: para saber si tiene tramos y su tasa.
+   const _prodDeItem = (it) => {
+        if (typeof productos === 'undefined' || !Array.isArray(productos) || !it || it.id == null) return null;
+      return productos.find(x => String(x.id) === String(it.id)) || null;
+   };
 
     items.forEach((it, i) => {
         const precio = Number(it.precio || 0);
         const cant   = Number(it.cantidad || 1);
         L.push(E.dot + ' *' + (i + 1) + '.* ' + it.nombre);
         const esMN = it.moneda === 'MN';
+       const prodIt = _prodDeItem(it);
+       const tieneTramos = !!(prodIt && Array.isArray(prodIt.preciosCantidad) && prodIt.preciosCantidad.length);
         const precioTxt = esMN
             ? tmMN(precio) + ' MN'
-            : '$' + (precio % 1 ? precio.toFixed(2) : String(precio)) + ' USD';
+            : '$' + (precio % 1 ? precio.toFixed(2) : String(precio)) + (tieneTramos ? '' : ' USD');
         // Si va rebajado, que quede escrito: confirma que pidió la rebaja.
         const antes = Number(it.antes || 0);
         const antesTxt = (antes > precio && precio > 0)
@@ -656,28 +663,46 @@ function _mensajeOrdenWA(items, opts) {
     };
 
     L.push(SEP);
+   // Total en MN por ítem: cada producto convierte con su propia tasa
+   // (getTasaMNPara para piezas de moto, getTasaMN para el resto). Con una
+   // sola tasa para todo el pedido el total sale igual que antes.
+   const _tasaDeItem = (it) => {
+        const prod = _prodDeItem(it);
+      if (prod && typeof getTasaMNPara === 'function') return getTasaMNPara(prod);
+      return (typeof getTasaMN === 'function')? getTasaMN(): 0;
+   };
+   const _totalMNItems = items.reduce((s, i) => {
+        if (i.moneda === 'MN') return s;
+      return s + Number(i.precio || 0) * Number(i.cantidad || 1) * _tasaDeItem(i);
+   }, 0);
+   // Tasa común a todos los ítems (-1 si mezclan tasas): solo entonces se
+   // puede nombrar en la línea «a X MN el dólar».
+   let _tasaComun = null;
+   items.forEach(it => {
+        if (it.moneda === 'MN') return;
+      const t = _tasaDeItem(it);
+      if (_tasaComun === null) _tasaComun = t;
+      else if (_tasaComun!== t) _tasaComun = -1;
+   });
     if (opts.ticket) {
         // El ticket es una venta ya cerrada: "Total" a secas, sin línea de tasa aparte.
         L.push(E.money + ' *Total:* $' + subtotal.toFixed(2) + ' USD');
-        const tasaFinal = (typeof getTasaMN === 'function') ? getTasaMN() : 0;
-        if (tasaFinal > 0) {
-            const totalMN = tmMN(subtotal * tasaFinal);
-            L.push(E.bill + ' *Total MN:* ' + totalMN + ' MN');
+        if (_totalMNItems > 0) {
+            L.push(E.bill + ' *Total MN:* ' + tmMN(_totalMNItems) + ' MN');
         }
         lineaMN();
     } else if (subtotal > 0) {
         // El total en la moneda que el cliente eligió, y la otra como
         // referencia. Antes el «TOTAL» en negrita iba siempre en MN, aunque
-        // hubiera mirado la tienda en dólares.
-        const tasaFinal = (typeof getTasaMN === 'function') ? getTasaMN() : 0;
+        // hubiera mirado la tienda en dólares
         const usdTxt = '$' + (subtotal % 1 ? subtotal.toFixed(2) : String(subtotal)) + ' USD';
-        const enMN = (typeof _monedaActual !== 'undefined' && _monedaActual === 'MN') && tasaFinal > 0;
+        const enMN = (typeof _monedaActual !== 'undefined' && _monedaActual === 'MN') && _totalMNItems > 0;
         if (enMN) {
-            L.push(E.bill + ' *Total: ' + tmMN(subtotal * tasaFinal) + ' MN*');
-            L.push('      _(' + usdTxt + ' a ' + tasaFinal + ' MN el dólar)_');
+            L.push(E.bill + ' *Total: ' + tmMN(_totalMNItems) + ' MN*');
+            if (_tasaComun !== null && _tasaComun > 0) L.push('      _(' + usdTxt + ' a ' + _tasaComun + ' MN el dólar)_');
         } else {
             L.push(E.money + ' *Total: ' + usdTxt + '*');
-            if (tasaFinal > 0) L.push('      _(o ' + tmMN(subtotal * tasaFinal) + ' MN a ' + tasaFinal + ' MN el dólar)_');
+            if (_totalMNItems > 0) L.push('      _(o ' + tmMN(_totalMNItems) + ' MN' + (_tasaComun !== null && _tasaComun > 0 ? ' a ' + _tasaComun + ' MN el dólar' : '') + ')_');
         }
         lineaMN();
     } else {
