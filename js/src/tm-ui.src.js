@@ -1525,6 +1525,10 @@ renderizarProductos = function() {
         // al recibir, y «Pedir» abre la ficha para elegir importe — ver
         // tm-digital.src.js.
         const _dig = typeof tmEsDigital === 'function' && tmEsDigital(producto);
+       const _tramosCard = Array.isArray(producto.preciosCantidad) ? producto.preciosCantidad : [];
+       const _minTramoCard = _tramosCard.length ? Math.min.apply(null, _tramosCard.map(function(t){ return parseFloat(t && t.precio) || 0; })) : 0;
+       const _tramosTxtCard = _tramosCard.filter(function(t){ return (parseFloat(t && t.desde) || 0) > 1; }).map(function(t){ return (parseFloat(t.desde) || 0) + '+ uds: $' + (parseFloat(t.precio) || 0).toFixed(2) + ' c/u'; }).join(' · ');
+       const _tramosHtmlCard = (!_dig && _tramosCard.length) ? '<span class="badge">Desde $' + _minTramoCard.toFixed(2) + ' c/u</span>' + (_tramosTxtCard ? '<div>' + _tramosTxtCard + '</div>' : '') : '';
         // Botón Pedir / Avísame (ancho completo). Agotado: texto corto + color distinto.
         const _btn = _dig
             ? '<button class="btn-pedir-card pv2-pedir" type="button" onclick="event.stopPropagation();abrirDetalleProducto(' + _id + ')">' + tmIcoUI('⚡') + ' Pedir</button>'
@@ -1571,7 +1575,7 @@ renderizarProductos = function() {
                         (typeof tmEsMN === 'function' && tmEsMN(producto)
                             ? '<span class="precio-actual" data-mn="1">' + tmPrecioTexto(producto) + '</span>'
                             : '<span class="precio-actual" data-usd="' + safeNum(producto.precioActual) + '">$' + Number(producto.precioActual).toFixed(2) + ' USD</span>') +
-                    '</div>') +
+                    _tramosHtmlCard + '</div>') +
                     (esAgotado || _dig ? '' : '<div class="pv2-trust">' + tmIcoUI('🔒') + ' Pago al recibir' + (_tieneGarantia ? ' · ' + tmIcoUI('🛡') + ' Garantía' : '') + '</div>') +
                     _btn +
                 '</div>' +
