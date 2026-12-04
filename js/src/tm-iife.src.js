@@ -94,6 +94,14 @@ async function guardarTasaMNAdmin() {
     }
     localStorage.setItem('tasaMN', String(val));
     localStorage.setItem('margenMN', String(margen));
+   // Margen piezas de moto (puede ser 0). Si el campo no existe o está vacío, se mantiene el actual.
+   const inputMargenMoto = document.getElementById('adminMargenMoto');
+   let margenMoto = (typeof getMargenMoto === 'function') ? getMargenMoto() : 30;
+   if (inputMargenMoto && inputMargenMoto.value.trim() !== '') {
+      const mm = parseFloat(inputMargenMoto.value);
+      if (!isNan(mm) && mm >= 0) margenMoto = mm;
+   }
+   localStorage.setItem('margenMoto', String(margenMoto));
     if (status) status.textContent = '💾 Guardado localmente...';
     // Subir a GitHub para que todos lo vean (guardarTasaEnGitHub incluye margenMN)
     const ok = await guardarTasaEnGitHub(val);
