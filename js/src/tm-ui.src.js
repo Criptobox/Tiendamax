@@ -1527,8 +1527,7 @@ renderizarProductos = function() {
         const _dig = typeof tmEsDigital === 'function' && tmEsDigital(producto);
        const _tramosCard = Array.isArray(producto.preciosCantidad) ? producto.preciosCantidad : [];
        const _minTramoCard = _tramosCard.length ? Math.min.apply(null, _tramosCard.map(function(t){ return parseFloat(t && t.precio) || 0; })) : 0;
-       const _tramosTxtCard = _tramosCard.filter(function(t){ return (parseFloat(t && t.desde) || 0) > 1; }).map(function(t){ return (parseFloat(t.desde) || 0) + '+ uds: $' + (parseFloat(t.precio) || 0).toFixed(2) + ' c/u'; }).join(' · ');
-       const _tramosHtmlCard = (!_dig && _tramosCard.length) ? '<span class="badge">Desde $' + _minTramoCard.toFixed(2) + ' c/u</span>' + (_tramosTxtCard ? '<div>' + _tramosTxtCard + '</div>' : '') : '';
+       const _tramosHtmlCard = (!_dig && _tramosCard.length) ? '<div style="margin-top:6px"><span style="display:inline-block;background:#FF6B35;color:#fff;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:700">Desde $' + _minTramoCard.toFixed(2) + ' c/u</span></div>' : '';
         // Botón Pedir / Avísame (ancho completo). Agotado: texto corto + color distinto.
         const _btn = _dig
             ? '<button class="btn-pedir-card pv2-pedir" type="button" onclick="event.stopPropagation();abrirDetalleProducto(' + _id + ')">' + tmIcoUI('⚡') + ' Pedir</button>'
