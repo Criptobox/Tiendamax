@@ -886,7 +886,7 @@ function getMargenMN() {
 }
 function getMargenMoto() {
      const m = parseFloat(localStorage.getItem('margenMoto'));
-     return isNaN(m) ? 30 : m;   // 0 se respeta; solo cae a 30 si nunca se configuro
+     return isNaN(m) ? 30 : m;   // 0 se respeta; solo cae a 30 si nunca se configuró
 }
 function getTasaMNPara(p) {
      const base = parseFloat(localStorage.getItem('tasaMN') || '0');
