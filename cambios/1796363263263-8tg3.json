@@ -1,0 +1,69 @@
+{
+  "v": 1,
+  "creado": "2026-12-04T05:47:43.263Z",
+  "productos": [
+    {
+      "id": 1778906455757,
+      "nombre": "Cargador de Litio BIEN 72V 5A (Salida 84V)",
+      "precioActual": 35,
+      "imagen": "https://tiendamax.org/imagenes/img_1778906453441.webp",
+      "categoria": "MOTOS",
+      "subcategoria": "CARGADORES",
+      "stock": 13,
+      "masVendido": false,
+      "usado": false,
+      "garantia": "",
+      "devolucion": false,
+      "descuento": 0,
+      "slug": "cargador-litio-bien-72v-5a",
+      "comision": 1.75,
+      "seoTitle": "Cargador de Litio BIEN 72V 5A (Salida 84V) | TiendaMax",
+      "seoDescription": "Mantén tu moto eléctrica siempre lista para rodar con la máxima seguridad que te ofrece el cargador de baterías de litio de la marca BIEN. Este equipo…",
+      "ficha": [
+        {
+          "k": "Marca",
+          "v": "BIEN"
+        },
+        {
+          "k": "Voltajes",
+          "v": "72V / 84V"
+        },
+        {
+          "k": "Capacidad / Corriente",
+          "v": "5A"
+        },
+        {
+          "k": "Potencia",
+          "v": "420W máximo de salida (84V × 5A)",
+          "nota": "Calculado con la salida declarada del cargador: 84V y 5A"
+        },
+        {
+          "k": "Conector",
+          "v": "US Pin"
+        }
+      ],
+      "idealPara": [
+        "Mantenimiento preventivo, recarga y protección de vehículos para prolongar la vida útil del motor y sistema eléctrico."
+      ],
+      "incluye": [
+        "1x Cargador de Batería de Litio BIEN 72V 5A (Salida 84V) | Conector us Pin"
+      ],
+      "specs": [
+        "⚡ Voltajes: 72V / 84V",
+        "⚡ Capacidad / Corriente: 5A"
+      ],
+      "slugsAnteriores": [
+        "cargador-bien-72v-5a-84v"
+      ],
+      "rev": 1796363263263,
+      "precioOriginal": 0,
+      "comisionMoneda": "USD",
+      "imagenes": [
+        "https://tiendamax.org/imagenes/img_1778906453441.webp"
+      ],
+      "descripcion": "Cargador de batería de litio marca BIEN, modelo 72V5A con salida de 84V, conector US Pin. Para baterías de litio de patinetas o bicicletas eléctricas de 72V."
+    }
+  ],
+  "eliminados": [],
+  "posiciones": {}
+}
