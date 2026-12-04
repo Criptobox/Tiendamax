@@ -99,7 +99,7 @@ async function guardarTasaMNAdmin() {
    let margenMoto = (typeof getMargenMoto === 'function') ? getMargenMoto() : 30;
    if (inputMargenMoto && inputMargenMoto.value.trim() !== '') {
       const mm = parseFloat(inputMargenMoto.value);
-      if (!isNan(mm) && mm >= 0) margenMoto = mm;
+      if (!isNaN(mm) && mm >= 0) margenMoto = mm;
    }
    localStorage.setItem('margenMoto', String(margenMoto));
     if (status) status.textContent = '💾 Guardado localmente...';
