@@ -914,8 +914,7 @@ async function guardarTasaEnGitHub(tasaBase) {
         existing.tasaMN      = tasaBase;
         existing.margenMN    = getMargenMN();
              existing.margenMoto  = getMargenMoto();
-       
-        // Sin esto, el número de WhatsApp que el admin cambia solo quedaba en su
+               // Sin esto, el número de WhatsApp que el admin cambia solo quedaba en su
         // propio localStorage: ningún cliente real lo recibía, para siempre,
         // sin ningún error visible — todos los pedidos seguían yendo al número
         // hardcodeado de fallback.
@@ -953,7 +952,7 @@ async function cargarTasaDesdeGitHub() {
         }
         if (cfg) {
             // Cargar margen MN (puede ser 0). Solo si viene definido en config.
-            if (cfg.margenMN !== undefined & cfg.margenMN !== null && cfg.margenMN !== '' && !isNaN(parseFloat(cfg.margenMN))) {
+            if (cfg.margenMN !== undefined && cfg.margenMN !== null && cfg.margenMN !== '' && !isNaN(parseFloat(cfg.margenMN))) {
                        localStorage.setItem('margenMN', String(parseFloat(cfg.margenMN)));
                            }
          // Cargar margen moto (puede ser 0). Solo si viene definido en config.
@@ -961,8 +960,7 @@ async function cargarTasaDesdeGitHub() {
                             localStorage.setItem('margenMoto', String(parseFloat(cfg.margenMoto)));
                  }
            // Cargar tasa MN
-           
-            if (cfg.tasaMN && parseFloat(cfg.tasaMN) > 0) {
+                       if (cfg.tasaMN && parseFloat(cfg.tasaMN) > 0) {
                 localStorage.setItem('tasaMN', String(cfg.tasaMN));
                 if (_monedaActual === 'MN') actualizarPreciosMostrados();
                 if (typeof actualizarBurbujaTasa === 'function') actualizarBurbujaTasa();
