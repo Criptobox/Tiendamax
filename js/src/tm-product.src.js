@@ -1336,7 +1336,7 @@ function contactarProducto(nombre) {
     // Cantidad elegida en el modal (tope = stock); por defecto 1
     const cant = p ? Math.max(1, Math.min(safeNum(_detalleCantidad) || 1, safeNum(p.stock) || 1)) : 1;
     const item = p
-        ? { id: p.id, nombre: p.nombre, precio: parseFloat(p.precioActual) || 0, moneda: (typeof tmMoneda === 'function') ? tmMoneda(p) : 'USD', antes: parseFloat(p.precioOriginal) || 0, cantidad: cant }
+        ? { id: p.id, nombre: p.nombre, precio: precioPorCantidad(p, cant), moneda: (typeof tmMoneda === 'function') ? tmMoneda(p) : 'USD', antes: parseFloat(p.precioOriginal) || 0, cantidad: cant }
         : { nombre: nombre || 'Producto', precio: 0, cantidad: 1 };
     if (p) tmRegistrarInteresWhatsApp(p, 'detalle');
     // Generar vale/pedido para seguimiento
