@@ -4966,7 +4966,7 @@ function comisResumen(){
    function comisGrupoVenta(v){
         const items=(v.productos||v.items||[]);
         let it=items[0];
-        if(!it && (v.producto||v.nombre) it={producto:v.producto||v.nombre, productoId:v.productoId};
+        if(!it && (v.producto||v.nombre)) it={producto:v.producto||v.nombre, productoId:v.productoId};
         if(!it) return 'otros';
         const nm=it.producto||it.nombre||it.nm||'';
         const prod=PRODUCTOS.find(x=>String(x.id)===String(it.productoId))||PRODUCTOS.find(x=>norm(x.nombre)===norm(nm))||{};
@@ -4994,7 +4994,7 @@ function comisResumen(){
           +'<div style="margin-top:10px">';
 h+=pend.length? pend.map(v=>_comisFila(v,false)).join('') : '<div class="empty">Sin comisiones penddientes este mes.'+(grupo==='moto'?'<br>Cuando haya una venta de piezas de moto, cae aquí.':')+'</div>';
   if(grupo!==='otros'){
-  const nm=grupo==='lub?'lubricantes':'piezas de moto';
+  const nm=grupo==='lub'?'lubricantes':'piezas de moto';
        const nmCap=grupo==='lub'?'Lubricantes pagados':'Piezas de moto pagadas';
        let label, dis='';
    if(!pend.length && paid.length){ label='✅ '+nmCap+' · '+dosMonedas({usd:gPaid.usd,mn:gPaid.mn})+' · '+comisMesNombre(m.k).toLowerCase(); dis=' disabled'; }
