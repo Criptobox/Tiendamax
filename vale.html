@@ -400,7 +400,8 @@ let tasa = parseInt(localStorage.getItem('tasaMax')||'0')||0;
 // Se lee de config.json (margenMN); por defecto 10, como la tienda.
 let margenMN = (function(){ const m=parseInt(localStorage.getItem('margenMN')); return isNaN(m)?10:m; })();
    let margenMoto = (function(){ const m=parseInt(localStorage.getItem('margenMoto')); return isNaN(m)?30:m; })();
-   function margenAlm(){ return (_valeAlm && /moto/i.test(_valeAlm.nombre||'')) ? margenMoto : margenMN; }
+function esAlmMoto(){ if(!_valeAlm) return false; if(typeof _valeAlm.esMoto!=='undefined') return !!_valeAlm.esMoto; return /moto/i.test(_valeAlm.nombre||''); }
+   function margenAlm(){ return esAlmMoto() ? margenMoto : margenMN; }
 let _ubi = null;
 
 
@@ -1507,7 +1508,7 @@ function listaAlmacenes(){
   try{ borrados=JSON.parse(localStorage.getItem('tm_almacenes_borrados')||'[]')||[]; }catch(e){}
   return Object.entries(_almacenes||{})
     .filter(([id,a])=>a && a.nombre && borrados.indexOf(id)===-1)
-    .map(([id,a])=>({id, nombre:String(a.nombre), direccion:String(a.direccion||''), ubicacion:(/^https:\/\//i.test(String(a.ubicacion||''))?String(a.ubicacion):''), productos:a.productos||{}}))
+    .map(([id,a])=>({id, nombre:String(a.nombre), direccion:String(a.direccion||''), ubicacion:(/^https:\/\//i.test(String(a.ubicacion||''))?String(a.ubicacion):''), productos:a.productos||{}, esMoto:!!a.esMoto}))
     .sort((x,y)=>x.nombre.localeCompare(y.nombre,'es'));
 }
 /* El almacén donde están TODOS los productos elegidos del catálogo. Si están
@@ -1635,7 +1636,7 @@ function atenClave(){ return (_valeAlm && _valeAlm.id) ? 'valeAtencion_'+_valeAl
         const g=JSON.parse(localStorage.getItem('valeAtencion')||'null');
         if(g && Array.isArray(g.lineas) && g.lineas.length && Number(g.ts)>0) return {titulo:String(g.titulo||''), lineas:g.lineas.map(String), ts:Number(g.ts)||0};
      }catch(e){}
-     if(_valeAlm && /moto/i.test(_valeAlm.nombre||'')) return JSON.parse(JSON.stringify(ATEN_MOTO));
+     if(esAlmMoto()) return JSON.parse(JSON.stringify(ATEN_MOTO));
   }
    return JSON.parse(JSON.stringify(ATEN_DEF));
 }
@@ -1680,7 +1681,7 @@ function guardarAten(){
   renderAtencion(false);
   toast('✅ Condiciones guardadas');
 }
-function leerAtenBase(){ if(_valeAlm && /moto/i.test(_valeAlm.nombre||'')) return JSON.parse(JSON.stringify(ATEN_MOTO)); return JSON.parse(JSON.stringify(ATEN_DEF)); }
+function leerAtenBase(){ if(esAlmMoto()) return JSON.parse(JSON.stringify(ATEN_MOTO)); return JSON.parse(JSON.stringify(ATEN_DEF)); }
    function restablecerAten(){
   const a=Object.assign(leerAtenBase(),{ts:Date.now()});
   if(!_guardarAtenLocal(a)) return;
