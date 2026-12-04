@@ -1,6 +1,6 @@
 {
-  "actualizado": "2026-12-03T13:07:36.893577+00:00",
-  "fecha": "2026-12-03",
+  "actualizado": "2026-12-04T19:37:37.682629+00:00",
+  "fecha": "2026-12-04",
   "fuentes": [
     "revolico",
     "porlalivre",
@@ -30,12 +30,6 @@
         "texto": "Precio competitivo respecto al mercado"
       },
       "historial": [
-        {
-          "fecha": "2026-11-19",
-          "mediana": 700.0,
-          "min": 600.0,
-          "tu": 640.0
-        },
         {
           "fecha": "2026-11-20",
           "mediana": 700.0,
@@ -110,6 +104,12 @@
         },
         {
           "fecha": "2026-12-03",
+          "mediana": 700.0,
+          "min": 600.0,
+          "tu": 620.0
+        },
+        {
+          "fecha": "2026-12-04",
           "mediana": 700.0,
           "min": 600.0,
           "tu": 620.0
@@ -282,12 +282,6 @@
       },
       "historial": [
         {
-          "fecha": "2026-11-19",
-          "mediana": 125.0,
-          "min": 125.0,
-          "tu": 125.0
-        },
-        {
           "fecha": "2026-11-20",
           "mediana": 125.0,
           "min": 125.0,
@@ -364,6 +358,12 @@
           "mediana": 115.0,
           "min": 115.0,
           "tu": 115.0
+        },
+        {
+          "fecha": "2026-12-04",
+          "mediana": 115.0,
+          "min": 115.0,
+          "tu": 115.0
         }
       ],
       "muestras": [
@@ -406,12 +406,6 @@
         "texto": "Precio competitivo respecto al mercado"
       },
       "historial": [
-        {
-          "fecha": "2026-11-19",
-          "mediana": 135.0,
-          "min": 85.0,
-          "tu": 90.0
-        },
         {
           "fecha": "2026-11-20",
           "mediana": 135.0,
@@ -489,12 +483,18 @@
           "mediana": 112.5,
           "min": 51.0,
           "tu": 75.0
+        },
+        {
+          "fecha": "2026-12-04",
+          "mediana": 112.5,
+          "min": 51.0,
+          "tu": 75.0
         }
       ],
       "muestras": [
         {
           "fuente": "revolico",
-          "titulo": "1 USD Batería 51v|280/100amp 24v|200amp | Inversor  8kw 4kw| Controlador MPPT Solar | Ecof",
+          "titulo": "1 USD Batería PowMr 51v|280/100amp 24v|200amp | Inversor  8kw 4kw| Controlador MPPT Solar ",
           "precio": 51.0,
           "url": "https://www.revolico.com/item/envio-gratis-ventilador-coldsky-doble-aspa-lampara-solar-con-sensor-de-mov-bateria-24v-200-amp-57192728?p",
           "dias": null,
@@ -584,24 +584,6 @@
         },
         {
           "fuente": "revolico",
-          "titulo": "130 USD Controlador Solar Boost Q7-LUMINA MPPT 1200W",
-          "precio": 130.0,
-          "url": "https://www.revolico.com/item/controlador-solar-boost-q7-lumina-mppt-1200w-59235556",
-          "dias": null,
-          "moneda": "USD",
-          "orig": 130.0
-        },
-        {
-          "fuente": "revolico",
-          "titulo": "130 USD Controlador Solar Boost Q7-LUMINA MPPT 1200W  ✅",
-          "precio": 130.0,
-          "url": "https://www.revolico.com/item/controlador-solar-boost-q7-lumina-mppt-1200w-59214358",
-          "dias": null,
-          "moneda": "USD",
-          "orig": 130.0
-        },
-        {
-          "fuente": "revolico",
           "titulo": "130 USD Controlador Solar Boost Q7-LUMINA MPPT 1200W  ✅ Potencia máxima: 1200W. ✅ Tecnolog",
           "precio": 130.0,
           "url": "https://www.revolico.com/item/controlador-solar-boost-q7-lumina-mppt-1200w-potencia-maxima-1200w-tecnologia-mppt-para-mayor-eficiencia-de-carga-59093206",
@@ -614,6 +596,15 @@
           "titulo": "135 USD Controlador solar Boost Q7 Lumina Mppt 1200w",
           "precio": 135.0,
           "url": "https://www.revolico.com/item/controlador-solar-boost-q7-lumina-mppt-1200w-58408912",
+          "dias": null,
+          "moneda": "USD",
+          "orig": 135.0
+        },
+        {
+          "fuente": "revolico",
+          "titulo": "135 USD Controlador Solar Boost Q7-LUMINA MPPT 1200W nuevo con mensajería !",
+          "precio": 135.0,
+          "url": "https://www.revolico.com/item/controlador-solar-boost-q7-lumina-mppt-1200w-nuevo-con-mensajeria-56299820",
           "dias": null,
           "moneda": "USD",
           "orig": 135.0
@@ -635,6 +626,15 @@
           "dias": null,
           "moneda": "USD",
           "orig": 140.0
+        },
+        {
+          "fuente": "revolico",
+          "titulo": "145 USD Controlador solar Boost lumina mppt 1200w",
+          "precio": 145.0,
+          "url": "https://www.revolico.com/item/controlador-solar-boost-lumina-mppt-1200w-59293408",
+          "dias": null,
+          "moneda": "USD",
+          "orig": 145.0
         },
         {
           "fuente": "revolico",
@@ -665,9 +665,9 @@
       "tuPrecio": 105.0,
       "convertidos": 0,
       "mercado": {
-        "min": 85.0,
+        "min": 105.0,
         "mediana": 115.0,
-        "n": 13
+        "n": 12
       },
       "deltaAyerMediana": 0.0,
       "estado": "competitivo",
@@ -675,12 +675,6 @@
         "texto": "Precio competitivo respecto al mercado"
       },
       "historial": [
-        {
-          "fecha": "2026-11-19",
-          "mediana": 115.0,
-          "min": 85.0,
-          "tu": 115.0
-        },
         {
           "fecha": "2026-11-20",
           "mediana": 115.0,
@@ -758,18 +752,15 @@
           "mediana": 115.0,
           "min": 85.0,
           "tu": 105.0
+        },
+        {
+          "fecha": "2026-12-04",
+          "mediana": 115.0,
+          "min": 105.0,
+          "tu": 105.0
         }
       ],
       "muestras": [
-        {
-          "fuente": "revolico",
-          "titulo": "85 USD Cargador inteligente VEVOR",
-          "precio": 85.0,
-          "url": "https://www.revolico.com/item/cargador-inteligente-vevor-57895723",
-          "dias": null,
-          "moneda": "USD",
-          "orig": 85.0
-        },
         {
           "fuente": "revolico",
           "titulo": "105 USD VEVOR Cargador de Batería Inteligente 30A · 6V / 12V / 24V DC",
@@ -900,12 +891,6 @@
       },
       "historial": [
         {
-          "fecha": "2026-11-19",
-          "mediana": 60.0,
-          "min": 60.0,
-          "tu": 60.0
-        },
-        {
           "fecha": "2026-11-20",
           "mediana": 60.0,
           "min": 60.0,
@@ -982,6 +967,12 @@
           "mediana": 60.0,
           "min": 60.0,
           "tu": 45.0
+        },
+        {
+          "fecha": "2026-12-04",
+          "mediana": 60.0,
+          "min": 60.0,
+          "tu": 45.0
         }
       ],
       "muestras": [
@@ -1015,12 +1006,6 @@
         "texto": "Precio competitivo respecto al mercado"
       },
       "historial": [
-        {
-          "fecha": "2026-11-19",
-          "mediana": 65.0,
-          "min": 40.0,
-          "tu": 65.0
-        },
         {
           "fecha": "2026-11-20",
           "mediana": 65.0,
@@ -1098,6 +1083,12 @@
           "mediana": 65.0,
           "min": 45.0,
           "tu": 65.0
+        },
+        {
+          "fecha": "2026-12-04",
+          "mediana": 65.0,
+          "min": 45.0,
+          "tu": 65.0
         }
       ],
       "muestras": [
@@ -1132,7 +1123,7 @@
           "fuente": "revolico",
           "titulo": "60 USD ✅️Interruptor  de transferencia  automático de doble potencia tipo PC 4P🔥🔥🔥",
           "precio": 60.0,
-          "url": "https://www.revolico.com/item/interruptor-de-transferencia-automatico-de-doble-potencia-tipo-pc-4p-59284364",
+          "url": "https://www.revolico.com/item/interruptor-de-transferencia-automatico-de-doble-potencia-tipo-pc-4p-59306721",
           "dias": null,
           "moneda": "USD",
           "orig": 60.0
@@ -1249,12 +1240,6 @@
       },
       "historial": [
         {
-          "fecha": "2026-11-19",
-          "mediana": 100.8,
-          "min": 100.0,
-          "tu": 110.0
-        },
-        {
           "fecha": "2026-11-20",
           "mediana": 100.8,
           "min": 100.0,
@@ -1328,6 +1313,12 @@
         },
         {
           "fecha": "2026-12-03",
+          "mediana": 101.0,
+          "min": 96.96,
+          "tu": 110.0
+        },
+        {
+          "fecha": "2026-12-04",
           "mediana": 101.0,
           "min": 96.96,
           "tu": 110.0
@@ -1455,12 +1446,6 @@
       },
       "historial": [
         {
-          "fecha": "2026-11-19",
-          "mediana": 120.0,
-          "min": 115.0,
-          "tu": 120.0
-        },
-        {
           "fecha": "2026-11-20",
           "mediana": 120.0,
           "min": 115.0,
@@ -1534,6 +1519,12 @@
         },
         {
           "fecha": "2026-12-03",
+          "mediana": 120.0,
+          "min": 115.0,
+          "tu": 120.0
+        },
+        {
+          "fecha": "2026-12-04",
           "mediana": 120.0,
           "min": 115.0,
           "tu": 120.0
