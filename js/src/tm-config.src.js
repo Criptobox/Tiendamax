@@ -336,6 +336,7 @@ function agregarAlCarrito(id, cantidad) {
     if (existing) {
         if (existing.cantidad < p.stock) {
             existing.cantidad = Math.min(existing.cantidad + cant, p.stock);
+           existing.precio = (typeof precioPorCantidad === 'function') ? precioPorCantidad(p, existing.cantidad) : parseFloat(p.precioActual) || 0;
         } else {
             mostrarNotificacion('⚠️ No hay más unidades disponibles', 'error');
             return;
@@ -344,7 +345,7 @@ function agregarAlCarrito(id, cantidad) {
         carrito.push({
             id:       p.id,
             nombre:   p.nombre,
-            precio:   p.precioActual,
+            precio:   (typeof precioPorCantidad === 'function') ? precioPorCantidad(p, cant) : parseFloat(p.precioActual) || 0,
             // Sin esto el carrito no sabe en qué moneda está cada línea y las
             // suma todas como si fueran USD.
             moneda:   (typeof tmMoneda === 'function') ? tmMoneda(p) : 'USD',
@@ -375,6 +376,7 @@ function cambiarCantidad(id, delta) {
     const nueva = Math.min(maxStock, item.cantidad + delta);
     if (nueva <= 0) { quitarDelCarrito(id); return; }
     item.cantidad = nueva;
+   if (p) item.precio = (typeof precioPorCantidad === 'function') ? precioPorCantidad(p, nueva) : parseFloat(p.precioActual) || 0;
     guardarCarrito();
     renderizarCarrito();
 }
