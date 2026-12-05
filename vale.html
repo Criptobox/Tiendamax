@@ -1680,7 +1680,7 @@ function renderAlmLista(){
 function elegirAlm(id){
   if(id){
     const a=listaAlmacenes().find(x=>x.id===id); if(!a) return;
-    _valeAlm={id:a.id, nombre:a.nombre, direccion:a.direccion, ubicacion:a.ubicacion, vendedor:a.vendedor||'', telefonoVendedor:a.telefonoVendedor||''};, nombre:a.nombre, direccion:a.direccion, ubicacion:a.ubicacion};
+    _valeAlm={id:a.id, nombre:a.nombre, direccion:a.direccion, ubicacion:a.ubicacion, vendedor:a.vendedor||'', telefonoVendedor:a.telefonoVendedor||''};
   } else _valeAlm=null;
   const pendiente=_almPendiente; _almPendiente=null;
   document.getElementById('modalAlm').classList.remove('open');
