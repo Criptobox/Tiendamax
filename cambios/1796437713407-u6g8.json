@@ -1,0 +1,102 @@
+{
+  "v": 1,
+  "creado": "2026-12-05T02:28:33.407Z",
+  "productos": [
+    {
+      "id": 1796437710433,
+      "nombre": "Gamuza Sintética MANNOL 9811 Synthetic Chamois (43 × 32 cm)",
+      "descripcion": "La MANNOL 9811 Synthetic Chamois (43 × 32 cm) es una gamuza sintética de alta calidad fabricada con polímeros modernos, diseñada para eliminar la humedad residual, secar y pulir carrocerías, cristales y superficies delicadas después del lavado sin dejar manchas, vetas, pelusas ni micropartículas. Su estructura microperforada y altamente higroscópica absorbe grandes cantidades de agua y atrapa el polvo con suavidad, evitando rayones sobre la pintura.",
+      "imagen": "https://tiendamax.org/imagenes/img_1796437707540.webp",
+      "imagenes": [
+        "https://tiendamax.org/imagenes/img_1796437707540.webp"
+      ],
+      "precioActual": 6,
+      "precioOriginal": 0,
+      "descuento": 0,
+      "stock": 33,
+      "comision": 0.3,
+      "comisionMoneda": "USD",
+      "categoria": "LUBRICANTES",
+      "subcategoria": "MANTENIMIENTO",
+      "masVendido": false,
+      "usado": false,
+      "garantia": "",
+      "devolucion": false,
+      "specs": [
+        "📏 Dimensiones: 43 × 32 cm",
+        "💧 Alta Absorción de Agua y Polvo",
+        "🛡️ Textura Perforada Antirrayas con Estuche Cilíndrico"
+      ],
+      "fechaAgregado": "2026-12-05T02:28:30.434Z",
+      "ficha": [
+        {
+          "k": "Marca",
+          "v": "MANNOL",
+          "nota": "SCT Germany"
+        },
+        {
+          "k": "Modelo / Referencia",
+          "v": "Synthetic Chamois",
+          "nota": "Código 9811"
+        },
+        {
+          "k": "Dimensiones del Paño",
+          "v": "43 × 32 cm"
+        },
+        {
+          "k": "Material",
+          "v": "Gamuza sintética polimérica perforada de alta densidad"
+        },
+        {
+          "k": "Color",
+          "v": "Azul"
+        },
+        {
+          "k": "Código de Barras (EAN)",
+          "v": "4036021981109"
+        },
+        {
+          "k": "Resistencia Química",
+          "v": "Alta resistencia frente a jabones, champús automotrices y detergentes suaves"
+        },
+        {
+          "k": "Presentación",
+          "v": "Estuche cilíndrico rígido reutilizable con tapa",
+          "nota": "7 × 5 × 17 cm aprox."
+        }
+      ],
+      "caracteristicas": [
+        {
+          "t": "Secado y Pulido sin Marcas",
+          "d": "deja un acabado uniforme y brillante sin vetas de agua, pelusas ni residuos en pintura o vidrio."
+        },
+        {
+          "t": "Superficie Suave Antirrayas",
+          "d": "protege barnices, lacas, cromados y pantallas plásticas frente a microarañazos durante el secado."
+        },
+        {
+          "t": "Alta Capacidad Higroscópica",
+          "d": "absorbe rápidamente el agua tras el lavado y facilita un escurrido sencillo."
+        },
+        {
+          "t": "Durabilidad y Conservación Práctica",
+          "d": "su tubo contenedor mantiene la gamuza protegida del polvo y con la humedad óptima entre lavados."
+        }
+      ],
+      "idealPara": [
+        "Secado rápido y acabado profesional en automóviles, motocicletas, camionetas y embarcaciones después del lavado.",
+        "Limpieza y pulido de cristales, espejos, tableros, superficies pintadas, plástico, cuero y uso doméstico."
+      ],
+      "incluye": [
+        "1× Gamuza Sintética MANNOL 9811 Synthetic Chamois (43 × 32 cm)",
+        "1× Estuche cilíndrico rígido de almacenamiento con tapa"
+      ],
+      "slug": "gamuza-mannol-9811-43-32-cm",
+      "rev": 1796437713407
+    }
+  ],
+  "eliminados": [],
+  "posiciones": {
+    "1796437710433": "1796230974221"
+  }
+}
