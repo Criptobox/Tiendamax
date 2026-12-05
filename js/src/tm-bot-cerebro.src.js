@@ -1274,11 +1274,11 @@ function _cargarSinonimos(){
     const esta = w => set.has(w) || set.has(w + 's') || set.has(w + 'es')
       || (w.length > 3 && w.endsWith('s') && set.has(w.slice(0, -1)))
       || (w.length > 4 && w.endsWith('es') && set.has(w.slice(0, -2)));
-    let mejor = 0;
-    for(const f of frases) if(f.pal.length > mejor && f.pal.every(esta)) mejor = f.pal.length;
+    let mejor = 0, mejorF = null;
+    for(const f of frases) if(f.pal.length > mejor && f.pal.every(esta)) { mejor = f.pal.length; mejorF = f; }
     if(!mejor) return null;
     const contenido = toks.filter(w => w.length > 1 && !_VACIAS.has(w)).length || 1;
-    return { n: mejor, cob: Math.min(1, mejor / contenido) };
+    return { n: mejor, cob: Math.min(1, mejor / contenido), f: mejorF };
   }
   const _SIN_COB = 0.6;       // desde aquí el sinónimo cuenta como el NOMBRE del producto
   /* AUTOMÁTICO, sin que nadie lo escriba: lo que el cliente pide con DOS o más
@@ -1324,7 +1324,8 @@ function _cargarSinonimos(){
   function scoreProduct(p, q){
     if(!q) return 0;
     const _si = _sinInfo(p, q);
-    const extra = !_si ? 0 : (_si.cob >= _SIN_COB ? 80 + 6 * Math.min(_si.n, 4) : 25);
+    const _nombrado = _si && _si.n >= 2 && _si.f && cleanForMatch(p.nombre).includes(_si.f.t);
+    const extra = !_si ? 0 : ((_si.cob >= _SIN_COB || _nombrado) ? 80 + 6 * Math.min(_si.n, 4) : 25);
     const nombre = cleanForMatch(p.nombre);
     const desc = cleanForMatch(p.descripcion || '');
     const cat = cleanForMatch(p.categoria || '');
@@ -1648,7 +1649,7 @@ function _cargarSinonimos(){
     {   // (sin el archivo de sinónimos también: _sinInfo trae el reconocimiento automático)
       for(const p of PRODUCTOS){
         const _si = _sinInfo(p, t);
-        if(!_si || _si.cob < _SIN_COB) continue;   // cubre poco de lo dicho: no nombró el producto
+        if(!_si || (_si.cob < _SIN_COB && !(_si.n >= 2 && _si.f && cleanForMatch(p.nombre).includes(_si.f.t)))) continue;   // cubre poco de lo dicho: no nombró el producto
         const n = _si.n;
         const ya = mentions.find(m => m.p === p);
         if(ya){ ya.score += 40; continue; }
