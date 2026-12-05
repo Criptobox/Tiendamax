@@ -409,6 +409,52 @@ async function analizarFotoYCompletar() {
 }
 window.analizarFotoYCompletar = analizarFotoYCompletar;
 
+// Precios por cantidad al agregar: espejo de las funciones del editor
+// (_peditTramo* en admin.html). Una fila por tramo {desde, hasta, precio};
+// el «hasta» vacío significa sin límite.
+function _agregarTramoFila(d, h, pr){
+  const w = document.createElement('div');
+  w.className = 'pedit-tramo';
+  w.innerHTML = `<input class="form-input pedit-tramo-desde" type="number" min="1" step="1" placeholder="Desde" value="${d == null ? '' : d}"><span class="pedit-tramo-sep">–</span><input class="form-input pedit-tramo-hasta" type="number" min="1" step="1" placeholder="Hasta (vacío = sin límite)" value="${h == null ? '' : h}"><input class="form-input pedit-tramo-precio" type="number" min="0" step="0.01" placeholder="Precio USD" value="${pr == null ? '' : pr}"><button type="button" class="btn pedit-tramo-quitar" title="Quitar tramo">✕</button>`;
+  w.querySelector('.pedit-tramo-quitar').onclick = function(){ w.remove(); };
+  return w;
+}
+function _agregarTramoAgregar(){
+  const c = document.getElementById('productTramos'); if (c) c.appendChild(_agregarTramoFila('', '', ''));
+}
+window._agregarTramoAgregar = _agregarTramoAgregar;
+function _agregarTramosLeer(){
+  const c = document.getElementById('productTramos'); if (!c) return [];
+  return Array.prototype.map.call(c.querySelectorAll('.pedit-tramo'), function(f){
+    const g = function(s){ const el = f.querySelector(s); return el ? el.value : ''; };
+    return {desde: g('.pedit-tramo-desde'), hasta: g('.pedit-tramo-hasta'), precio: g('.pedit-tramo-precio'), _fila: f};
+  });
+}
+function _agregarTramosValidar(){
+  const c = document.getElementById('productTramos');
+  if (c) c.querySelectorAll('.pedit-tramo').forEach(function(w){ w.style.border = ''; });
+  const stock = Math.max(0, Number((document.getElementById('productStock') || {}).value) || 0);
+  const errores = [];
+  const tramos = [];
+  let esperado = 1;
+  const filas = _agregarTramosLeer().filter(function(r){ return r.desde !== '' || r.hasta !== '' || r.precio !== ''; });
+  filas.forEach(function(r, i){
+    const f = r._fila;
+    const desde = Number(r.desde);
+    const hasta = (r.hasta === '' || r.hasta == null) ? null : Number(r.hasta);
+    const precio = Number(r.precio);
+    const mala = function(){ f.style.border = '1px solid red'; f.style.borderRadius = '8px'; };
+    if (!(desde >= 1) || Math.floor(desde) !== desde) { errores.push('Fila ' + (i + 1) + ': el «desde» debe ser un número entero mayor o igual a 1.'); mala(); return; }
+    if (desde !== esperado) { errores.push('Fila ' + (i + 1) + ': el tramo debe empezar en ' + esperado + ' (sin huecos ni solapes).'); mala(); return; }
+    if (hasta !== null && (!(hasta >= desde) || Math.floor(hasta) !== hasta)) { errores.push('Fila ' + (i + 1) + ': el «hasta» debe ser mayor o igual al «desde».'); mala(); return; }
+    if (hasta === null && i < filas.length - 1) { errores.push('Fila ' + (i + 1) + ': solo el último tramo puede ser sin límite.'); mala(); return; }
+    if (!(precio > 0)) { errores.push('Fila ' + (i + 1) + ': el precio debe ser mayor a 0.'); mala(); return; }
+    if (desde > stock) { errores.push('Fila ' + (i + 1) + ': el tramo empieza en ' + desde + ', por encima del stock (' + stock + ').'); mala(); return; }
+    tramos.push({desde: desde, hasta: (hasta === null ? '' : hasta), precio: precio});
+    esperado = (hasta === null) ? Infinity : hasta + 1;
+  });
+  return {tramos: tramos, errores: errores};
+}
 async function agregarProductoForm(event) {
     event.preventDefault();
     const fileInput = document.getElementById('productImage');
@@ -450,7 +496,13 @@ async function agregarProductoForm(event) {
             return;
         }
 
-        mostrarNotificacion('⏳ Subiendo imagen principal...', 'info');
+        const _trs = _agregarTramosValidar();
+if (_trs.errores.length > 0) {
+  mostrarNotificacion('❌ ' + _trs.errores[0], 'error');
+  if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = '💾 Guardar y publicar producto'; }
+  return;
+}
+mostrarNotificacion('⏳ Subiendo imagen principal...', 'info');
         const imagenPrincipal = await subirImagenAGitHub(file);
         const extras = await subirMultiplesImagenes('productImagesExtra');
         const imagenes = _tmDedupImagenes([imagenPrincipal, ...extras]);
@@ -500,6 +552,7 @@ async function agregarProductoForm(event) {
         // falta migrar nada y el catálogo que baja el cliente no engorda.
         if ((document.getElementById('productMoneda') || {}).value === 'MN') producto.moneda = 'MN';
       const _almId = (document.getElementById('productAlmacen') || {}).value || ''; if (_almId) producto.almacenId = _almId;
+if (_trs.tramos.length) producto.preciosCantidad = _trs.tramos;
         // Su enlace corto (/p/<slug>): lo propone el panel (admin.html), que
         // es el que conoce los nombres ya ocupados. Se cambia al editarlo.
         if (typeof window.tmSlugNuevo === 'function') {
@@ -541,6 +594,9 @@ async function agregarProductoForm(event) {
 function limpiarFormularioProducto(avisar) {
     const form = document.getElementById('productForm');
     if (form) form.reset();
+  // Precios por cantidad: deja una sola fila vacía.
+  const _trs = document.getElementById('productTramos');
+  if (_trs) { _trs.innerHTML = ''; _agregarTramoAgregar(); }
     const _mon = document.getElementById('productComisionMoneda');
     if (_mon) _mon.value = 'USD';
     const _tog = document.getElementById('tmMonedaToggle1');

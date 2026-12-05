@@ -2359,7 +2359,8 @@ details.fdet>summary{cursor:pointer;font-size:12.5px;color:var(--muted);font-wei
                 <input class="form-input" id="productSpecs" placeholder="1800Mbps, Dual Band, 4 antenas">
               </div>
               <div class="form-group" style="margin-top:10px">
-                <label class="form-label" for="productFicha">Ficha ampliada</label>
+                <details id="productFicha-det"><summary>Ficha ampliada (opcional)</summary>
+    <label class="form-label" for="productFicha">Ficha ampliada</label>
                 <textarea class="form-textarea" id="productFicha" rows="9" style="font-family:ui-monospace,Menlo,monospace;font-size:12.5px"
                   placeholder="⚙️ Ficha Técnica&#10;Marca: Tataliken&#10;Potencia real (continua): 2000W (lo que sostiene de forma permanente)&#10;Voltaje de entrada: 12V DC&#10;&#10;⚡ Características&#10;Incluye cables de conexión robustos.&#10;&#10;🎯 Ideal Para&#10;Respaldo del hogar durante los apagones.&#10;&#10;📦 Qué incluye&#10;1x Inversor Tataliken 4000W"></textarea>
                 <small style="display:block;margin-top:6px;color:#9aa1ab;font-size:11.5px;line-height:1.5">
@@ -2372,6 +2373,7 @@ details.fdet>summary{cursor:pointer;font-size:12.5px;color:var(--muted);font-wei
                   <div class="fp-titulo">Así lo va a ver el cliente</div>
                   <div id="fichaPreviewCuerpo"></div>
                 </div>
+                </details>
               </div>
             </div>
             <div class="section">
@@ -2389,6 +2391,7 @@ details.fdet>summary{cursor:pointer;font-size:12.5px;color:var(--muted);font-wei
                 <label style="display:flex;align-items:center;gap:6px"><input type="checkbox" id="productDevolucion"> Garantía de devolución</label>
               </div>
             </div>
+             <div class="form-group" style="margin-top:10px"><label class="form-label">Precios por cantidad</label><div id="productTramos"></div><button type="button" class="btn" style="margin-top:8px" onclick="_agregarTramoAgregar()">+ Agregar tramo</button><p style="color:var(--muted);font-size:11px;margin:6px 0 0">Desde y hasta en unidades; el «hasta» vacío significa sin límite. El primer tramo empieza en 1 y los tramos no pueden solaparse ni dejar huecos.</p></div>
           </div>
           <div class="section">
             <h3>📸 Fotos</h3>
@@ -4619,7 +4622,7 @@ function chipPickersIniciar(){
   const contar = c => { try { return (PRODUCTOS || []).filter(p => norm(p.categoria) === norm(c)).length; } catch(e){ return null; } };
   const color = c => (typeof window.tmColorCategoria === 'function' ? window.tmColorCategoria(c) : '') || '';
   [['productCategory','productSubcategory'], ['pedit-cat','pedit-subcat']].forEach(([c, sc]) => {
-    chipPicker(document.getElementById(c), { contar, color, etiqueta: 'Categoría', rejilla: true });
+    if(c !== 'productCategory') chipPicker(document.getElementById(c), { contar, color, etiqueta: 'Categoría', rejilla: true });
     chipPicker(document.getElementById(sc), { alternar: true, sinOpciones: 'Esta categoría no tiene subcategorías', etiqueta: 'Subcategoría' });
   });
 }
@@ -4742,6 +4745,11 @@ function fpasosInitAgregar(){
   form._fpasosIr=cable.ir;
   falmLlenarAgregar();
   fpasosAyudaFicha('productFicha');
+  var det=document.getElementById('productFicha-det');
+  var ta=document.getElementById('productFicha');
+  if(det && ta && (ta.value||'').trim()) det.open=true;
+  var trs=document.getElementById('productTramos');
+  if(trs && !trs.children.length && typeof window._agregarTramoAgregar==='function') window._agregarTramoAgregar();;
 }
 function fpasosAyudaFicha(textareaId){
   var ta=document.getElementById(textareaId);
