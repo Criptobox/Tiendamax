@@ -1,10 +1,131 @@
 {
   "ensenado": {
-    "protector de voltaje": { "id": "1793663513608", "ts": 1795749358638 }
+    "protector de voltaje": {
+      "id": "1793663513608",
+      "ts": 1795749358638
+    },
+    "cable de red": {
+      "id": "1787604262771",
+      "nombre": "Cable de Red / Patch Cord Ethernet Cat6A",
+      "ts": 1796416298401
+    },
+    "aceite para moto 2t": {
+      "id": "1778602314518",
+      "nombre": "Fanfaro 2T 1L",
+      "ts": 1796416298401
+    },
+    "aceite de moto 2t": {
+      "id": "1778602314518",
+      "nombre": "Fanfaro 2T 1L",
+      "ts": 1796416298401
+    },
+    "aceite 2t": {
+      "id": "1778602314518",
+      "nombre": "Fanfaro 2T 1L",
+      "ts": 1796416298401
+    },
+    "aditivo para gasolina": {
+      "id": "1795539259264",
+      "nombre": "Aditivo Multifuncional para Gasolina Mannol Octane Plus 9954(450 ML)",
+      "ts": 1796416298401
+    },
+    "gasolina mala": {
+      "id": "1795539259264",
+      "nombre": "Aditivo Multifuncional para Gasolina Mannol Octane Plus 9954(450 ML)",
+      "ts": 1796416298401
+    },
+    "aflojatodo": {
+      "id": "1796197574613",
+      "nombre": "Aflojatodo y Disolvente de Óxido con Disulfuro de Molibdeno MANNOL 9932 Rust Dissolver (450 ml)",
+      "ts": 1796416298401
+    },
+    "afloja todo": {
+      "id": "1796197574613",
+      "nombre": "Aflojatodo y Disolvente de Óxido con Disulfuro de Molibdeno MANNOL 9932 Rust Dissolver (450 ml)",
+      "ts": 1796416298401
+    },
+    "grasa ep2": {
+      "id": "1796230974221",
+      "nombre": "Grasa Multipropósito MANNOL 8028 EP2 Ester (400 g)",
+      "ts": 1796416298401
+    },
+    "grasa multiproposito": {
+      "id": "1796230974221",
+      "nombre": "Grasa Multipropósito MANNOL 8028 EP2 Ester (400 g)",
+      "ts": 1796416298401
+    },
+    "manillas de freno": {
+      "id": "1796093866640",
+      "nombre": "Juego de Manillas Hidráulicas de Freno y Embrague",
+      "ts": 1796416298401
+    },
+    "manillas hidraulicas": {
+      "id": "1796093866640",
+      "nombre": "Juego de Manillas Hidráulicas de Freno y Embrague",
+      "ts": 1796416298401
+    },
+    "luces rgb moto": {
+      "id": "1796094189403",
+      "nombre": "Sistema de Luces LED RGB para Moto con Control Bluetooth",
+      "ts": 1796416298401
+    },
+    "luces led moto": {
+      "id": "1796094189403",
+      "nombre": "Sistema de Luces LED RGB para Moto con Control Bluetooth",
+      "ts": 1796416298401
+    },
+    "posapies moto": {
+      "id": "1796094438193",
+      "nombre": "Par de Posapiés / Estriberas Abatibles de Aluminio para Moto | Reposapiés Traseros Antideslizantes Plegables a 90°",
+      "ts": 1796416298401
+    },
+    "estriberas moto": {
+      "id": "1796094438193",
+      "nombre": "Par de Posapiés / Estriberas Abatibles de Aluminio para Moto | Reposapiés Traseros Antideslizantes Plegables a 90°",
+      "ts": 1796416298401
+    },
+    "elevadores amortiguador": {
+      "id": "1796095136377",
+      "nombre": "Par de Elevadores / Extensores de Amortiguador Trasero para Moto",
+      "ts": 1796416298401
+    },
+    "extensores amortiguador": {
+      "id": "1796095136377",
+      "nombre": "Par de Elevadores / Extensores de Amortiguador Trasero para Moto",
+      "ts": 1796416298401
+    },
+    "filtro de combustible": {
+      "id": "1796230315993",
+      "nombre": "Filtro de Combustible / Diésel SCT Germany ST307",
+      "ts": 1796416298401
+    },
+    "filtro diesel": {
+      "id": "1796230315993",
+      "nombre": "Filtro de Combustible / Diésel SCT Germany ST307",
+      "ts": 1796416298401
+    }
   },
   "demanda": {
-    "router": { "n": 1, "ts": 1795749358638 },
-    "router wifi": { "n": 1, "ts": 1795749358638 }
+    "router": {
+      "n": 1,
+      "ts": 1795749358638
+    },
+    "router wifi": {
+      "n": 1,
+      "ts": 1795749358638
+    },
+    "mikrotik": {
+      "n": 2,
+      "ts": 1796416298401
+    },
+    "nauta": {
+      "n": 2,
+      "ts": 1796416298401
+    }
   },
-  "resueltas": {}
+  "resueltas": {
+    "cuanto_cuesta_el_cable_de_red": {
+      "ts": 1796416298401
+    }
+  }
 }
