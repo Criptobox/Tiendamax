@@ -543,13 +543,15 @@
       "líquido de frenos",
       "liquido de freno",
       "aceite de frenos",
-      "para los frenos del carro"
+      "para los frenos del carro",
+      "dot 3"
     ],
     "1793723350923": [
       "líquido de frenos",
       "liquido de freno",
       "aceite de frenos",
-      "para los frenos del carro"
+      "para los frenos del carro",
+      "dot 4"
     ],
     "1793980162525": [
       "aceite de caja",
@@ -631,18 +633,7 @@
     "1778602314518": [
       "aceite de moto",
       "aceite para moto de dos tiempos",
-      "mezcla para la gasolina de la moto"
-    ],
-    "1778601740203": [
-      "aceite de moto",
-      "aceite para moto de cuatro tiempos"
-    ],
-    "1778634719053": [
-      "forro de moto",
-      "cubierta para moto",
-      "tapa para la moto",
-      "proteger la moto del sol y la lluvia"
-    ],
+      "mezcla para la gasolina de la moto
     "1778906281677": [
       "cargador de moto eléctrica",
       "cargador de batería de litio",
@@ -1005,7 +996,82 @@
       "batería de ciclo profundo",
       "batería de fosfato de hierro",
       "batería solar de litio",
-      "batería sin mantenimiento"
+      "batería sin mantenimiento",
+    ],
+    "1795539259264": [
+      "aditivo para gasolina",
+      "elevador de octanaje",
+      "octane plus"
+    ],
+    "1795539696918": [
+      "aditivo para gasolina",
+      "elevador de octanaje",
+      "octane booster",
+      "veslee octane"
+    ],
+    "1795556899968": [
+      "fanfaro max 5",
+      "aceite fanfaro transmision"
+    ],
+    "1795803623797": [
+      "aceite para moto de cuatro tiempos",
+      "aceite semisintetico moto",
+      "fanfaro moto"
+    ],
+    "1795803794333": [
+      "aceite sintetico moto",
+      "aceite moto sintetico"
+    ],
+    "1796093866640": [
+      "manillas de freno",
+      "manillas hidraulicas",
+      "manillas moto"
+    ],
+    "1796094189403": [
+      "luces rgb moto",
+      "luces led moto",
+      "luces rgb para moto"
+    ],
+    "1796094438193": [
+      "posapies moto",
+      "estriberas moto",
+      "posapies traseros"
+    ],
+    "1796095136377": [
+      "elevadores amortiguador",
+      "extensores amortiguador",
+      "elevadores traseros moto"
+    ],
+    "1796197377802": [
+      "liga de frenos"
+    ],
+    "1796197574613": [
+      "aflojatodo",
+      "afloja todo",
+      "quita oxido",
+      "rust dissolver"
+    ],
+    "1796229832356": [
+      "filtro de aceite",
+      "filtro sct"
+    ],
+    "1796229973600": [
+      "filtro de aceite",
+      "filtro sct"
+    ],
+    "1796230141457": [
+      "filtro de aceite",
+      "filtro sct",
+      "filtro de cartucho"
+    ],
+    "1796230315993": [
+      "filtro de combustible",
+      "filtro diesel"
+    ],
+    "1796230974221": [
+      "grasa ep2",
+      "grasa multiproposito",
+      "grasa para rodamientos"
     ]
   },
   "categorias": {
@@ -1109,7 +1175,15 @@
       "gift card",
       "saldo",
       "tarjetas digitales",
-      "pagos por internet"
+      "pagos por internet",
+    ],
+    "LUBRICANTES": [
+      "aceite",
+      "lubricantes",
+      "grasa",
+      "aditivos",
+      "filtros",
+      "aceite de transmisión"
     ]
   }
 }
