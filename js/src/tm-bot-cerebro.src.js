@@ -1254,8 +1254,10 @@
     } catch(e){ return; }
     _SIN = nuevo;
   }
-  function _cargarSinonimos(){
+  let _ensenadoTs = 0, _sinonimosTs = 0;
+function _cargarSinonimos(){
     try {
+       _sinonimosTs = Date.now();
       fetch('/max-sinonimos.json', { cache: 'no-cache' })
         .then(r => r.ok ? r.json() : null).then(d => { if(d) _ponerSinonimos(d); }).catch(() => {});
     } catch(e){}
@@ -3092,8 +3094,9 @@
     }
 
     if(/\bmn|peso cubano|pesos? nacionales?\b/.test(m)){
-      return {
-        response: `💵 <strong>Pago en MN (pesos cubanos)</strong>\n\nAceptamos pago en efectivo MN al recibir el producto.\n\nEl precio en MN que ves en el catálogo ya está calculado con la <strong>tasa de cambio del día</strong> (la de elTOQUE más el margen de la tienda; escribe «tasa del dólar» y te la detallo).\n\nEse es el monto exacto que pagarás contra entrega. No hay que sumar nada más.\n\n<em>El precio que ves es el precio que pagas.</em>`,
+    const _pideTasa = /\btasa\b|a c[oó]mo est[aá]|cu[aá]nto (est[aá]|vale|cuesta)|a cu[aá]nto/.test(m);
+       return {
+        response: `💵 <strong>Pago en MN (pesos cubanos)</strong>\n\nAceptamos pago en efectivo MN al recibir el producto.\n\nEl precio en MN que ves en el catálogo ya está calculado con la <strong>tasa de cambio del día</strong> (la de elTOQUE más el margen de la tienda${_pideTasa && TASA_MN > 0 ? `: hoy <code>1 USD = ${TASA_MN} MN</code>` : '; escribe «tasa del dólar» y te la detallo'}).\n\nEse es el monto exacto que pagarás contra entrega. No hay que sumar nada más.\n\n<em>El precio que ves es el precio que pagas.</em>`,
         quickReplies: ['💵 Ver otros métodos','💬 WhatsApp','📦 Ver productos']
       };
     }
@@ -3489,7 +3492,7 @@
   const _FAMILIAS = [
     { id: 'aceite', icono: '🛢️', titulo: 'Aceites de motor y lubricantes', pide: 'la viscosidad que pide tu motor (10W-40, 5W-30…)',
       re: /\b(aceites?|lubricantes?)\b|\b\d{1,2}w\d{2,3}\b/,
-      no: /transmisi|caja|cvt|atf|diferencial|hidraul|freno|\b2t\b|dos tiempos|compresor|comestible|vegetal|oliva|girasol|cocina|masaje|esencial/,
+      no: /transmisi|caja|cvt|atf|diferencial|hidraul|freno|\b2t\b|dos tiempos|compresor|comestible|vegetal|oliva|girasol|cocina|masaje|esencial|filtro|\bmotos?\b|motocicleta|scooter/,
       sub: /^(aceites?( (de|para) motor)?|aceites? y lubricantes|lubricantes?)$/ },
     { id: 'transmision', icono: '⚙️', titulo: 'Aceites de transmisión', pide: '',
       re: /\b(aceites?|lubricantes?)\b[^.?]{0,25}\b(transmisi\w*|caja|cvt|atf|diferencial)\b|\b(transmisi\w*|caja)\b[^.?]{0,25}\b(aceites?|lubricantes?)\b/,
@@ -5912,6 +5915,11 @@ ${notasHTML}
     /* Dijo qué necesita pero no el tipo de producto, ni presupuesto: en vez de
        soltar los cuatro más baratos de la categoría, se pregunta por los
        tipos que hay de verdad. */
+  // El tipo que pidió existe pero está agotado: se dice, no se pregunta por
+  // otros tipos (la pregunta por categoría no puede ofrecerlo: filtra stock>0).
+  if(_subPedida && !PRODUCTOS.some(p => p.subcategoria === _subPedida && p.stock > 0)){
+    return R.busqueda(text);
+  }
     if(!_porSub.length && !_context.presupuesto && !_caro && !_barato){
       const _pq = _preguntaPorCategoria(categoria, text,
         `🎯 Para eso lo tuyo es <strong>${cat.icono} ${categoria}</strong>, pero hay de varios tipos. `);
@@ -6800,6 +6808,12 @@ ${notasHTML}
       if((intent === 'detalle' || intent === 'noVendemos') && t.intent === 'stock') return;
       const d2 = (R[t.intent] || R.fallback)(t.trozo) || {};
       if(!_esTextoPegable(d2)) return;
+    /* Pieza de detalle de un producto que el trozo no nombra ni por
+       sinónimo ni por palabra del nombre (p. ej. «cuánto sale el metro»
+       → el kit Zosi por «20 metros» en sus specs): es ruido del fuzzy,
+       no otra pregunta. Se descarta. */
+    if(t.intent === 'detalle' && d2.products && d2.products.length
+      && !_sinonimoProducto(d2.products[0], _expandirConsulta(cleanForMatch(t.trozo)))) return;
       yaHay.add(t.intent);
       piezas.push({ i, data: d2 });
     });
@@ -6824,13 +6838,14 @@ ${notasHTML}
   }
   function _cargarEnsenado(){
     try {
+       _ensenadoTs = Date.now();
       fetch('/max-aprendido.json', { cache: 'no-cache' })
         .then(r => r.ok ? r.json() : null).then(d => { if(d) _ponerEnsenado(d); }).catch(() => {});
     } catch(e){}
   }
   _cargarEnsenado();
   function _aplicarEnsenado(text){
-    if(!_ENSENADO.length) return text;
+    
     const t = ' ' + cleanForMatch(text) + ' ';
     for(const x of _ENSENADO){
       if(t.indexOf(' ' + x.f + ' ') === -1) continue;
@@ -6845,7 +6860,9 @@ ${notasHTML}
     // El catálogo llega asincrónico y el admin puede cambiar precios o la
     // tasa mientras el chat está abierto: se releen en cada mensaje.
     _sincronizar();
-    text = _aplicarEnsenado(text);
+    if(!_ENSENADO.length || Date.now() - _ensenadoTs > 5 * 60000) _cargarEnsenado();
+     if(Date.now() - _sinonimosTs > 5 * 60000) _cargarSinonimos();
+     text = _aplicarEnsenado(text);
     // «aire acondicionado» es el Split del catálogo (y no el compresor de
     // AIRE), salvo que hable de la batería que lo alimenta.
     if(/aire acondicionado|minisplit|climatizador/i.test(text) && !/dura|aguanta|autonom|bater|consum|inversor|planta|solar|apag/i.test(text)){
