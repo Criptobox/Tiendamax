@@ -73,7 +73,7 @@ jobs:
             python scripts/bump_versions.py
           }
           commitear() {
-            git add js/src/*.js js/tm-bundle.js sw.js index.html admin.html 404.html
+            git add js/src/*.js js/tm-bundle.js js/tm-bot.js js/tm-bot-cerebro.js sw.js index.html admin.html 404.html
             if git diff --cached --quiet; then return 1; fi
             git commit -m "chore: minificar js/src/*.js [skip ci]"
           }
