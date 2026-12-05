@@ -6845,7 +6845,7 @@ ${notasHTML}
   }
   _cargarEnsenado();
   function _aplicarEnsenado(text){
-    
+  if(!_ENSENADO.length) return text;
     const t = ' ' + cleanForMatch(text) + ' ';
     for(const x of _ENSENADO){
       if(t.indexOf(' ' + x.f + ' ') === -1) continue;
