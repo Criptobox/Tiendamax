@@ -1,6 +1,6 @@
 {
-  "actualizado": "2026-12-04T19:37:37.682629+00:00",
-  "fecha": "2026-12-04",
+  "actualizado": "2026-12-05T19:07:29.790959+00:00",
+  "fecha": "2026-12-05",
   "fuentes": [
     "revolico",
     "porlalivre",
@@ -10,7 +10,7 @@
   "resumen": {
     "vigilados": 8,
     "encimaMercado": 0,
-    "bajadasComp": 0,
+    "bajadasComp": 2,
     "sinDatos": 0
   },
   "productos": [
@@ -21,21 +21,15 @@
       "convertidos": 0,
       "mercado": {
         "min": 600.0,
-        "mediana": 700.0,
-        "n": 16
+        "mediana": 682.5,
+        "n": 12
       },
-      "deltaAyerMediana": 0.0,
+      "deltaAyerMediana": -17.5,
       "estado": "competitivo",
       "sugerencia": {
         "texto": "Precio competitivo respecto al mercado"
       },
       "historial": [
-        {
-          "fecha": "2026-11-20",
-          "mediana": 700.0,
-          "min": 600.0,
-          "tu": 640.0
-        },
         {
           "fecha": "2026-11-21",
           "mediana": 700.0,
@@ -113,6 +107,12 @@
           "mediana": 700.0,
           "min": 600.0,
           "tu": 620.0
+        },
+        {
+          "fecha": "2026-12-05",
+          "mediana": 682.5,
+          "min": 600.0,
+          "tu": 620.0
         }
       ],
       "muestras": [
@@ -172,24 +172,6 @@
         },
         {
           "fuente": "revolico",
-          "titulo": "665 USD Estación de carga portátil Bluetti",
-          "precio": 665.0,
-          "url": "https://www.revolico.com/item/estacion-de-carga-portatil-bluetti-57927874",
-          "dias": null,
-          "moneda": "USD",
-          "orig": 665.0
-        },
-        {
-          "fuente": "revolico",
-          "titulo": "700 USD Estación de carga portátil Bluetti ac180",
-          "precio": 700.0,
-          "url": "https://www.revolico.com/item/estacion-de-carga-portatil-bluetti-ac180-56866224",
-          "dias": null,
-          "moneda": "USD",
-          "orig": 700.0
-        },
-        {
-          "fuente": "revolico",
           "titulo": "700 USD BLUETTI AC180 - Estacion de carga portatil - BLUETTI AC180 - Plantas - Estacion en",
           "precio": 700.0,
           "url": "https://www.revolico.com/item/bluetti-ac180-estacion-de-carga-portatil-bluetti-ac180-plantas-estacion-energeticas-ecoflow-54773983",
@@ -202,15 +184,6 @@
           "titulo": "700 USD BLUETTI Estación de energía portátil AC180",
           "precio": 700.0,
           "url": "https://www.revolico.com/item/bluetti-estacion-de-energia-portatil-ac180-56369746",
-          "dias": null,
-          "moneda": "USD",
-          "orig": 700.0
-        },
-        {
-          "fuente": "revolico",
-          "titulo": "700 USD Estacion de carga portátil  BLUETTI AC 180",
-          "precio": 700.0,
-          "url": "https://www.revolico.com/item/estacion-de-carga-portatil-bluetti-ac-180-56869755",
           "dias": null,
           "moneda": "USD",
           "orig": 700.0
@@ -250,15 +223,6 @@
           "dias": null,
           "moneda": "USD",
           "orig": 835.0
-        },
-        {
-          "fuente": "revolico",
-          "titulo": "930 USD BLUETTI *Estación de energía portátil",
-          "precio": 930.0,
-          "url": "https://www.revolico.com/item/bluetti-estacion-de-energia-portatil-56685637",
-          "dias": null,
-          "moneda": "USD",
-          "orig": 930.0
         }
       ],
       "busqueda": "generador solar portátil bluetti ac180",
@@ -281,12 +245,6 @@
         "texto": "Precio competitivo respecto al mercado"
       },
       "historial": [
-        {
-          "fecha": "2026-11-20",
-          "mediana": 125.0,
-          "min": 125.0,
-          "tu": 125.0
-        },
         {
           "fecha": "2026-11-21",
           "mediana": 125.0,
@@ -364,6 +322,12 @@
           "mediana": 115.0,
           "min": 115.0,
           "tu": 115.0
+        },
+        {
+          "fecha": "2026-12-05",
+          "mediana": 115.0,
+          "min": 115.0,
+          "tu": 115.0
         }
       ],
       "muestras": [
@@ -397,21 +361,15 @@
       "convertidos": 0,
       "mercado": {
         "min": 51.0,
-        "mediana": 112.5,
-        "n": 18
+        "mediana": 100.0,
+        "n": 17
       },
-      "deltaAyerMediana": 0.0,
+      "deltaAyerMediana": -12.5,
       "estado": "competitivo",
       "sugerencia": {
         "texto": "Precio competitivo respecto al mercado"
       },
       "historial": [
-        {
-          "fecha": "2026-11-20",
-          "mediana": 135.0,
-          "min": 85.0,
-          "tu": 90.0
-        },
         {
           "fecha": "2026-11-21",
           "mediana": 130.0,
@@ -487,6 +445,12 @@
         {
           "fecha": "2026-12-04",
           "mediana": 112.5,
+          "min": 51.0,
+          "tu": 75.0
+        },
+        {
+          "fecha": "2026-12-05",
+          "mediana": 100.0,
           "min": 51.0,
           "tu": 75.0
         }
@@ -602,15 +566,6 @@
         },
         {
           "fuente": "revolico",
-          "titulo": "135 USD Controlador Solar Boost Q7-LUMINA MPPT 1200W nuevo con mensajería !",
-          "precio": 135.0,
-          "url": "https://www.revolico.com/item/controlador-solar-boost-q7-lumina-mppt-1200w-nuevo-con-mensajeria-56299820",
-          "dias": null,
-          "moneda": "USD",
-          "orig": 135.0
-        },
-        {
-          "fuente": "revolico",
           "titulo": "138 USD Controlador Solar Boost Q7-LUMINA MPPT 1200W",
           "precio": 138.0,
           "url": "https://www.revolico.com/item/controlador-solar-boost-q7-lumina-mppt-1200w-58141393",
@@ -675,12 +630,6 @@
         "texto": "Precio competitivo respecto al mercado"
       },
       "historial": [
-        {
-          "fecha": "2026-11-20",
-          "mediana": 115.0,
-          "min": 85.0,
-          "tu": 115.0
-        },
         {
           "fecha": "2026-11-21",
           "mediana": 115.0,
@@ -755,6 +704,12 @@
         },
         {
           "fecha": "2026-12-04",
+          "mediana": 115.0,
+          "min": 105.0,
+          "tu": 105.0
+        },
+        {
+          "fecha": "2026-12-05",
           "mediana": 115.0,
           "min": 105.0,
           "tu": 105.0
@@ -872,7 +827,7 @@
       ],
       "busqueda": "vevor cargador batería inteligente 30a",
       "firma": "981c7ce4dc",
-      "descartados": 10
+      "descartados": 11
     },
     {
       "id": 1790961637329,
@@ -890,12 +845,6 @@
         "texto": "Estás por debajo de todos (mín $60); hay margen para subir"
       },
       "historial": [
-        {
-          "fecha": "2026-11-20",
-          "mediana": 60.0,
-          "min": 60.0,
-          "tu": 60.0
-        },
         {
           "fecha": "2026-11-21",
           "mediana": 60.0,
@@ -973,6 +922,12 @@
           "mediana": 60.0,
           "min": 60.0,
           "tu": 45.0
+        },
+        {
+          "fecha": "2026-12-05",
+          "mediana": 60.0,
+          "min": 60.0,
+          "tu": 45.0
         }
       ],
       "muestras": [
@@ -998,7 +953,7 @@
       "mercado": {
         "min": 45.0,
         "mediana": 65.0,
-        "n": 14
+        "n": 13
       },
       "deltaAyerMediana": 0.0,
       "estado": "competitivo",
@@ -1006,12 +961,6 @@
         "texto": "Precio competitivo respecto al mercado"
       },
       "historial": [
-        {
-          "fecha": "2026-11-20",
-          "mediana": 65.0,
-          "min": 40.0,
-          "tu": 65.0
-        },
         {
           "fecha": "2026-11-21",
           "mediana": 65.0,
@@ -1089,6 +1038,12 @@
           "mediana": 65.0,
           "min": 45.0,
           "tu": 65.0
+        },
+        {
+          "fecha": "2026-12-05",
+          "mediana": 65.0,
+          "min": 45.0,
+          "tu": 65.0
         }
       ],
       "muestras": [
@@ -1127,15 +1082,6 @@
           "dias": null,
           "moneda": "USD",
           "orig": 60.0
-        },
-        {
-          "fuente": "revolico",
-          "titulo": "65 USD Interruptor de Transferencia Automática LSP M2R63 63A",
-          "precio": 65.0,
-          "url": "https://www.revolico.com/item/interruptor-de-transferencia-automatica-lsp-m2r63-63a-58332171",
-          "dias": null,
-          "moneda": "USD",
-          "orig": 65.0
         },
         {
           "fuente": "revolico",
@@ -1230,21 +1176,15 @@
       "convertidos": 0,
       "mercado": {
         "min": 96.96,
-        "mediana": 101.0,
-        "n": 11
+        "mediana": 110.0,
+        "n": 13
       },
-      "deltaAyerMediana": 0.0,
+      "deltaAyerMediana": 9.0,
       "estado": "competitivo",
       "sugerencia": {
         "texto": "Precio competitivo respecto al mercado"
       },
       "historial": [
-        {
-          "fecha": "2026-11-20",
-          "mediana": 100.8,
-          "min": 100.0,
-          "tu": 110.0
-        },
         {
           "fecha": "2026-11-21",
           "mediana": 101.0,
@@ -1320,6 +1260,12 @@
         {
           "fecha": "2026-12-04",
           "mediana": 101.0,
+          "min": 96.96,
+          "tu": 110.0
+        },
+        {
+          "fecha": "2026-12-05",
+          "mediana": 110.0,
           "min": 96.96,
           "tu": 110.0
         }
@@ -1408,6 +1354,24 @@
         },
         {
           "fuente": "revolico",
+          "titulo": "110 USD Celular Itel A100C 3+5GB RAM 64GB Android 15 Nuevo con cargador y forro",
+          "precio": 110.0,
+          "url": "https://www.revolico.com/item/celular-itel-a100c-35gb-ram-64gb-android-15-nuevo-con-cargador-y-forro-59323736",
+          "dias": null,
+          "moneda": "USD",
+          "orig": 110.0
+        },
+        {
+          "fuente": "revolico",
+          "titulo": "110 USD Itel A100C Android 15 64GB 3+5GB 90Hz con cargador y forro a estrenar (HFR)",
+          "precio": 110.0,
+          "url": "https://www.revolico.com/item/itel-a100c-android-15-64gb-35gb-90hz-con-cargador-y-forro-a-estrenar-hfr-59325993",
+          "dias": null,
+          "moneda": "USD",
+          "orig": 110.0
+        },
+        {
+          "fuente": "revolico",
           "titulo": "115 USD Telefonos Itel A50C y A100C",
           "precio": 115.0,
           "url": "https://www.revolico.com/item/telefonos-itel-a50c-y-a100c-57854163",
@@ -1445,12 +1409,6 @@
         "texto": "Precio competitivo respecto al mercado"
       },
       "historial": [
-        {
-          "fecha": "2026-11-20",
-          "mediana": 120.0,
-          "min": 115.0,
-          "tu": 120.0
-        },
         {
           "fecha": "2026-11-21",
           "mediana": 120.0,
@@ -1525,6 +1483,12 @@
         },
         {
           "fecha": "2026-12-04",
+          "mediana": 120.0,
+          "min": 115.0,
+          "tu": 120.0
+        },
+        {
+          "fecha": "2026-12-05",
           "mediana": 120.0,
           "min": 115.0,
           "tu": 120.0
