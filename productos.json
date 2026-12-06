@@ -16907,8 +16907,92 @@
     ],
     "almacenId": "alm_1783425091823",
     "slug": "aceite-motor-gsx-50-20w50",
-    "rev": 1796525871874,
-    "seoTitle": "Aceite de Motor FANFARO GSX 50 20W-50 en Cuba | TiendaMax",
-    "seoDescription": "El FANFARO GSX 50 20W-50 (Código 6403, formato 5 L) es un aceite de motor universal multigrado formulado con aceites base minerales altamente refinados…"
+    "rev": 1796526308131
+  },
+  {
+    "id": 1796526305144,
+    "nombre": "Líquido de Frenos FANFARO 3002 DOT-4 (450 ml)",
+    "descripcion": "El FANFARO 3002 DOT-4 es un líquido 100% sintético para sistemas hidráulicos de frenos y embragues. Incorpora inhibidores de corrosión y oxidación para proteger los componentes internos y mantener una respuesta firme en el pedal o manilla",
+    "imagen": "https://tiendamax.org/imagenes/img_1796526302050.webp",
+    "imagenes": [
+      "https://tiendamax.org/imagenes/img_1796526302050.webp"
+    ],
+    "precioActual": 5,
+    "precioOriginal": 0,
+    "descuento": 0,
+    "stock": 11,
+    "comision": 0.25,
+    "comisionMoneda": "USD",
+    "categoria": "LUBRICANTES",
+    "subcategoria": "LÍQUIDO DE FRENOS",
+    "masVendido": false,
+    "usado": false,
+    "garantia": "",
+    "devolucion": false,
+    "specs": [
+      "💧 450 ml",
+      "🔥 Alto Punto de Ebullición",
+      "❄️ Baja Temperatura Hasta -40 °C"
+    ],
+    "fechaAgregado": "2026-12-06T03:05:05.146Z",
+    "ficha": [
+      {
+        "k": "Marca",
+        "v": "FANFARO"
+      },
+      {
+        "k": "Modelo / Código",
+        "v": "3002 DOT-4"
+      },
+      {
+        "k": "Contenido Neto",
+        "v": "450 ml",
+        "nota": "según envase mostrado en la imagen; disponible también en otros formatos como 1 L / 5 L según referencia"
+      },
+      {
+        "k": "Base",
+        "v": "Líquido de frenos 100% sintético"
+      },
+      {
+        "k": "Temperatura Mínima de Operación",
+        "v": "Hasta -40 °C"
+      },
+      {
+        "k": "Normas / Especificaciones",
+        "v": "FMVSS 116 DOT 3 / DOT 4, SAE J1703 / J1704, ISO 4925 Class 3 & Class 4, JIS K2233"
+      },
+      {
+        "k": "Color",
+        "v": "Incoloro a marrón claro"
+      }
+    ],
+    "caracteristicas": [
+      {
+        "t": "Estabilidad Térmica y en Frío",
+        "d": "soporta altas temperaturas de trabajo y mantiene fluidez hasta -40 °C."
+      },
+      {
+        "t": "Control de Humedad",
+        "d": "ayuda a neutralizar la condensación de agua en el circuito hidráulico."
+      },
+      {
+        "t": "Protección Interna",
+        "d": "previene la corrosión y no afecta los elastómeros del sistema de frenos ni embrague."
+      },
+      {
+        "t": "Precaución en Pintura",
+        "d": "puede dañar superficies pintadas si entra en contacto directo."
+      }
+    ],
+    "idealPara": [
+      "Frenos hidráulicos y embragues hidráulicos en autos, motos y vehículos compatibles con especificación DOT 4 o DOT 3.",
+      "Mantenimiento preventivo, rellenado o purga del circuito hidráulico siguiendo el manual del vehículo."
+    ],
+    "incluye": [
+      "1× Botella de Líquido de Frenos FANFARO 3002 DOT-4 (450 ml)"
+    ],
+    "almacenId": "alm_1783425091823",
+    "slug": "liquido-3002-dot-4-450-ml",
+    "rev": 1796526308131
   }
 ]
