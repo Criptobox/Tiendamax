@@ -1741,9 +1741,9 @@ function atenClave(){ return (_valeAlm && _valeAlm.id) ? 'valeAtencion_'+_valeAl
       function textoAtencion(){
   const a=leerAten();
     const hoy=horarioHoy();
-         if(!hoy) return (a.titulo?a.titulo+'\n':'')+a.lineas.map(l=>'•'+l).join('\n');
-         const lineas=a.lineas.filter(l=>!/^(horarios?\s+de\s+atenci[oó]n|horario\s+de\s+hoy)/i.test(String(l).trim());
-         return (a.titulo?a.titulo+'\n':'')+[hoy].concat(lineas).map(l=>'•'+l).join('\n');
+         if(!hoy) return (a.titulo?a.titulo+'\n':'')+a.lineas.map(l=>'• '+l).join('\n');
+         const lineas=a.lineas.filter(l=>!/^(horarios?\s+de\s+atenci[oó]n|horario\s+de\s+hoy)/i.test(String(l).trim()));
+         return (a.titulo?a.titulo+'\n':'')+[hoy].concat(lineas).map(l=>'• '+l).join('\n');
 }
 function renderAtencion(editando){
   const box=document.getElementById('atencionBox'); if(!box) return;
