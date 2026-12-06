@@ -16907,9 +16907,7 @@
     ],
     "almacenId": "alm_1783425091823",
     "slug": "aceite-motor-gsx-50-20w50",
-    "rev": 1796526308131,
-    "seoTitle": "Aceite de Motor FANFARO GSX 50 20W-50 en Cuba | TiendaMax",
-    "seoDescription": "El FANFARO GSX 50 20W-50 (Código 6403, formato 5 L) es un aceite de motor universal multigrado formulado con aceites base minerales altamente refinados…"
+    "rev": 1796526565737
   },
   {
     "id": 1796526305144,
@@ -16995,8 +16993,92 @@
     ],
     "almacenId": "alm_1783425091823",
     "slug": "liquido-3002-dot-4-450-ml",
-    "rev": 1796526308131,
-    "seoTitle": "Líquido de Frenos FANFARO 3002 DOT-4 (450 ml) | TiendaMax",
-    "seoDescription": "El FANFARO 3002 DOT-4 es un líquido 100% sintético para sistemas hidráulicos de frenos y embragues. Incorpora inhibidores de corrosión y oxidación para…"
+    "rev": 1796526565737
+  },
+  {
+    "id": 1796526562477,
+    "nombre": "Fluido ATF FANFARO ATF III 8603 (4 L)",
+    "descripcion": "El FANFARO ATF III 8603 (4 L) es un fluido para transmisiones automáticas de base sintética, formulado con aceites base refinados y aditivos antidesgaste, antioxidantes, detergentes y antiespumantes. Está diseñado para cajas automáticas convencionales y sistemas hidráulicos compatibles con especificaciones Dexron III y Ford Mercon",
+    "imagen": "https://tiendamax.org/imagenes/img_1796526559600.webp",
+    "imagenes": [
+      "https://tiendamax.org/imagenes/img_1796526559600.webp"
+    ],
+    "precioActual": 30,
+    "precioOriginal": 0,
+    "descuento": 0,
+    "stock": 3,
+    "comision": 1.5,
+    "comisionMoneda": "USD",
+    "categoria": "LUBRICANTES",
+    "subcategoria": "ACEITE DE TRANSMISIÓN",
+    "masVendido": false,
+    "usado": false,
+    "garantia": "",
+    "devolucion": false,
+    "specs": [
+      "💧 4 L",
+      "🛡️ GM Dexron III / Ford Mercon V",
+      "❄️ Hasta -45 °C"
+    ],
+    "fechaAgregado": "2026-12-06T03:09:22.478Z",
+    "ficha": [
+      {
+        "k": "Marca",
+        "v": "FANFARO"
+      },
+      {
+        "k": "Modelo / Código",
+        "v": "ATF III",
+        "nota": "Código 8603 / FF8603-4"
+      },
+      {
+        "k": "Contenido Neto",
+        "v": "4 L"
+      },
+      {
+        "k": "Tipo de Base",
+        "v": "Base sintética"
+      },
+      {
+        "k": "Color",
+        "v": "Rojo"
+      },
+      {
+        "k": "Temperatura en Frío",
+        "v": "Hasta -45 °C"
+      },
+      {
+        "k": "Especificaciones / Normas",
+        "v": "GM Dexron III H / III G / III F, Ford Mercon V / ESP-M2C138-CJ / ESP-M2C166-H, Allison C4 / TES 389, Caterpillar TO-2, MB 236.1 / 236.5 / 236.9, MAN 339 Type V1 / Z1, Voith H 55.6335.xx (G607), ZF TE-ML 09 / 11 / 14"
+      }
+    ],
+    "caracteristicas": [
+      {
+        "t": "Cambios Suaves y Control de Espuma",
+        "d": "su paquete de aditivos ayuda a evitar espuma y mantiene la presión hidráulica estable."
+      },
+      {
+        "t": "Resistencia en Frío (-45 °C)",
+        "d": "mantiene buena fluidez y lubricación al arrancar en bajas temperaturas."
+      },
+      {
+        "t": "Protección Interna",
+        "d": "previene depósitos, lodos y desgaste prematuro en embragues y engranajes de la transmisión."
+      },
+      {
+        "t": "Multinorma Automotriz",
+        "d": "cubre requerimientos habituales de GM, Ford y diversos fabricantes comerciales según manual"
+      }
+    ],
+    "idealPara": [
+      "Cajas de cambios automáticas de autos, camionetas y vehículos comerciales que soliciten Dexron III o Mercon V.",
+      "Sistemas de dirección hidráulica o equipos industriales/agrícolas compatibles con las normas indicadas, verificando siempre el manual del equipo"
+    ],
+    "incluye": [
+      "1× Garrafa de Fluido para Transmisión Automática FANFARO ATF III 8603 (4 L)"
+    ],
+    "almacenId": "alm_1783425091823",
+    "slug": "fluido-atf-atf-iii-8603-4-l",
+    "rev": 1796526565737
   }
 ]
