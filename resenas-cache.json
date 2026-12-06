@@ -1,6 +1,6 @@
 {
-  "actualizado": "2026-12-05T23:01:46.002081+00:00",
-  "total": 9,
+  "actualizado": "2026-12-06T03:49:38.055676+00:00",
+  "total": 10,
   "por_producto": {
     "1777924173211": [
       {
@@ -64,6 +64,19 @@
         "fecha": "4 dic 2026",
         "productoId": "1778212195565",
         "productoNombre": "Mannol 5W30 5L LONGLIFE",
+        "comprador": true
+      }
+    ],
+    "1778547461235": [
+      {
+        "id": 1796514478560,
+        "ts": 1796514539060,
+        "autor": "Ricardo",
+        "texto": "",
+        "estrellas": 5,
+        "fecha": "5 dic 2026",
+        "productoId": "1778547461235",
+        "productoNombre": "Mannol ts - 4 SHPD 15W - 40 7104. 5L",
         "comprador": true
       }
     ],
