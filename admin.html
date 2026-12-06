@@ -7119,27 +7119,56 @@ function almBorrar(id, nombre){
 }
 function almRenombrar(id){
   const a=ALMACENES[id]; if(!a) return;
-  const nombre=(prompt('Nombre del almacén:', a.nombre)||'').trim(); if(!nombre) return;
-  const direccion=(prompt('Dirección:', a.direccion||'')||'').trim();
-    const ubicacion=almUbicacionSegura(prompt('Ubicación (link de Maps, opcional, empieza por https://):', a.ubicacion||'')||'');
-  const vendedor=(prompt('Vendedor del almacén:', a.vendedor||'')||'').trim();
-const telefonoVendedor=(prompt('Teléf. vendedor:', a.telefonoVendedor||'')||'').trim();
- const horarioLV=(prompt('Horario lunes a viernes (ej. 10:00am — 6:00pm):', a.horarioLV||'')||'').trim();
- const horarioSD=(prompt('Horario sábado y domingo (ej. 10:00am — 3:00pm):', a.horarioSD||'')||'').trim();
-   const esMoto = confirm('¿Es almacén de moto?\n\nSí = tasa +30 (1010) y políticas de moto (lun–vie 9:00–15:00).\nNo = tasa +20 (1000) y políticas generales.');
-  // Campo a campo, no al nodo entero. Dos razones: un PUT al nodo se llevaba
-  // por delante /productos (el respaldo de que producto esta en que almacen), y
-  // la regla solo concede escritura en los campos — al nodo solo deja crearlo.
-  const base=rtdbBase();
-  if(base){
-    const campos={nombre:nombre, direccion:direccion, ubicacion:ubicacion, esMoto:esMoto, vendedor:vendedor, telefonoVendedor:telefonoVendedor, horarioLV:horarioLV, horarioSD:horarioSD};
-    Promise.all(Object.entries(campos).map(([k,v]) =>
+const _viejo=$('#almedit-modal'); if(_viejo) _viejo.remove();
+   const _modal=document.createElement('div'); _modal.className='pmodal show'; _modal.id='almedit-modal';
+   _modal.innerHTML='<div class="pmodal-card">'
+   +'<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px"><h3 style="margin:0">✏️ Editar almacén</h3><button class="pico" id="almedit-cerrar">×</button></div>'
+   +'<div class="form-group"><label class="form-label" for="almedit-nombre">Nombre</label><input class="form-input" id="almedit-nombre"></div>'
+   +'<div class="form-group"><label class="form-label" for="almedit-direccion">Dirección</label><input class="form-input" id="almedit-direccion"></div>'
+   +'<div class="form-group"><label class="form-label" for="almedit-ubicacion">Ubicación</label><input class="form-input" id="almedit-ubicacion"></div>'
+   +'<div class="form-group"><label class="form-label" for="almedit-vendedor">Vendedor</label><input class="form-input" id="almedit-vendedor"></div>'
+   +'<div class="form-group"><label class="form-label" for="almedit-telefono">Teléf. vendedor</label><input class="form-input" id="almedit-telefono"></div>'
+   +'<div class="form-group"><label class="form-label" for="almedit-horarioLV">Horario lunes a viernes</label><input class="form-input" id="almedit-horarioLV" placeholder="ej. 10:00am — 6:00pm"></div>'
+   +'<div class="form-group"><label class="form-label" for="almedit-horarioSD">Horario sábado y domingo</label><input class="form-input" id="almedit-horarioSD" placeholder="ej. 10:00am — 3:00pm"></div>'
+   +'<label style="display:flex;align-items:center;gap:8px;font-size:14px;cursor:pointer"><input type="checkbox" id="almedit-esMoto" style="width:16px;height:16px;accent-color:var(--o)"> Es almacén de moto</label>'
+   +'<div style="display:flex;gap:8px;margin-top:16px"><button class="btn btn-primary" style="flex:1" id="almedit-guardar">Guardar</button><button class="btn btn-ghost" id="almedit-cancelar">Cancelar</button></div>'
+   +'</div>';
+   document.body.appendChild(_modal);
+   $('#almedit-nombre').value=a.nombre||'';
+   $('#almedit-direccion').value=a.direccion||'';
+   $('#almedit-ubicacion').value=a.ubicacion||'';
+   $('#almedit-vendedor').value=a.vendedor||'';
+   $('#almedit-telefono').value=a.telefonoVendedor||'';
+   $('#almedit-horarioLV').value=a.horarioLV||'';
+   $('#almedit-horarioSD').value=a.horarioSD||'';
+   $('#almedit-esMoto').checked=!!a.esMoto;
+   const _cerrar=function(){ _modal.remove(); };
+   $('#almedit-cerrar').addEventListener('click',_cerrar);
+   $('#almedit-cancelar').addEventListener('click',_cerrar);
+   $('#almedit-guardar').addEventListener('click',function(){
+      const nombre=($('#almedit-nombre')&&$('#almedit-nombre').value||'').trim(); if(!nombre){ showToast('⚠️ Ponle un nombre al almacén'); return; }
+      const direccion=($('#almedit-direccion')&&$('#almedit-direccion').value||'').trim();
+      const ubicacion=almUbicacionSegura($('#almedit-ubicacion')&&$('#almedit-ubicacion').value||'');
+      const vendedor=($('#almedit-vendedor')&&$('#almedit-vendedor').value||'').trim();
+   const telefonoVendedor=($('#almedit-telefono')&&$('#almedit-telefono').value||'').trim();
+      const horarioLV=($('#almedit-horarioLV')&&$('#almedit-horarioLV').value||'').trim();
+      const horarioSD=($('#almedit-horarioSD')&&$('#almedit-horarioSD').value||'').trim();
+      const esMoto=!!($('#almedit-esMoto')&&$('#almedit-esMoto').checked);
+      _cerrar();
+      // Campo a campo, no al nodo entero. Dos razones: un PUT al nodo se llevaba
+      // por delante /productos (el respaldo de que producto esta en que almacen), y
+      // la regla solo concede escritura en los campos — al nodo solo deja crearlo.
+      const base=rtdbBase();
+      if(base){
+         const campos={nombre:nombre, direccion:direccion, ubicacion:ubicacion, esMoto:esMoto, vendedor:vendedor, telefonoVendedor:telefonoVendedor, horarioLV:horarioLV, horarioSD:horarioSD};
+   Promise.all(Object.entries(campos).map(([k,v]) =>
       almEscribir('/almacenes/'+id+'/'+k+'.json',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(v)})
-        .then(r=>r.ok).catch(()=>false)
-    )).then(oks=>{ if(oks.some(x=>!x)) showToast('⚠️ Algún campo no se guardó en Firebase'); });
-  }
-  ALMACENES[id]=Object.assign({}, ALMACENES[id], {nombre,direccion,ubicacion, esMoto:esMoto, vendedor:vendedor, telefonoVendedor:telefonoVendedor, horarioLV, horarioSD}); renderAlmacen();
-  showToast('✏️ Almacén actualizado');
+      .then(r=>r.ok).catch(()=>false)
+                                          )).then(oks=>{ if(oks.some(x=>!x)) showToast('⚠️ Algún campo no se guardó en Firebase'); });
+   }
+   ALMACENES[id]=Object.assign({}, ALMACENES[id], {nombre,direccion,ubicacion, esMoto:esMoto, vendedor:vendedor, telefonoVendedor:telefonoVendedor, horarioLV, horarioSD}); renderAlmacen();
+      showToast('✏️ Almacén actualizado');
+   });
 }
 // Productos asignables a un almacén: los que ya son suyos (para poder
 // desmarcarlos) + los que no tienen almacén asignado. Un producto que ya
