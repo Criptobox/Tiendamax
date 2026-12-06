@@ -859,21 +859,24 @@ function copiarTicketVenta(){
 tiene codigo/promotor/vendedor/items: se usa lo que haya (artículo y total)
 y se omiten las líneas que falten. */
 function _datosTicketDeRegistro(v){
-  const pv=(typeof v.almacen==='string')?v.almacen:((v.almacen&&typeof v.almacen==='object')?((v.almacen.nombre||'')+(v.almacen.direccion?' — '+v.almacen.direccion:'')):'');
+  const alm=(typeof v.almacen==='string'&&v.almacen)?(listaAlmacenes().find(function(a){return a&&a.nombre===v.almacen;})||null):null;
+  const mUsd=/—\s*\$([\d.,]+)\s*USD/.exec(v.articulo||'');
+  const precio=mUsd?('$'+mUsd[1]+' USD'):(v.total||'');
+  const pv=alm?(alm.nombre+(alm.direccion?' — '+alm.direccion:'')):(typeof v.almacen==='string')?v.almacen:((v.almacen&&typeof v.almacen==='object')?((v.almacen.nombre||'')+(v.almacen.direccion?' — '+v.almacen.direccion:'')):'');
   const items=(Array.isArray(v.items)&&v.items.length)?v.items.map(function(it){return{nombre:String(it.nombre||''),cantidad:Number(it.cantidad)||1,precio:Number(it.precio)||0};}).filter(function(it){return it.nombre;}):null;
   return{
     codigo:v.codigo||'',
-    promotor:v.promotor||'',
+    promotor:(v.promotor||'')||(g('vPromotor')==='—'?'':g('vPromotor')),
     telGestor:'',
     fecha:v.fecha||'',
     items:items,
     articulo:v.articulo||'',
-    precio:v.total||'',
+    precio:precio,
     cliente:v.cliente||'',
     telefono:v.telefono||'',
     puntoVenta:pv,
-    vendedor:v.vendedor||'',
-    telVendedor:v.telVendedor||''
+    vendedor:v.vendedor||(alm?(alm.vendedor||''):''),
+    telVendedor:v.telVendedor||(alm?(alm.telefonoVendedor||''):'')
   };
 }
 function copiarTicketHist(ts){
@@ -2201,6 +2204,9 @@ renderTasa();
 renderAtencion(false);
 renderAlm();
 document.getElementById('vWaTienda').value = localStorage.getItem('waTienda') || '';
+const _elPromotor=document.getElementById('vPromotor');
+const _promGuardado=localStorage.getItem('valePromotor'); if(_promGuardado)_elPromotor.value=_promGuardado;
+_elPromotor.addEventListener('input',function(){localStorage.setItem('valePromotor',_elPromotor.value);});
 document.getElementById('vFecha').value=fd();
 
 // Redibuja el vale cuando el promotor edita manualmente
