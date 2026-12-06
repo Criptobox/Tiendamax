@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-06T06:23:55.765Z",
+  "actualizado": "2026-12-06T20:30:20.780Z",
   "eventos": [
     {
       "pid": "1778383966832",
@@ -999,6 +999,14 @@
       "destino": "Facebook",
       "ts": 1796525456639,
       "precio": 40,
+      "moneda": "USD"
+    },
+    {
+      "pid": "1796094189403",
+      "red": "fb",
+      "destino": "Facebook",
+      "ts": 1796586539869,
+      "precio": 15,
       "moneda": "USD"
     }
   ]
