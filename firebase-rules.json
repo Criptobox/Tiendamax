@@ -106,7 +106,27 @@
           ".write": "auth != null && auth.uid === root.child('admin_uid').val()",
           ".validate": "newData.isString() && newData.val().length < 500 && (newData.val() === '' || newData.val().beginsWith('https://'))"
         },
-        "productos": {
+        "horarioLV": {
+        ".write": "auth != null && auth.uid === root.child('admin_uid').val()",
+        ".validate": "newData.isString() && newData.val().length < 200"
+      },
+      "horarioSD": {
+        ".write": "auth != null && auth.uid === root.child('admin_uid').val()",
+        ".validate": "newData.isString() && newData.val().length < 200"
+      },
+      "esMoto": {
+        ".write": "auth != null && auth.uid === root.child('admin_uid').val()",
+        ".validate": "newData.isBoolean()"
+      },
+      "vendedor": {
+        ".write": "auth != null && auth.uid === root.child('admin_uid').val()",
+        ".validate": "newData.isString() && newData.val().length < 200"
+      },
+      "telefonoVendedor": {
+        ".write": "auth != null && auth.uid === root.child('admin_uid').val()",
+        ".validate": "newData.isString() && newData.val().length < 100"
+      },
+      "productos": {
           "$prodId": {
             ".write": "auth != null && auth.uid === root.child('admin_uid').val()",
             ".validate": "newData.isBoolean()"
