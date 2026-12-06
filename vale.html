@@ -1598,7 +1598,7 @@ function listaAlmacenes(){
   try{ borrados=JSON.parse(localStorage.getItem('tm_almacenes_borrados')||'[]')||[]; }catch(e){}
   return Object.entries(_almacenes||{})
     .filter(([id,a])=>a && a.nombre && borrados.indexOf(id)===-1)
-    .map(([id,a])=>({id, nombre:String(a.nombre), direccion:String(a.direccion||''), ubicacion:(/^https:\/\//i.test(String(a.ubicacion||''))?String(a.ubicacion):''), productos:a.productos||{}, esMoto:!!a.esMoto,vendedor:String(a.vendedor||''),telefonoVendedor:String(a.telefonoVendedor||'')}))
+    .map(([id,a])=>({id, nombre:String(a.nombre), direccion:String(a.direccion||''), ubicacion:(/^https:\/\//i.test(String(a.ubicacion||''))?String(a.ubicacion):''), productos:a.productos||{}, esMoto:!!a.esMoto,vendedor:String(a.vendedor||''),telefonoVendedor:String(a.telefonoVendedor||''),horarioLV:String(a.horarioLV||''),horarioSD:String(a.horarioSD||'')}))
     .sort((x,y)=>x.nombre.localeCompare(y.nombre,'es'));
 }
 /* El almacén donde están TODOS los productos elegidos del catálogo. Si están
@@ -1683,7 +1683,7 @@ function renderAlmLista(){
 function elegirAlm(id){
   if(id){
     const a=listaAlmacenes().find(x=>x.id===id); if(!a) return;
-    _valeAlm={id:a.id, nombre:a.nombre, direccion:a.direccion, ubicacion:a.ubicacion, vendedor:a.vendedor||'', telefonoVendedor:a.telefonoVendedor||''};
+    _valeAlm={id:a.id, nombre:a.nombre, direccion:a.direccion, ubicacion:a.ubicacion, vendedor:a.vendedor||'', telefonoVendedor:a.telefonoVendedor||'', horarioLV:a.horarioLV||'', horarioSD:a.horarioSD||'', esMoto:!!a.esMoto};
   } else _valeAlm=null;
   const pendiente=_almPendiente; _almPendiente=null;
   document.getElementById('modalAlm').classList.remove('open');
@@ -1730,9 +1730,20 @@ function atenClave(){ return (_valeAlm && _valeAlm.id) ? 'valeAtencion_'+_valeAl
   }
    return JSON.parse(JSON.stringify(ATEN_DEF));
 }
-function textoAtencion(){
+
+   function horarioHoy(){
+      if(!_valeAlm) return '';
+      const d=new Date().getDay();
+      const dias=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+      const h=(d===0||d===6)?String(_valeAlm.horarioSD||'').trim():String(_valeAlm.horarioLV||'').trim();
+      return h?('Horario de hoy ('+dias[d]+'): '+h):'';
+   }
+      function textoAtencion(){
   const a=leerAten();
-  return (a.titulo?a.titulo+'\n':'')+a.lineas.map(l=>'• '+l).join('\n');
+    const hoy=horarioHoy();
+         if(!hoy) return (a.titulo?a.titulo+'\n':'')+a.lineas.map(l=>'•'+l).join('\n');
+         const lineas=a.lineas.filter(l=>!/^(horarios?\s+de\s+atenci[oó]n|horario\s+de\s+hoy)/i.test(String(l).trim());
+         return (a.titulo?a.titulo+'\n':'')+[hoy].concat(lineas).map(l=>'•'+l).join('\n');
 }
 function renderAtencion(editando){
   const box=document.getElementById('atencionBox'); if(!box) return;
