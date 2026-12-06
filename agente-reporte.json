@@ -1,10 +1,10 @@
 {
-  "generado": "2026-12-05T17:37:56.084694+00:00",
-  "productos": 193,
-  "urgentes": 37,
+  "generado": "2026-12-06T17:34:57.625702+00:00",
+  "productos": 196,
+  "urgentes": 38,
   "advertencias": 0,
-  "info": 5,
-  "resumen": "Anoche revisé tus 193 productos y encontré 37 urgente(s), 5 de info.",
+  "info": 6,
+  "resumen": "Anoche revisé tus 196 productos y encontré 38 urgente(s), 6 de info.",
   "detalle": [
     {
       "tipo": "nombre",
@@ -192,6 +192,11 @@
       "detalle": "→ Aceite de Transmisión FANFARO MAX 5 80W-90 (4 l)"
     },
     {
+      "tipo": "nombre",
+      "nombre": "Fluido ATF FANFARO ATF III 8603 (4 L)",
+      "detalle": "→ Fluido ATF FANFARO ATF III 8603 (4 l)"
+    },
+    {
       "tipo": "stock_bajo",
       "nombre": "Gorro de Buceo / Capucha de Neopreno Gianso 3MM",
       "detalle": "quedan 2"
@@ -210,6 +215,11 @@
       "tipo": "stock_bajo",
       "nombre": "Cámara de reversa",
       "detalle": "quedan 2"
+    },
+    {
+      "tipo": "stock_bajo",
+      "nombre": "Fluido ATF FANFARO ATF III 8603 (4 L)",
+      "detalle": "quedan 3"
     },
     {
       "tipo": "agotados",
