@@ -13702,7 +13702,7 @@
     "precioActual": 10,
     "precioOriginal": 0,
     "descuento": 0,
-    "stock": 13,
+    "stock": 12,
     "comision": 0.5,
     "comisionMoneda": "USD",
     "categoria": "LUBRICANTES",
@@ -13791,11 +13791,11 @@
       "1× Botella de Líquido de Frenos Sintético MANNOL Brake Fluid DOT-4 3002"
     ],
     "slug": "liquido-fluid-dot-4-3002-1l",
-    "rev": 1796441718607,
+    "rev": 1796586314508,
     "seoTitle": "Líquido de Frenos Sintético Mannol Brake Fluid DOT-4 3002 1L",
     "seoDescription": "El MANNOL Brake Fluid DOT-4 3002 es un fluido hidráulico sintético de alto rendimiento formulado para sistemas de frenos de disco, tambor y embragues…",
-    "descripcion": "El MANNOL Brake Fluid DOT-4 3002 es un fluido hidráulico sintético de alto rendimiento formulado para sistemas de frenos de disco, tambor y embragues hidráulicos en todo tipo de vehículos automotores modernos. Su avanzada composición química ofrece un punto de ebullición elevado (superior a 240 °C), evitando con máxima efectividad el fenómeno de vapor lock (formación de burbujas de gas por sobrecalentamiento) en frenadas bruscas, prolongadas o bajo cargas pesadas.",
-    "almacenId": "alm_1783425091823"
+    "almacenId": "alm_1783425091823",
+    "descripcion": "El MANNOL Brake Fluid DOT-4 3002 es un fluido hidráulico sintético de alto rendimiento formulado para sistemas de frenos de disco, tambor y embragues hidráulicos en todo tipo de vehículos automotores modernos. Su avanzada composición química ofrece un punto de ebullición elevado (superior a 240 °C), evitando con máxima efectividad el fenómeno de vapor lock (formación de burbujas de gas por sobrecalentamiento) en frenadas bruscas, prolongadas o bajo cargas pesadas."
   },
   {
     "id": 1793733652655,
