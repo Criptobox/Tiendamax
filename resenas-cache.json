@@ -1,6 +1,6 @@
 {
-  "actualizado": "2026-12-06T13:12:43.071975+00:00",
-  "total": 10,
+  "actualizado": "2026-12-06T21:45:26.001140+00:00",
+  "total": 12,
   "por_producto": {
     "1777924173211": [
       {
@@ -67,7 +67,31 @@
         "comprador": true
       }
     ],
+    "1778212384991": [
+      {
+        "id": 1796586193785,
+        "ts": 1796582667103,
+        "autor": "Aldo",
+        "texto": "",
+        "estrellas": 5,
+        "fecha": "6 dic 2026",
+        "productoId": "1778212384991",
+        "productoNombre": "Mannol Antifreeze AG13+ (- 40 °c) Advanced 4014. 5L",
+        "comprador": true
+      }
+    ],
     "1778547461235": [
+      {
+        "id": 1796573790144,
+        "ts": 1796570263123,
+        "autor": "Ricardo",
+        "texto": "Mannol es un excelente producto, cumple con las necesidades y exigencias de cualquier motor. Muy contento con la calidad del producto\nSin dudas",
+        "estrellas": 5,
+        "fecha": "6 dic 2026",
+        "productoId": "1778547461235",
+        "productoNombre": "Mannol ts - 4 SHPD 15W - 40 7104. 5L",
+        "comprador": true
+      },
       {
         "id": 1796514478560,
         "ts": 1796514539060,
