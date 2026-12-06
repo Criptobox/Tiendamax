@@ -7122,7 +7122,7 @@ function almRenombrar(id){
 const _viejo=$('#almedit-modal'); if(_viejo) _viejo.remove();
    const _modal=document.createElement('div'); _modal.className='pmodal show'; _modal.id='almedit-modal';
    _modal.innerHTML='<div class="pmodal-card">'
-   +'<div style="display:flex;justify-content:space-between:align-items:center;margin-bottom:14px"><h3 style="margin:0">✏️ Editar almacén</h3><button class="pico" id="almedit-cerrar">×</button></div>'
+   +'<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px"><h3 style="margin:0">✏️ Editar almacén</h3><button class="pico" id="almedit-cerrar">×</button></div>'
    +'<div class="form-group"><label class="form-label" for="almedit-nombre">Nombre</label><input class="form-input" id="almedit-nombre"></div>'
    +'<div class="form-group"><label class="form-label" for="almedit-direccion">Dirección</label><input class="form-input" id="almedit-direccion"></div>'
    +'<div class="form-group"><label class="form-label" for="almedit-ubicacion">Ubicación</label><input class="form-input" id="almedit-ubicacion"></div>'
@@ -7164,7 +7164,7 @@ const _viejo=$('#almedit-modal'); if(_viejo) _viejo.remove();
    Promise.all(Object.entries(campos).map(([k,v]) =>
       almEscribir('/almacenes/'+id+'/'+k+'.json',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(v)})
       .then(r=>r.ok).catch(()=>false)
-                                          })).then(oks=>{ if(oks.some(x=>!x)) showToast('⚠️ Algún campo no se guardó en Firebase'); });
+                                          )).then(oks=>{ if(oks.some(x=>!x)) showToast('⚠️ Algún campo no se guardó en Firebase'); });
    }
    ALMACENES[id]=Object.assign({}, ALMACENES[id], {nombre,direccion,ubicacion, esMoto:esMoto, vendedor:vendedor, telefonoVendedor:telefonoVendedor, horarioLV, horarioSD}); renderAlmacen();
       showToast('✏️ Almacén actualizado');
