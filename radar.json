@@ -1,6 +1,6 @@
 {
-  "actualizado": "2026-12-05T19:07:29.790959+00:00",
-  "fecha": "2026-12-05",
+  "actualizado": "2026-12-06T19:04:22.352409+00:00",
+  "fecha": "2026-12-06",
   "fuentes": [
     "revolico",
     "porlalivre",
@@ -10,7 +10,7 @@
   "resumen": {
     "vigilados": 8,
     "encimaMercado": 0,
-    "bajadasComp": 2,
+    "bajadasComp": 1,
     "sinDatos": 0
   },
   "productos": [
@@ -21,21 +21,15 @@
       "convertidos": 0,
       "mercado": {
         "min": 600.0,
-        "mediana": 682.5,
-        "n": 12
+        "mediana": 652.5,
+        "n": 10
       },
-      "deltaAyerMediana": -17.5,
+      "deltaAyerMediana": -30.0,
       "estado": "competitivo",
       "sugerencia": {
         "texto": "Precio competitivo respecto al mercado"
       },
       "historial": [
-        {
-          "fecha": "2026-11-21",
-          "mediana": 700.0,
-          "min": 600.0,
-          "tu": 640.0
-        },
         {
           "fecha": "2026-11-22",
           "mediana": 682.5,
@@ -111,6 +105,12 @@
         {
           "fecha": "2026-12-05",
           "mediana": 682.5,
+          "min": 600.0,
+          "tu": 620.0
+        },
+        {
+          "fecha": "2026-12-06",
+          "mediana": 652.5,
           "min": 600.0,
           "tu": 620.0
         }
@@ -190,15 +190,6 @@
         },
         {
           "fuente": "revolico",
-          "titulo": "700 USD Estación de carga Bluetti AC180",
-          "precio": 700.0,
-          "url": "https://www.revolico.com/item/estacion-de-carga-bluetti-ac180-57166936",
-          "dias": null,
-          "moneda": "USD",
-          "orig": 700.0
-        },
-        {
-          "fuente": "revolico",
           "titulo": "730 USD 🔋 BLUETTI AC180 – Estación de energía portátil",
           "precio": 730.0,
           "url": "https://www.revolico.com/item/bluetti-ac180-estacion-de-energia-portatil-57094112",
@@ -214,15 +205,6 @@
           "dias": null,
           "moneda": "USD",
           "orig": 800.0
-        },
-        {
-          "fuente": "revolico",
-          "titulo": "835 USD 🔋 BLUETTI AC180P  🔋 Capacidad: 1.440 Wh | Máxima: 1.440 Wh ⚡ Potencia: 1.800 W nom",
-          "precio": 835.0,
-          "url": "https://www.revolico.com/item/bluetti-ac180p-capacidad-1440-wh-maxima-1440-wh-potencia-1800-w-nominal-2700-w-power-lifting-58852990",
-          "dias": null,
-          "moneda": "USD",
-          "orig": 835.0
         }
       ],
       "busqueda": "generador solar portátil bluetti ac180",
@@ -245,12 +227,6 @@
         "texto": "Precio competitivo respecto al mercado"
       },
       "historial": [
-        {
-          "fecha": "2026-11-21",
-          "mediana": 125.0,
-          "min": 125.0,
-          "tu": 125.0
-        },
         {
           "fecha": "2026-11-22",
           "mediana": 125.0,
@@ -325,6 +301,12 @@
         },
         {
           "fecha": "2026-12-05",
+          "mediana": 115.0,
+          "min": 115.0,
+          "tu": 115.0
+        },
+        {
+          "fecha": "2026-12-06",
           "mediana": 115.0,
           "min": 115.0,
           "tu": 115.0
@@ -361,21 +343,15 @@
       "convertidos": 0,
       "mercado": {
         "min": 51.0,
-        "mediana": 100.0,
-        "n": 17
+        "mediana": 112.5,
+        "n": 18
       },
-      "deltaAyerMediana": -12.5,
+      "deltaAyerMediana": 12.5,
       "estado": "competitivo",
       "sugerencia": {
         "texto": "Precio competitivo respecto al mercado"
       },
       "historial": [
-        {
-          "fecha": "2026-11-21",
-          "mediana": 130.0,
-          "min": 51.0,
-          "tu": 90.0
-        },
         {
           "fecha": "2026-11-22",
           "mediana": 130.0,
@@ -451,6 +427,12 @@
         {
           "fecha": "2026-12-05",
           "mediana": 100.0,
+          "min": 51.0,
+          "tu": 75.0
+        },
+        {
+          "fecha": "2026-12-06",
+          "mediana": 112.5,
           "min": 51.0,
           "tu": 75.0
         }
@@ -548,6 +530,15 @@
         },
         {
           "fuente": "revolico",
+          "titulo": "130 USD Controlador Solar Boost Q7-LUMINA MPPT 1200W",
+          "precio": 130.0,
+          "url": "https://www.revolico.com/item/controlador-solar-boost-q7-lumina-mppt-1200w-59361609",
+          "dias": null,
+          "moneda": "USD",
+          "orig": 130.0
+        },
+        {
+          "fuente": "revolico",
           "titulo": "130 USD Controlador Solar Boost Q7-LUMINA MPPT 1200W  ✅ Potencia máxima: 1200W. ✅ Tecnolog",
           "precio": 130.0,
           "url": "https://www.revolico.com/item/controlador-solar-boost-q7-lumina-mppt-1200w-potencia-maxima-1200w-tecnologia-mppt-para-mayor-eficiencia-de-carga-59093206",
@@ -620,9 +611,9 @@
       "tuPrecio": 105.0,
       "convertidos": 0,
       "mercado": {
-        "min": 105.0,
+        "min": 78.0,
         "mediana": 115.0,
-        "n": 12
+        "n": 13
       },
       "deltaAyerMediana": 0.0,
       "estado": "competitivo",
@@ -630,12 +621,6 @@
         "texto": "Precio competitivo respecto al mercado"
       },
       "historial": [
-        {
-          "fecha": "2026-11-21",
-          "mediana": 115.0,
-          "min": 85.0,
-          "tu": 115.0
-        },
         {
           "fecha": "2026-11-22",
           "mediana": 115.0,
@@ -713,9 +698,24 @@
           "mediana": 115.0,
           "min": 105.0,
           "tu": 105.0
+        },
+        {
+          "fecha": "2026-12-06",
+          "mediana": 115.0,
+          "min": 78.0,
+          "tu": 105.0
         }
       ],
       "muestras": [
+        {
+          "fuente": "revolico",
+          "titulo": "78 USD Cargador de 🔋 Marca VEVOR Modelo GS280C",
+          "precio": 78.0,
+          "url": "https://www.revolico.com/item/cargador-de-marca-vevor-modelo-gs280c-58520139",
+          "dias": null,
+          "moneda": "USD",
+          "orig": 78.0
+        },
         {
           "fuente": "revolico",
           "titulo": "105 USD VEVOR Cargador de Batería Inteligente 30A · 6V / 12V / 24V DC",
@@ -846,12 +846,6 @@
       },
       "historial": [
         {
-          "fecha": "2026-11-21",
-          "mediana": 60.0,
-          "min": 60.0,
-          "tu": 60.0
-        },
-        {
           "fecha": "2026-11-22",
           "mediana": 60.0,
           "min": 60.0,
@@ -928,6 +922,12 @@
           "mediana": 60.0,
           "min": 60.0,
           "tu": 45.0
+        },
+        {
+          "fecha": "2026-12-06",
+          "mediana": 60.0,
+          "min": 60.0,
+          "tu": 45.0
         }
       ],
       "muestras": [
@@ -961,12 +961,6 @@
         "texto": "Precio competitivo respecto al mercado"
       },
       "historial": [
-        {
-          "fecha": "2026-11-21",
-          "mediana": 65.0,
-          "min": 40.0,
-          "tu": 65.0
-        },
         {
           "fecha": "2026-11-22",
           "mediana": 65.0,
@@ -1041,6 +1035,12 @@
         },
         {
           "fecha": "2026-12-05",
+          "mediana": 65.0,
+          "min": 45.0,
+          "tu": 65.0
+        },
+        {
+          "fecha": "2026-12-06",
           "mediana": 65.0,
           "min": 45.0,
           "tu": 65.0
@@ -1179,18 +1179,12 @@
         "mediana": 110.0,
         "n": 13
       },
-      "deltaAyerMediana": 9.0,
+      "deltaAyerMediana": 0.0,
       "estado": "competitivo",
       "sugerencia": {
         "texto": "Precio competitivo respecto al mercado"
       },
       "historial": [
-        {
-          "fecha": "2026-11-21",
-          "mediana": 101.0,
-          "min": 100.0,
-          "tu": 110.0
-        },
         {
           "fecha": "2026-11-22",
           "mediana": 101.0,
@@ -1265,6 +1259,12 @@
         },
         {
           "fecha": "2026-12-05",
+          "mediana": 110.0,
+          "min": 96.96,
+          "tu": 110.0
+        },
+        {
+          "fecha": "2026-12-06",
           "mediana": 110.0,
           "min": 96.96,
           "tu": 110.0
@@ -1391,7 +1391,7 @@
       ],
       "busqueda": "smartphone itel a100c 64gb rom",
       "firma": "981c7ce4dc",
-      "descartados": 1
+      "descartados": 2
     },
     {
       "id": 1793733803341,
@@ -1401,7 +1401,7 @@
       "mercado": {
         "min": 115.0,
         "mediana": 120.0,
-        "n": 5
+        "n": 6
       },
       "deltaAyerMediana": 0.0,
       "estado": "competitivo",
@@ -1409,12 +1409,6 @@
         "texto": "Precio competitivo respecto al mercado"
       },
       "historial": [
-        {
-          "fecha": "2026-11-21",
-          "mediana": 120.0,
-          "min": 115.0,
-          "tu": 120.0
-        },
         {
           "fecha": "2026-11-22",
           "mediana": 120.0,
@@ -1492,6 +1486,12 @@
           "mediana": 120.0,
           "min": 115.0,
           "tu": 120.0
+        },
+        {
+          "fecha": "2026-12-06",
+          "mediana": 120.0,
+          "min": 115.0,
+          "tu": 120.0
         }
       ],
       "muestras": [
@@ -1530,6 +1530,15 @@
           "dias": null,
           "moneda": "USD",
           "orig": 120.0
+        },
+        {
+          "fuente": "revolico",
+          "titulo": "145 USD Itel A100C S 8GB RAM 128GB Negro",
+          "precio": 145.0,
+          "url": "https://www.revolico.com/item/itel-a100c-s-8gb-ram-128gb-negro-59357785",
+          "dias": null,
+          "moneda": "USD",
+          "orig": 145.0
         },
         {
           "fuente": "revolico",
