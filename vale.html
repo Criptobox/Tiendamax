@@ -1688,7 +1688,7 @@ function elegirAlm(id){
   const pendiente=_almPendiente; _almPendiente=null;
   document.getElementById('modalAlm').classList.remove('open');
   renderAlm();
-   renderAtencion(false); renderTasa();
+   renderAtencion(false); renderTasa(); calcular();
   drawValeImg();
   // Se ejecuta aquí, dentro del toque: compartir y abrir WhatsApp lo exigen.
   if(pendiente) pendiente();
