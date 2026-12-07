@@ -1140,8 +1140,7 @@
     "slugsAnteriores": [
       "generador-solar-ac180"
     ],
-    "almacenId": "alm_1790824274659",
-    "rev": 1795790422002,
+    "rev": 1796605389566,
     "descripcion": "Estación de energía portátil de alta potencia y capacidad diseñada para respaldo en el hogar, actividades al aire libre o emergencias. Cuenta con múltiples salidas de corriente alterna (AC), puertos USB de carga rápida, salida de corriente continua (DC) tipo encendedor y una pantalla digital informativa en un diseño robusto y compacto."
   },
   {
@@ -1230,7 +1229,7 @@
     "imagen": "https://tiendamax.org/imagenes/img_1783918216261.webp",
     "categoria": "LUBRICANTES",
     "subcategoria": "ACEITE DE MOTOR",
-    "stock": 20,
+    "stock": 19,
     "masVendido": false,
     "usado": false,
     "garantia": "",
@@ -1273,7 +1272,7 @@
     "incluye": [
       "1x Mannol 5W30 5L"
     ],
-    "rev": 1795709849819,
+    "rev": 1796605389566,
     "descripcion": "Aceite de motor MANNOL LONGLIFE 504/507, 5W-30, envase de 5 litros. Formulado para motores del grupo Volkswagen/Audi que requieren especificación Longlife. Ayuda a mantener el motor limpio y protegido en intervalos de cambio extendidos."
   },
   {
@@ -4626,8 +4625,7 @@
       "1× Cable de red Ethernet RJ45",
       "1× Guía de instalación rápida"
     ],
-    "rev": 1795575418095,
-    "almacenId": "alm_1790824274659",
+    "rev": 1796605389566,
     "descripcion": "Router inalambrico de doble banda compacto diseñado para ofrecer conexiones estables en el hogar. Permite transmitir contenido en streaming y navegar de manera simultánea gracias a su tecnología que separa el tráfico de red en las bandas de 2.4 GHz y 5 GHz para un rendimiento más eficiente."
   },
   {
@@ -13010,10 +13008,9 @@
       "1× Manual de usuario e instrucciones de operación"
     ],
     "slug": "inflador-bateria-luz-led",
-    "rev": 1795575418095,
+    "rev": 1796605389566,
     "seoTitle": "Inflador Digital con Batería Recargable y Luz LED",
     "seoDescription": "El Car Air Pump ATJ-6988 es un compresor de aire digital inalámbrico y ultracompacto diseñado para ofrecer un inflado rápido, preciso y sin esfuerzo en…",
-    "almacenId": "alm_1783425091823",
     "descripcion": "El Car Air Pump ATJ-6988 es un compresor de aire digital inalámbrico y ultracompacto diseñado para ofrecer un inflado rápido, preciso y sin esfuerzo en neumáticos de autos, motocicletas, bicicletas, balones y artículos inflables. Alimentado por una batería interna recargable de litio de alta eficiencia (cargable mediante puerto USB Tipo C o cable de 12V para encendedor de vehículo), elimina la necesidad de depender de cables molestos o estaciones de servicio para mantener la presión correcta en tus neumáticos"
   },
   {
@@ -13472,14 +13469,13 @@
       "1× Manual de usuario e instrucciones de configuración"
     ],
     "slug": "protector-vt-srp-02-220v-80a",
-    "rev": 1795718119402,
+    "rev": 1796605389566,
     "seoTitle": "Protector de Sobretensión y Corriente con… | TiendaMax",
     "seoDescription": "El Voltage VT-SVP-02 es un protector digital multifunción de sobretensión, baja tensión y sobrecorriente de respuesta ultra rápida, diseñado para…",
-    "descripcion": "​El Voltage VT-SRP-02 (220V / 80A) es un protector de sobretensión y corriente auto-rearmable con pantalla digital integrada, diseñado para el resguardo continuo de instalaciones eléctricas residenciales y comerciales de uso común. Su diseño modular para montaje en riel DIN incorpora un doble display LED de lectura en tiempo real (que muestra simultáneamente la tensión en voltios y el consumo en amperios) junto con botones frontales de configuración (M, subir, bajar y encendido/apagado)",
     "slugsAnteriores": [
       "protector-vt-svp-02-110v"
     ],
-    "almacenId": "alm_1783425091823"
+    "descripcion": "​El Voltage VT-SRP-02 (220V / 80A) es un protector de sobretensión y corriente auto-rearmable con pantalla digital integrada, diseñado para el resguardo continuo de instalaciones eléctricas residenciales y comerciales de uso común. Su diseño modular para montaje en riel DIN incorpora un doble display LED de lectura en tiempo real (que muestra simultáneamente la tensión en voltios y el consumo en amperios) junto con botones frontales de configuración (M, subir, bajar y encendido/apagado)"
   },
   {
     "id": 1793722641800,
@@ -13581,11 +13577,10 @@
       "1× Garrafa de Aceite Sintético MANNOL Energy 7511 5W-30 (Ester Technology)"
     ],
     "slug": "mannol-energy-7511-5w30",
-    "rev": 1796441718607,
+    "rev": 1796605389566,
     "seoTitle": "Mannol Energy 7511 5W-30 en Cuba | TiendaMax",
     "seoDescription": "El MANNOL Energy 7511 5W-30 es un aceite de motor hidrocraqueado (HC) 100% sintético de última generación, formulado con Ester Technology (tecnología de…",
-    "descripcion": "El MANNOL Energy 7511 5W-30 es un aceite de motor hidrocraqueado (HC) 100% sintético de última generación, formulado con Ester Technology (tecnología de ésteres de SCT), diseñado para la lubricación de motores modernos de gasolina y diésel (con y sin turbocompresor), incluyendo motores con inyección directa o multiválvulas.",
-    "almacenId": "alm_1783425091823"
+    "descripcion": "El MANNOL Energy 7511 5W-30 es un aceite de motor hidrocraqueado (HC) 100% sintético de última generación, formulado con Ester Technology (tecnología de ésteres de SCT), diseñado para la lubricación de motores modernos de gasolina y diésel (con y sin turbocompresor), incluyendo motores con inyección directa o multiválvulas."
   },
   {
     "id": 1793722839535,
@@ -13686,11 +13681,10 @@
       "1× Botella de Líquido de Frenos Sintético ROYAL Super Heavy Duty DOT 3 (500 ml)"
     ],
     "slug": "liquido-duty-dot-3-500-ml",
-    "rev": 1796441718607,
+    "rev": 1796605389566,
     "seoTitle": "Líquido de Frenos Sintético ROYAL Super Heavy… | TiendaMax",
     "seoDescription": "El ROYAL Super Heavy Duty Synthetic Brake Fluid DOT 3 (500 ml) es un fluido hidráulico sintético de alto rendimiento formulado para responder a las…",
-    "descripcion": "El ROYAL Super Heavy Duty Synthetic Brake Fluid DOT 3 (500 ml) es un fluido hidráulico sintético de alto rendimiento formulado para responder a las exigencias severas de los sistemas de frenado a disco, tambor y embragues hidráulicos de vehículos automotores. Diseñado bajo rigurosos estándares de calidad internacional, mantiene una viscosidad y presión hidráulica constante frente a variaciones extremas de temperatura, previniendo la formación de burbujas de vapor (vapor lock) durante frenadas prolongadas o exigentes.",
-    "almacenId": "alm_1783425091823"
+    "descripcion": "El ROYAL Super Heavy Duty Synthetic Brake Fluid DOT 3 (500 ml) es un fluido hidráulico sintético de alto rendimiento formulado para responder a las exigencias severas de los sistemas de frenado a disco, tambor y embragues hidráulicos de vehículos automotores. Diseñado bajo rigurosos estándares de calidad internacional, mantiene una viscosidad y presión hidráulica constante frente a variaciones extremas de temperatura, previniendo la formación de burbujas de vapor (vapor lock) durante frenadas prolongadas o exigentes."
   },
   {
     "id": 1793723350923,
@@ -13791,10 +13785,9 @@
       "1× Botella de Líquido de Frenos Sintético MANNOL Brake Fluid DOT-4 3002"
     ],
     "slug": "liquido-fluid-dot-4-3002-1l",
-    "rev": 1796586314508,
+    "rev": 1796605389566,
     "seoTitle": "Líquido de Frenos Sintético Mannol Brake Fluid DOT-4 3002 1L",
     "seoDescription": "El MANNOL Brake Fluid DOT-4 3002 es un fluido hidráulico sintético de alto rendimiento formulado para sistemas de frenos de disco, tambor y embragues…",
-    "almacenId": "alm_1783425091823",
     "descripcion": "El MANNOL Brake Fluid DOT-4 3002 es un fluido hidráulico sintético de alto rendimiento formulado para sistemas de frenos de disco, tambor y embragues hidráulicos en todo tipo de vehículos automotores modernos. Su avanzada composición química ofrece un punto de ebullición elevado (superior a 240 °C), evitando con máxima efectividad el fenómeno de vapor lock (formación de burbujas de gas por sobrecalentamiento) en frenadas bruscas, prolongadas o bajo cargas pesadas."
   },
   {
@@ -13920,11 +13913,10 @@
       "1× Guía de inicio rápido y manual de usuario"
     ],
     "slug": "smartphone-a100c-64gb-8gb",
-    "rev": 1796441718607,
+    "rev": 1796605389566,
     "seoTitle": "Smartphone itel A100C (64GB ROM / Hasta 8GB RAM Extendida)",
     "seoDescription": "El itel A100C es un smartphone de gama de entrada diseñado para ofrecer un excelente equilibrio entre rendimiento, fluido visual y autonomía a un precio…",
-    "descripcion": "El itel A100C es un smartphone de gama de entrada diseñado para ofrecer un excelente equilibrio entre rendimiento, fluido visual y autonomía a un precio altamente accesible. Destaca por su amplia pantalla HD+ de 6.6 pulgadas con muesca tipo gota (Waterdrop Display) y una tasa de refresco fluida de 90Hz, brindando una navegación suave al desplazarse por redes sociales, aplicaciones de mensajería y reproducción de contenidos multimedia.",
-    "almacenId": "alm_1783425091823"
+    "descripcion": "El itel A100C es un smartphone de gama de entrada diseñado para ofrecer un excelente equilibrio entre rendimiento, fluido visual y autonomía a un precio altamente accesible. Destaca por su amplia pantalla HD+ de 6.6 pulgadas con muesca tipo gota (Waterdrop Display) y una tasa de refresco fluida de 90Hz, brindando una navegación suave al desplazarse por redes sociales, aplicaciones de mensajería y reproducción de contenidos multimedia."
   },
   {
     "id": 1793733803341,
@@ -14051,11 +14043,10 @@
       "1× Manual de usuario e instrucciones de uso"
     ],
     "slug": "smartphone-itel-a100c",
-    "rev": 1796441718607,
+    "rev": 1796605389566,
     "seoTitle": "Smartphone itel A100C (128GB ROM / 8GB RAM 3+5GB)",
     "seoDescription": "El itel A100C (Versión 128GB) es una variante mejorada de alta capacidad pensada para usuarios que demandan un almacenamiento superior y mayor durabilidad…",
-    "descripcion": "El itel A100C (Versión 128GB) es una variante mejorada de alta capacidad pensada para usuarios que demandan un almacenamiento superior y mayor durabilidad cotidiana. Esta versión destaca por duplicar el espacio interno hasta los 128GB de almacenamiento (ROM), permitiendo guardar miles de fotos, vídeos y aplicaciones pesadas sin preocupaciones de memoria baja. Además, su configuración de memoria RAM alcanza un total de 8GB (3GB físicos + 5GB de RAM extendida virtual), garantizando un rendimiento fluido en multitarea y ejecución ágil del sistema.",
-    "almacenId": "alm_1783425091823"
+    "descripcion": "El itel A100C (Versión 128GB) es una variante mejorada de alta capacidad pensada para usuarios que demandan un almacenamiento superior y mayor durabilidad cotidiana. Esta versión destaca por duplicar el espacio interno hasta los 128GB de almacenamiento (ROM), permitiendo guardar miles de fotos, vídeos y aplicaciones pesadas sin preocupaciones de memoria baja. Además, su configuración de memoria RAM alcanza un total de 8GB (3GB físicos + 5GB de RAM extendida virtual), garantizando un rendimiento fluido en multitarea y ejecución ágil del sistema."
   },
   {
     "id": 1793740398660,
@@ -14174,11 +14165,10 @@
       "Aplicación: Conmutación automática instantánea entre la red eléctrica comercial y plantas eléctricas, inversores solares o bancos de baterías"
     ],
     "slug": "compresor-aire-st-221-air",
-    "rev": 1796441718607,
+    "rev": 1796605389566,
     "seoTitle": "Compresor de Aire Portátil Digital ST-221 (Air Compressor)",
     "seoDescription": "El ST-221 Air Compressor es un compresor de aire digital compacto e inalámbrico diseñado para realizar inflados rápidos y calibraciones de presión…",
-    "descripcion": "El ST-221 Air Compressor es un compresor de aire digital compacto e inalámbrico diseñado para realizar inflados rápidos y calibraciones de presión precisas en neumáticos de automóviles, motocicletas, bicicletas y balones deportivos. Su formato portátil de diseño ergonómico con detalles en naranja permite llevarlo cómodamente en la guantera del vehículo, mochila o alforja de viaje.",
-    "almacenId": "alm_1783425091823"
+    "descripcion": "El ST-221 Air Compressor es un compresor de aire digital compacto e inalámbrico diseñado para realizar inflados rápidos y calibraciones de presión precisas en neumáticos de automóviles, motocicletas, bicicletas y balones deportivos. Su formato portátil de diseño ergonómico con detalles en naranja permite llevarlo cómodamente en la guantera del vehículo, mochila o alforja de viaje."
   },
   {
     "id": 1793740692702,
@@ -14291,11 +14281,10 @@
       "1× Manual de usuario e instrucciones de montaje"
     ],
     "slug": "lampara-fan-e27-40w-rosca",
-    "rev": 1796441718607,
+    "rev": 1796605389566,
     "seoTitle": "Lámpara Ventilador de Techo Flower Fan Light… | TiendaMax",
     "seoDescription": "La Flower Fan Light (40W) es una solución 2 en 1 innovadora y ultra práctica que combina un ventilador de techo de 6 aspas con una potente lámpara LED de…",
-    "descripcion": "La Flower Fan Light (40W) es una solución 2 en 1 innovadora y ultra práctica que combina un ventilador de techo de 6 aspas con una potente lámpara LED de iluminación regulable. Su mayor ventaja radica en su sistema de instalación directo mediante rosca estándar E27, lo que permite roscarla fácilmente en cualquier portalámparas o plafón existente de la casa sin necesidad de realizar cableados eléctricos complejos ni contrataciones técnicas.",
-    "almacenId": "alm_1783425091823"
+    "descripcion": "La Flower Fan Light (40W) es una solución 2 en 1 innovadora y ultra práctica que combina un ventilador de techo de 6 aspas con una potente lámpara LED de iluminación regulable. Su mayor ventaja radica en su sistema de instalación directo mediante rosca estándar E27, lo que permite roscarla fácilmente en cualquier portalámparas o plafón existente de la casa sin necesidad de realizar cableados eléctricos complejos ni contrataciones técnicas."
   },
   {
     "id": 1793980162525,
@@ -14401,11 +14390,10 @@
       "1× Botella de Aceite Mineral para Transmisión DIMASOIL Digear 80W90 (1 Litro)"
     ],
     "slug": "aceite-digear-80w90-1-litro",
-    "rev": 1796441718607,
+    "rev": 1796605389566,
     "seoTitle": "Aceite Mineral para Transmisión DIMASOIL Digear… | TiendaMax",
     "seoDescription": "El DIMASOIL Digear 80W90 (1 Litro) es un fluido lubricante de base mineral en presentación de 1 litro, formulado especialmente para cajas de cambios…",
-    "descripcion": "El DIMASOIL Digear 80W90 (1 Litro) es un fluido lubricante de base mineral en presentación de 1 litro, formulado especialmente para cajas de cambios manuales, diferenciales, cajas de transferencia y engranajes hipoidales sometidos a cargas severas y presiones extremas (Extreme Pressure / EP). Elaborado con aceites base altamente refinados y un avanzado paquete de aditivos azufre-fósforo, garantiza una protección robusta contra el desgaste metálico, el picado (pitting) y la formación de corrosión en piñones y rodamientos.",
-    "almacenId": "alm_1783425091823"
+    "descripcion": "El DIMASOIL Digear 80W90 (1 Litro) es un fluido lubricante de base mineral en presentación de 1 litro, formulado especialmente para cajas de cambios manuales, diferenciales, cajas de transferencia y engranajes hipoidales sometidos a cargas severas y presiones extremas (Extreme Pressure / EP). Elaborado con aceites base altamente refinados y un avanzado paquete de aditivos azufre-fósforo, garantiza una protección robusta contra el desgaste metálico, el picado (pitting) y la formación de corrosión en piñones y rodamientos."
   },
   {
     "id": 1793980370363,
@@ -14511,11 +14499,10 @@
       "1× Garrafa de Aceite Mineral para Transmisión DIMASOIL Digear 80W90 (5 Litros)"
     ],
     "slug": "aceite-digear-80w90-5-litros",
-    "rev": 1796441718607,
+    "rev": 1796605389566,
     "seoTitle": "Aceite Mineral para Transmisión DIMASOIL Digear… | TiendaMax",
     "seoDescription": "El DIMASOIL Digear 80W90 (Garrafa de 5 Litros) es un fluido lubricante de base mineral en formato económico de gran volumen, formulado especialmente para…",
-    "descripcion": "El DIMASOIL Digear 80W90 (Garrafa de 5 Litros) es un fluido lubricante de base mineral en formato económico de gran volumen, formulado especialmente para cajas de cambios manuales, diferenciales, cajas de transferencia y engranajes hipoidales sometidos a cargas severas y presiones extremas (Extreme Pressure / EP). Elaborado con aceites base altamente refinados y un avanzado paquete de aditivos azufre-fósforo, garantiza una protección robusta contra el desgaste metálico, el picado (pitting) y la formación de corrosión en piñones y rodamientos.",
-    "almacenId": "alm_1783425091823"
+    "descripcion": "El DIMASOIL Digear 80W90 (Garrafa de 5 Litros) es un fluido lubricante de base mineral en formato económico de gran volumen, formulado especialmente para cajas de cambios manuales, diferenciales, cajas de transferencia y engranajes hipoidales sometidos a cargas severas y presiones extremas (Extreme Pressure / EP). Elaborado con aceites base altamente refinados y un avanzado paquete de aditivos azufre-fósforo, garantiza una protección robusta contra el desgaste metálico, el picado (pitting) y la formación de corrosión en piñones y rodamientos."
   },
   {
     "id": 1793980583146,
@@ -14611,11 +14598,10 @@
       "1× Botella de Aceite Sintético para Transmisión FANFARO CVT 8601 (1 Litro)"
     ],
     "slug": "aceite-cvt-8601-1-litro",
-    "rev": 1796441718607,
+    "rev": 1796605389566,
     "seoTitle": "Aceite Sintético para Transmisión Automática… | TiendaMax",
     "seoDescription": "El FANFARO CVT 8601 (1 Litro) es un fluido de transmisión sintético de ultra alto rendimiento diseñado especialmente para las exigencias mecánicas de las…",
-    "descripcion": "El FANFARO CVT 8601 (1 Litro) es un fluido de transmisión sintético de ultra alto rendimiento diseñado especialmente para las exigencias mecánicas de las transmisiones automáticas de variación continua (CVT - Continuously Variable Transmission). Formulado con aceites base 100% sintéticos de primera calidad e inhibidores de fricción de última generación, asegura una transferencia de torque óptima sin deslizamientos ni patinamientos entre la correa/cadena metálica y las poleas de la transmisión",
-    "almacenId": "alm_1783425091823"
+    "descripcion": "El FANFARO CVT 8601 (1 Litro) es un fluido de transmisión sintético de ultra alto rendimiento diseñado especialmente para las exigencias mecánicas de las transmisiones automáticas de variación continua (CVT - Continuously Variable Transmission). Formulado con aceites base 100% sintéticos de primera calidad e inhibidores de fricción de última generación, asegura una transferencia de torque óptima sin deslizamientos ni patinamientos entre la correa/cadena metálica y las poleas de la transmisión"
   },
   {
     "id": 1794935278007,
@@ -14736,11 +14722,10 @@
       "1× Conector solar MC4 hembra (Carcasa plástica + Pin metálico interno)"
     ],
     "slug": "conectores-mc4-macho-hembra",
-    "rev": 1796441718607,
+    "rev": 1796605389566,
     "seoTitle": "Conectores Solares Fotovoltaicos MC4 (Macho y Hembra)",
     "seoDescription": "Los Conectores Solares MC4 son los componentes estándar de la industria fotovoltaica para realizar conexiones eléctricas seguras, herméticas y de baja…",
-    "descripcion": "Los Conectores Solares MC4 son los componentes estándar de la industria fotovoltaica para realizar conexiones eléctricas seguras, herméticas y de baja resistencia entre paneles solares, inversores y reguladores de carga. Diseñados para soportar condiciones ambientales severas a la intemperie, cuentan con una carcasa exterior fabricada en polímero termoplástico de alta resistencia (PPO/PC) con protección contra los rayos UV y un índice de estanqueidad IP67, lo que garantiza un aislamiento total frente a la humedad, la lluvia y el polvo.",
-    "almacenId": "alm_1783425091823"
+    "descripcion": "Los Conectores Solares MC4 son los componentes estándar de la industria fotovoltaica para realizar conexiones eléctricas seguras, herméticas y de baja resistencia entre paneles solares, inversores y reguladores de carga. Diseñados para soportar condiciones ambientales severas a la intemperie, cuentan con una carcasa exterior fabricada en polímero termoplástico de alta resistencia (PPO/PC) con protección contra los rayos UV y un índice de estanqueidad IP67, lo que garantiza un aislamiento total frente a la humedad, la lluvia y el polvo."
   },
   {
     "id": 1795330662692,
@@ -14863,8 +14848,7 @@
       "1× Manual de usuario e instrucciones de conexión"
     ],
     "slug": "bateria-lifepo4-12-8v-100ah",
-    "almacenId": "alm_1795330728691",
-    "rev": 1796180190465,
+    "rev": 1796605389566,
     "seoTitle": "Batería Recargable de Litio LiFePO4 POERUNI… | TiendaMax",
     "seoDescription": "La POERUNI 12.8V 100Ah es una batería recargable de fosfato de hierro y litio (LiFePO4) de ciclo profundo que entrega 1280Wh de energía utilizable…",
     "descripcion": "La POERUNI 12.8V 100Ah es una batería recargable de fosfato de hierro y litio (LiFePO4) de ciclo profundo que entrega 1280Wh de energía utilizable. Diseñada para reemplazar baterías tradicionales de plomo-ácido con aproximadamente la mitad de peso (alrededor de 10.9 kg / 24 lbs) y una capacidad aprovechable del 100%, ofrece un rendimiento estable y libre de mantenimiento para instalaciones solares, respaldo energético en el hogar, vehículos recreativos (RV) y aplicaciones marinas."
@@ -15077,11 +15061,10 @@
       "1× Botella de Aditivo Multifuncional para Gasolina MANNOL Octane Plus 9954 (450 ml)"
     ],
     "slug": "aditivo-plus-9954-450-ml",
-    "rev": 1796441718607,
+    "rev": 1796605389566,
     "seoTitle": "Aditivo Multifuncional para Gasolina Mannol… | TiendaMax",
     "seoDescription": "El MANNOL Octane Plus 9954 (450 ml)es un aditivo multifuncional concentrado para gasolina (Multifunctional Petrol Fuel Additive) formulado para aumentar…",
-    "descripcion": "El MANNOL Octane Plus 9954 (450 ml)es un aditivo multifuncional concentrado para gasolina (Multifunctional Petrol Fuel Additive) formulado para aumentar el índice de octano del combustible hasta en 6 puntos, optimizando la combustión y eliminando el picado de bielas o detonación prematura (knocking) en motores de gasolina de cuatro y dos tiempos. Su fórmula avanzada permite compensar combustibles de bajo octanaje o calidad irregular, protegiendo las válvulas y pistones contra el sobrecalentamiento y el desgaste mecánico.",
-    "almacenId": "alm_1783425091823"
+    "descripcion": "El MANNOL Octane Plus 9954 (450 ml)es un aditivo multifuncional concentrado para gasolina (Multifunctional Petrol Fuel Additive) formulado para aumentar el índice de octano del combustible hasta en 6 puntos, optimizando la combustión y eliminando el picado de bielas o detonación prematura (knocking) en motores de gasolina de cuatro y dos tiempos. Su fórmula avanzada permite compensar combustibles de bajo octanaje o calidad irregular, protegiendo las válvulas y pistones contra el sobrecalentamiento y el desgaste mecánico."
   },
   {
     "id": 1795539696918,
@@ -15174,11 +15157,10 @@
       "1× Botella de Aditivo Elevador de Octanaje VESLEE Octane Booster (355 ml)"
     ],
     "slug": "aditivo-veslee-octane-355-ml",
-    "rev": 1796441718607,
+    "rev": 1796605389566,
     "seoTitle": "Aditivo Elevador de Octanaje VESLEE Octane Booster (355 ml)",
     "seoDescription": "El VESLEE Octane Booster (355 ml) es un aditivo concentrado de alto rendimiento diseñado para incrementar el índice de octano de la gasolina y optimizar…",
-    "descripcion": "El VESLEE Octane Booster (355 ml) es un aditivo concentrado de alto rendimiento diseñado para incrementar el índice de octano de la gasolina y optimizar la eficiencia de combustión en motores de encendido por chispa. Su fórmula especializada actúa directamente sobre el combustible para detener el golpeteo, cascabeleo o picado de bielas (stops pinging & knocking) y reducir el fenómeno de autoencendido tras apagar el motor (reduces dieseling), protegiendo pistones, válvulas y cilindros contra el desgaste prematuro.",
-    "almacenId": "alm_1783425091823"
+    "descripcion": "El VESLEE Octane Booster (355 ml) es un aditivo concentrado de alto rendimiento diseñado para incrementar el índice de octano de la gasolina y optimizar la eficiencia de combustión en motores de encendido por chispa. Su fórmula especializada actúa directamente sobre el combustible para detener el golpeteo, cascabeleo o picado de bielas (stops pinging & knocking) y reducir el fenómeno de autoencendido tras apagar el motor (reduces dieseling), protegiendo pistones, válvulas y cilindros contra el desgaste prematuro."
   },
   {
     "id": 1795556899968,
@@ -15278,11 +15260,10 @@
       "1× Botella de Aceite Mineral para Transmisión FANFARO MAX 5 SAE 80W-90 (1 Litro)"
     ],
     "slug": "aceite-5-8703-sae-80w90-1",
-    "rev": 1796441718607,
+    "rev": 1796605389566,
     "seoTitle": "Aceite Mineral para Transmisión Fanfaro MAX 5… | TiendaMax",
     "seoDescription": "El FANFARO MAX 5 8703 (SAE 80W-90, 1 Litro) es un aceite mineral universal multigrado para transmisiones, desarrollado especialmente para engranajes…",
-    "descripcion": "El FANFARO MAX 5 8703 (SAE 80W-90, 1 Litro) es un aceite mineral universal multigrado para transmisiones, desarrollado especialmente para engranajes hipoidales, diferenciales y sistemas de transmisión sometidos a cargas extremas. Elaborado con aceites base minerales altamente purificados y un paquete de aditivos de última generación, garantiza una película lubricante resistente y una excelente protección contra el desgaste mecánico y el rayado en pares cónicos, cilíndricos y de tornillo sin fin.",
-    "almacenId": "alm_1783425091823"
+    "descripcion": "El FANFARO MAX 5 8703 (SAE 80W-90, 1 Litro) es un aceite mineral universal multigrado para transmisiones, desarrollado especialmente para engranajes hipoidales, diferenciales y sistemas de transmisión sometidos a cargas extremas. Elaborado con aceites base minerales altamente purificados y un paquete de aditivos de última generación, garantiza una película lubricante resistente y una excelente protección contra el desgaste mecánico y el rayado en pares cónicos, cilíndricos y de tornillo sin fin."
   },
   {
     "id": 1795803623797,
@@ -15386,11 +15367,10 @@
     "incluye": [
       "1× Botella de Aceite para Motor de Moto 4T FANFARO S-4T+ 6208 SAE 20W-50 (1 Litro)"
     ],
-    "rev": 1796441718607,
+    "rev": 1796605389566,
     "seoTitle": "Aceite Semisintético para Moto 4T FANFARO S-4T+… | TiendaMax",
     "seoDescription": "El FANFARO S-4T+ 6208 (SAE 20W-50, 1 Litro) es un aceite de motor semisintético (Synthetic Blend) enriquecido con tecnología de ésteres (SCT Ester…",
-    "descripcion": "El FANFARO S-4T+ 6208 (SAE 20W-50, 1 Litro) es un aceite de motor semisintético (Synthetic Blend) enriquecido con tecnología de ésteres (SCT Ester Technology), diseñado específicamente para motores de gasolina de 4 tiempos de motocicletas sometidos a cargas normales y elevadas. Su alta viscosidad 20W-50 proporciona una película lubricante sumamente estable y resistente a la cizalla térmica, asegurando una protección integral del conjunto cilindro-pistón, el tren de válvulas y la caja de cambios integrada incluso en condiciones extremas de temperatura y velocidad.",
-    "almacenId": "alm_1783425091823"
+    "descripcion": "El FANFARO S-4T+ 6208 (SAE 20W-50, 1 Litro) es un aceite de motor semisintético (Synthetic Blend) enriquecido con tecnología de ésteres (SCT Ester Technology), diseñado específicamente para motores de gasolina de 4 tiempos de motocicletas sometidos a cargas normales y elevadas. Su alta viscosidad 20W-50 proporciona una película lubricante sumamente estable y resistente a la cizalla térmica, asegurando una protección integral del conjunto cilindro-pistón, el tren de válvulas y la caja de cambios integrada incluso en condiciones extremas de temperatura y velocidad."
   },
   {
     "id": 1795803794333,
@@ -15495,11 +15475,10 @@
       "1× Botella de Aceite para Motor de Moto 4T FANFARO M-4T+ 6201 SAE 10W-40 (1 Litro)"
     ],
     "slug": "aceite-4t-m-4t-6201-10w40-1",
-    "rev": 1796441718607,
+    "rev": 1796605389566,
     "seoTitle": "Aceite Sintético para Moto 4T FANFARO M-4T+… | TiendaMax",
     "seoDescription": "El FANFARO M-4T+ 6201 (SAE 10W-40, 1 Litro) es un aceite de motor sintético (Synthetic 4-Stroke Engine Oil) enriquecido con tecnología de ésteres (SCT…",
-    "descripcion": "El FANFARO M-4T+ 6201 (SAE 10W-40, 1 Litro) es un aceite de motor sintético (Synthetic 4-Stroke Engine Oil) enriquecido con tecnología de ésteres (SCT Ester Technology), formulado especialmente para motores de gasolina de 4 tiempos de motocicletas sometidos a altas exigencias y regímenes elevados de revoluciones. Su grado de viscosidad 10W-40 proporciona una rápida lubricación en el arranque en frío y mantiene una película protectora resistente frente al cizallamiento térmico, resguardando eficazmente el conjunto cilindro-pistón, el tren de válvulas y los engranajes de la transmisión.",
-    "almacenId": "alm_1783425091823"
+    "descripcion": "El FANFARO M-4T+ 6201 (SAE 10W-40, 1 Litro) es un aceite de motor sintético (Synthetic 4-Stroke Engine Oil) enriquecido con tecnología de ésteres (SCT Ester Technology), formulado especialmente para motores de gasolina de 4 tiempos de motocicletas sometidos a altas exigencias y regímenes elevados de revoluciones. Su grado de viscosidad 10W-40 proporciona una rápida lubricación en el arranque en frío y mantiene una película protectora resistente frente al cizallamiento térmico, resguardando eficazmente el conjunto cilindro-pistón, el tren de válvulas y los engranajes de la transmisión."
   },
   {
     "id": 1796093866640,
@@ -16826,7 +16805,6 @@
   {
     "id": 1796525868453,
     "nombre": "Aceite de Motor FANFARO GSX 50 20W-50",
-    "descripcion": "El FANFARO GSX 50 20W-50 (Código 6403, formato 5 L) es un aceite de motor universal multigrado formulado con aceites base minerales altamente refinados, componentes sintéticos y tecnología de ésteres (SCT Ester Technology). Desarrollado para motores modernos y de alto kilometraje tanto de gasolina como diésel (con o sin turbocompresor), ofrece una película lubricante gruesa y sumamente resistente que protege las piezas sometidas a altas temperaturas y cargas severas.",
     "imagen": "https://tiendamax.org/imagenes/img_1796525865614.webp",
     "imagenes": [
       "https://tiendamax.org/imagenes/img_1796525865614.webp"
@@ -16905,16 +16883,15 @@
     "incluye": [
       "1× Garrafa de Aceite de Motor FANFARO GSX 50 20W-50 (5 L)"
     ],
-    "almacenId": "alm_1783425091823",
     "slug": "aceite-motor-gsx-50-20w50",
-    "rev": 1796526565737,
+    "rev": 1796605389566,
     "seoTitle": "Aceite de Motor FANFARO GSX 50 20W-50 en Cuba | TiendaMax",
-    "seoDescription": "El FANFARO GSX 50 20W-50 (Código 6403, formato 5 L) es un aceite de motor universal multigrado formulado con aceites base minerales altamente refinados…"
+    "seoDescription": "El FANFARO GSX 50 20W-50 (Código 6403, formato 5 L) es un aceite de motor universal multigrado formulado con aceites base minerales altamente refinados…",
+    "descripcion": "El FANFARO GSX 50 20W-50 (Código 6403, formato 5 L) es un aceite de motor universal multigrado formulado con aceites base minerales altamente refinados, componentes sintéticos y tecnología de ésteres (SCT Ester Technology). Desarrollado para motores modernos y de alto kilometraje tanto de gasolina como diésel (con o sin turbocompresor), ofrece una película lubricante gruesa y sumamente resistente que protege las piezas sometidas a altas temperaturas y cargas severas."
   },
   {
     "id": 1796526305144,
     "nombre": "Líquido de Frenos FANFARO 3002 DOT-4 (450 ml)",
-    "descripcion": "El FANFARO 3002 DOT-4 es un líquido 100% sintético para sistemas hidráulicos de frenos y embragues. Incorpora inhibidores de corrosión y oxidación para proteger los componentes internos y mantener una respuesta firme en el pedal o manilla",
     "imagen": "https://tiendamax.org/imagenes/img_1796526302050.webp",
     "imagenes": [
       "https://tiendamax.org/imagenes/img_1796526302050.webp"
@@ -16922,7 +16899,7 @@
     "precioActual": 5,
     "precioOriginal": 0,
     "descuento": 0,
-    "stock": 11,
+    "stock": 10,
     "comision": 0.25,
     "comisionMoneda": "USD",
     "categoria": "LUBRICANTES",
@@ -16993,16 +16970,15 @@
     "incluye": [
       "1× Botella de Líquido de Frenos FANFARO 3002 DOT-4 (450 ml)"
     ],
-    "almacenId": "alm_1783425091823",
     "slug": "liquido-3002-dot-4-450-ml",
-    "rev": 1796526565737,
+    "rev": 1796605389566,
     "seoTitle": "Líquido de Frenos FANFARO 3002 DOT-4 (450 ml) | TiendaMax",
-    "seoDescription": "El FANFARO 3002 DOT-4 es un líquido 100% sintético para sistemas hidráulicos de frenos y embragues. Incorpora inhibidores de corrosión y oxidación para…"
+    "seoDescription": "El FANFARO 3002 DOT-4 es un líquido 100% sintético para sistemas hidráulicos de frenos y embragues. Incorpora inhibidores de corrosión y oxidación para…",
+    "descripcion": "El FANFARO 3002 DOT-4 es un líquido 100% sintético para sistemas hidráulicos de frenos y embragues. Incorpora inhibidores de corrosión y oxidación para proteger los componentes internos y mantener una respuesta firme en el pedal o manilla"
   },
   {
     "id": 1796526562477,
     "nombre": "Fluido ATF FANFARO ATF III 8603 (4 L)",
-    "descripcion": "El FANFARO ATF III 8603 (4 L) es un fluido para transmisiones automáticas de base sintética, formulado con aceites base refinados y aditivos antidesgaste, antioxidantes, detergentes y antiespumantes. Está diseñado para cajas automáticas convencionales y sistemas hidráulicos compatibles con especificaciones Dexron III y Ford Mercon",
     "imagen": "https://tiendamax.org/imagenes/img_1796526559600.webp",
     "imagenes": [
       "https://tiendamax.org/imagenes/img_1796526559600.webp"
@@ -17081,10 +17057,10 @@
     "incluye": [
       "1× Garrafa de Fluido para Transmisión Automática FANFARO ATF III 8603 (4 L)"
     ],
-    "almacenId": "alm_1783425091823",
     "slug": "fluido-atf-atf-iii-8603-4-l",
-    "rev": 1796526565737,
+    "rev": 1796605389566,
     "seoTitle": "Fluido ATF FANFARO ATF III 8603 (4 L) en Cuba | TiendaMax",
-    "seoDescription": "El FANFARO ATF III 8603 (4 L) es un fluido para transmisiones automáticas de base sintética, formulado con aceites base refinados y aditivos antidesgaste…"
+    "seoDescription": "El FANFARO ATF III 8603 (4 L) es un fluido para transmisiones automáticas de base sintética, formulado con aceites base refinados y aditivos antidesgaste…",
+    "descripcion": "El FANFARO ATF III 8603 (4 L) es un fluido para transmisiones automáticas de base sintética, formulado con aceites base refinados y aditivos antidesgaste, antioxidantes, detergentes y antiespumantes. Está diseñado para cajas automáticas convencionales y sistemas hidráulicos compatibles con especificaciones Dexron III y Ford Mercon"
   }
 ]
