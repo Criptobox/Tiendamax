@@ -564,7 +564,11 @@ function actualizarCountdownProductSelect() {
     function showBanner() {
         if (!banner) return;
         if (isDismissed()) return;
-        banner.classList.add('pwa-show');
+        
+      try { if (localStorage.getItem('tm_solicitud_tarjeta')) return; } catch (e) {}
+       
+       aplicarCopyCampana();
+       banner.classList.add('pwa-show');
         // El header usa position:fixed con un top calculado a partir de
         // --tm-pwa-h (ver actualizarOffsetsUI) para no quedar tapado por
         // este banner — hay que remedirlo cada vez que aparece/desaparece.
@@ -577,7 +581,109 @@ function actualizarCountdownProductSelect() {
         if (typeof actualizarOffsetsUI === 'function') actualizarOffsetsUI();
     }
 
-    function init() {
+   // Cartel Hazte asociado: la tarjeta nace al instalar + activar notificaciones.
+   // La tienda no puede escribir en /tarjetas (solo el admin): se guarda una
+   // solicitud en /solicitudes_tarjeta y el panel la recoge y crea la tarjeta.
+   function campanaTarjetaOn() {
+        try {
+             var c = JSON.parse(localStorage.getItem('tm_tarjeta_campana') || 'null');
+           return !(c && c.on === false);
+        } catch (e) { return true; }
+   }
+   function aplicarCopyCampana() {
+        if (!banner) return;
+      var t = banner.querySelector('.pwa-banner-title');
+      var x = banner.querySelector('.pwa-banner-text');
+      var s = banner.querySelector('.pwa-banner-sub');
+      if (!t || !x) return;
+      if (campanaTarjetaOn()) {
+           t.textContent = 'Hazte asociado';
+         x.textContent = 'Instala TiendaMax y activa las notificaciones — gana 500 MN en tu compra de $25 o 1000 MN en la de $45';
+         if (s) s.style.display = '';
+      } else {
+           t.textContent = 'Instala TiendaMax';
+         x.textContent = 'Acceso directo, más rápido, sin navegador';
+         if (s) s.style.display = 'none';
+      }
+   }
+   function avisoTarjeta(texto, tipo) {
+        if (typeof mostrarNotificacion === 'function') mostrarNotificacion(texto, tipo);
+   }
+   function pedirDatosTarjeta() {
+        var nombre = null;
+      var tel = null;
+      try { nombre = prompt('¿A qué nombre te hacemos tu Tarjeta TiendaMax?'); } catch (e) {}
+      if (nombre == null) return null;
+      nombre = String(nombre).trim.slice(0, 60);
+      if (!nombre) return null;
+      try { tel = prompt('¿TuWhatsApp? Es el número de tu tarjeta (solo lo usa TiendaMax).', ''); } catch (e) {}
+      if (tel == null) return null;
+      tel = String(tel).replace(/[^0-9+]/g, '').slice(0, 20);
+      if (tel.replace(/[^0-9]/g, '').length < 6) return null;
+      return { n: nombre, t: tel };
+   }
+   function enviarSolicitudTarjeta(datos) {
+        var did = '';
+      try { did = (window.tmGetDeviceId ? String(window.tmGetDeviceId()) : '') || localStorage.getItem('tm_did') || ''; } catch (e) {}
+      did = String(did).replace(/[^A-Za-z0-9_-]/g, '');
+      if (!did) return Promise.resolve(false);
+      var fbCfg = null;
+      try { fbCfg = JSON.parse(localStorage.getItem('firebaseConfig') || 'null'); } catch (e) {}
+      if (!fbCfg) return Promise.resolve(false);
+      var rtdbUrl = fbCfg.databaseURL || ('https://' + fbCfg.projectId + '-default-rtdb.firebaseio.com');
+      var token = '';
+      try { token = localStorage.getItem('tm_push_token') || localStorage.getItem('fcmToken') || ''; } catch (e) {}
+      var cuerpo = { n: datos.n, t: datos.t, ts: Date.now() };
+      if (token.length >= 4) cuerpo.token = token;
+      return fetch(rtdbUrl + '/solicitudes_tarjeta/' + encodeURIComponent(did) + '.json', {
+           method: 'PUT',
+         headers: { 'Content-Type': 'application/json' },
+           body: JSON.stringify(cuerpo)
+      }).then(function (r) { return r.ok; }).catch(function () { return false; });
+   }
+   function despuesDeInstalar() {
+        if (!campanaTarjetaOn()) {
+             avisoTarjeta('¡TiendaMax instalada!', 'success');
+           return;
+        }
+      var permiso = 'default';
+      try { permiso = Notification.permission; } catch (e) {}
+      if (permiso === 'denied') {
+           avisoTarjeta('TiendaMax instalada. Sin notificaciones no nace tu tarjeta: actívalas luego desde tu tarjeta.', 'info');
+         return;
+      }
+      if (permiso === 'granted') { seguirConPermiso('granted'); return; }
+      var pr = null;
+      try { pr = Notification.requestPermission(); } catch (e) {}
+      if (pr && pr.then) { pr.then(seguirConPermiso); } else { seguirConPermiso(Notification.permission); }
+   }
+   function seguirConPermiso(permiso) {
+        if (permiso !== 'granted') {
+             avisoTarjeta('TiendaMax instalada. Sin notificaciones no nace tu tarjeta: actívalas luego desde tu tarjeta.', 'info');
+           return;
+        }
+      var reg = null;
+      try { reg = window.tmRegistrarTokenFCMSiPermitido ? window.tmRegistrarTokenFCMSiPermitido() : null; } catch (e) {}
+      var listo = Promise.resolve(reg).then(function () { return true; }, function () { return false; });
+      var tope = new Promise(function (res) { setTimeout(function () { res(false); }, 8000); });
+      Promise.race([listo, tope]).then(function () {
+           var datos = pedirDatosTarjeta();
+         if (!datos) {
+              avisoTarjeta('TiendaMax instalada. Sin tu nombre y WhatsApp no puedo crear tu tarjeta.', 'info');
+            return;
+         }
+         enviarSolicitudTarjeta(datos).then(function (ok) {
+              if (ok) {
+                   try { localStorage.setItem('tm_solicitud_tarjeta', JSON.stringify({ ts: Date.now() })); } catch (e) {}
+                 avisoTarjeta('¡Solicitud enviada! Tu tarjeta se crea ahora: en tu primera compra de $25 o más, dinos tu WhatsApp y se aplica tu descuento de 500 MN.', 'success');
+              } else {
+                   avisoTarjeta('TiendaMax instalada, pero no pude enviar tu solicitud. Inténtalo luego desde tu tarjeta.', 'error');
+              }
+         });
+      });
+   }
+   
+   function init() {
         banner = document.getElementById('pwa-install-banner');
         if (!banner) return;
         installBtn = document.getElementById('pwa-install-btn');
@@ -589,9 +695,7 @@ function actualizarCountdownProductSelect() {
                 deferredPrompt.prompt();
                 deferredPrompt.userChoice.then(function(choiceResult) {
                     if (choiceResult.outcome === 'accepted') {
-                        if (typeof mostrarNotificacion === 'function') {
-                            mostrarNotificacion('¡TiendaMax instalada!', 'success');
-                        }
+                        despuesDeInstalar();
                     }
                     deferredPrompt = null;
                     hideBanner();
