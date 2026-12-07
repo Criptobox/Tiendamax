@@ -571,6 +571,7 @@ function actualizarCountdownProductSelect() {
     function showBanner() {
         if (!banner) return;
         if (isDismissed()) return;
+    try { if (localStorage.getItem('tm_mi_tarjeta')) return; } catch (e) {}
         
       try { if (localStorage.getItem('tm_solicitud_tarjeta')) return; } catch (e) {}
        
@@ -602,15 +603,22 @@ function actualizarCountdownProductSelect() {
       var t = banner.querySelector('.pwa-banner-title');
       var x = banner.querySelector('.pwa-banner-text');
       var s = banner.querySelector('.pwa-banner-sub');
+    var extras = banner.querySelectorAll('.pwa-banner-pill, .pwa-banner-chip, .pwa-banner-note');
+    var btn = banner.querySelector('#pwa-install-btn');
+    var i;
       if (!t || !x) return;
       if (campanaTarjetaOn()) {
-           t.textContent = 'Hazte asociado';
-         x.textContent = 'Instala TiendaMax y activa las notificaciones — gana 500 MN en tu compra de $25 o 1000 MN en la de $45';
+           t.textContent = 'Hazte asociado y gana hasta 1000 MN';
+         x.textContent = 'Instala TiendaMax y activa las notificaciones para crear tu tarjeta digital al instante.';
          if (s) s.style.display = '';
+      for (i = 0; i < extras.length; i++) extras[i].style.display = '';
+      if (btn) btn.textContent = 'Instalar y activar tarjeta';
       } else {
            t.textContent = 'Instala TiendaMax';
          x.textContent = 'Acceso directo, más rápido, sin navegador';
          if (s) s.style.display = 'none';
+      for (i = 0; i < extras.length; i++) extras[i].style.display = 'none';
+      if (btn) btn.textContent = 'Instalar';
       }
    }
    function avisoTarjeta(texto, tipo) {
