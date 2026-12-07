@@ -1,6 +1,6 @@
 {
-  "actualizado": "2026-12-06T21:45:26.001140+00:00",
-  "total": 12,
+  "actualizado": "2026-12-07T03:17:13.496727+00:00",
+  "total": 13,
   "por_producto": {
     "1777924173211": [
       {
@@ -131,6 +131,17 @@
       }
     ],
     "1793392327732": [
+      {
+        "id": 1796613205824,
+        "ts": 1796609658407,
+        "autor": "Tony",
+        "texto": "",
+        "estrellas": 4,
+        "fecha": "6 dic 2026",
+        "productoId": "1793392327732",
+        "productoNombre": "Hamaca de Camping 2 en 1 con Mosquitero",
+        "comprador": true
+      },
       {
         "id": 1796308998865,
         "ts": 1796308999925,
