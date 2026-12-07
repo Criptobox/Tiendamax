@@ -2879,7 +2879,7 @@ function _cargarSinonimos(){
     const paso = (cls, ico, tit, txt) => `<div class="tmb-paso"><div class="tmb-pi ${cls}">${ico}</div><div><b>${tit}</b><p>${txt}</p></div></div>`;
     const html = `<div class="tmb-regalo-det">`
       + `<div class="tmb-rg-cab"><div class="tmb-rg-ico">${_ICO.regalo}</div><div><b>Tarjeta TiendaMax</b><small>Gratis · sin registrarte · con tu WhatsApp</small></div></div>`
-      + paso('n', _ICO.tarjeta, '1. Te llega con tu primera compra', 'Al recibir tu pedido te la mandamos por WhatsApp, con su código y su QR.')
+      + paso('n', _ICO.tarjeta, '1. Te llega con tu primera compra o al instalar', 'Al recibir tu pedido te la mandamos por WhatsApp, con su código y su QR. También nace si instalas TiendaMax y activas las notificaciones.')
       + paso('t', _ICO.etiqueta, `2. Descuento en tus próximas ${_TARJETA.USOS} compras`,
           `<span class="tmb-tr"><span>Compra de menos de $${bajo[0]}</span><i>no se usa</i><span>Desde $${bajo[0]}</span><i class="d">−${_mnFijo(bajo[1])}</i><span>Desde $${alto[0]}</span><i class="d">−${_mnFijo(alto[1])}</i></span>`)
       + paso('v', _ICO.amigos, '3. Recomienda y gana más', `Comparte tu enlace. Tu amigo estrena su descuento en su primera compra desde $${bajo[0]}, y tú sumas uno más (hasta ${_TARJETA.EXTRA_MAX}).`)
