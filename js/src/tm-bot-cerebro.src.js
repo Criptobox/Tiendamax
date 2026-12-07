@@ -2077,7 +2077,7 @@ function _cargarSinonimos(){
   /* Enseña como mucho 3 (el ganador primero) y deja el resto para «Ver más». */
   function _enseñarTres(puntuados, cab, botones){
     const todos = puntuados.map(x => x.p);
-    const ver = todos.slice(0, 3), resto = todos.slice(3);
+    const ver = todos.length <= 4 ? todos : todos.slice(0, 3), resto = todos.length <= 4 ? [] : todos.slice(3);
     const qr = (resto.length ? [_VER_MAS] : []).concat(botones || ['💬 WhatsApp', '📦 Categorías']);
     return { response: cab, products: ver, quickReplies: qr.slice(0, 4),
              verMas: resto.length ? { lista: resto } : null };
@@ -2947,7 +2947,7 @@ function _cargarSinonimos(){
     const sub = _subDeBoton(text);
     const lista = PRODUCTOS.filter(p => p.subcategoria === sub && p.stock > 0).sort((a,b) => a.precio - b.precio);
     if(!lista.length) return R.fallback(text);
-    const ver = lista.slice(0, 3), resto = lista.slice(3);
+    const ver = lista.length <= 4 ? lista : lista.slice(0, 3), resto = lista.length <= 4 ? [] : lista.slice(3);
     return {
       response: `📂 <strong>${escapeHtml(sub)}</strong> — tengo <em>${lista.length} disponible${lista.length > 1 ? 's' : ''}</em>, de más barato a más caro. Toca cualquiera para ver la ficha completa:`,
       products: ver,
