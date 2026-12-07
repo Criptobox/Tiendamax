@@ -417,8 +417,9 @@
       "1× Batería Automotriz Lubrim (12V - 75Ah)",
       "2× Tapas protectoras de bornes (integradas)"
     ],
-    "rev": 1796244981216,
-    "descripcion": "Batería de alto rendimiento diseñada específicamente para el sector automotriz, ofreciendo una fuente de energía constante y segura para el encendido y funcionamiento de diversos sistemas eléctricos. Su construcción robusta garantiza una larga vida útil y una respuesta eficiente en condiciones de uso diario."
+    "rev": 1796611159499,
+    "descripcion": "Batería de alto rendimiento diseñada específicamente para el sector automotriz, ofreciendo una fuente de energía constante y segura para el encendido y funcionamiento de diversos sistemas eléctricos. Su construcción robusta garantiza una larga vida útil y una respuesta eficiente en condiciones de uso diario.",
+    "almacenId": "alm_1796605239010"
   },
   {
     "id": 1778103856933,
@@ -1140,8 +1141,9 @@
     "slugsAnteriores": [
       "generador-solar-ac180"
     ],
-    "rev": 1796605389566,
-    "descripcion": "Estación de energía portátil de alta potencia y capacidad diseñada para respaldo en el hogar, actividades al aire libre o emergencias. Cuenta con múltiples salidas de corriente alterna (AC), puertos USB de carga rápida, salida de corriente continua (DC) tipo encendedor y una pantalla digital informativa en un diseño robusto y compacto."
+    "rev": 1796611159499,
+    "descripcion": "Estación de energía portátil de alta potencia y capacidad diseñada para respaldo en el hogar, actividades al aire libre o emergencias. Cuenta con múltiples salidas de corriente alterna (AC), puertos USB de carga rápida, salida de corriente continua (DC) tipo encendedor y una pantalla digital informativa en un diseño robusto y compacto.",
+    "almacenId": "alm_1795330728691"
   },
   {
     "id": 1778104985977,
@@ -1272,8 +1274,9 @@
     "incluye": [
       "1x Mannol 5W30 5L"
     ],
-    "rev": 1796606042074,
-    "descripcion": "Aceite de motor MANNOL LONGLIFE 504/507, 5W-30, envase de 5 litros. Formulado para motores del grupo Volkswagen/Audi que requieren especificación Longlife. Ayuda a mantener el motor limpio y protegido en intervalos de cambio extendidos."
+    "rev": 1796611159499,
+    "descripcion": "Aceite de motor MANNOL LONGLIFE 504/507, 5W-30, envase de 5 litros. Formulado para motores del grupo Volkswagen/Audi que requieren especificación Longlife. Ayuda a mantener el motor limpio y protegido en intervalos de cambio extendidos.",
+    "almacenId": "alm_1796605239010"
   },
   {
     "id": 1778212384991,
@@ -1315,7 +1318,7 @@
     "slugsAnteriores": [
       "mannol-ag13-40-c-4014-5l"
     ],
-    "rev": 1796180190465,
+    "rev": 1796611159499,
     "precioOriginal": 0,
     "comision": 0.75,
     "comisionMoneda": "USD",
@@ -1323,7 +1326,8 @@
     "imagenes": [
       "https://tiendamax.org/imagenes/img_1778212384991.webp"
     ],
-    "descripcion": "Anticongelante/refrigerante MANNOL AG13+ Advanced (código 4014), color amarillo, listo para usar (no necesita diluir con agua). Protege de -40°C a +125°C. Envase de 5 litros."
+    "descripcion": "Anticongelante/refrigerante MANNOL AG13+ Advanced (código 4014), color amarillo, listo para usar (no necesita diluir con agua). Protege de -40°C a +125°C. Envase de 5 litros.",
+    "almacenId": "alm_1796605239010"
   },
   {
     "id": 1778212462723,
@@ -1365,7 +1369,7 @@
     "slugsAnteriores": [
       "mannol-ag13-40-c-4013-5l"
     ],
-    "rev": 1795575418095,
+    "rev": 1796611159499,
     "precioOriginal": 0,
     "comision": 0.75,
     "comisionMoneda": "USD",
@@ -1373,7 +1377,8 @@
     "imagenes": [
       "https://tiendamax.org/imagenes/img_1778212462723.webp"
     ],
-    "descripcion": "Anticongelante/refrigerante MANNOL AG13 Hightec (código 4013), color verde, listo para usar (no necesita diluir con agua). Protege de -40°C a +125°C. Envase de 5 litros."
+    "descripcion": "Anticongelante/refrigerante MANNOL AG13 Hightec (código 4013), color verde, listo para usar (no necesita diluir con agua). Protege de -40°C a +125°C. Envase de 5 litros.",
+    "almacenId": "alm_1796605239010"
   },
   {
     "id": 1778212537706,
@@ -1415,7 +1420,7 @@
     "slugsAnteriores": [
       "mannol-ag11-40-c-4011-5l"
     ],
-    "rev": 1795575418095,
+    "rev": 1796611159499,
     "precioOriginal": 0,
     "comision": 0.75,
     "comisionMoneda": "USD",
@@ -1423,7 +1428,8 @@
     "imagenes": [
       "https://tiendamax.org/imagenes/img_1778212537706.webp"
     ],
-    "descripcion": "Anticongelante/refrigerante MANNOL AG11 Longterm (código 4011), color azul, listo para usar (no necesita diluir con agua). Protege de -40°C a +125°C. Envase de 5 litros."
+    "descripcion": "Anticongelante/refrigerante MANNOL AG11 Longterm (código 4011), color azul, listo para usar (no necesita diluir con agua). Protege de -40°C a +125°C. Envase de 5 litros.",
+    "almacenId": "alm_1796605239010"
   },
   {
     "id": 1778213413973,
@@ -1549,8 +1555,9 @@
     "incluye": [
       "1x Mannol Safari 20W - 50 7404 5L"
     ],
-    "rev": 1796248536770,
-    "descripcion": "Aceite de motor MANNOL SAFARI 20W-50 (código 7404), API SN/CH-4, con tecnología ESTER. Envase de 5 litros. Recomendado para motores que requieren viscosidad alta, típico de autos más viejos o climas cálidos."
+    "rev": 1796611159499,
+    "descripcion": "Aceite de motor MANNOL SAFARI 20W-50 (código 7404), API SN/CH-4, con tecnología ESTER. Envase de 5 litros. Recomendado para motores que requieren viscosidad alta, típico de autos más viejos o climas cálidos.",
+    "almacenId": "alm_1796605239010"
   },
   {
     "id": 1778214089400,
@@ -1601,8 +1608,9 @@
     "incluye": [
       "1x Mannol Special PLUS 10W - 30 7512. 5L"
     ],
-    "rev": 1795575418095,
-    "descripcion": "Aceite de motor MANNOL SPECIAL PLUS 10W-30 (código 7512), sintético, API SN, ACEA A3/B4, con tecnología ESTER. Envase de 5 litros."
+    "rev": 1796611159499,
+    "descripcion": "Aceite de motor MANNOL SPECIAL PLUS 10W-30 (código 7512), sintético, API SN, ACEA A3/B4, con tecnología ESTER. Envase de 5 litros.",
+    "almacenId": "alm_1796605239010"
   },
   {
     "id": 1778336613589,
@@ -4625,8 +4633,9 @@
       "1× Cable de red Ethernet RJ45",
       "1× Guía de instalación rápida"
     ],
-    "rev": 1796605389566,
-    "descripcion": "Router inalambrico de doble banda compacto diseñado para ofrecer conexiones estables en el hogar. Permite transmitir contenido en streaming y navegar de manera simultánea gracias a su tecnología que separa el tráfico de red en las bandas de 2.4 GHz y 5 GHz para un rendimiento más eficiente."
+    "rev": 1796611159499,
+    "descripcion": "Router inalambrico de doble banda compacto diseñado para ofrecer conexiones estables en el hogar. Permite transmitir contenido en streaming y navegar de manera simultánea gracias a su tecnología que separa el tráfico de red en las bandas de 2.4 GHz y 5 GHz para un rendimiento más eficiente.",
+    "almacenId": "alm_1795330728691"
   },
   {
     "id": 1781899206341,
@@ -8238,8 +8247,9 @@
     "slugsAnteriores": [
       "cargador-baterias-vevor-35a"
     ],
-    "rev": 1795790422002,
-    "descripcion": "Cargador y mantenedor de baterías inteligente de alta potencia (35A) de la marca VEVOR, diseñado para la recuperación y carga segura de diversos tipos de acumuladores (como AGM/Lead, LiFePO4 y Litio). Cuenta con una pantalla digital interactiva a color y múltiples botones de control lateral para seleccionar voltajes, corrientes y modos de operación especiales como desulfatación o modo forzado."
+    "rev": 1796611159499,
+    "descripcion": "Cargador y mantenedor de baterías inteligente de alta potencia (35A) de la marca VEVOR, diseñado para la recuperación y carga segura de diversos tipos de acumuladores (como AGM/Lead, LiFePO4 y Litio). Cuenta con una pantalla digital interactiva a color y múltiples botones de control lateral para seleccionar voltajes, corrientes y modos de operación especiales como desulfatación o modo forzado.",
+    "almacenId": "alm_1796605239010"
   },
   {
     "id": 1787072040177,
@@ -8303,8 +8313,9 @@
     "slugsAnteriores": [
       "soldadora-flux-140-flex"
     ],
-    "rev": 1795575418095,
-    "descripcion": "Máquina de soldar inverter compacta y versátil de la marca YESWELDER (modelo FLUX-140 FLEX), diseñada para múltiples procesos incluyendo soldadura por electrodo revestido (Stick), hilo tubular sin gas (Flux-cored) y TIG de levantamiento (Lift TIG). Incorpora una pantalla digital avanzada en su panel frontal para un control preciso de los parámetros de trabajo y viene acompañada de antorchas, pinzas y rollos de alambre."
+    "rev": 1796611159499,
+    "descripcion": "Máquina de soldar inverter compacta y versátil de la marca YESWELDER (modelo FLUX-140 FLEX), diseñada para múltiples procesos incluyendo soldadura por electrodo revestido (Stick), hilo tubular sin gas (Flux-cored) y TIG de levantamiento (Lift TIG). Incorpora una pantalla digital avanzada en su panel frontal para un control preciso de los parámetros de trabajo y viene acompañada de antorchas, pinzas y rollos de alambre.",
+    "almacenId": "alm_1796605239010"
   },
   {
     "id": 1787079480177,
@@ -8408,8 +8419,9 @@
       "1× Manual de usuario e instrucciones de configuración"
     ],
     "slug": "controlador-mppt-boost-1200w",
-    "rev": 1795790422002,
-    "descripcion": "Controlador de carga solar elevador (Boost) con tecnología MPPT y una potencia nominal de 1200W. Está diseñado específicamente para recibir un voltaje de entrada menor (12-60V) y elevarlo para cargar bancos de baterías de mayor tensión (48V, 60V y 72V). Cuenta con una carcasa metálica roja resistente, una pantalla digital a color con métricas detalladas y un botón de configuración frontal."
+    "rev": 1796611159499,
+    "descripcion": "Controlador de carga solar elevador (Boost) con tecnología MPPT y una potencia nominal de 1200W. Está diseñado específicamente para recibir un voltaje de entrada menor (12-60V) y elevarlo para cargar bancos de baterías de mayor tensión (48V, 60V y 72V). Cuenta con una carcasa metálica roja resistente, una pantalla digital a color con métricas detalladas y un botón de configuración frontal.",
+    "almacenId": "alm_1796605239010"
   },
   {
     "id": 1787157254207,
@@ -9105,9 +9117,10 @@
     ],
     "seoTitle": "Conectores MC4 10 Pares en Cuba | TiendaMax",
     "seoDescription": "Fabricados con polímero de ingeniería PPO ignífugo de alta densidad, estos conectores ofrecen una resistencia sobresaliente frente al desgaste ocasionado…",
-    "rev": 1795575418095,
+    "rev": 1796611159499,
     "slug": "conectores-mc4-10-pares",
-    "descripcion": "Fabricados con polímero de ingeniería PPO ignífugo de alta densidad, estos conectores ofrecen una resistencia sobresaliente frente al desgaste ocasionado por la radiación ultravioleta continua, la intemperie y temperaturas extremas (-40°C a +90°C), evitando deformaciones o quiebres con el paso de los años."
+    "descripcion": "Fabricados con polímero de ingeniería PPO ignífugo de alta densidad, estos conectores ofrecen una resistencia sobresaliente frente al desgaste ocasionado por la radiación ultravioleta continua, la intemperie y temperaturas extremas (-40°C a +90°C), evitando deformaciones o quiebres con el paso de los años.",
+    "almacenId": "alm_1796605239010"
   },
   {
     "id": 1788389384026,
@@ -9603,8 +9616,9 @@
     "slugsAnteriores": [
       "vevor-cargador-bateria-30a"
     ],
-    "rev": 1795790422002,
-    "descripcion": "es una solución profesional multivoltaje diseñada para diagnosticar, recargar y mantener baterías de 6V, 12V y 24V con máxima rapidez y precisión. Su potente entrega de corriente de hasta 30 amperios reduce drásticamente los tiempos de espera, convirtiéndolo en un equipo indispensable para talleres, flotas comerciales, bancos de energía solar y uso doméstico exigente."
+    "rev": 1796611159499,
+    "descripcion": "es una solución profesional multivoltaje diseñada para diagnosticar, recargar y mantener baterías de 6V, 12V y 24V con máxima rapidez y precisión. Su potente entrega de corriente de hasta 30 amperios reduce drásticamente los tiempos de espera, convirtiéndolo en un equipo indispensable para talleres, flotas comerciales, bancos de energía solar y uso doméstico exigente.",
+    "almacenId": "alm_1796605239010"
   },
   {
     "id": 1788797303584,
@@ -9943,8 +9957,9 @@
     "slugsAnteriores": [
       "anker-soundcore-motion-300"
     ],
-    "rev": 1796234480598,
-    "descripcion": "El Anker Soundcore Select 3 es un altavoz inalámbrico portátil concebido para ofrecer un sonido potente, nítido y duradero en cualquier aventura o entorno diario. Cuenta con una configuración acústica estéreo de 16W respaldada por dos transductores de rango completo y la tecnología propietaria BassUp™, la cual intensifica las frecuencias bajas en tiempo real para lograr graves con pegada sin distorsionar las frecuencias medias y agudas. Su batería de alta eficiencia entrega hasta 20 horas de reproducción continua, ofreciendo música ininterrumpida durante jornadas completas o escapadas de fin de semana sin requerir tomas de corriente frecuentes.  "
+    "rev": 1796611159499,
+    "descripcion": "El Anker Soundcore Select 3 es un altavoz inalámbrico portátil concebido para ofrecer un sonido potente, nítido y duradero en cualquier aventura o entorno diario. Cuenta con una configuración acústica estéreo de 16W respaldada por dos transductores de rango completo y la tecnología propietaria BassUp™, la cual intensifica las frecuencias bajas en tiempo real para lograr graves con pegada sin distorsionar las frecuencias medias y agudas. Su batería de alta eficiencia entrega hasta 20 horas de reproducción continua, ofreciendo música ininterrumpida durante jornadas completas o escapadas de fin de semana sin requerir tomas de corriente frecuentes.  ",
+    "almacenId": "alm_1796605239010"
   },
   {
     "id": 1789066847523,
@@ -10927,10 +10942,11 @@
       "1× Juego completo de tornillos autorroscantes para techo y pernos de fijación para el marco del panel"
     ],
     "slug": "base-paneles",
-    "rev": 1795790422002,
+    "rev": 1796611159499,
     "seoTitle": "Base para Paneles en Cuba | TiendaMax",
     "seoDescription": "Este kit de soportes inclinables ajustables para paneles solares está diseñado para maximizar la generación energética de cualquier sistema fotovoltaico…",
-    "descripcion": "Este kit de soportes inclinables ajustables para paneles solares está diseñado para maximizar la generación energética de cualquier sistema fotovoltaico, permitiendo orientar los módulos solares con la inclinación adecuada según la estación del año y la latitud geográfica. Al evitar instalaciones totalmente planas, optimiza la captación de radiación solar directa hasta en un 25% – 30% adicional y favorece el escurrimiento natural de agua y suciedad sobre el cristal del panel."
+    "descripcion": "Este kit de soportes inclinables ajustables para paneles solares está diseñado para maximizar la generación energética de cualquier sistema fotovoltaico, permitiendo orientar los módulos solares con la inclinación adecuada según la estación del año y la latitud geográfica. Al evitar instalaciones totalmente planas, optimiza la captación de radiación solar directa hasta en un 25% – 30% adicional y favorece el escurrimiento natural de agua y suciedad sobre el cristal del panel.",
+    "almacenId": "alm_1796605239010"
   },
   {
     "id": 1790963254986,
@@ -11175,10 +11191,11 @@
       "1× Manual de usuario e instrucciones de uso"
     ],
     "slug": "binoculares-vision-4k-36mp",
-    "rev": 1796342256754,
+    "rev": 1796611159499,
     "seoTitle": "Binoculares de Visión Nocturna Digital 4K 36MP | TiendaMax",
     "seoDescription": "Estos binoculares de visión nocturna digital 4K y 36MP son un dispositivo óptico y de grabación avanzado diseñado para la observación nítida en…",
-    "descripcion": "Estos binoculares de visión nocturna digital 4K y 36MP son un dispositivo óptico y de grabación avanzado diseñado para la observación nítida en condiciones de oscuridad absoluta o a plena luz del día. Equipados con un sensor CMOS de alta sensibilidad y una potente luz infrarroja integrada de 850 nm, permiten identificar personas, animales u objetos a distancias de hasta 300 metros en plena noche sin ser detectado."
+    "descripcion": "Estos binoculares de visión nocturna digital 4K y 36MP son un dispositivo óptico y de grabación avanzado diseñado para la observación nítida en condiciones de oscuridad absoluta o a plena luz del día. Equipados con un sensor CMOS de alta sensibilidad y una potente luz infrarroja integrada de 850 nm, permiten identificar personas, animales u objetos a distancias de hasta 300 metros en plena noche sin ser detectado.",
+    "almacenId": "alm_1796605239010"
   },
   {
     "id": 1791502917024,
@@ -12678,10 +12695,11 @@
       "1× Manual de usuario e instrucciones de cableado"
     ],
     "slug": "camara-reversa",
-    "rev": 1795575418095,
+    "rev": 1796611159499,
     "seoTitle": "Cámara de reversa en Cuba | TiendaMax",
     "seoDescription": "Camara de reversa con luces led para automóvil; con Pantalla LCD de 4.3 pulgadas y guia de estacionamiento para facilitar la maniobra al parquear o…",
-    "descripcion": "Camara de reversa con luces led  para automóvil;  con \nPantalla LCD de 4.3 pulgadas y  guia de estacionamiento para facilitar la maniobra al parquear o retroceder.\nLa pantalla posee soporte ajustable para colocarla en el tablero del vehículo.\nConexión de video RCA para transmitir la imagen de la cámara a la pantalla.\nCableado de conexión incluido para facilitar la instalación.\nAlimentación mediante toma de 12 V.\nDiseño compacto y práctico que ocupa poco espacio en el tablero."
+    "descripcion": "Camara de reversa con luces led  para automóvil;  con \nPantalla LCD de 4.3 pulgadas y  guia de estacionamiento para facilitar la maniobra al parquear o retroceder.\nLa pantalla posee soporte ajustable para colocarla en el tablero del vehículo.\nConexión de video RCA para transmitir la imagen de la cámara a la pantalla.\nCableado de conexión incluido para facilitar la instalación.\nAlimentación mediante toma de 12 V.\nDiseño compacto y práctico que ocupa poco espacio en el tablero.",
+    "almacenId": "alm_1796605239010"
   },
   {
     "id": 1793392327732,
@@ -12785,10 +12803,11 @@
       "1× Cuerda/soporte para la estructura del mosquitero (según modelo)"
     ],
     "slug": "hamaca-camping-2en1",
-    "rev": 1796312274362,
+    "rev": 1796611159499,
     "seoTitle": "Hamaca de Camping 2 en 1 con Mosquitero en Cuba | TiendaMax",
     "seoDescription": "Ideal para los apagones , terrazas, excursiones y campismos..ligera, resistente y en los 3 colores de las fotos. Viene con su soga de nylon tipo linga y 2…",
-    "descripcion": "Ideal para los apagones , terrazas, excursiones y campismos..ligera, resistente y en los 3 colores de las fotos. Viene con su soga de nylon tipo linga y 2 mosquetones metálicos para facilitar su fácil colocación y viene con bolsillo también para las pertenencias y el celular."
+    "descripcion": "Ideal para los apagones , terrazas, excursiones y campismos..ligera, resistente y en los 3 colores de las fotos. Viene con su soga de nylon tipo linga y 2 mosquetones metálicos para facilitar su fácil colocación y viene con bolsillo también para las pertenencias y el celular.",
+    "almacenId": "alm_1796605239010"
   },
   {
     "id": 1793392791910,
@@ -12889,10 +12908,11 @@
       "2× Tapas protectoras de seguridad para bornes (roja/negra)"
     ],
     "slug": "bateria-lubrim-12v-60ah",
-    "rev": 1795575418095,
+    "rev": 1796611159499,
     "seoTitle": "Batería Automotriz Lubrim 12V 60Ah en Cuba | TiendaMax",
     "seoDescription": "La batería automotriz LUBRIM de 12V y 60Ah es un acumulador de arranque de alta fiabilidad diseñado para satisfacer las demandas eléctricas de vehículos…",
-    "descripcion": "La batería automotriz LUBRIM de 12V y 60Ah es un acumulador de arranque de alta fiabilidad diseñado para satisfacer las demandas eléctricas de vehículos modernos de gasolina y diésel de cilindrada pequeña a mediana. Fabricada con tecnología de placas de aleación Plomo-Calcio (Ca/Ca), ofrece una mínima tasa de autodescarga, mayor potencia de arranque en frío y una resistencia superior a la corrosión y altas temperaturas dentro del compartimento del motor."
+    "descripcion": "La batería automotriz LUBRIM de 12V y 60Ah es un acumulador de arranque de alta fiabilidad diseñado para satisfacer las demandas eléctricas de vehículos modernos de gasolina y diésel de cilindrada pequeña a mediana. Fabricada con tecnología de placas de aleación Plomo-Calcio (Ca/Ca), ofrece una mínima tasa de autodescarga, mayor potencia de arranque en frío y una resistencia superior a la corrosión y altas temperaturas dentro del compartimento del motor.",
+    "almacenId": "alm_1796605239010"
   },
   {
     "id": 1793571457168,
@@ -13008,10 +13028,11 @@
       "1× Manual de usuario e instrucciones de operación"
     ],
     "slug": "inflador-bateria-luz-led",
-    "rev": 1796605389566,
+    "rev": 1796611159499,
     "seoTitle": "Inflador Digital con Batería Recargable y Luz LED",
     "seoDescription": "El Car Air Pump ATJ-6988 es un compresor de aire digital inalámbrico y ultracompacto diseñado para ofrecer un inflado rápido, preciso y sin esfuerzo en…",
-    "descripcion": "El Car Air Pump ATJ-6988 es un compresor de aire digital inalámbrico y ultracompacto diseñado para ofrecer un inflado rápido, preciso y sin esfuerzo en neumáticos de autos, motocicletas, bicicletas, balones y artículos inflables. Alimentado por una batería interna recargable de litio de alta eficiencia (cargable mediante puerto USB Tipo C o cable de 12V para encendedor de vehículo), elimina la necesidad de depender de cables molestos o estaciones de servicio para mantener la presión correcta en tus neumáticos"
+    "descripcion": "El Car Air Pump ATJ-6988 es un compresor de aire digital inalámbrico y ultracompacto diseñado para ofrecer un inflado rápido, preciso y sin esfuerzo en neumáticos de autos, motocicletas, bicicletas, balones y artículos inflables. Alimentado por una batería interna recargable de litio de alta eficiencia (cargable mediante puerto USB Tipo C o cable de 12V para encendedor de vehículo), elimina la necesidad de depender de cables molestos o estaciones de servicio para mantener la presión correcta en tus neumáticos",
+    "almacenId": "alm_1796605239010"
   },
   {
     "id": 1793571822463,
@@ -13255,10 +13276,11 @@
       "🎁 Regalos incluidos: 1× Casco de protección + 1× Malla elástica de agarre para carga"
     ],
     "slug": "moto-707-3000w-48v-50ah",
-    "rev": 1795790422002,
+    "rev": 1796611159499,
     "seoTitle": "Moto Eléctrica YOAZAKI 707 (GALACTICA 3000W / 48V 50Ah)",
     "seoDescription": "La scooter eléctrica YOAZAKI 707 (Edición GALACTICA 3000W) es una versión de alto rendimiento optimizada para ofrecer máxima autonomía y potencia en…",
-    "descripcion": "La scooter eléctrica YOAZAKI 707 (Edición GALACTICA 3000W) es una versión de alto rendimiento optimizada para ofrecer máxima autonomía y potencia en recorridos urbanos intensos. Destaca por incorporar una potente controladora programable VOTOL EM-50 combinada con un motor de alta eficiencia de 3000W, logrando una respuesta de aceleración inmediata, entrega de torque suave y una velocidad máxima controlada de 50 km/h."
+    "descripcion": "La scooter eléctrica YOAZAKI 707 (Edición GALACTICA 3000W) es una versión de alto rendimiento optimizada para ofrecer máxima autonomía y potencia en recorridos urbanos intensos. Destaca por incorporar una potente controladora programable VOTOL EM-50 combinada con un motor de alta eficiencia de 3000W, logrando una respuesta de aceleración inmediata, entrega de torque suave y una velocidad máxima controlada de 50 km/h.",
+    "almacenId": "alm_1796605239010"
   },
   {
     "id": 1793662856382,
@@ -13469,13 +13491,14 @@
       "1× Manual de usuario e instrucciones de configuración"
     ],
     "slug": "protector-vt-srp-02-220v-80a",
-    "rev": 1796605389566,
+    "rev": 1796611159499,
     "seoTitle": "Protector de Sobretensión y Corriente con… | TiendaMax",
     "seoDescription": "El Voltage VT-SVP-02 es un protector digital multifunción de sobretensión, baja tensión y sobrecorriente de respuesta ultra rápida, diseñado para…",
     "slugsAnteriores": [
       "protector-vt-svp-02-110v"
     ],
-    "descripcion": "​El Voltage VT-SRP-02 (220V / 80A) es un protector de sobretensión y corriente auto-rearmable con pantalla digital integrada, diseñado para el resguardo continuo de instalaciones eléctricas residenciales y comerciales de uso común. Su diseño modular para montaje en riel DIN incorpora un doble display LED de lectura en tiempo real (que muestra simultáneamente la tensión en voltios y el consumo en amperios) junto con botones frontales de configuración (M, subir, bajar y encendido/apagado)"
+    "descripcion": "​El Voltage VT-SRP-02 (220V / 80A) es un protector de sobretensión y corriente auto-rearmable con pantalla digital integrada, diseñado para el resguardo continuo de instalaciones eléctricas residenciales y comerciales de uso común. Su diseño modular para montaje en riel DIN incorpora un doble display LED de lectura en tiempo real (que muestra simultáneamente la tensión en voltios y el consumo en amperios) junto con botones frontales de configuración (M, subir, bajar y encendido/apagado)",
+    "almacenId": "alm_1796605239010"
   },
   {
     "id": 1793722641800,
@@ -13577,10 +13600,11 @@
       "1× Garrafa de Aceite Sintético MANNOL Energy 7511 5W-30 (Ester Technology)"
     ],
     "slug": "mannol-energy-7511-5w30",
-    "rev": 1796605389566,
+    "rev": 1796611159499,
     "seoTitle": "Mannol Energy 7511 5W-30 en Cuba | TiendaMax",
     "seoDescription": "El MANNOL Energy 7511 5W-30 es un aceite de motor hidrocraqueado (HC) 100% sintético de última generación, formulado con Ester Technology (tecnología de…",
-    "descripcion": "El MANNOL Energy 7511 5W-30 es un aceite de motor hidrocraqueado (HC) 100% sintético de última generación, formulado con Ester Technology (tecnología de ésteres de SCT), diseñado para la lubricación de motores modernos de gasolina y diésel (con y sin turbocompresor), incluyendo motores con inyección directa o multiválvulas."
+    "descripcion": "El MANNOL Energy 7511 5W-30 es un aceite de motor hidrocraqueado (HC) 100% sintético de última generación, formulado con Ester Technology (tecnología de ésteres de SCT), diseñado para la lubricación de motores modernos de gasolina y diésel (con y sin turbocompresor), incluyendo motores con inyección directa o multiválvulas.",
+    "almacenId": "alm_1796605239010"
   },
   {
     "id": 1793722839535,
@@ -13681,10 +13705,11 @@
       "1× Botella de Líquido de Frenos Sintético ROYAL Super Heavy Duty DOT 3 (500 ml)"
     ],
     "slug": "liquido-duty-dot-3-500-ml",
-    "rev": 1796605389566,
+    "rev": 1796611159499,
     "seoTitle": "Líquido de Frenos Sintético ROYAL Super Heavy… | TiendaMax",
     "seoDescription": "El ROYAL Super Heavy Duty Synthetic Brake Fluid DOT 3 (500 ml) es un fluido hidráulico sintético de alto rendimiento formulado para responder a las…",
-    "descripcion": "El ROYAL Super Heavy Duty Synthetic Brake Fluid DOT 3 (500 ml) es un fluido hidráulico sintético de alto rendimiento formulado para responder a las exigencias severas de los sistemas de frenado a disco, tambor y embragues hidráulicos de vehículos automotores. Diseñado bajo rigurosos estándares de calidad internacional, mantiene una viscosidad y presión hidráulica constante frente a variaciones extremas de temperatura, previniendo la formación de burbujas de vapor (vapor lock) durante frenadas prolongadas o exigentes."
+    "descripcion": "El ROYAL Super Heavy Duty Synthetic Brake Fluid DOT 3 (500 ml) es un fluido hidráulico sintético de alto rendimiento formulado para responder a las exigencias severas de los sistemas de frenado a disco, tambor y embragues hidráulicos de vehículos automotores. Diseñado bajo rigurosos estándares de calidad internacional, mantiene una viscosidad y presión hidráulica constante frente a variaciones extremas de temperatura, previniendo la formación de burbujas de vapor (vapor lock) durante frenadas prolongadas o exigentes.",
+    "almacenId": "alm_1796605239010"
   },
   {
     "id": 1793723350923,
@@ -13785,10 +13810,11 @@
       "1× Botella de Líquido de Frenos Sintético MANNOL Brake Fluid DOT-4 3002"
     ],
     "slug": "liquido-fluid-dot-4-3002-1l",
-    "rev": 1796605389566,
+    "rev": 1796611159499,
     "seoTitle": "Líquido de Frenos Sintético Mannol Brake Fluid DOT-4 3002 1L",
     "seoDescription": "El MANNOL Brake Fluid DOT-4 3002 es un fluido hidráulico sintético de alto rendimiento formulado para sistemas de frenos de disco, tambor y embragues…",
-    "descripcion": "El MANNOL Brake Fluid DOT-4 3002 es un fluido hidráulico sintético de alto rendimiento formulado para sistemas de frenos de disco, tambor y embragues hidráulicos en todo tipo de vehículos automotores modernos. Su avanzada composición química ofrece un punto de ebullición elevado (superior a 240 °C), evitando con máxima efectividad el fenómeno de vapor lock (formación de burbujas de gas por sobrecalentamiento) en frenadas bruscas, prolongadas o bajo cargas pesadas."
+    "descripcion": "El MANNOL Brake Fluid DOT-4 3002 es un fluido hidráulico sintético de alto rendimiento formulado para sistemas de frenos de disco, tambor y embragues hidráulicos en todo tipo de vehículos automotores modernos. Su avanzada composición química ofrece un punto de ebullición elevado (superior a 240 °C), evitando con máxima efectividad el fenómeno de vapor lock (formación de burbujas de gas por sobrecalentamiento) en frenadas bruscas, prolongadas o bajo cargas pesadas.",
+    "almacenId": "alm_1796605239010"
   },
   {
     "id": 1793733652655,
@@ -13913,10 +13939,11 @@
       "1× Guía de inicio rápido y manual de usuario"
     ],
     "slug": "smartphone-a100c-64gb-8gb",
-    "rev": 1796605389566,
+    "rev": 1796611159499,
     "seoTitle": "Smartphone itel A100C (64GB ROM / Hasta 8GB RAM Extendida)",
     "seoDescription": "El itel A100C es un smartphone de gama de entrada diseñado para ofrecer un excelente equilibrio entre rendimiento, fluido visual y autonomía a un precio…",
-    "descripcion": "El itel A100C es un smartphone de gama de entrada diseñado para ofrecer un excelente equilibrio entre rendimiento, fluido visual y autonomía a un precio altamente accesible. Destaca por su amplia pantalla HD+ de 6.6 pulgadas con muesca tipo gota (Waterdrop Display) y una tasa de refresco fluida de 90Hz, brindando una navegación suave al desplazarse por redes sociales, aplicaciones de mensajería y reproducción de contenidos multimedia."
+    "descripcion": "El itel A100C es un smartphone de gama de entrada diseñado para ofrecer un excelente equilibrio entre rendimiento, fluido visual y autonomía a un precio altamente accesible. Destaca por su amplia pantalla HD+ de 6.6 pulgadas con muesca tipo gota (Waterdrop Display) y una tasa de refresco fluida de 90Hz, brindando una navegación suave al desplazarse por redes sociales, aplicaciones de mensajería y reproducción de contenidos multimedia.",
+    "almacenId": "alm_1796605239010"
   },
   {
     "id": 1793733803341,
@@ -14043,10 +14070,11 @@
       "1× Manual de usuario e instrucciones de uso"
     ],
     "slug": "smartphone-itel-a100c",
-    "rev": 1796605389566,
+    "rev": 1796611159499,
     "seoTitle": "Smartphone itel A100C (128GB ROM / 8GB RAM 3+5GB)",
     "seoDescription": "El itel A100C (Versión 128GB) es una variante mejorada de alta capacidad pensada para usuarios que demandan un almacenamiento superior y mayor durabilidad…",
-    "descripcion": "El itel A100C (Versión 128GB) es una variante mejorada de alta capacidad pensada para usuarios que demandan un almacenamiento superior y mayor durabilidad cotidiana. Esta versión destaca por duplicar el espacio interno hasta los 128GB de almacenamiento (ROM), permitiendo guardar miles de fotos, vídeos y aplicaciones pesadas sin preocupaciones de memoria baja. Además, su configuración de memoria RAM alcanza un total de 8GB (3GB físicos + 5GB de RAM extendida virtual), garantizando un rendimiento fluido en multitarea y ejecución ágil del sistema."
+    "descripcion": "El itel A100C (Versión 128GB) es una variante mejorada de alta capacidad pensada para usuarios que demandan un almacenamiento superior y mayor durabilidad cotidiana. Esta versión destaca por duplicar el espacio interno hasta los 128GB de almacenamiento (ROM), permitiendo guardar miles de fotos, vídeos y aplicaciones pesadas sin preocupaciones de memoria baja. Además, su configuración de memoria RAM alcanza un total de 8GB (3GB físicos + 5GB de RAM extendida virtual), garantizando un rendimiento fluido en multitarea y ejecución ágil del sistema.",
+    "almacenId": "alm_1796605239010"
   },
   {
     "id": 1793740398660,
@@ -14165,10 +14193,11 @@
       "Aplicación: Conmutación automática instantánea entre la red eléctrica comercial y plantas eléctricas, inversores solares o bancos de baterías"
     ],
     "slug": "compresor-aire-st-221-air",
-    "rev": 1796605389566,
+    "rev": 1796611159499,
     "seoTitle": "Compresor de Aire Portátil Digital ST-221 (Air Compressor)",
     "seoDescription": "El ST-221 Air Compressor es un compresor de aire digital compacto e inalámbrico diseñado para realizar inflados rápidos y calibraciones de presión…",
-    "descripcion": "El ST-221 Air Compressor es un compresor de aire digital compacto e inalámbrico diseñado para realizar inflados rápidos y calibraciones de presión precisas en neumáticos de automóviles, motocicletas, bicicletas y balones deportivos. Su formato portátil de diseño ergonómico con detalles en naranja permite llevarlo cómodamente en la guantera del vehículo, mochila o alforja de viaje."
+    "descripcion": "El ST-221 Air Compressor es un compresor de aire digital compacto e inalámbrico diseñado para realizar inflados rápidos y calibraciones de presión precisas en neumáticos de automóviles, motocicletas, bicicletas y balones deportivos. Su formato portátil de diseño ergonómico con detalles en naranja permite llevarlo cómodamente en la guantera del vehículo, mochila o alforja de viaje.",
+    "almacenId": "alm_1796605239010"
   },
   {
     "id": 1793740692702,
@@ -14281,10 +14310,11 @@
       "1× Manual de usuario e instrucciones de montaje"
     ],
     "slug": "lampara-fan-e27-40w-rosca",
-    "rev": 1796605389566,
+    "rev": 1796611159499,
     "seoTitle": "Lámpara Ventilador de Techo Flower Fan Light… | TiendaMax",
     "seoDescription": "La Flower Fan Light (40W) es una solución 2 en 1 innovadora y ultra práctica que combina un ventilador de techo de 6 aspas con una potente lámpara LED de…",
-    "descripcion": "La Flower Fan Light (40W) es una solución 2 en 1 innovadora y ultra práctica que combina un ventilador de techo de 6 aspas con una potente lámpara LED de iluminación regulable. Su mayor ventaja radica en su sistema de instalación directo mediante rosca estándar E27, lo que permite roscarla fácilmente en cualquier portalámparas o plafón existente de la casa sin necesidad de realizar cableados eléctricos complejos ni contrataciones técnicas."
+    "descripcion": "La Flower Fan Light (40W) es una solución 2 en 1 innovadora y ultra práctica que combina un ventilador de techo de 6 aspas con una potente lámpara LED de iluminación regulable. Su mayor ventaja radica en su sistema de instalación directo mediante rosca estándar E27, lo que permite roscarla fácilmente en cualquier portalámparas o plafón existente de la casa sin necesidad de realizar cableados eléctricos complejos ni contrataciones técnicas.",
+    "almacenId": "alm_1796605239010"
   },
   {
     "id": 1793980162525,
@@ -14390,10 +14420,11 @@
       "1× Botella de Aceite Mineral para Transmisión DIMASOIL Digear 80W90 (1 Litro)"
     ],
     "slug": "aceite-digear-80w90-1-litro",
-    "rev": 1796605389566,
+    "rev": 1796611159499,
     "seoTitle": "Aceite Mineral para Transmisión DIMASOIL Digear… | TiendaMax",
     "seoDescription": "El DIMASOIL Digear 80W90 (1 Litro) es un fluido lubricante de base mineral en presentación de 1 litro, formulado especialmente para cajas de cambios…",
-    "descripcion": "El DIMASOIL Digear 80W90 (1 Litro) es un fluido lubricante de base mineral en presentación de 1 litro, formulado especialmente para cajas de cambios manuales, diferenciales, cajas de transferencia y engranajes hipoidales sometidos a cargas severas y presiones extremas (Extreme Pressure / EP). Elaborado con aceites base altamente refinados y un avanzado paquete de aditivos azufre-fósforo, garantiza una protección robusta contra el desgaste metálico, el picado (pitting) y la formación de corrosión en piñones y rodamientos."
+    "descripcion": "El DIMASOIL Digear 80W90 (1 Litro) es un fluido lubricante de base mineral en presentación de 1 litro, formulado especialmente para cajas de cambios manuales, diferenciales, cajas de transferencia y engranajes hipoidales sometidos a cargas severas y presiones extremas (Extreme Pressure / EP). Elaborado con aceites base altamente refinados y un avanzado paquete de aditivos azufre-fósforo, garantiza una protección robusta contra el desgaste metálico, el picado (pitting) y la formación de corrosión en piñones y rodamientos.",
+    "almacenId": "alm_1796605239010"
   },
   {
     "id": 1793980370363,
@@ -14499,10 +14530,11 @@
       "1× Garrafa de Aceite Mineral para Transmisión DIMASOIL Digear 80W90 (5 Litros)"
     ],
     "slug": "aceite-digear-80w90-5-litros",
-    "rev": 1796605389566,
+    "rev": 1796611159499,
     "seoTitle": "Aceite Mineral para Transmisión DIMASOIL Digear… | TiendaMax",
     "seoDescription": "El DIMASOIL Digear 80W90 (Garrafa de 5 Litros) es un fluido lubricante de base mineral en formato económico de gran volumen, formulado especialmente para…",
-    "descripcion": "El DIMASOIL Digear 80W90 (Garrafa de 5 Litros) es un fluido lubricante de base mineral en formato económico de gran volumen, formulado especialmente para cajas de cambios manuales, diferenciales, cajas de transferencia y engranajes hipoidales sometidos a cargas severas y presiones extremas (Extreme Pressure / EP). Elaborado con aceites base altamente refinados y un avanzado paquete de aditivos azufre-fósforo, garantiza una protección robusta contra el desgaste metálico, el picado (pitting) y la formación de corrosión en piñones y rodamientos."
+    "descripcion": "El DIMASOIL Digear 80W90 (Garrafa de 5 Litros) es un fluido lubricante de base mineral en formato económico de gran volumen, formulado especialmente para cajas de cambios manuales, diferenciales, cajas de transferencia y engranajes hipoidales sometidos a cargas severas y presiones extremas (Extreme Pressure / EP). Elaborado con aceites base altamente refinados y un avanzado paquete de aditivos azufre-fósforo, garantiza una protección robusta contra el desgaste metálico, el picado (pitting) y la formación de corrosión en piñones y rodamientos.",
+    "almacenId": "alm_1796605239010"
   },
   {
     "id": 1793980583146,
@@ -14598,10 +14630,11 @@
       "1× Botella de Aceite Sintético para Transmisión FANFARO CVT 8601 (1 Litro)"
     ],
     "slug": "aceite-cvt-8601-1-litro",
-    "rev": 1796605389566,
+    "rev": 1796611159499,
     "seoTitle": "Aceite Sintético para Transmisión Automática… | TiendaMax",
     "seoDescription": "El FANFARO CVT 8601 (1 Litro) es un fluido de transmisión sintético de ultra alto rendimiento diseñado especialmente para las exigencias mecánicas de las…",
-    "descripcion": "El FANFARO CVT 8601 (1 Litro) es un fluido de transmisión sintético de ultra alto rendimiento diseñado especialmente para las exigencias mecánicas de las transmisiones automáticas de variación continua (CVT - Continuously Variable Transmission). Formulado con aceites base 100% sintéticos de primera calidad e inhibidores de fricción de última generación, asegura una transferencia de torque óptima sin deslizamientos ni patinamientos entre la correa/cadena metálica y las poleas de la transmisión"
+    "descripcion": "El FANFARO CVT 8601 (1 Litro) es un fluido de transmisión sintético de ultra alto rendimiento diseñado especialmente para las exigencias mecánicas de las transmisiones automáticas de variación continua (CVT - Continuously Variable Transmission). Formulado con aceites base 100% sintéticos de primera calidad e inhibidores de fricción de última generación, asegura una transferencia de torque óptima sin deslizamientos ni patinamientos entre la correa/cadena metálica y las poleas de la transmisión",
+    "almacenId": "alm_1796605239010"
   },
   {
     "id": 1794935278007,
@@ -14722,10 +14755,11 @@
       "1× Conector solar MC4 hembra (Carcasa plástica + Pin metálico interno)"
     ],
     "slug": "conectores-mc4-macho-hembra",
-    "rev": 1796605389566,
+    "rev": 1796611159499,
     "seoTitle": "Conectores Solares Fotovoltaicos MC4 (Macho y Hembra)",
     "seoDescription": "Los Conectores Solares MC4 son los componentes estándar de la industria fotovoltaica para realizar conexiones eléctricas seguras, herméticas y de baja…",
-    "descripcion": "Los Conectores Solares MC4 son los componentes estándar de la industria fotovoltaica para realizar conexiones eléctricas seguras, herméticas y de baja resistencia entre paneles solares, inversores y reguladores de carga. Diseñados para soportar condiciones ambientales severas a la intemperie, cuentan con una carcasa exterior fabricada en polímero termoplástico de alta resistencia (PPO/PC) con protección contra los rayos UV y un índice de estanqueidad IP67, lo que garantiza un aislamiento total frente a la humedad, la lluvia y el polvo."
+    "descripcion": "Los Conectores Solares MC4 son los componentes estándar de la industria fotovoltaica para realizar conexiones eléctricas seguras, herméticas y de baja resistencia entre paneles solares, inversores y reguladores de carga. Diseñados para soportar condiciones ambientales severas a la intemperie, cuentan con una carcasa exterior fabricada en polímero termoplástico de alta resistencia (PPO/PC) con protección contra los rayos UV y un índice de estanqueidad IP67, lo que garantiza un aislamiento total frente a la humedad, la lluvia y el polvo.",
+    "almacenId": "alm_1796605239010"
   },
   {
     "id": 1795330662692,
@@ -14848,10 +14882,11 @@
       "1× Manual de usuario e instrucciones de conexión"
     ],
     "slug": "bateria-lifepo4-12-8v-100ah",
-    "rev": 1796605389566,
+    "rev": 1796611159499,
     "seoTitle": "Batería Recargable de Litio LiFePO4 POERUNI… | TiendaMax",
     "seoDescription": "La POERUNI 12.8V 100Ah es una batería recargable de fosfato de hierro y litio (LiFePO4) de ciclo profundo que entrega 1280Wh de energía utilizable…",
-    "descripcion": "La POERUNI 12.8V 100Ah es una batería recargable de fosfato de hierro y litio (LiFePO4) de ciclo profundo que entrega 1280Wh de energía utilizable. Diseñada para reemplazar baterías tradicionales de plomo-ácido con aproximadamente la mitad de peso (alrededor de 10.9 kg / 24 lbs) y una capacidad aprovechable del 100%, ofrece un rendimiento estable y libre de mantenimiento para instalaciones solares, respaldo energético en el hogar, vehículos recreativos (RV) y aplicaciones marinas."
+    "descripcion": "La POERUNI 12.8V 100Ah es una batería recargable de fosfato de hierro y litio (LiFePO4) de ciclo profundo que entrega 1280Wh de energía utilizable. Diseñada para reemplazar baterías tradicionales de plomo-ácido con aproximadamente la mitad de peso (alrededor de 10.9 kg / 24 lbs) y una capacidad aprovechable del 100%, ofrece un rendimiento estable y libre de mantenimiento para instalaciones solares, respaldo energético en el hogar, vehículos recreativos (RV) y aplicaciones marinas.",
+    "almacenId": "alm_1796605239010"
   },
   {
     "id": 1795371607824,
@@ -15061,10 +15096,11 @@
       "1× Botella de Aditivo Multifuncional para Gasolina MANNOL Octane Plus 9954 (450 ml)"
     ],
     "slug": "aditivo-plus-9954-450-ml",
-    "rev": 1796605389566,
+    "rev": 1796611159499,
     "seoTitle": "Aditivo Multifuncional para Gasolina Mannol… | TiendaMax",
     "seoDescription": "El MANNOL Octane Plus 9954 (450 ml)es un aditivo multifuncional concentrado para gasolina (Multifunctional Petrol Fuel Additive) formulado para aumentar…",
-    "descripcion": "El MANNOL Octane Plus 9954 (450 ml)es un aditivo multifuncional concentrado para gasolina (Multifunctional Petrol Fuel Additive) formulado para aumentar el índice de octano del combustible hasta en 6 puntos, optimizando la combustión y eliminando el picado de bielas o detonación prematura (knocking) en motores de gasolina de cuatro y dos tiempos. Su fórmula avanzada permite compensar combustibles de bajo octanaje o calidad irregular, protegiendo las válvulas y pistones contra el sobrecalentamiento y el desgaste mecánico."
+    "descripcion": "El MANNOL Octane Plus 9954 (450 ml)es un aditivo multifuncional concentrado para gasolina (Multifunctional Petrol Fuel Additive) formulado para aumentar el índice de octano del combustible hasta en 6 puntos, optimizando la combustión y eliminando el picado de bielas o detonación prematura (knocking) en motores de gasolina de cuatro y dos tiempos. Su fórmula avanzada permite compensar combustibles de bajo octanaje o calidad irregular, protegiendo las válvulas y pistones contra el sobrecalentamiento y el desgaste mecánico.",
+    "almacenId": "alm_1796605239010"
   },
   {
     "id": 1795539696918,
@@ -15157,10 +15193,11 @@
       "1× Botella de Aditivo Elevador de Octanaje VESLEE Octane Booster (355 ml)"
     ],
     "slug": "aditivo-veslee-octane-355-ml",
-    "rev": 1796605389566,
+    "rev": 1796611159499,
     "seoTitle": "Aditivo Elevador de Octanaje VESLEE Octane Booster (355 ml)",
     "seoDescription": "El VESLEE Octane Booster (355 ml) es un aditivo concentrado de alto rendimiento diseñado para incrementar el índice de octano de la gasolina y optimizar…",
-    "descripcion": "El VESLEE Octane Booster (355 ml) es un aditivo concentrado de alto rendimiento diseñado para incrementar el índice de octano de la gasolina y optimizar la eficiencia de combustión en motores de encendido por chispa. Su fórmula especializada actúa directamente sobre el combustible para detener el golpeteo, cascabeleo o picado de bielas (stops pinging & knocking) y reducir el fenómeno de autoencendido tras apagar el motor (reduces dieseling), protegiendo pistones, válvulas y cilindros contra el desgaste prematuro."
+    "descripcion": "El VESLEE Octane Booster (355 ml) es un aditivo concentrado de alto rendimiento diseñado para incrementar el índice de octano de la gasolina y optimizar la eficiencia de combustión en motores de encendido por chispa. Su fórmula especializada actúa directamente sobre el combustible para detener el golpeteo, cascabeleo o picado de bielas (stops pinging & knocking) y reducir el fenómeno de autoencendido tras apagar el motor (reduces dieseling), protegiendo pistones, válvulas y cilindros contra el desgaste prematuro.",
+    "almacenId": "alm_1796605239010"
   },
   {
     "id": 1795556899968,
@@ -15260,10 +15297,11 @@
       "1× Botella de Aceite Mineral para Transmisión FANFARO MAX 5 SAE 80W-90 (1 Litro)"
     ],
     "slug": "aceite-5-8703-sae-80w90-1",
-    "rev": 1796605389566,
+    "rev": 1796611159499,
     "seoTitle": "Aceite Mineral para Transmisión Fanfaro MAX 5… | TiendaMax",
     "seoDescription": "El FANFARO MAX 5 8703 (SAE 80W-90, 1 Litro) es un aceite mineral universal multigrado para transmisiones, desarrollado especialmente para engranajes…",
-    "descripcion": "El FANFARO MAX 5 8703 (SAE 80W-90, 1 Litro) es un aceite mineral universal multigrado para transmisiones, desarrollado especialmente para engranajes hipoidales, diferenciales y sistemas de transmisión sometidos a cargas extremas. Elaborado con aceites base minerales altamente purificados y un paquete de aditivos de última generación, garantiza una película lubricante resistente y una excelente protección contra el desgaste mecánico y el rayado en pares cónicos, cilíndricos y de tornillo sin fin."
+    "descripcion": "El FANFARO MAX 5 8703 (SAE 80W-90, 1 Litro) es un aceite mineral universal multigrado para transmisiones, desarrollado especialmente para engranajes hipoidales, diferenciales y sistemas de transmisión sometidos a cargas extremas. Elaborado con aceites base minerales altamente purificados y un paquete de aditivos de última generación, garantiza una película lubricante resistente y una excelente protección contra el desgaste mecánico y el rayado en pares cónicos, cilíndricos y de tornillo sin fin.",
+    "almacenId": "alm_1796605239010"
   },
   {
     "id": 1795803623797,
@@ -15367,10 +15405,11 @@
     "incluye": [
       "1× Botella de Aceite para Motor de Moto 4T FANFARO S-4T+ 6208 SAE 20W-50 (1 Litro)"
     ],
-    "rev": 1796605389566,
+    "rev": 1796611159499,
     "seoTitle": "Aceite Semisintético para Moto 4T FANFARO S-4T+… | TiendaMax",
     "seoDescription": "El FANFARO S-4T+ 6208 (SAE 20W-50, 1 Litro) es un aceite de motor semisintético (Synthetic Blend) enriquecido con tecnología de ésteres (SCT Ester…",
-    "descripcion": "El FANFARO S-4T+ 6208 (SAE 20W-50, 1 Litro) es un aceite de motor semisintético (Synthetic Blend) enriquecido con tecnología de ésteres (SCT Ester Technology), diseñado específicamente para motores de gasolina de 4 tiempos de motocicletas sometidos a cargas normales y elevadas. Su alta viscosidad 20W-50 proporciona una película lubricante sumamente estable y resistente a la cizalla térmica, asegurando una protección integral del conjunto cilindro-pistón, el tren de válvulas y la caja de cambios integrada incluso en condiciones extremas de temperatura y velocidad."
+    "descripcion": "El FANFARO S-4T+ 6208 (SAE 20W-50, 1 Litro) es un aceite de motor semisintético (Synthetic Blend) enriquecido con tecnología de ésteres (SCT Ester Technology), diseñado específicamente para motores de gasolina de 4 tiempos de motocicletas sometidos a cargas normales y elevadas. Su alta viscosidad 20W-50 proporciona una película lubricante sumamente estable y resistente a la cizalla térmica, asegurando una protección integral del conjunto cilindro-pistón, el tren de válvulas y la caja de cambios integrada incluso en condiciones extremas de temperatura y velocidad.",
+    "almacenId": "alm_1796605239010"
   },
   {
     "id": 1795803794333,
@@ -15475,10 +15514,11 @@
       "1× Botella de Aceite para Motor de Moto 4T FANFARO M-4T+ 6201 SAE 10W-40 (1 Litro)"
     ],
     "slug": "aceite-4t-m-4t-6201-10w40-1",
-    "rev": 1796605389566,
+    "rev": 1796611159499,
     "seoTitle": "Aceite Sintético para Moto 4T FANFARO M-4T+… | TiendaMax",
     "seoDescription": "El FANFARO M-4T+ 6201 (SAE 10W-40, 1 Litro) es un aceite de motor sintético (Synthetic 4-Stroke Engine Oil) enriquecido con tecnología de ésteres (SCT…",
-    "descripcion": "El FANFARO M-4T+ 6201 (SAE 10W-40, 1 Litro) es un aceite de motor sintético (Synthetic 4-Stroke Engine Oil) enriquecido con tecnología de ésteres (SCT Ester Technology), formulado especialmente para motores de gasolina de 4 tiempos de motocicletas sometidos a altas exigencias y regímenes elevados de revoluciones. Su grado de viscosidad 10W-40 proporciona una rápida lubricación en el arranque en frío y mantiene una película protectora resistente frente al cizallamiento térmico, resguardando eficazmente el conjunto cilindro-pistón, el tren de válvulas y los engranajes de la transmisión."
+    "descripcion": "El FANFARO M-4T+ 6201 (SAE 10W-40, 1 Litro) es un aceite de motor sintético (Synthetic 4-Stroke Engine Oil) enriquecido con tecnología de ésteres (SCT Ester Technology), formulado especialmente para motores de gasolina de 4 tiempos de motocicletas sometidos a altas exigencias y regímenes elevados de revoluciones. Su grado de viscosidad 10W-40 proporciona una rápida lubricación en el arranque en frío y mantiene una película protectora resistente frente al cizallamiento térmico, resguardando eficazmente el conjunto cilindro-pistón, el tren de válvulas y los engranajes de la transmisión.",
+    "almacenId": "alm_1796605239010"
   },
   {
     "id": 1796093866640,
@@ -15900,7 +15940,6 @@
   {
     "id": 1796197377802,
     "nombre": "Líquido de Frenos Sintético MANNOL DOT-4 Brake Fluid 3002 (450 ml)",
-    "descripcion": "El MANNOL DOT-4 Brake Fluid 3002 (450 ml) es un líquido de frenos y embragues hidráulicos 100% sintético (Synthetic Brake Fluid) formulado a base de poliglicoles y ésteres con inhibidores avanzados de corrosión y oxidación. Diseñado para sistemas hidráulicos convencionales y con ABS, ofrece un punto de ebullición superior a 240 °C y un punto de fluidez inferior a -40 °C, asegurando una respuesta de frenado firme, inmediata y libre de bloqueos por vapor (vapor lock) tanto bajo frenadas intensivas como en climas extremos.",
     "imagen": "https://tiendamax.org/imagenes/img_1796197375618.webp",
     "imagenes": [
       "https://tiendamax.org/imagenes/img_1796197375618.webp"
@@ -15999,14 +16038,15 @@
       "1× Botella de Líquido de Frenos Sintético MANNOL DOT-4 Brake Fluid 3002 (450 ml)"
     ],
     "slug": "liquido-dot-4-3002-450-ml",
-    "rev": 1796197576586,
+    "rev": 1796611159499,
     "seoTitle": "Líquido de Frenos Sintético MANNOL DOT-4 Brake… | TiendaMax",
-    "seoDescription": "El MANNOL DOT-4 Brake Fluid 3002 (450 ml) es un líquido de frenos y embragues hidráulicos 100% sintético (Synthetic Brake Fluid) formulado a base de…"
+    "seoDescription": "El MANNOL DOT-4 Brake Fluid 3002 (450 ml) es un líquido de frenos y embragues hidráulicos 100% sintético (Synthetic Brake Fluid) formulado a base de…",
+    "descripcion": "El MANNOL DOT-4 Brake Fluid 3002 (450 ml) es un líquido de frenos y embragues hidráulicos 100% sintético (Synthetic Brake Fluid) formulado a base de poliglicoles y ésteres con inhibidores avanzados de corrosión y oxidación. Diseñado para sistemas hidráulicos convencionales y con ABS, ofrece un punto de ebullición superior a 240 °C y un punto de fluidez inferior a -40 °C, asegurando una respuesta de frenado firme, inmediata y libre de bloqueos por vapor (vapor lock) tanto bajo frenadas intensivas como en climas extremos.",
+    "almacenId": "alm_1796605239010"
   },
   {
     "id": 1796197574613,
     "nombre": "Aflojatodo y Disolvente de Óxido con Disulfuro de Molibdeno MANNOL 9932 Rust Dissolver (450 ml)",
-    "descripcion": "El MANNOL 9932 Rust Dissolver (450 ml) es un aerosol disolvente de óxido de acción rápida formulado con disulfuro de molibdeno (Rust-dissolving molybdenum disulfide solution), diseñado para penetrar al instante en uniones roscadas, pernos, tuercas y mecanismos móviles agarrotados por la corrosión. Gracias a su combinación de solventes de alta penetración y lubricantes sólidos de molibdeno, desbloquea piezas oxidadas sin dañarlas, reduce la fricción de forma duradera y elimina chirridos en bisagras, cadenas y articulaciones.",
     "imagen": "https://tiendamax.org/imagenes/img_1796197572286.webp",
     "imagenes": [
       "https://tiendamax.org/imagenes/img_1796197572286.webp"
@@ -16099,14 +16139,15 @@
       "1× Aerosol Aflojatodo y Disolvente de Óxido MANNOL 9932 Rust Dissolver (450 ml) con cánula aplicadora roja"
     ],
     "slug": "aflojatodo-9932-rust-450-ml",
-    "rev": 1796197576586,
+    "rev": 1796611159499,
     "seoTitle": "Aflojatodo y Disolvente de Óxido con Disulfuro… | TiendaMax",
-    "seoDescription": "El MANNOL 9932 Rust Dissolver (450 ml) es un aerosol disolvente de óxido de acción rápida formulado con disulfuro de molibdeno (Rust-dissolving molybdenum…"
+    "seoDescription": "El MANNOL 9932 Rust Dissolver (450 ml) es un aerosol disolvente de óxido de acción rápida formulado con disulfuro de molibdeno (Rust-dissolving molybdenum…",
+    "descripcion": "El MANNOL 9932 Rust Dissolver (450 ml) es un aerosol disolvente de óxido de acción rápida formulado con disulfuro de molibdeno (Rust-dissolving molybdenum disulfide solution), diseñado para penetrar al instante en uniones roscadas, pernos, tuercas y mecanismos móviles agarrotados por la corrosión. Gracias a su combinación de solventes de alta penetración y lubricantes sólidos de molibdeno, desbloquea piezas oxidadas sin dañarlas, reduce la fricción de forma duradera y elimina chirridos en bisagras, cadenas y articulaciones.",
+    "almacenId": "alm_1796605239010"
   },
   {
     "id": 1796229832356,
     "nombre": "Filtro de Aceite Automotriz SCT Germany SM165",
-    "descripcion": "El SCT Germany SM165 es un filtro de aceite automotriz tipo roscado (Spin-On Filter) fabricado bajo estándares de calidad de equipo original (Original Equipment Quality) con tecnología de filtración Microflow. Su elemento filtrante plisado de alta densidad retiene eficazmente partículas abrasivas, hollín, limaduras metálicas y sedimentos del lubricante, asegurando un flujo constante de aceite limpio hacia los componentes internos del motor y prolongando su vida útil.",
     "imagen": "https://tiendamax.org/imagenes/img_1796229823707.webp",
     "imagenes": [
       "https://tiendamax.org/imagenes/img_1796229823707.webp"
@@ -16200,14 +16241,15 @@
       "1× Caja de empaque original SCT Germany"
     ],
     "slug": "filtro-aceite-sct-sm165",
-    "rev": 1796230319717,
+    "rev": 1796611159499,
     "seoTitle": "Filtro de Aceite Automotriz SCT Germany SM165 | TiendaMax",
-    "seoDescription": "El SCT Germany SM165 es un filtro de aceite automotriz tipo roscado (Spin-On Filter) fabricado bajo estándares de calidad de equipo original (Original…"
+    "seoDescription": "El SCT Germany SM165 es un filtro de aceite automotriz tipo roscado (Spin-On Filter) fabricado bajo estándares de calidad de equipo original (Original…",
+    "descripcion": "El SCT Germany SM165 es un filtro de aceite automotriz tipo roscado (Spin-On Filter) fabricado bajo estándares de calidad de equipo original (Original Equipment Quality) con tecnología de filtración Microflow. Su elemento filtrante plisado de alta densidad retiene eficazmente partículas abrasivas, hollín, limaduras metálicas y sedimentos del lubricante, asegurando un flujo constante de aceite limpio hacia los componentes internos del motor y prolongando su vida útil.",
+    "almacenId": "alm_1796605239010"
   },
   {
     "id": 1796229973600,
     "nombre": "Filtro de Aceite Automotriz SCT Germany SM142",
-    "descripcion": "El SCT Germany SM142 es un filtro de aceite automotriz tipo roscado (Spin-On Filter) fabricado bajo estándares de calidad de equipo original (Original Equipment Quality) con tecnología de filtración Microflow. Su medio filtrante plisado de alta densidad retiene eficazmente partículas abrasivas, hollín, limaduras metálicas y sedimentos del aceite, manteniendo un flujo constante de lubricante limpio para proteger los componentes internos del motor y prolongar su vida útil.",
     "imagen": "https://tiendamax.org/imagenes/img_1796229970358.webp",
     "imagenes": [
       "https://tiendamax.org/imagenes/img_1796229970358.webp"
@@ -16305,14 +16347,15 @@
       "1× Caja de empaque original SCT Germany"
     ],
     "slug": "filtro-aceite-sct-sm142",
-    "rev": 1796230319717,
+    "rev": 1796611159499,
     "seoTitle": "Filtro de Aceite Automotriz SCT Germany SM142 | TiendaMax",
-    "seoDescription": "El SCT Germany SM142 es un filtro de aceite automotriz tipo roscado (Spin-On Filter) fabricado bajo estándares de calidad de equipo original (Original…"
+    "seoDescription": "El SCT Germany SM142 es un filtro de aceite automotriz tipo roscado (Spin-On Filter) fabricado bajo estándares de calidad de equipo original (Original…",
+    "descripcion": "El SCT Germany SM142 es un filtro de aceite automotriz tipo roscado (Spin-On Filter) fabricado bajo estándares de calidad de equipo original (Original Equipment Quality) con tecnología de filtración Microflow. Su medio filtrante plisado de alta densidad retiene eficazmente partículas abrasivas, hollín, limaduras metálicas y sedimentos del aceite, manteniendo un flujo constante de lubricante limpio para proteger los componentes internos del motor y prolongar su vida útil.",
+    "almacenId": "alm_1796605239010"
   },
   {
     "id": 1796230141457,
     "nombre": "Filtro de Aceite Tipo Cartucho / Elemento SCT Germany SH4035P",
-    "descripcion": "El SCT Germany SH4035P es un filtro de aceite tipo cartucho o elemento (Filter Insert) fabricado bajo estándares de calidad de equipo original (Original Equipment Quality) con tecnología ecológica Microflow ECO. Su diseño libre de carcasa metálica externa reduce significativamente los residuos sólidos en cada servicio de mantenimiento, utilizando un medio filtrante plisado de celulosa y fibras sintéticas de alta densidad que retiene eficientemente partículas abrasivas, hollín y sedimentos del lubricante.",
     "imagen": "https://tiendamax.org/imagenes/img_1796230138133.webp",
     "imagenes": [
       "https://tiendamax.org/imagenes/img_1796230138133.webp"
@@ -16404,14 +16447,15 @@
       "1× Caja de empaque original SCT Germany"
     ],
     "slug": "filtro-aceite-sct-sh4035p",
-    "rev": 1796230319717,
+    "rev": 1796611159499,
     "seoTitle": "Filtro de Aceite Tipo Cartucho / Elemento SCT… | TiendaMax",
-    "seoDescription": "El SCT Germany SH4035P es un filtro de aceite tipo cartucho o elemento (Filter Insert) fabricado bajo estándares de calidad de equipo original (Original…"
+    "seoDescription": "El SCT Germany SH4035P es un filtro de aceite tipo cartucho o elemento (Filter Insert) fabricado bajo estándares de calidad de equipo original (Original…",
+    "descripcion": "El SCT Germany SH4035P es un filtro de aceite tipo cartucho o elemento (Filter Insert) fabricado bajo estándares de calidad de equipo original (Original Equipment Quality) con tecnología ecológica Microflow ECO. Su diseño libre de carcasa metálica externa reduce significativamente los residuos sólidos en cada servicio de mantenimiento, utilizando un medio filtrante plisado de celulosa y fibras sintéticas de alta densidad que retiene eficientemente partículas abrasivas, hollín y sedimentos del lubricante.",
+    "almacenId": "alm_1796605239010"
   },
   {
     "id": 1796230315993,
     "nombre": "Filtro de Combustible / Diésel SCT Germany ST307",
-    "descripcion": "El SCT Germany ST307 es un filtro de combustible roscado (Spin-On Fuel Filter) fabricado bajo estándares de calidad de equipo original (Original Equipment Quality) con tecnología Microflow BIO. Diseñado especialmente para sistemas de inyección diésel (incluyendo combustibles con mezcla biodiésel), su medio filtrante plisado de alta precisión retiene eficazmente impurezas sólidas, partículas de óxido, sedimentos y agua antes de que lleguen a la bomba de inyección y los inyectores, protegiendo los componentes más delicados del sistema de alimentación.",
     "imagen": "https://tiendamax.org/imagenes/img_1796230311741.webp",
     "imagenes": [
       "https://tiendamax.org/imagenes/img_1796230311741.webp"
@@ -16512,14 +16556,15 @@
       "1× Caja de empaque original SCT Germany"
     ],
     "slug": "filtro-diesel-sct-st307",
-    "rev": 1796230319717,
+    "rev": 1796611159499,
     "seoTitle": "Filtro de Combustible / Diésel SCT Germany ST307 | TiendaMax",
-    "seoDescription": "El SCT Germany ST307 es un filtro de combustible roscado (Spin-On Fuel Filter) fabricado bajo estándares de calidad de equipo original (Original Equipment…"
+    "seoDescription": "El SCT Germany ST307 es un filtro de combustible roscado (Spin-On Fuel Filter) fabricado bajo estándares de calidad de equipo original (Original Equipment…",
+    "descripcion": "El SCT Germany ST307 es un filtro de combustible roscado (Spin-On Fuel Filter) fabricado bajo estándares de calidad de equipo original (Original Equipment Quality) con tecnología Microflow BIO. Diseñado especialmente para sistemas de inyección diésel (incluyendo combustibles con mezcla biodiésel), su medio filtrante plisado de alta precisión retiene eficazmente impurezas sólidas, partículas de óxido, sedimentos y agua antes de que lleguen a la bomba de inyección y los inyectores, protegiendo los componentes más delicados del sistema de alimentación.",
+    "almacenId": "alm_1796605239010"
   },
   {
     "id": 1796230974221,
     "nombre": "Grasa Multipropósito MANNOL 8028 EP2 Ester (400 g)",
-    "descripcion": "La MANNOL 8028 Universal Multi-MoS2 Grease EP2 Ester (400 g) es una grasa lubricante multipropósito de jabón de litio para extrema presión (Extreme Pressure - EP2), formulada con aceites base minerales refinados, ésteres sintéticos (SCT Ester Technology) y disulfuro de molibdeno (MoS_2). Esta combinación crea una película lubricante sólida y altamente adherente sobre las superficies metálicas, garantizando una protección superior contra el desgaste, el gripado y la fricción incluso bajo cargas extremas o impactos mecánicos.",
     "imagen": "https://tiendamax.org/imagenes/img_1796230970328.webp",
     "imagenes": [
       "https://tiendamax.org/imagenes/img_1796230970328.webp"
@@ -16611,14 +16656,15 @@
       "1× Cartucho de Grasa Multipropósito MANNOL 8028 Universal Multi-MoS2 Grease EP2 Ester (400 g)"
     ],
     "slug": "grasa-8028-ep2-ester-400-g",
-    "rev": 1796230979595,
+    "rev": 1796611159499,
     "seoTitle": "Grasa Multipropósito MANNOL 8028 EP2 Ester (400 g)",
-    "seoDescription": "La MANNOL 8028 Universal Multi-MoS2 Grease EP2 Ester (400 g) es una grasa lubricante multipropósito de jabón de litio para extrema presión (Extreme…"
+    "seoDescription": "La MANNOL 8028 Universal Multi-MoS2 Grease EP2 Ester (400 g) es una grasa lubricante multipropósito de jabón de litio para extrema presión (Extreme…",
+    "descripcion": "La MANNOL 8028 Universal Multi-MoS2 Grease EP2 Ester (400 g) es una grasa lubricante multipropósito de jabón de litio para extrema presión (Extreme Pressure - EP2), formulada con aceites base minerales refinados, ésteres sintéticos (SCT Ester Technology) y disulfuro de molibdeno (MoS_2). Esta combinación crea una película lubricante sólida y altamente adherente sobre las superficies metálicas, garantizando una protección superior contra el desgaste, el gripado y la fricción incluso bajo cargas extremas o impactos mecánicos.",
+    "almacenId": "alm_1796605239010"
   },
   {
     "id": 1796437710433,
     "nombre": "Gamuza Sintética MANNOL 9811 Synthetic Chamois (43 × 32 cm)",
-    "descripcion": "La MANNOL 9811 Synthetic Chamois (43 × 32 cm) es una gamuza sintética de alta calidad fabricada con polímeros modernos, diseñada para eliminar la humedad residual, secar y pulir carrocerías, cristales y superficies delicadas después del lavado sin dejar manchas, vetas, pelusas ni micropartículas. Su estructura microperforada y altamente higroscópica absorbe grandes cantidades de agua y atrapa el polvo con suavidad, evitando rayones sobre la pintura.",
     "imagen": "https://tiendamax.org/imagenes/img_1796437707540.webp",
     "imagenes": [
       "https://tiendamax.org/imagenes/img_1796437707540.webp"
@@ -16705,14 +16751,15 @@
       "1× Estuche cilíndrico rígido de almacenamiento con tapa"
     ],
     "slug": "gamuza-mannol-9811-43-32-cm",
-    "rev": 1796437713407,
+    "rev": 1796611159499,
     "seoTitle": "Gamuza Sintética MANNOL 9811 Synthetic Chamois (43 × 32 cm)",
-    "seoDescription": "La MANNOL 9811 Synthetic Chamois (43 × 32 cm) es una gamuza sintética de alta calidad fabricada con polímeros modernos, diseñada para eliminar la humedad…"
+    "seoDescription": "La MANNOL 9811 Synthetic Chamois (43 × 32 cm) es una gamuza sintética de alta calidad fabricada con polímeros modernos, diseñada para eliminar la humedad…",
+    "descripcion": "La MANNOL 9811 Synthetic Chamois (43 × 32 cm) es una gamuza sintética de alta calidad fabricada con polímeros modernos, diseñada para eliminar la humedad residual, secar y pulir carrocerías, cristales y superficies delicadas después del lavado sin dejar manchas, vetas, pelusas ni micropartículas. Su estructura microperforada y altamente higroscópica absorbe grandes cantidades de agua y atrapa el polvo con suavidad, evitando rayones sobre la pintura.",
+    "almacenId": "alm_1796605239010"
   },
   {
     "id": 1796438190627,
     "nombre": "Aceite de Transmisión FANFARO MAX 5 80W-90 (4 L)",
-    "descripcion": "El FANFARO MAX 5 80W-90 (Código 8703, formato 4 L) es un aceite de transmisión universal multigrado de alto rendimiento formulado con aceites base altamente refinados y un paquete avanzado de aditivos de extrema presión (EP). Diseñado para cajas de cambios manuales, diferenciales (incluidos diferenciales de deslizamiento limitado Limited Slip - LS), ejes motrices y reductores sometidos a cargas severas, garantiza una lubricación fluida y silenciosa en cualquier estación del año",
     "imagen": "https://tiendamax.org/imagenes/img_1796438187536.webp",
     "imagenes": [
       "https://tiendamax.org/imagenes/img_1796438187536.webp"
@@ -16798,9 +16845,11 @@
       "1× Garrafa de Aceite de Transmisión FANFARO MAX 5 80W-90 (4 L)"
     ],
     "slug": "aceite-max-5-80w90-4-l",
-    "rev": 1796438193930,
+    "rev": 1796611159499,
     "seoTitle": "Aceite de Transmisión FANFARO MAX 5 80W-90 (4 L) | TiendaMax",
-    "seoDescription": "El FANFARO MAX 5 80W-90 (Código 8703, formato 4 L) es un aceite de transmisión universal multigrado de alto rendimiento formulado con aceites base…"
+    "seoDescription": "El FANFARO MAX 5 80W-90 (Código 8703, formato 4 L) es un aceite de transmisión universal multigrado de alto rendimiento formulado con aceites base…",
+    "descripcion": "El FANFARO MAX 5 80W-90 (Código 8703, formato 4 L) es un aceite de transmisión universal multigrado de alto rendimiento formulado con aceites base altamente refinados y un paquete avanzado de aditivos de extrema presión (EP). Diseñado para cajas de cambios manuales, diferenciales (incluidos diferenciales de deslizamiento limitado Limited Slip - LS), ejes motrices y reductores sometidos a cargas severas, garantiza una lubricación fluida y silenciosa en cualquier estación del año",
+    "almacenId": "alm_1796605239010"
   },
   {
     "id": 1796525868453,
@@ -16884,10 +16933,11 @@
       "1× Garrafa de Aceite de Motor FANFARO GSX 50 20W-50 (5 L)"
     ],
     "slug": "aceite-motor-gsx-50-20w50",
-    "rev": 1796605389566,
+    "rev": 1796611159499,
     "seoTitle": "Aceite de Motor FANFARO GSX 50 20W-50 en Cuba | TiendaMax",
     "seoDescription": "El FANFARO GSX 50 20W-50 (Código 6403, formato 5 L) es un aceite de motor universal multigrado formulado con aceites base minerales altamente refinados…",
-    "descripcion": "El FANFARO GSX 50 20W-50 (Código 6403, formato 5 L) es un aceite de motor universal multigrado formulado con aceites base minerales altamente refinados, componentes sintéticos y tecnología de ésteres (SCT Ester Technology). Desarrollado para motores modernos y de alto kilometraje tanto de gasolina como diésel (con o sin turbocompresor), ofrece una película lubricante gruesa y sumamente resistente que protege las piezas sometidas a altas temperaturas y cargas severas."
+    "descripcion": "El FANFARO GSX 50 20W-50 (Código 6403, formato 5 L) es un aceite de motor universal multigrado formulado con aceites base minerales altamente refinados, componentes sintéticos y tecnología de ésteres (SCT Ester Technology). Desarrollado para motores modernos y de alto kilometraje tanto de gasolina como diésel (con o sin turbocompresor), ofrece una película lubricante gruesa y sumamente resistente que protege las piezas sometidas a altas temperaturas y cargas severas.",
+    "almacenId": "alm_1796605239010"
   },
   {
     "id": 1796526305144,
@@ -16971,10 +17021,11 @@
       "1× Botella de Líquido de Frenos FANFARO 3002 DOT-4 (450 ml)"
     ],
     "slug": "liquido-3002-dot-4-450-ml",
-    "rev": 1796605389566,
+    "rev": 1796611159499,
     "seoTitle": "Líquido de Frenos FANFARO 3002 DOT-4 (450 ml) | TiendaMax",
     "seoDescription": "El FANFARO 3002 DOT-4 es un líquido 100% sintético para sistemas hidráulicos de frenos y embragues. Incorpora inhibidores de corrosión y oxidación para…",
-    "descripcion": "El FANFARO 3002 DOT-4 es un líquido 100% sintético para sistemas hidráulicos de frenos y embragues. Incorpora inhibidores de corrosión y oxidación para proteger los componentes internos y mantener una respuesta firme en el pedal o manilla"
+    "descripcion": "El FANFARO 3002 DOT-4 es un líquido 100% sintético para sistemas hidráulicos de frenos y embragues. Incorpora inhibidores de corrosión y oxidación para proteger los componentes internos y mantener una respuesta firme en el pedal o manilla",
+    "almacenId": "alm_1796605239010"
   },
   {
     "id": 1796526562477,
@@ -17058,9 +17109,10 @@
       "1× Garrafa de Fluido para Transmisión Automática FANFARO ATF III 8603 (4 L)"
     ],
     "slug": "fluido-atf-atf-iii-8603-4-l",
-    "rev": 1796605389566,
+    "rev": 1796611159499,
     "seoTitle": "Fluido ATF FANFARO ATF III 8603 (4 L) en Cuba | TiendaMax",
     "seoDescription": "El FANFARO ATF III 8603 (4 L) es un fluido para transmisiones automáticas de base sintética, formulado con aceites base refinados y aditivos antidesgaste…",
-    "descripcion": "El FANFARO ATF III 8603 (4 L) es un fluido para transmisiones automáticas de base sintética, formulado con aceites base refinados y aditivos antidesgaste, antioxidantes, detergentes y antiespumantes. Está diseñado para cajas automáticas convencionales y sistemas hidráulicos compatibles con especificaciones Dexron III y Ford Mercon"
+    "descripcion": "El FANFARO ATF III 8603 (4 L) es un fluido para transmisiones automáticas de base sintética, formulado con aceites base refinados y aditivos antidesgaste, antioxidantes, detergentes y antiespumantes. Está diseñado para cajas automáticas convencionales y sistemas hidráulicos compatibles con especificaciones Dexron III y Ford Mercon",
+    "almacenId": "alm_1796605239010"
   }
 ]
