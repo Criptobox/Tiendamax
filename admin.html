@@ -7038,13 +7038,13 @@ async function cargarAlmacenes(){
     const r = await fetch(base+'/almacenes.json?_='+Date.now(), {cache:'no-store'});
     if(!r.ok) throw new Error('HTTP '+r.status);
     const data = await r.json();
-    // Los borrados se llevan en este dispositivo: en Firebase no cabe un flag
-    // que solo pueda poner el admin, y abierto se lo pondría cualquiera a todos.
-    let _almBorrados=[];
-    try{ _almBorrados=JSON.parse(localStorage.getItem('tm_almacenes_borrados')||'[]')||[]; }catch(e){}
+    // La lista local de borrados ya no se usa: el borrado ahora es real en Firebase,
+    // así que se limpia una vez para que reaparezcan los almacenes que antes solo
+    // se habían ocultado en este dispositivo.
+    try{ localStorage.removeItem('tm_almacenes_borrados'); }catch(e){}
     ALMACENES = {};
     if(data && typeof data==='object'){
-      Object.entries(data).forEach(([k,v])=>{ if(v && typeof v==='object' && ALM_ID_RE.test(k) && _almBorrados.indexOf(k)===-1) ALMACENES[k]=Object.assign({},v,{ubicacion:almUbicacionSegura(v.ubicacion)}); });
+      Object.entries(data).forEach(([k,v])=>{ if(v && typeof v==='object' && ALM_ID_RE.test(k)) ALMACENES[k]=Object.assign({},v,{ubicacion:almUbicacionSegura(v.ubicacion)}); });
     }
     // Reaplicar a los productos la asignación que vino de Firebase (fuente de
     // verdad compartida) — por si localStorage la perdió o se abre desde otro
@@ -7102,20 +7102,38 @@ function _almPayload(nombre,direccion,ubicacion,esMoto,vendedor,telefonoVendedor
   const p={nombre,direccion,ubicacion}; if(esMoto) p.esMoto=true; if(vendedor) p.vendedor=vendedor; if(telefonoVendedor) p.telefonoVendedor=telefonoVendedor; if(horarioLV) p.horarioLV=horarioLV; if(horarioSD) p.horarioSD=horarioSD; return p;
 }
 
-function almBorrar(id, nombre){
-  const enUso=PRODUCTOS.filter(p=>p.almacenId===id).length;
-  if(!confirm('¿Borrar el almacén "'+nombre+'"?'+(enUso?(' '+enUso+' producto(s) quedarán sin almacén asignado.'):''))) return;
-  // Local, no en Firebase: un flag _borrado escribible sin autenticación se lo
-  // podía poner cualquiera a todos tus almacenes y desaparecían del panel.
-  try{
-    const b=JSON.parse(localStorage.getItem('tm_almacenes_borrados')||'[]');
-    if(b.indexOf(id)===-1){ b.push(id); localStorage.setItem('tm_almacenes_borrados', JSON.stringify(b)); }
-  }catch(e){}
-  delete ALMACENES[id];
-  PRODUCTOS.forEach(p=>{ if(p.almacenId===id){ delete p.almacenId; if(typeof marcarProductoModificado==='function') try{ marcarProductoModificado(p.id); }catch(e){} } });
-  if(enUso) apSaveProds();
-  renderAlmacen(); renderProductos();
-  showToast('🗑️ Almacén borrado');
+async function almBorrar(id, nombre){
+ const enUso=PRODUCTOS.filter(p=>p.almacenId===id).length;
+ if(!confirm('¿Borrar el almacén "'+nombre+'"?'+(enUso?(' '+enUso+' producto(s) quedarán sin almacén asignado.'):''))) return;
+ var destino='';
+ if(enUso){
+  var _viejo=document.getElementById('almborrar-modal'); if(_viejo) _viejo.remove();
+  var _modal=document.createElement('div'); _modal.className='pmodal show'; _modal.id='almborrar-modal';
+  _modal.innerHTML='<div class="pmodal-card">'
+  +'<h3 style="margin-top:0">Mover productos del almacén</h3>'
+  +'<p>'+enUso+' producto(s) usan este almacén. Elige a dónde moverlos:</p>'
+  +'<select id="almborrar-destino" class="form-input" style="width:100%">'+Object.keys(ALMACENES).filter(function(k){ return k!==id; }).map(function(k){ return '<option value="'+k+'">'+(ALMACENES[k].nombre||k)+'</option>'; }).join('')+'<option value="">Sin almacén</option></select>'
+  +'<div style="display:flex;gap:8px;margin-top:16px"><button class="btn btn-primary" style="flex:1" id="almborrar-mover">Mover y borrar</button><button class="btn btn-ghost" id="almborrar-cancelar">Cancelar</button></div>'
+  +'</div>';
+  document.body.appendChild(_modal);
+  destino=await new Promise(function(res){
+   document.getElementById('almborrar-cancelar').addEventListener('click',function(){ _modal.remove(); res(null); });
+   document.getElementById('almborrar-mover').addEventListener('click',function(){ var v=document.getElementById('almborrar-destino').value; _modal.remove(); res(v); });
+  });
+  if(destino===null) return;
+ }
+ // Borrar de verdad en Firebase, campo a campo: la regla no permite borrar
+ // el nodo /almacenes/<id> de una vez, solo sus hijos con nombre.
+ var _campos=['nombre','direccion','ubicacion','esMoto','vendedor','telefonoVendedor','horarioLV','horarioSD'];
+ var _prodIds=Object.keys((ALMACENES[id]&&ALMACENES[id].productos)||{});
+ var _ok=await Promise.all(_campos.map(function(c){ return almEscribir('/almacenes/'+id+'/'+c+'.json',{method:'DELETE'}).then(function(r){ return r&&r.ok; }).catch(function(){ return false; }); }).concat(_prodIds.map(function(pid){ return almEscribir('/almacenes/'+id+'/productos/'+encodeURIComponent(pid)+'.json',{method:'DELETE'}).then(function(r){ return r&&r.ok; }).catch(function(){ return false; }); })));
+ if(_ok.some(function(x){ return !x; })){ showToast('⚠️ No se pudo borrar en Firebase, inténtalo de nuevo'); return; }
+ PRODUCTOS.forEach(p=>{ if(p.almacenId===id){ if(destino){ p.almacenId=destino; }else{ delete p.almacenId; } if(typeof almSyncFirebase==='function') almSyncFirebase(p.id,id,destino); if(typeof marcarProductoModificado==='function') try{ marcarProductoModificado(p.id); }catch(e){} } });
+ if(enUso) apSaveProds();
+ delete ALMACENES[id];
+ try{ var _b=JSON.parse(localStorage.getItem('tm_almacenes_borrados')||'[]'); var _i=_b.indexOf(id); if(_i!==-1){ _b.splice(_i,1); localStorage.setItem('tm_almacenes_borrados',JSON.stringify(_b)); } }catch(e){}
+ renderAlmacen(); renderProductos();
+ showToast('🗑️ Almacén borrado');
 }
 function almRenombrar(id){
   const a=ALMACENES[id]; if(!a) return;
