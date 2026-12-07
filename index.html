@@ -386,15 +386,18 @@ window.tmTemaCSS = function(){
     <!-- Banner PWA Instalar -->
     <div id="pwa-install-banner">
         <div class="pwa-banner-card">
-            <img class="pwa-banner-icon" src="iconos/icon-192.png" alt="" width="40" height="40">
-            <div class="pwa-banner-copy">
-                <strong class="pwa-banner-title">Hazte asociado</strong>
-                <span class="pwa-banner-text">Instala TiendaMax y activa las notificaciones — gana 500 MN en tu compra de $25 o 1000 MN en la de $45</span>
-                <span class="pwa-banner-text pwa-banner-sub">Tu tarjeta nace al activar las notificaciones</span>
+            <div class="pwa-banner-top">  
+                <span class="pwa-banner-iconbox"><img class="pwa-banner-icon" src="iconos/icon-192.png" alt="" width="40" height="40"></span>
+                <span class="pwa-banner-pill">★ PROGRAMA ASOCIADO</span>
+                <button type="button" id="pwa-install-dismiss" class="pwa-dismiss-btn" aria-label="Cerrar">&times;</button>
             </div>
-            <button type="button" id="pwa-install-btn" class="pwa-install-btn">Instalar</button>
-            <button type="button" id="pwa-install-dismiss" class="pwa-dismiss-btn" aria-label="Cerrar">&times;</button>
-        </div>
+            <strong class="pwa-banner-title">Hazte asociado y gana hasta 1000 MN</strong>
+            <span class="pwa-banner-text">Instala TiendaMax y activa las notificaciones para crear tu tarjeta digital al instante.</span>
+            <span class="pwa-banner-chip">Compra desde $25 → <b>+500 MN</b></span>
+            <span class="pwa-banner-chip">Compra desde $45 → <b>+1000 MN</b></span>
+            <button type="button" id="pwa-install-btn" class="pwa-install-btn">Instalar y activar tarjeta</button>
+            <span class="pwa-banner-note">Solo tu nombre y WhatsApp, sin registro ni contraseña</span>
+            <span class="pwa-banner-note">Válido en tus 3 primeras compras</span>
     </div>
 
     <!-- Script inline: muestra el banner de oferta sin esperar a script.js -->
