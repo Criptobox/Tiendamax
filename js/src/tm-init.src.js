@@ -548,6 +548,13 @@ function actualizarCountdownProductSelect() {
     var STORAGE_KEY = 'tm_pwa_dismiss';
     var SHOW_DELAY = 3000; // 3 segundos tras carga
     var DISMISS_DAYS = 7;
+  // Modo vista: solo en la vista previa de la rama (?ver-cartel=1 y host distinto de tiendamax.org). En la tienda real nunca se activa.
+  var modoVista = false;
+  try {
+    var _hostVista = window.location.hostname || '';
+    var _verVista = new URLSearchParams(window.location.search).get('ver-cartel') === '1';
+    modoVista = _verVista && _hostVista !== 'tiendamax.org' && _hostVista !== 'www.tiendamax.org';
+  } catch (e) { modoVista = false; }
 
     function isDismissed() {
         try {
@@ -682,15 +689,27 @@ function actualizarCountdownProductSelect() {
          });
       });
    }
+  // Modo vista: muestra el cartel sin esperar a beforeinstallprompt y sin las comprobaciones del uso real (descarte y solicitud ya enviada).
+  function mostrarCartelVista() {
+    if (!banner) return;
+    aplicarCopyCampana();
+    banner.classList.add('pwa-show');
+    if (typeof actualizarOffsetsUI === 'function') actualizarOffsetsUI();
+  }
    
    function init() {
         banner = document.getElementById('pwa-install-banner');
         if (!banner) return;
         installBtn = document.getElementById('pwa-install-btn');
         dismissBtn = document.getElementById('pwa-install-dismiss');
+  if (modoVista) setTimeout(mostrarCartelVista, 500);
 
         if (installBtn) {
             installBtn.addEventListener('click', function() {
+      if (modoVista && !deferredPrompt) {
+        if (typeof mostrarNotificacion === 'function') mostrarNotificacion('Vista previa: el diseño es el real, pero Instalar y la tarjeta solo funcionan en tiendamax.org', 'info');
+        return;
+      }
                 if (!deferredPrompt) return;
                 deferredPrompt.prompt();
                 deferredPrompt.userChoice.then(function(choiceResult) {
