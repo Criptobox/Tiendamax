@@ -1499,6 +1499,9 @@ body.light-mode .pwa-banner-title{
 body.light-mode .pwa-banner-text{
   color:#6B6B7A;
 }
+body.light-mode .pwa-banner-sub{
+     color:#8a8a92;
+}
 body.light-mode .pwa-dismiss-btn{
   color:#999 !important;
 }
