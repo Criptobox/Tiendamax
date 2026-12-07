@@ -168,7 +168,7 @@
     var r = null;
     try { r = await TMAuth.fetchPrivado('/solicitudes_tarjeta.json'); } catch (e) { return; }
     if (!r || !r.ok || !r.dato || typeof r.dato !== 'object') return;
-    var dids = Object.keys(rdato);
+    var dids = Object.keys(r.dato);
     for (var i = 0; i < dids.length; i++) {
         var did = dids[i], s = r.dato[did];
       try {
