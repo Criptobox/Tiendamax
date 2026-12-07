@@ -1436,6 +1436,10 @@ html body .testimonios-grid{
   font-size:12px;
   line-height:1.35;
 }
+.pwa-banner-sub{
+     color:rgba(255,255,255,.45);
+   font-size:11px;
+}
 
 .pwa-install-btn{
   background:linear-gradient(135deg,var(--coral,#FF6B35) 0%,var(--coral-deep,#E8501E) 100%) !important;
@@ -1627,6 +1631,9 @@ html body .hsb-sug-empty{
   }
   .pwa-banner-text{
     font-size:11.5px;
+  }
+  .pwa-banner-sub{
+       font-size:10.5px;
   }
   .pwa-install-btn{
     padding:7px 14px !important;
