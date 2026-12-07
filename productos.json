@@ -1512,7 +1512,7 @@
     "imagen": "https://tiendamax.org/imagenes/img_1783918626441.webp",
     "categoria": "LUBRICANTES",
     "subcategoria": "ACEITE DE MOTOR",
-    "stock": 48,
+    "stock": 50,
     "masVendido": false,
     "usado": false,
     "garantia": "",
@@ -1555,9 +1555,9 @@
     "incluye": [
       "1x Mannol Safari 20W - 50 7404 5L"
     ],
-    "rev": 1796611159499,
-    "descripcion": "Aceite de motor MANNOL SAFARI 20W-50 (código 7404), API SN/CH-4, con tecnología ESTER. Envase de 5 litros. Recomendado para motores que requieren viscosidad alta, típico de autos más viejos o climas cálidos.",
-    "almacenId": "alm_1796605239010"
+    "rev": 1796669375686,
+    "almacenId": "alm_1796605239010",
+    "descripcion": "Aceite de motor MANNOL SAFARI 20W-50 (código 7404), API SN/CH-4, con tecnología ESTER. Envase de 5 litros. Recomendado para motores que requieren viscosidad alta, típico de autos más viejos o climas cálidos."
   },
   {
     "id": 1778214089400,
@@ -11086,7 +11086,7 @@
     "precioActual": 55,
     "precioOriginal": 0,
     "descuento": 0,
-    "stock": 2,
+    "stock": 3,
     "comision": 5,
     "comisionMoneda": "USD",
     "categoria": "UTILES",
@@ -11191,11 +11191,11 @@
       "1× Manual de usuario e instrucciones de uso"
     ],
     "slug": "binoculares-vision-4k-36mp",
-    "rev": 1796611159499,
+    "rev": 1796669375686,
     "seoTitle": "Binoculares de Visión Nocturna Digital 4K 36MP | TiendaMax",
     "seoDescription": "Estos binoculares de visión nocturna digital 4K y 36MP son un dispositivo óptico y de grabación avanzado diseñado para la observación nítida en…",
-    "descripcion": "Estos binoculares de visión nocturna digital 4K y 36MP son un dispositivo óptico y de grabación avanzado diseñado para la observación nítida en condiciones de oscuridad absoluta o a plena luz del día. Equipados con un sensor CMOS de alta sensibilidad y una potente luz infrarroja integrada de 850 nm, permiten identificar personas, animales u objetos a distancias de hasta 300 metros en plena noche sin ser detectado.",
-    "almacenId": "alm_1796605239010"
+    "almacenId": "alm_1796605239010",
+    "descripcion": "Estos binoculares de visión nocturna digital 4K y 36MP son un dispositivo óptico y de grabación avanzado diseñado para la observación nítida en condiciones de oscuridad absoluta o a plena luz del día. Equipados con un sensor CMOS de alta sensibilidad y una potente luz infrarroja integrada de 850 nm, permiten identificar personas, animales u objetos a distancias de hasta 300 metros en plena noche sin ser detectado."
   },
   {
     "id": 1791502917024,
@@ -12711,7 +12711,7 @@
     "precioActual": 15,
     "precioOriginal": 0,
     "descuento": 0,
-    "stock": 13,
+    "stock": 14,
     "comision": 1500,
     "comisionMoneda": "MN",
     "categoria": "UTILES",
@@ -12803,11 +12803,11 @@
       "1× Cuerda/soporte para la estructura del mosquitero (según modelo)"
     ],
     "slug": "hamaca-camping-2en1",
-    "rev": 1796611159499,
+    "rev": 1796669375686,
     "seoTitle": "Hamaca de Camping 2 en 1 con Mosquitero en Cuba | TiendaMax",
     "seoDescription": "Ideal para los apagones , terrazas, excursiones y campismos..ligera, resistente y en los 3 colores de las fotos. Viene con su soga de nylon tipo linga y 2…",
-    "descripcion": "Ideal para los apagones , terrazas, excursiones y campismos..ligera, resistente y en los 3 colores de las fotos. Viene con su soga de nylon tipo linga y 2 mosquetones metálicos para facilitar su fácil colocación y viene con bolsillo también para las pertenencias y el celular.",
-    "almacenId": "alm_1796605239010"
+    "almacenId": "alm_1796605239010",
+    "descripcion": "Ideal para los apagones , terrazas, excursiones y campismos..ligera, resistente y en los 3 colores de las fotos. Viene con su soga de nylon tipo linga y 2 mosquetones metálicos para facilitar su fácil colocación y viene con bolsillo también para las pertenencias y el celular."
   },
   {
     "id": 1793392791910,
@@ -15532,7 +15532,7 @@
     "precioActual": 40,
     "precioOriginal": 0,
     "descuento": 0,
-    "stock": 20,
+    "stock": 19,
     "comision": 2,
     "comisionMoneda": "USD",
     "categoria": "MOTOS",
@@ -15626,15 +15626,14 @@
       "2× Tornillos banjo con arandelas de sellado instalados en las salidas hidráulicas"
     ],
     "slug": "juego-freno-embrague",
-    "rev": 1796095415679,
-    "descripcion": "El Juego de Manillas Hidráulicas de Freno y Embrague (\"Bomba-Bomba\") es un conjunto completo de accionamiento hidráulico para el manillar de la motocicleta, compuesto por ambas manetas (derecha de freno delantero e izquierda de embrague) equipadas con sus respectivas bombas maestras y depósitos de líquido integrados. Fabricado en aleación de aluminio con acabado negro resistente, ofrece una respuesta de frenado y embrague mucho más suave, precisa y progresiva que los sistemas convencionales de cable mecánico.",
+    "rev": 1796669375686,
     "seoTitle": "Juego de Manillas Hidráulicas de Freno y Embrague",
-    "seoDescription": "El Juego de Manillas Hidráulicas de Freno y Embrague (\"Bomba-Bomba\") es un conjunto completo de accionamiento hidráulico para el manillar de la…"
+    "seoDescription": "El Juego de Manillas Hidráulicas de Freno y Embrague (\"Bomba-Bomba\") es un conjunto completo de accionamiento hidráulico para el manillar de la…",
+    "descripcion": "El Juego de Manillas Hidráulicas de Freno y Embrague (\"Bomba-Bomba\") es un conjunto completo de accionamiento hidráulico para el manillar de la motocicleta, compuesto por ambas manetas (derecha de freno delantero e izquierda de embrague) equipadas con sus respectivas bombas maestras y depósitos de líquido integrados. Fabricado en aleación de aluminio con acabado negro resistente, ofrece una respuesta de frenado y embrague mucho más suave, precisa y progresiva que los sistemas convencionales de cable mecánico."
   },
   {
     "id": 1796094189403,
     "nombre": "Sistema de Luces LED RGB para Moto con Control Bluetooth",
-    "descripcion": "El Sistema de Luces LED RGB para Moto con Control Bluetooth es un kit completo de iluminación decorativa y de visibilidad diseñado para personalizar el chasis, motor, guardabarros y carenado de motocicletas de 12V DC. Incluye múltiples tiras LED flexibles de alta luminosidad selladas contra el agua (IP68 Waterproof) con cinta adhesiva industrial de doble cara en el reverso, acompañadas de toallitas promotoras de adherencia (Adhesion Promoter / Primer) para garantizar una fijación firme y duradera sobre superficies plásticas o metálicas curvas",
     "imagen": "https://tiendamax.org/imagenes/img_1796094187421.webp",
     "imagenes": [
       "https://tiendamax.org/imagenes/img_1796094187421.webp"
@@ -15642,7 +15641,7 @@
     "precioActual": 15,
     "precioOriginal": 0,
     "descuento": 0,
-    "stock": 13,
+    "stock": 12,
     "comision": 0.75,
     "comisionMoneda": "USD",
     "categoria": "MOTOS",
@@ -15734,14 +15733,14 @@
       "1× Caja de presentación original"
     ],
     "slug": "sistema-luces-led-rgb-moto",
-    "rev": 1796095140741,
+    "rev": 1796669375686,
     "seoTitle": "Sistema de Luces LED RGB para Moto con Control Bluetooth",
-    "seoDescription": "El Sistema de Luces LED RGB para Moto con Control Bluetooth es un kit completo de iluminación decorativa y de visibilidad diseñado para personalizar el…"
+    "seoDescription": "El Sistema de Luces LED RGB para Moto con Control Bluetooth es un kit completo de iluminación decorativa y de visibilidad diseñado para personalizar el…",
+    "descripcion": "El Sistema de Luces LED RGB para Moto con Control Bluetooth es un kit completo de iluminación decorativa y de visibilidad diseñado para personalizar el chasis, motor, guardabarros y carenado de motocicletas de 12V DC. Incluye múltiples tiras LED flexibles de alta luminosidad selladas contra el agua (IP68 Waterproof) con cinta adhesiva industrial de doble cara en el reverso, acompañadas de toallitas promotoras de adherencia (Adhesion Promoter / Primer) para garantizar una fijación firme y duradera sobre superficies plásticas o metálicas curvas"
   },
   {
     "id": 1796094438193,
     "nombre": "Par de Posapiés / Estriberas Abatibles de Aluminio para Moto | Reposapiés Traseros Antideslizantes Plegables a 90°",
-    "descripcion": "El Par de Posapiés / Estriberas Abatibles de Aluminio es un juego de reposapiés de repuesto o mejora diseñado para brindar un punto de apoyo firme, seguro y cómodo al pasajero o conductor de la motocicleta. Fabricados en aleación de aluminio fundido/mecanizado de alta resistencia con acabado plateado metálico, ofrecen una estructura ligera pero sumamente robusta capaz de soportar el peso y las vibraciones constantes de la conducción diaria o en carretera.",
     "imagen": "https://tiendamax.org/imagenes/img_1796094436470.webp",
     "imagenes": [
       "https://tiendamax.org/imagenes/img_1796094436470.webp"
@@ -15749,7 +15748,7 @@
     "precioActual": 7,
     "precioOriginal": 0,
     "descuento": 0,
-    "stock": 23,
+    "stock": 22,
     "comision": 0.35,
     "comisionMoneda": "USD",
     "categoria": "MOTOS",
@@ -15828,14 +15827,14 @@
       "2× Posapiés / Estriberas abatibles de aluminio plateado (Par izquierdo y derecho)"
     ],
     "slug": "par-moto-traseros-90",
-    "rev": 1796095140741,
+    "rev": 1796669375686,
     "seoTitle": "Par de Posapiés / Estriberas Abatibles de… | TiendaMax",
-    "seoDescription": "El Par de Posapiés / Estriberas Abatibles de Aluminio es un juego de reposapiés de repuesto o mejora diseñado para brindar un punto de apoyo firme, seguro…"
+    "seoDescription": "El Par de Posapiés / Estriberas Abatibles de Aluminio es un juego de reposapiés de repuesto o mejora diseñado para brindar un punto de apoyo firme, seguro…",
+    "descripcion": "El Par de Posapiés / Estriberas Abatibles de Aluminio es un juego de reposapiés de repuesto o mejora diseñado para brindar un punto de apoyo firme, seguro y cómodo al pasajero o conductor de la motocicleta. Fabricados en aleación de aluminio fundido/mecanizado de alta resistencia con acabado plateado metálico, ofrecen una estructura ligera pero sumamente robusta capaz de soportar el peso y las vibraciones constantes de la conducción diaria o en carretera."
   },
   {
     "id": 1796095136377,
     "nombre": "Par de Elevadores / Extensores de Amortiguador Trasero para Moto",
-    "descripcion": "El Par de Elevadores / Extensores de Amortiguador Trasero para Moto es un juego de alzas mecánicas diseñado para aumentar la altura de la parte posterior de la motocicleta y mejorar la distancia libre al suelo (ground clearance). Fabricados en aleación de aluminio mecanizado con acabado anodizado dorado, ofrecen una estructura sólida, ligera y altamente resistente a la torsión, el desgaste y la corrosión frente a la lluvia, el barro y las vibraciones del camino.",
     "imagen": "https://tiendamax.org/imagenes/img_1796095134139.webp",
     "imagenes": [
       "https://tiendamax.org/imagenes/img_1796095134139.webp"
@@ -15843,7 +15842,7 @@
     "precioActual": 4,
     "precioOriginal": 0,
     "descuento": 0,
-    "stock": 53,
+    "stock": 52,
     "comision": 0.2,
     "comisionMoneda": "USD",
     "categoria": "MOTOS",
@@ -15933,9 +15932,10 @@
       "2× Tuercas hexagonales con arandela integrada"
     ],
     "slug": "par-extensores-trasero-moto",
-    "rev": 1796095140741,
+    "rev": 1796669375686,
     "seoTitle": "Par de Elevadores / Extensores de Amortiguador… | TiendaMax",
-    "seoDescription": "El Par de Elevadores / Extensores de Amortiguador Trasero para Moto es un juego de alzas mecánicas diseñado para aumentar la altura de la parte posterior…"
+    "seoDescription": "El Par de Elevadores / Extensores de Amortiguador Trasero para Moto es un juego de alzas mecánicas diseñado para aumentar la altura de la parte posterior…",
+    "descripcion": "El Par de Elevadores / Extensores de Amortiguador Trasero para Moto es un juego de alzas mecánicas diseñado para aumentar la altura de la parte posterior de la motocicleta y mejorar la distancia libre al suelo (ground clearance). Fabricados en aleación de aluminio mecanizado con acabado anodizado dorado, ofrecen una estructura sólida, ligera y altamente resistente a la torsión, el desgaste y la corrosión frente a la lluvia, el barro y las vibraciones del camino."
   },
   {
     "id": 1796197377802,
