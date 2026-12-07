@@ -614,9 +614,9 @@ function actualizarCountdownProductSelect() {
       var tel = null;
       try { nombre = prompt('¿A qué nombre te hacemos tu Tarjeta TiendaMax?'); } catch (e) {}
       if (nombre == null) return null;
-      nombre = String(nombre).trim.slice(0, 60);
+      nombre = String(nombre).trim().slice(0, 60);
       if (!nombre) return null;
-      try { tel = prompt('¿TuWhatsApp? Es el número de tu tarjeta (solo lo usa TiendaMax).', ''); } catch (e) {}
+      try { tel = prompt('¿Tu WhatsApp? Es el número de tu tarjeta (solo lo usa TiendaMax).', ''); } catch (e) {}
       if (tel == null) return null;
       tel = String(tel).replace(/[^0-9+]/g, '').slice(0, 20);
       if (tel.replace(/[^0-9]/g, '').length < 6) return null;
