@@ -1,10 +1,10 @@
 {
-  "generado": "2026-12-06T17:34:57.625702+00:00",
+  "generado": "2026-12-07T22:20:21.462007+00:00",
   "productos": 196,
   "urgentes": 38,
   "advertencias": 0,
-  "info": 6,
-  "resumen": "Anoche revisé tus 196 productos y encontré 38 urgente(s), 6 de info.",
+  "info": 7,
+  "resumen": "Anoche revisé tus 196 productos y encontré 38 urgente(s), 7 de info.",
   "detalle": [
     {
       "tipo": "nombre",
@@ -198,6 +198,11 @@
     },
     {
       "tipo": "stock_bajo",
+      "nombre": "Mannol 5W30 5L LONGLIFE",
+      "detalle": "quedan 2"
+    },
+    {
+      "tipo": "stock_bajo",
       "nombre": "Gorro de Buceo / Capucha de Neopreno Gianso 3MM",
       "detalle": "quedan 2"
     },
@@ -209,7 +214,7 @@
     {
       "tipo": "stock_bajo",
       "nombre": "Binoculares de Visión Nocturna Digital 4K 36MP",
-      "detalle": "quedan 2"
+      "detalle": "quedan 3"
     },
     {
       "tipo": "stock_bajo",
@@ -223,8 +228,8 @@
     },
     {
       "tipo": "agotados",
-      "nombre": "121 agotados",
-      "detalle": "Inversor Tataliken 4000W, Switch Gigabit de 8 Puertos, Báscula Digital de Alta Definición y 118 más"
+      "nombre": "122 agotados",
+      "detalle": "Inversor Tataliken 4000W, Switch Gigabit de 8 Puertos, Báscula Digital de Alta Definición y 119 más"
     }
   ]
 }
