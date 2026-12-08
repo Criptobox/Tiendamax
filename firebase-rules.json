@@ -262,6 +262,19 @@
       ".read": "auth != null && auth.uid === root.child('admin_uid').val()",
       ".write": false
     },
+    "solicitudes_tarjeta": {
+        ".read": "auth != null && auth.uid === root.child('admin_uid').val()",
+      ".write": false,
+      "$did": {
+          ".write": "!data.exists() || (auth != null && auth.uid === root.child('admin_uid').val())",
+        ".validate": "newData.hasChildren(['n', 't', 'ts']) && newData.child('n').isString() && newData.child('n').val().length >= 1 && newData.child('n').val().length <= 60 && newData.child('t').isString() && newData.child('t').val().length >= 6 && newData.child('t').val().length <= 20",
+"n": { ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 60" },
+        "t": { ".validate": "newData.isString() && newData.val().length >= 6 && newData.val().length <= 20" },
+        "token": { ".validate": "newData.isString() && newData.val().length >= 4 && newData.val().length < 500" },
+        "ts": { ".validate": "newData.isNumber()" },
+        "$otro": { ".validate": false }
+      }
+    },
     "agente": {
       ".read": false,
       ".write": false,

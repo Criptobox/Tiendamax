@@ -163,7 +163,7 @@ window.tmTemaCSS = function(){
          archivo y el navegador no sirva un cerebro viejo desde caché. -->
     <!-- Max IA: URL del Worker que interpreta lo que Max no entendió (mini-services/max-ia). Vacío = sin IA. -->
     <meta name="tm-bot-ia" content="">
-    <meta name="tm-bot-cerebro" content="js/tm-bot-cerebro.js?v=7400b648">
+    <meta name="tm-bot-cerebro" content="js/tm-bot-cerebro.js?v=1a54ff65">
     <!-- Favicons completos para todos los navegadores y plataformas -->
     <link rel="icon" type="image/png" sizes="16x16"  href="/iconos/favicon-16.png?v=76f52545">
     <link rel="icon" type="image/png" sizes="32x32"  href="/iconos/favicon-32.png?v=3c94fc99">
@@ -362,7 +362,7 @@ window.tmTemaCSS = function(){
     <noscript><link rel="stylesheet" href="css/fonts.css?v=8b616cbe"></noscript>
 
     <!-- Preload del bundle JS del núcleo (generado por scripts/build_js_bundle.py) -->
-    <link rel="preload" href="js/tm-bundle.js?v=5382fc99" as="script">
+    <link rel="preload" href="js/tm-bundle.js?v=7b91dc77" as="script">
 
     <!-- Preload del catálogo: la foto hero (fetchpriority=high) no puede pedirse
          hasta que este JSON responda y arme el <img>; sin este preload, el
@@ -373,7 +373,7 @@ window.tmTemaCSS = function(){
     <!-- CSS unido + minificado (generado por scripts/build_css.py vía GitHub Action).
          Para editar estilos, edita los CSS fuente en /css y la Action regenera este bundle. -->
 
-    <link rel="stylesheet" href="css/bundle.css?v=675b1191">
+    <link rel="stylesheet" href="css/bundle.css?v=28a65fff">
     <script>if (document.documentElement.getAttribute('data-tema')) tmTemaCSS();</script>
 
     <!-- Styles moved to bundle.css -->
@@ -386,13 +386,18 @@ window.tmTemaCSS = function(){
     <!-- Banner PWA Instalar -->
     <div id="pwa-install-banner">
         <div class="pwa-banner-card">
-            <img class="pwa-banner-icon" src="iconos/icon-192.png" alt="" width="40" height="40">
-            <div class="pwa-banner-copy">
-                <strong class="pwa-banner-title">Instala TiendaMax</strong>
-                <span class="pwa-banner-text">Acceso directo, más rápido, sin navegador</span>
+            <div class="pwa-banner-top">  
+                <span class="pwa-banner-iconbox"><img class="pwa-banner-icon" src="iconos/icon-192.png" alt="" width="40" height="40"></span>
+                <span class="pwa-banner-pill">★ PROGRAMA ASOCIADO</span>
+                <button type="button" id="pwa-install-dismiss" class="pwa-dismiss-btn" aria-label="Cerrar">&times;</button>
             </div>
-            <button type="button" id="pwa-install-btn" class="pwa-install-btn">Instalar</button>
-            <button type="button" id="pwa-install-dismiss" class="pwa-dismiss-btn" aria-label="Cerrar">&times;</button>
+            <strong class="pwa-banner-title">Hazte asociado y gana hasta 1000 MN</strong>
+            <span class="pwa-banner-text">Instala TiendaMax y activa las notificaciones para crear tu tarjeta digital al instante.</span>
+            <span class="pwa-banner-chip">Compra desde $25 → <b>+500 MN</b></span>
+            <span class="pwa-banner-chip">Compra desde $45 → <b>+1000 MN</b></span>
+            <button type="button" id="pwa-install-btn" class="pwa-install-btn">Instalar y activar tarjeta</button>
+            <span class="pwa-banner-note">Solo tu nombre y WhatsApp, sin registro ni contraseña</span>
+            <span class="pwa-banner-note">Válido en tus 3 primeras compras</span>
         </div>
     </div>
 
@@ -1840,7 +1845,7 @@ window.tmTemaCSS = function(){
         </button>
     </nav>
 
-    <script src="js/tm-bundle.js?v=5382fc99" defer></script>
+    <script src="js/tm-bundle.js?v=7b91dc77" defer></script>
 
     <!-- Agente de chat: separado del bundle (62 KB min) porque no hace falta
          para el primer render del catálogo. Carga con su propio <script defer>
