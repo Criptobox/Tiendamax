@@ -4408,21 +4408,59 @@ function ventaCat(c){ VENTA_CAT=c||''; ventaRenderPicker(); const l=$('#venta-li
 // Clave de una línea del carrito: el id del producto, o id~importe en los
 // digitales, donde la misma tarjeta de $10 y de $25 son dos líneas.
 const ventaClave = it => it.key || String(it.id);
+// Precio por unidad según la cantidad: si el producto tiene tramos
+// (preciosCantidad), la unidad vale lo que diga el tramo de esa cantidad;
+// si no, el precio del catálogo. El primer tramo empieza en 1 y solo el
+// último puede no tener límite, así que siempre hay un tramo que casa.
+function ventaPrecioTramo(p, cantidad){
+  const q=Math.max(1, Number(cantidad)||1);
+  const trs=Array.isArray(p.preciosCantidad) ? p.preciosCantidad : [];
+  for(const t of trs){
+    const d=Number(t.desde)||1, h=(t.hasta===''||t.hasta==null) ? Infinity : Number(t.hasta);
+    if(q>=d && q<=h && Number(t.precio)>0) return Number(t.precio);
+  }
+  return Number(p.precioActual)||0;
+}
+// Reajusta el precio y la comisión de una línea cuando cambia la cantidad.
+// La comisión automática es el 5% del precio de la línea si el producto
+// lleva porcentaje, o la fija del catálogo. Si el vendedor ya rebajó la
+// comisión a mano (comision < comisionOriginal), su cifra se respeta y solo
+// se actualiza la referencia de «rebajada desde». Las líneas de digitales
+// (key id~importe) no se tocan: su precio es el importe elegido, no el del
+// catálogo.
+function ventaRecalcularLinea(it, p){
+  if(!it || it.key) return;
+  const precio=ventaPrecioTramo(p, it.cantidad);
+  const auto=Number(p.comisionPct)>0 ? precio*(Number(p.comisionPct)||5)/100 : (Number(p.comision)||0);
+  it.precio=precio;
+  if(Number(it.comision) < Number(it.comisionOriginal||0)) it.comisionOriginal=auto;
+  else { it.comision=auto; it.comisionOriginal=auto; }
+  it.comisionMoneda=Number(p.comisionPct)>0 ? 'USD' : (p.comisionMoneda||'USD');
+}
 function ventaAdd(id){
   const p=PRODUCTOS.find(x=>String(x.id)===String(id)); if(!p)return;
   if(typeof tmEsDigital==='function' && tmEsDigital(p)){ ventaElegirImporte(p); return; }
   const ex=VENTA_CART.find(x=>ventaClave(x)===String(id));
-  if(ex){ex.cantidad++;}
+  if(ex){ex.cantidad++; ventaRecalcularLinea(ex,p);}
   else {
-    const com=Number(p.comisionPct)>0?(Number(p.precioActual)||0)*(Number(p.comisionPct)||5)/100:Number(p.comision)||0; const comMon=Number(p.comisionPct)>0?'USD':(p.comisionMoneda||'USD');
-    VENTA_CART.push({id:p.id,nombre:p.nombre,precio:Number(p.precioActual)||0,moneda:(esMN(p)?'MN':'USD'),
+    const precio=ventaPrecioTramo(p,1);
+    const com=Number(p.comisionPct)>0?precio*(Number(p.comisionPct)||5)/100:Number(p.comision)||0; const comMon=Number(p.comisionPct)>0?'USD':(p.comisionMoneda||'USD');
+    VENTA_CART.push({id:p.id,nombre:p.nombre,precio:precio,moneda:(esMN(p)?'MN':'USD'),
                      comision:com, comisionOriginal:com, comisionMoneda:comMon,cantidad:1});
   }
   ventaRenderCart();
   ventaRenderPicker();   // la tarjeta pasa a marcar cuántas unidades van
 }
 function ventaCartRemove(id){ VENTA_CART=VENTA_CART.filter(x=>ventaClave(x)!==String(id)); ventaRenderCart(); ventaRenderPicker(); }
-function ventaCartQty(id,d){ const it=VENTA_CART.find(x=>ventaClave(x)===String(id)); if(it){it.cantidad=Math.max(1,it.cantidad+d);} ventaRenderCart(); ventaRenderPicker(); }
+function ventaCartQty(id,d){
+  const it=VENTA_CART.find(x=>ventaClave(x)===String(id));
+  if(it){
+    it.cantidad=Math.max(1,it.cantidad+d);
+    const p=PRODUCTOS.find(x=>String(x.id)===String(it.id));
+    if(p) ventaRecalcularLinea(it,p);
+  }
+  ventaRenderCart(); ventaRenderPicker();
+}
 // Rebajar la comisión: al cliente se le hace un descuento y ese dinero sale de
 // lo que gana el vendedor, no del precio del catálogo. Por eso se toca aquí, por
 // línea y solo en esta venta, sin alterar la comisión del producto.
@@ -5870,6 +5908,15 @@ function apComisionHTML(p){
     const cifra = (Number.isInteger(c)?String(c):c.toFixed(2));
     const txt = mon==='MN' ? cifra+' MN' : '$'+cifra+' USD';
     return `<div class="pcard-comm${mon==='MN'?' mn':''}">Comisión <b>${txt}</b>${dec?'':'<small title="El producto no dice la moneda: se supone por la cifra"> · supuesta</small>'}</div>`;
+  }
+  // Comisión por porcentaje: el importe fijo es 0, así que sin esta rama la
+  // tarjeta caía en el gris de «Sin comisión» aunque el 5% esté guardado y
+  // la venta lo calcule bien.
+  const pct=Number(p.comisionPct)||0;
+  if(pct>0){
+    const unit=(Number(p.precioActual)||0)*pct/100;
+    const cifra=(Number.isInteger(unit)?String(unit):unit.toFixed(2));
+    return `<div class="pcard-comm">Comisión ${pct}% del precio <b>$${cifra} USD</b></div>`;
   }
   // Sin el Copiloto cargado, apSinComision no sabe nada: mejor avisar de más
   // (todo lo que tiene stock) que pintar en gris lo que sí es trabajo de hoy.
