@@ -1231,7 +1231,7 @@
     "imagen": "https://tiendamax.org/imagenes/img_1783918216261.webp",
     "categoria": "LUBRICANTES",
     "subcategoria": "ACEITE DE MOTOR",
-    "stock": 2,
+    "stock": 3,
     "masVendido": false,
     "usado": false,
     "garantia": "",
@@ -1274,7 +1274,7 @@
     "incluye": [
       "1x Mannol 5W30 5L"
     ],
-    "rev": 1796611159499,
+    "rev": 1796757428463,
     "descripcion": "Aceite de motor Mannol Longlife 504/507, 5W-30, en envase de 5 litros, para motores del grupo Volkswagen y Audi que piden especificación Longlife. Mantiene el motor limpio y protegido entre cambios más espaciados, sin perder viscosidad.",
     "almacenId": "alm_1796605239010"
   },
