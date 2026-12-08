@@ -926,4 +926,4 @@ function tmAvisarEspacio() {
 }
 
 // Comision 5% del precio: al marcar el checkbox se ignora el importe fijo.
-function tmInitComisionPct(){var pares=[['productComisionPct','productComision','productComisionMoneda'],['pedit-comision-pct','pedit-comision','pedit-comision-moneda']];pares.forEach(function(par){var pct=document.getElementById(par[0]);if(!pct||pct.tmPct)return;pct.tmPct=true;var sync=function(){var off=pct.checked;var a=document.getElementById(par[1]),b=document.getElementById(par[2]);if(a)a.disabled=off;if(b)b.disabled=off;};pct.addEventListener('change',sync);sync();}); tmInitComisionPct();
+function tmInitComisionPct(){var pares=[['productComisionPct','productComision','productComisionMoneda'],['pedit-comision-pct','pedit-comision','pedit-comision-moneda']];pares.forEach(function(par){var pct=document.getElementById(par[0]);if(!pct||pct.tmPct)return;pct.tmPct=true;var sync=function(){var off=pct.checked;var a=document.getElementById(par[1]),b=document.getElementById(par[2]);if(a)a.disabled=off;if(b)b.disabled=off;};pct.addEventListener('change',sync);sync();});} tmInitComisionPct();
