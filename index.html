@@ -1255,8 +1255,9 @@ window.tmTemaCSS = function(){
                  marcas: se sobrescribe en cada regeneración. -->
             <!-- tm:cats-inicio -->
             <nav aria-label="Categorías" class="footer-nav" style="text-align:center;padding:14px 0;border-top:1px solid rgba(255,255,255,.06);margin-top:8px;">
-                <h4 class="footer-nav-tit">Categorías</h4>
-                <div class="footer-nav-links">
+            <details class="footer-acordeon">
+                <summary class="footer-acordeon-tit"><span>Categorías</span><span class="footer-acordeon-chev">›</span></summary>
+                <div class="footer-acordeon-lista">
                 <a href="/c/energia.html" style="color:rgba(255,255,255,.45);font-size:12px;margin:0 8px;display:inline-block;">Energía</a>
                 <a href="/c/lubricantes.html" style="color:rgba(255,255,255,.45);font-size:12px;margin:0 8px;display:inline-block;">Lubricantes</a>
                 <a href="/c/utiles.html" style="color:rgba(255,255,255,.45);font-size:12px;margin:0 8px;display:inline-block;">Útiles</a>
@@ -1268,22 +1269,26 @@ window.tmTemaCSS = function(){
                 <a href="/c/gym.html" style="color:rgba(255,255,255,.45);font-size:12px;margin:0 8px;display:inline-block;">Gym</a>
                 <a href="/c/audio.html" style="color:rgba(255,255,255,.45);font-size:12px;margin:0 8px;display:inline-block;">Audio</a>
                 </div>
+            </details>
             </nav>
             <!-- tm:cats-fin -->
             <!-- Ayuda: lo que no es una categoría. «Preguntas frecuentes» vivía
                  dentro de la lista de categorías (la genera regenerate_artifacts.py)
                  y se leía como una más. -->
             <nav aria-label="Ayuda" class="footer-nav">
-                <h4 class="footer-nav-tit">Ayuda</h4>
-                <div class="footer-nav-links">
+                <details class="footer-acordeon">
+                <summary class="footer-acordeon-tit"><span>Ayuda</span><span class="footer-acordeon-chev">›</span></summary>
+                <div class="footer-acordeon-lista">
                     <a href="/faq.html">Preguntas frecuentes</a>
                     <a href="#" onclick="event.preventDefault();openLegalModal('🛒 Cómo comprar','<p>Comprar en TiendaMax es muy fácil:</p><p><strong>1.</strong> Elige tus productos y agrégalos al carrito.</p><p><strong>2.</strong> Coordina por WhatsApp: confirmamos disponibilidad, precio del día y la entrega. La mensajería es en La Habana y su precio depende de la zona; te lo decimos antes de enviar.</p><p><strong>3.</strong> Pagas al recibir (contra entrega), en USD o MN según la tasa del día.</p>');">Cómo comprar</a>
                     <a href="#" onclick="event.preventDefault();openLegalModal('💵 Métodos de pago','<p>Pagas <strong>al recibir</strong>, en efectivo: USD o MN según la tasa del día. Por ahora no aceptamos Zelle ni transferencias.</p><p>Coordinamos la entrega y el pago directamente por WhatsApp antes de enviar el pedido.</p>');">Métodos de pago</a>
                     <a href="#" onclick="event.preventDefault();openLegalModal('↩️ Devoluciones','<p>Aceptamos devolución dentro de las <strong>24 horas</strong> siguientes a la entrega, <strong>solo por desperfecto de fábrica</strong>. En ese caso te entregamos el mismo producto en buen estado.</p><p>Escríbenos por WhatsApp con fotos o un video del problema. No cubre mal uso, golpes ni instalación incorrecta.</p>');">Devoluciones</a>
                 </div>
+                </details>
             </nav>
             <div class="footer-bottom">
-                <p>© 2026 TiendaMax · Todos los derechos reservados</p>
+                <p>© 2026 TiendaMax</p>
+                <p>Todos los derechos reservados</p>
                 <p style="color:rgba(255,255,255,0.15);font-size:11px;">tiendamax.org · Pago contra entrega · Hecho en Cuba 🇨🇺</p>
             </div>
         </div>
