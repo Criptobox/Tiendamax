@@ -159,6 +159,26 @@
     });
     return o;
   }
+  // Cartel Hazte asociado: la tienda no puede escribir en /tarjetas;
+  // el panel recoge la solicitud en /solicitudes_tarjeta y crea la
+  // tarjeta con crear() (por = null). Idempotente por aparato.
+  async function recogerSolicitudesTarjeta() {
+      if (!cfg().on) return;
+    if (typeof TMAuth === 'undefined' || !TMAuth.fetchPrivado) return;
+    var r = null;
+    try { r = await TMAuth.fetchPrivado('/solicitudes_tarjeta.json'); } catch (e) { return; }
+    if (!r || !r.ok || !r.dato || typeof r.dato !== 'object') return;
+    var dids = Object.keys(r.dato);
+    for (var i = 0; i < dids.length; i++) {
+        var did = dids[i], s = r.dato[did];
+      try {
+          if (!/^[A-Za-z0-9_-]{1,64}$/.test(did)) continue;
+        var tl = tel(s && s.t), nom = String((s && s.n) || '').trim().slice(0, 60);
+        if (tl && nom && !porTel(tl) && primeraCompra(tl)) crear(nom, tl, null, null);
+      } catch (e) {}
+      try { await TMAuth.fetchPrivado('/solicitudes_tarjeta/' + encodeURIComponent(did) + '.json', { method: 'DELETE' }); } catch (e) {}
+    }
+  }
   async function sincronizar() {
     if (typeof TMAuth === 'undefined' || !TMAuth.fetchPrivado) return;
     var cc = await TMAuth.fetchPrivado('/privado/tarjeta_config.json');
@@ -170,6 +190,7 @@
     escribir(f);
     // Lo que la cuenta no tiene igual (una subida que falló, una venta sin red) se sube.
     for (var c in f) { if (JSON.stringify(f[c]) !== JSON.stringify(remoto[c])) await subir(c); }
+    await recogerSolicitudesTarjeta();
     try { if (typeof window.renderClientes === 'function') window.renderClientes(); } catch (e) {}
     pintarCfg();
   }
@@ -200,7 +221,7 @@
     g.font = '600 26px ' + sans; g.fillStyle = '#C9C0B5'; g.fillText('Hasta', 64, 330);
     var wH = g.measureText('Hasta ').width;
     g.font = 'italic 700 70px ' + serif; g.fillStyle = '#FF6B35'; g.fillText('1000 MN', 64 + wH, 336);
-    g.font = '500 25px ' + sans; g.fillStyle = '#F5EFE6'; g.fillText('de descuento en tus próximas ' + USOS + ' compras', 64, 380);
+    g.font = '500 25px ' + sans; g.fillStyle = '#F5EFE6'; g.fillText('de descuento en tus primeras ' + USOS + ' compras', 64, 380);
     g.font = '600 21px ' + sans; g.fillStyle = '#C9A96E';
     g.fillText('Desde $' + TRAMOS[1][0] + ': ' + TRAMOS[1][1] + ' MN  ·  Desde $' + TRAMOS[0][0] + ': ' + TRAMOS[0][1] + ' MN', 64, 420);
     for (var i = 0; i < USOS; i++) {
@@ -232,7 +253,7 @@
   function textoEnvio(t) {
     var n = pila(t.n);
     return '¡Gracias por tu compra' + (n ? ', ' + n : '') + '! 🎁\n' +
-      'Te regalo tu *Tarjeta TiendaMax*: hasta 1000 MN de descuento en tus próximas ' + USOS + ' compras ' +
+      'Te regalo tu *Tarjeta TiendaMax*: hasta 1000 MN de descuento en tus primeras ' + USOS + ' compras ' +
       '(desde $' + TRAMOS[1][0] + ': ' + TRAMOS[1][1] + ' MN · desde $' + TRAMOS[0][0] + ': ' + TRAMOS[0][1] + ' MN)' +
       (t.x ? ', hasta el ' + fechaCorta(t.x) : '') + '.\n\n' +
       'Al pedir, solo dime tu código: *' + bonito(t.c) + '*\n' +
@@ -607,6 +628,6 @@
   if (document.readyState !== 'loading') setTimeout(pintarCfg, 0);
 
   window.tmTarjetas = { compras: compras, leer: leer, porTel: porTel, porCodigo: porCodigo, restantes: restantes, premios: premios, vencida: vencida, crear: crear, dibujar: dibujar,
-    textoEnvio: textoEnvio, fusionar: fusionar, sincronizar: sincronizar, descuentoDe: descuentoDe, cfg: cfg, USOS: USOS, EXTRA_MAX: EXTRA_MAX, TRAMOS: TRAMOS };
+    textoEnvio: textoEnvio, fusionar: fusionar, sincronizar: sincronizar, descuentoDe: descuentoDe, cfg: cfg, USOS: USOS, EXTRA_MAX: EXTRA_MAX, TRAMOS: TRAMOS, recogerSolicitudesTarjeta: recogerSolicitudesTarjeta };
   setTimeout(function () { sincronizar().catch(function () {}); }, 4000);
 })();
