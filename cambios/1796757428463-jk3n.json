@@ -1,0 +1,62 @@
+{
+  "v": 1,
+  "creado": "2026-12-08T19:17:08.463Z",
+  "productos": [
+    {
+      "id": 1778212195565,
+      "nombre": "Mannol 5W30 5L LONGLIFE",
+      "precioActual": 40,
+      "imagen": "https://tiendamax.org/imagenes/img_1783918216261.webp",
+      "categoria": "LUBRICANTES",
+      "subcategoria": "ACEITE DE MOTOR",
+      "stock": 3,
+      "masVendido": false,
+      "usado": false,
+      "garantia": "",
+      "devolucion": false,
+      "descuento": 0,
+      "slug": "mannol-5w30-5l",
+      "seoTitle": "Mannol 5W30 5L LONGLIFE en Cuba | TiendaMax",
+      "seoDescription": "Aceite Mannol Longlife 5W-30 de 5 litros, para motores VW y Audi con intervalos de cambio extendidos. API SN, ACEA A3/B4.",
+      "precioOriginal": 0,
+      "comision": 2,
+      "comisionMoneda": "USD",
+      "specs": [
+        "⚙ Viscosidad (SAE): 5W-30"
+      ],
+      "imagenes": [
+        "https://tiendamax.org/imagenes/img_1783918216261.webp"
+      ],
+      "ficha": [
+        {
+          "k": "Marca",
+          "v": "MANNOL"
+        },
+        {
+          "k": "Viscosidad (SAE)",
+          "v": "5W-30"
+        },
+        {
+          "k": "Categoría",
+          "v": "Aceites y lubricantes"
+        },
+        {
+          "k": "Estado",
+          "v": "Nuevo en caja original"
+        }
+      ],
+      "idealPara": [
+        "El cambio de aceite de tu Volkswagen o Audi con especificación Longlife",
+        "Motores que piden 5W-30 y cambios de aceite espaciados"
+      ],
+      "incluye": [
+        "1x Mannol 5W30 5L"
+      ],
+      "rev": 1796757428463,
+      "descripcion": "Aceite de motor Mannol Longlife 504/507, 5W-30, en envase de 5 litros, para motores del grupo Volkswagen y Audi que piden especificación Longlife. Mantiene el motor limpio y protegido entre cambios más espaciados, sin perder viscosidad.",
+      "almacenId": "alm_1796605239010"
+    }
+  ],
+  "eliminados": [],
+  "posiciones": {}
+}
