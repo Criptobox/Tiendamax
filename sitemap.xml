@@ -817,7 +817,7 @@
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://tiendamax.org/p/juego-freno-embrague</loc>
+    <loc>https://tiendamax.org/p/juego-freno-embrague-azul</loc>
     <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
@@ -908,6 +908,12 @@
   </url>
   <url>
     <loc>https://tiendamax.org/p/fluido-atf-atf-iii-8603-4-l</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://tiendamax.org/p/juego-freno-embrague-negra</loc>
     <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
