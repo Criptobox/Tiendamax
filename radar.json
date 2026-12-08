@@ -1,6 +1,6 @@
 {
-  "actualizado": "2026-12-06T19:04:22.352409+00:00",
-  "fecha": "2026-12-06",
+  "actualizado": "2026-12-08T00:21:13.462134+00:00",
+  "fecha": "2026-12-08",
   "fuentes": [
     "revolico",
     "porlalivre",
@@ -21,21 +21,15 @@
       "convertidos": 0,
       "mercado": {
         "min": 600.0,
-        "mediana": 652.5,
-        "n": 10
+        "mediana": 640.0,
+        "n": 9
       },
-      "deltaAyerMediana": -30.0,
+      "deltaAyerMediana": -12.5,
       "estado": "competitivo",
       "sugerencia": {
         "texto": "Precio competitivo respecto al mercado"
       },
       "historial": [
-        {
-          "fecha": "2026-11-22",
-          "mediana": 682.5,
-          "min": 600.0,
-          "tu": 640.0
-        },
         {
           "fecha": "2026-11-23",
           "mediana": 700.0,
@@ -113,6 +107,12 @@
           "mediana": 652.5,
           "min": 600.0,
           "tu": 620.0
+        },
+        {
+          "fecha": "2026-12-08",
+          "mediana": 640.0,
+          "min": 600.0,
+          "tu": 620.0
         }
       ],
       "muestras": [
@@ -172,15 +172,6 @@
         },
         {
           "fuente": "revolico",
-          "titulo": "700 USD BLUETTI AC180 - Estacion de carga portatil - BLUETTI AC180 - Plantas - Estacion en",
-          "precio": 700.0,
-          "url": "https://www.revolico.com/item/bluetti-ac180-estacion-de-carga-portatil-bluetti-ac180-plantas-estacion-energeticas-ecoflow-54773983",
-          "dias": null,
-          "moneda": "USD",
-          "orig": 700.0
-        },
-        {
-          "fuente": "revolico",
           "titulo": "700 USD BLUETTI Estación de energía portátil AC180",
           "precio": 700.0,
           "url": "https://www.revolico.com/item/bluetti-estacion-de-energia-portatil-ac180-56369746",
@@ -228,12 +219,6 @@
       },
       "historial": [
         {
-          "fecha": "2026-11-22",
-          "mediana": 125.0,
-          "min": 125.0,
-          "tu": 125.0
-        },
-        {
           "fecha": "2026-11-23",
           "mediana": 125.0,
           "min": 125.0,
@@ -307,6 +292,12 @@
         },
         {
           "fecha": "2026-12-06",
+          "mediana": 115.0,
+          "min": 115.0,
+          "tu": 115.0
+        },
+        {
+          "fecha": "2026-12-08",
           "mediana": 115.0,
           "min": 115.0,
           "tu": 115.0
@@ -346,18 +337,12 @@
         "mediana": 112.5,
         "n": 18
       },
-      "deltaAyerMediana": 12.5,
+      "deltaAyerMediana": 0.0,
       "estado": "competitivo",
       "sugerencia": {
         "texto": "Precio competitivo respecto al mercado"
       },
       "historial": [
-        {
-          "fecha": "2026-11-22",
-          "mediana": 130.0,
-          "min": 51.0,
-          "tu": 90.0
-        },
         {
           "fecha": "2026-11-23",
           "mediana": 130.0,
@@ -432,6 +417,12 @@
         },
         {
           "fecha": "2026-12-06",
+          "mediana": 112.5,
+          "min": 51.0,
+          "tu": 75.0
+        },
+        {
+          "fecha": "2026-12-08",
           "mediana": 112.5,
           "min": 51.0,
           "tu": 75.0
@@ -622,12 +613,6 @@
       },
       "historial": [
         {
-          "fecha": "2026-11-22",
-          "mediana": 115.0,
-          "min": 85.0,
-          "tu": 115.0
-        },
-        {
           "fecha": "2026-11-23",
           "mediana": 115.0,
           "min": 85.0,
@@ -701,6 +686,12 @@
         },
         {
           "fecha": "2026-12-06",
+          "mediana": 115.0,
+          "min": 78.0,
+          "tu": 105.0
+        },
+        {
+          "fecha": "2026-12-08",
           "mediana": 115.0,
           "min": 78.0,
           "tu": 105.0
@@ -846,12 +837,6 @@
       },
       "historial": [
         {
-          "fecha": "2026-11-22",
-          "mediana": 60.0,
-          "min": 60.0,
-          "tu": 60.0
-        },
-        {
           "fecha": "2026-11-23",
           "mediana": 60.0,
           "min": 60.0,
@@ -928,6 +913,12 @@
           "mediana": 60.0,
           "min": 60.0,
           "tu": 45.0
+        },
+        {
+          "fecha": "2026-12-08",
+          "mediana": 60.0,
+          "min": 60.0,
+          "tu": 45.0
         }
       ],
       "muestras": [
@@ -953,7 +944,7 @@
       "mercado": {
         "min": 45.0,
         "mediana": 65.0,
-        "n": 13
+        "n": 12
       },
       "deltaAyerMediana": 0.0,
       "estado": "competitivo",
@@ -961,12 +952,6 @@
         "texto": "Precio competitivo respecto al mercado"
       },
       "historial": [
-        {
-          "fecha": "2026-11-22",
-          "mediana": 65.0,
-          "min": 40.0,
-          "tu": 65.0
-        },
         {
           "fecha": "2026-11-23",
           "mediana": 65.0,
@@ -1044,6 +1029,12 @@
           "mediana": 65.0,
           "min": 45.0,
           "tu": 65.0
+        },
+        {
+          "fecha": "2026-12-08",
+          "mediana": 65.0,
+          "min": 45.0,
+          "tu": 65.0
         }
       ],
       "muestras": [
@@ -1073,15 +1064,6 @@
           "dias": null,
           "moneda": "USD",
           "orig": 55.0
-        },
-        {
-          "fuente": "revolico",
-          "titulo": "60 USD ✅️Interruptor  de transferencia  automático de doble potencia tipo PC 4P🔥🔥🔥",
-          "precio": 60.0,
-          "url": "https://www.revolico.com/item/interruptor-de-transferencia-automatico-de-doble-potencia-tipo-pc-4p-59306721",
-          "dias": null,
-          "moneda": "USD",
-          "orig": 60.0
         },
         {
           "fuente": "revolico",
@@ -1186,12 +1168,6 @@
       },
       "historial": [
         {
-          "fecha": "2026-11-22",
-          "mediana": 101.0,
-          "min": 100.0,
-          "tu": 110.0
-        },
-        {
           "fecha": "2026-11-23",
           "mediana": 100.8,
           "min": 97.0,
@@ -1265,6 +1241,12 @@
         },
         {
           "fecha": "2026-12-06",
+          "mediana": 110.0,
+          "min": 96.96,
+          "tu": 110.0
+        },
+        {
+          "fecha": "2026-12-08",
           "mediana": 110.0,
           "min": 96.96,
           "tu": 110.0
@@ -1391,7 +1373,7 @@
       ],
       "busqueda": "smartphone itel a100c 64gb rom",
       "firma": "981c7ce4dc",
-      "descartados": 2
+      "descartados": 5
     },
     {
       "id": 1793733803341,
@@ -1400,21 +1382,15 @@
       "convertidos": 0,
       "mercado": {
         "min": 115.0,
-        "mediana": 120.0,
-        "n": 6
+        "mediana": 145.0,
+        "n": 9
       },
-      "deltaAyerMediana": 0.0,
+      "deltaAyerMediana": 25.0,
       "estado": "competitivo",
       "sugerencia": {
         "texto": "Precio competitivo respecto al mercado"
       },
       "historial": [
-        {
-          "fecha": "2026-11-22",
-          "mediana": 120.0,
-          "min": 115.0,
-          "tu": 120.0
-        },
         {
           "fecha": "2026-11-23",
           "mediana": 120.0,
@@ -1492,6 +1468,12 @@
           "mediana": 120.0,
           "min": 115.0,
           "tu": 120.0
+        },
+        {
+          "fecha": "2026-12-08",
+          "mediana": 145.0,
+          "min": 115.0,
+          "tu": 120.0
         }
       ],
       "muestras": [
@@ -1530,6 +1512,33 @@
           "dias": null,
           "moneda": "USD",
           "orig": 120.0
+        },
+        {
+          "fuente": "revolico",
+          "titulo": "145 USD Itel A100C S 8GB RAM 128GB Negro",
+          "precio": 145.0,
+          "url": "https://www.revolico.com/item/itel-a100c-s-8gb-ram-128gb-negro-59375983",
+          "dias": null,
+          "moneda": "USD",
+          "orig": 145.0
+        },
+        {
+          "fuente": "revolico",
+          "titulo": "145 USD Itel A100C S 8GB RAM 128GB Negro",
+          "precio": 145.0,
+          "url": "https://www.revolico.com/item/itel-a100c-s-8gb-ram-128gb-negro-59373631",
+          "dias": null,
+          "moneda": "USD",
+          "orig": 145.0
+        },
+        {
+          "fuente": "revolico",
+          "titulo": "145 USD Itel A100C S 8GB RAM 128GB Negro",
+          "precio": 145.0,
+          "url": "https://www.revolico.com/item/itel-a100c-s-8gb-ram-128gb-negro-59365902",
+          "dias": null,
+          "moneda": "USD",
+          "orig": 145.0
         },
         {
           "fuente": "revolico",
