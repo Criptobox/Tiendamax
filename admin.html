@@ -2386,7 +2386,7 @@ details.fdet>summary{cursor:pointer;font-size:12.5px;color:var(--muted);font-wei
                 <div class="form-group"><label class="form-label" for="productPriceActual">Precio actual *</label><div style="display:flex;gap:8px"><input class="form-input" id="productPriceActual" type="number" step="0.01" required placeholder="0.00" style="flex:1"><select class="form-select" id="productMoneda" aria-label="Moneda del precio" style="width:90px;flex:none"><option value="USD">USD</option><option value="MN">MN</option></select></div><small style="display:block;margin-top:5px;color:#9aa1ab;font-size:11.5px">En MN el precio se publica tal cual, sin convertir con la tasa.</small></div>
                 <div class="form-group"><label class="form-label" for="productPrecioOriginal">Precio original (tachado, misma moneda)</label><input class="form-input" id="productPrecioOriginal" type="number" step="0.01" placeholder="0.00"></div>
                 <div class="form-group"><label class="form-label" for="productStock">Stock *</label><input class="form-input" id="productStock" type="number" required placeholder="0"></div>
-                <div class="form-group"><label class="form-label" for="productComision">Tu comisión</label><div style="display:flex;gap:8px"><input class="form-input" id="productComision" type="number" step="0.01" placeholder="0.00" style="flex:1"><select class="form-select" id="productComisionMoneda" aria-label="Moneda de la comisión" style="width:90px;flex:none"><option value="USD">USD</option><option value="MN">MN</option></select></div></div>
+                <div class="form-group"><label class="form-label" for="productComision">Tu comisión</label><div style="display:flex;gap:8px"><input class="form-input" id="productComision" type="number" step="0.01" placeholder="0.00" style="flex:1"><select class="form-select" id="productComisionMoneda" aria-label="Moneda de la comisión" style="width:90px;flex:none"><option value="USD">USD</option><option value="MN">MN</option></select></div><label style="display:flex;align-items:center;gap:6px;margin-top:6px;font-weight:400"><input type="checkbox" id="productComisionPct"> 5% del precio</label><small style="display:block;margin-top:2px">Se calcula solo: 5% del precio por unidad, también con cantidad</small></div>
                 <div class="form-group"><label class="form-label" for="productMasVendido">Destacar</label><select class="form-select" id="productMasVendido"><option value="false">No</option><option value="true">Sí, en "Más vendidos"</option></select></div>
               </div>
               <div class="form-group" style="margin-top:10px"><label class="form-label" for="productGarantia">Garantía</label><input class="form-input" id="productGarantia" placeholder="Ej: 6 meses · devolución 30 días"></div>
@@ -2488,7 +2488,7 @@ details.fdet>summary{cursor:pointer;font-size:12.5px;color:var(--muted);font-wei
     </div>
      <div class="form-group" style="margin-top:10px"><label class="form-label">Precios por cantidad</label><div id="pedit-tramos"></div><button type="button" class="btn" style="margin-top:8px" onclick="_peditTramoAgregar()">+ Agregar tramo</button><p style="color:var(--muted);font-size:11px;margin:6px 0 0">Desde y hasta en unidades; el «hasta» vacío significa sin límite. El primer tramo empieza en 1 y los tramos no pueden solaparse ni dejar huecos.</p></div>
     <div class="grid-2" style="margin-top:10px">
-      <div class="form-group"><label class="form-label" for="pedit-comision">Comisión</label><input class="form-input" id="pedit-comision" type="number" step="0.01"></div>
+      <div class="form-group"><label class="form-label" for="pedit-comision">Comisión</label><input class="form-input" id="pedit-comision" type="number" step="0.01"><label style="display:flex;align-items:center;gap:6px;margin-top:6px;font-weight:400"><input type="checkbox" id="pedit-comision-pct"> 5% del precio</label><small style="display:block;margin-top:2px">Se calcula solo: 5% del precio por unidad, también con cantidad</small></div>
       <div class="form-group"><label class="form-label" for="pedit-comision-moneda">Moneda comisión</label><select class="form-select" id="pedit-comision-moneda"><option value="USD">USD</option><option value="MN">MN</option></select></div>
     </div>
     <div class="form-group" style="margin-top:10px"><label class="form-label" for="pedit-almacen">🏭 Almacén (solo para ti, no se publica)</label><select class="form-select" id="pedit-almacen"><option value="">Sin asignar</option></select></div>
@@ -4414,9 +4414,9 @@ function ventaAdd(id){
   const ex=VENTA_CART.find(x=>ventaClave(x)===String(id));
   if(ex){ex.cantidad++;}
   else {
-    const com=Number(p.comision)||0;
+    const com=Number(p.comisionPct)>0?(Number(p.precioActual)||0)*(Number(p.comisionPct)||5)/100:Number(p.comision)||0; const comMon=Number(p.comisionPct)>0?'USD':(p.comisionMoneda||'USD');
     VENTA_CART.push({id:p.id,nombre:p.nombre,precio:Number(p.precioActual)||0,moneda:(esMN(p)?'MN':'USD'),
-                     comision:com, comisionOriginal:com, comisionMoneda:p.comisionMoneda||'USD',cantidad:1});
+                     comision:com, comisionOriginal:com, comisionMoneda:comMon,cantidad:1});
   }
   ventaRenderCart();
   ventaRenderPicker();   // la tarjeta pasa a marcar cuántas unidades van
@@ -4790,7 +4790,7 @@ function fpasosResumenModal(){
     ['Precio', g('pedit-precio')],
     ['Precio original', g('pedit-original')],
     ['Stock', g('pedit-stock')],
-    ['Comisión', g('pedit-comision')],
+    ['Comisión', chk('pedit-comision-pct')?'5% del precio':g('pedit-comision')],
     ['Garantía', g('pedit-garantia')],
     ['Usado', chk('pedit-usado') ? 'Sí' : 'No'],
     ['Devolución', g('pedit-devolucion')],
@@ -4808,7 +4808,7 @@ function fpasosInitModal(){
   if(!card) return;
   var grupos=[
     ['pedit-nombre','pedit-slug','pedit-desc','pedit-cat','pedit-subcat','pedit-almacen','pedit-specs','pedit-ficha'],
-    ['pedit-precio','pedit-original','pedit-stock','pedit-comision','pedit-comision-moneda','pedit-tramos','pedit-garantia','pedit-usado','pedit-devolucion','pedit-fav'],
+    ['pedit-precio','pedit-original','pedit-stock','pedit-comision','pedit-comision-moneda','pedit-comision-pct','pedit-tramos','pedit-garantia','pedit-usado','pedit-devolucion','pedit-fav'],
     ['pedit-preview','pedit-fotos-lista','pedit-fotos-nuevas']
   ];
   var secs=[[],[],[]];
@@ -5102,7 +5102,7 @@ function gananciasDe(ventas){
       if(nm) unidades[nm]=(unidades[nm]||0)+q;
       const prod=PRODUCTOS.find(x=>String(x.id)===String(it.productoId))||PRODUCTOS.find(x=>norm(x.nombre)===norm(nm))||{};
       let g=Number(it.ganancia);
-      if(isNaN(g)){ let c=Number(it.comision); if(isNaN(c)) c=Number(prod.comision)||0; g=c*q; }
+      if(isNaN(g)){ let c=Number(it.comision); if(isNaN(c)) c=Number(prod.comisionPct)>0?((Number(it.precio)||Number(prod.precioActual)||0)*(Number(prod.comisionPct)||5)/100):(Number(prod.comision)||0); g=c*q; }
       g=g||0;
       const mon=(it.comisionMoneda||prod.comisionMoneda||'USD');
       if(mon==='MN') mn+=g; else usd+=g;
@@ -5779,7 +5779,7 @@ let _apFiltroFav=false, _apFiltroCom=false;
    que abre su botón fueran dos conjuntos, el que se equivoca es el que nadie
    vuelve a contar. */
 function apSinComision(p){
-  return (typeof window.tmSinComision==='function') ? !!window.tmSinComision(p) : false;
+  if(p && Number(p.comisionPct)>0) return false; return (typeof window.tmSinComision==='function') ? !!window.tmSinComision(p) : false;
 }
 function apPintarFiltroCom(){
   const b=$('#prod-filtro-com'); if(!b) return;
@@ -6252,7 +6252,7 @@ function apSpecsDeTexto(raw){
                       
                       
                   
-   function apEdit(id){ const p=apFind(id); if(!p) return; $('#pedit-id').value=id; $('#pedit-nombre').value=p.nombre||''; if($('#pedit-slug')){ $('#pedit-slug').value=slugValido(p.slug)?p.slug:slugProponer(p.nombre, slugsOcupados(id)); apSlugInput(); } $('#pedit-precio').value=p.precioActual||''; if($('#pedit-moneda')) $('#pedit-moneda').value=(p.moneda==='MN'?'MN':'USD'); $('#pedit-original').value=(Number(p.precioOriginal)>0?p.precioOriginal:''); $('#pedit-stock').value=Number(p.stock)||0; $('#pedit-comision').value=(Number(p.comision)>0?p.comision:''); $('#pedit-comision-moneda').value=p.comisionMoneda||'USD'; $('#pedit-desc').value=p.descripcion||''; $('#pedit-fav').checked=!!p.masVendido; $('#pedit-specs').value=(Array.isArray(p.specs)?p.specs.join(', '):''); $('#pedit-garantia').value=p.garantia||''; $('#pedit-usado').checked=!!p.usado; $('#pedit-devolucion').checked=!!p.devolucion; const cs=$('#pedit-cat'); if(cs){ const cats=apCatsParaSelect(p.categoria).sort((a,b)=>a.localeCompare(b,'es')); cs.innerHTML=cats.map(c=>`<option value="${esc(c)}" ${c===p.categoria?'selected':''}>${esc(c)}</option>`).join(''); }
+   function apEdit(id){ const p=apFind(id); if(!p) return; $('#pedit-id').value=id; $('#pedit-nombre').value=p.nombre||''; if($('#pedit-slug')){ $('#pedit-slug').value=slugValido(p.slug)?p.slug:slugProponer(p.nombre, slugsOcupados(id)); apSlugInput(); } $('#pedit-precio').value=p.precioActual||''; if($('#pedit-moneda')) $('#pedit-moneda').value=(p.moneda==='MN'?'MN':'USD'); $('#pedit-original').value=(Number(p.precioOriginal)>0?p.precioOriginal:''); $('#pedit-stock').value=Number(p.stock)||0; $('#pedit-comision').value=(Number(p.comision)>0?p.comision:''); $('#pedit-comision-moneda').value=p.comisionMoneda||'USD'; $('#pedit-comision-pct').checked=!!Number(p.comisionPct); if(Number(p.comisionPct)>0){$('#pedit-comision').value='';} $('#pedit-comision').disabled=$('#pedit-comision-pct').checked; $('#pedit-comision-moneda').disabled=$('#pedit-comision-pct').checked; $('#pedit-desc').value=p.descripcion||''; $('#pedit-fav').checked=!!p.masVendido; $('#pedit-specs').value=(Array.isArray(p.specs)?p.specs.join(', '):''); $('#pedit-garantia').value=p.garantia||''; $('#pedit-usado').checked=!!p.usado; $('#pedit-devolucion').checked=!!p.devolucion; const cs=$('#pedit-cat'); if(cs){ const cats=apCatsParaSelect(p.categoria).sort((a,b)=>a.localeCompare(b,'es')); cs.innerHTML=cats.map(c=>`<option value="${esc(c)}" ${c===p.categoria?'selected':''}>${esc(c)}</option>`).join(''); }
                     _peditTramosSet(Array.isArray(p.preciosCantidad) ? p.preciosCantidad : []);
   apEditFillSubcats(p.subcategoria); const as=$('#pedit-almacen'); if(as){ as.innerHTML='<option value="">Sin asignar</option>'+Object.keys(ALMACENES).map(aid=>`<option value="${aid}" ${p.almacenId===aid?'selected':''}>${esc(ALMACENES[aid].nombre||aid)}</option>`).join(''); }
         
@@ -6414,7 +6414,7 @@ async function apEditSave(){ const id=$('#pedit-id').value; const p=apFind(id); 
   p.categoria=$('#pedit-cat').value||p.categoria;
   const _sub=($('#pedit-subcat') && $('#pedit-subcat').value || '').trim();
   if(_sub) p.subcategoria=_sub; else delete p.subcategoria;
-  p.comision=Number($('#pedit-comision').value)||0; p.comisionMoneda=$('#pedit-comision-moneda').value||'USD';
+  if($('#pedit-comision-pct').checked){p.comisionPct=5;p.comision=0;p.comisionMoneda='USD';}else{delete p.comisionPct;p.comision=Number($('#pedit-comision').value)||0;p.comisionMoneda=$('#pedit-comision-moneda').value||'USD';}
   p.descripcion=$('#pedit-desc').value;
   // Solo se guarda cuando es MN: en USD el campo no existe, que es como
   // están los 128 productos de siempre. Así no hace falta migrar nada ni
@@ -8524,7 +8524,7 @@ function ventaGanancia(v){
   let items=(v.productos||v.items||[]);
   if((!items||!items.length) && (v.producto||v.nombre)) items=[{producto:v.producto||v.nombre, cantidad:v.cantidad, comision:v.comision, comisionMoneda:v.comisionMoneda, ganancia:(v.ganancia!=null?v.ganancia:v.comision), productoId:v.productoId}];
   items.forEach(it=>{ const q=Number(it.cantidad||it.qty||1)||1; const prod=PRODUCTOS.find(x=>String(x.id)===String(it.productoId))||{};
-    let g=Number(it.ganancia); if(isNaN(g)){ let c=Number(it.comision); if(isNaN(c)) c=Number(prod.comision)||0; g=c*q; } g=g||0;
+    let g=Number(it.ganancia); if(isNaN(g)){ let c=Number(it.comision); if(isNaN(c)) c=Number(prod.comisionPct)>0?((Number(it.precio)||Number(prod.precioActual)||0)*(Number(prod.comisionPct)||5)/100):(Number(prod.comision)||0); g=c*q; } g=g||0;
     const mon=(it.comisionMoneda||prod.comisionMoneda||'USD'); if(mon==='MN') mn+=g; else usd+=g;
   });
   return {usd, mn};
