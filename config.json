@@ -1,5 +1,5 @@
 {
-  "tasaMN": 975.0,
+  "tasaMN": 970.0,
   "ofertaDiaId": "1780017975657",
   "ofertaDiaTexto": "🔥🔥🔥TU MEJOR OPCIÓN 🔥🔥🔥",
   "ofertaDiaActualizado": "2026-11-25T02:56:53.078Z",
@@ -18,11 +18,11 @@
     "ts": 1794541074865,
     "temporada": "fuera"
   },
-  "actualizado": "2026-12-08T02:45:35.350353+00:00",
+  "actualizado": "2026-12-08T23:53:34.921641+00:00",
   "margenMN": 20,
   "margenMoto": 30,
-  "tasaMNAnterior": 980.0,
+  "tasaMNAnterior": 975.0,
   "tasaFuente": "elTOQUE API",
-  "tasaActualizada": "2026-12-07",
-  "tasaAvisadaTelegram": 995
+  "tasaActualizada": "2026-12-08",
+  "tasaAvisadaTelegram": 990
 }
