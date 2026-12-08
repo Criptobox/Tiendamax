@@ -650,6 +650,19 @@ function guardarVenta(venta) {
     _fbGuardarCliente(venta);
 }
 
+// Edición: reemplaza la venta con el mismo id en vez de añadir una nueva.
+// Sin esto, editar crearía una segunda venta y el seguimiento contaría dos.
+function guardarVentaEditada(venta) {
+    const ventas = cargarVentas();
+    const i = ventas.findIndex(x => x && String(x.id) === String(venta.id));
+    if (i >= 0) ventas[i] = venta; else ventas.unshift(venta);
+    localStorage.setItem('registroVentas', JSON.stringify(ventas.slice(0, 500)));
+    // El PUT a /ventas/<mismo-id> sobrescribe la fila: en el otro teléfono
+    // la fusión por id trae la venta editada, no una copia.
+    _fbGuardarVenta(venta);
+    _fbGuardarCliente(venta);
+}
+
 
 // Canales que puede llevar una venta. Los cinco primeros son los mismos que
 // cuenta /analytics/fuentes, para poder cruzar visitas con ventas del mismo
@@ -699,10 +712,14 @@ function registrarVentaPedido(items, cliente, opts) {
     // MN de comisión quedaba anotada como si dejara 300 dólares.
     const ganancia = detalle.reduce((s, d) => s + (d.comisionMoneda === 'MN' ? 0 : d.ganancia), 0);
     const gananciaMN = detalle.reduce((s, d) => s + (d.comisionMoneda === 'MN' ? d.ganancia : 0), 0);
+    // Edición: mismo id y misma fecha que la venta original. Si el id
+    // cambiara, la venta aparecería duplicada al fusionar por id en el otro
+    // teléfono y el seguimiento (3/30/90 días desde la compra) se reiniciaría.
+    const editando = opts && opts.editarId != null;
     const unidades = detalle.reduce((s, d) => s + d.cantidad, 0);
     const venta = {
-        id: Date.now(),
-        fecha: new Date().toLocaleDateString('es-ES', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }),
+        id: editando ? opts.editarId : Date.now(),
+        fecha: (opts && opts.fecha) || new Date().toLocaleDateString('es-ES', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }),
         items: detalle,
         producto: detalle.length === 1 ? detalle[0].producto : `${detalle[0].producto} +${detalle.length - 1} más`,
         productoId: detalle[0].productoId,
@@ -742,6 +759,12 @@ function registrarVentaPedido(items, cliente, opts) {
         venta.tarjeta = String(tj.codigo);
         venta.descTarjetaMN = Number(tj.mn);
     }
+    // Al editar, la tarjeta NO se vuelve a aplicar: la venta original ya la
+    // usó (o no la usó) y su código y descuento quedan tal cual estaban.
+    else if (editando && opts.tarjetaOriginal && /^TM[0-9A-Z]{6}$/.test(String(opts.tarjetaOriginal.codigo || '')) && Number(opts.tarjetaOriginal.mn) > 0) {
+        venta.tarjeta = String(opts.tarjetaOriginal.codigo);
+        venta.descTarjetaMN = Number(opts.tarjetaOriginal.mn);
+    }
 
     // Nombre y teléfono del cliente. El tab Clientes ya los leía (v.cliente /
     // v.telefono) y salía vacío porque nadie los escribía nunca.
@@ -756,7 +779,7 @@ function registrarVentaPedido(items, cliente, opts) {
         if (nom) venta.cliente = nom;
         if (tel.length >= 6) venta.telefono = tel;
     }
-    guardarVenta(venta);
+    if (editando) guardarVentaEditada(venta); else guardarVenta(venta);
     // Un producto digital no tiene almacén: el código se compra al venderlo.
     // Descontarle stock lo acabaría marcando «agotado» a las 99 ventas.
     if (!(opts && opts.stockYaDescontado)) detalle.forEach(d => {
@@ -764,7 +787,7 @@ function registrarVentaPedido(items, cliente, opts) {
         if (pd && pd.digital) return;
         ajustarStock(d.productoId, -(d.cantidad), true);
     });
-    mostrarNotificacion(`✅ Venta registrada: ${detalle.length} producto${detalle.length > 1 ? 's' : ''}`);
+    mostrarNotificacion(editando ? `✅ Venta actualizada: ${detalle.length} producto${detalle.length > 1 ? 's' : ''}` : `✅ Venta registrada: ${detalle.length} producto${detalle.length > 1 ? 's' : ''}`);
 
     // Guardar también como pedido en Firebase para seguimiento del cliente (multi-item).
     //

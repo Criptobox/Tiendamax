@@ -1496,6 +1496,7 @@ details.fdet>summary{cursor:pointer;font-size:12.5px;color:var(--muted);font-wei
 .vh-tot{color:var(--text,#fff);font-weight:800;font-size:14px}
 .vh-bot .tj-tag{margin-top:0}
 .vh-del{margin-left:auto;padding:4px 9px;color:var(--red)}
+.vh-edit{padding:4px 9px}
 /* 👥 Clientes en fichas (renderClientes) */
 .cli-aviso{font-size:12px;color:var(--gray);margin:0 0 10px;line-height:1.5}.cli-aviso b{color:var(--text,#fff)}
 .cli-barra{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
@@ -1948,7 +1949,8 @@ details.fdet>summary{cursor:pointer;font-size:12.5px;color:var(--muted);font-wei
       <div id="view-ventas" class="view">
         <div class="ph"><div><h2>💰 Ventas</h2><p id="ventas-sub">Registro real</p></div><div class="ph-actions"><button class="btn btn-ghost" onclick="go('reservas')" title="Vales apartados que aún no son venta">🔒 Reservas<span id="ventas-res-n"></span></button></div></div>
         <div class="section">
-          <h3>⚡ Registrar venta</h3>
+          <h3 id="venta-form-titulo">⚡ Registrar venta</h3>
+          <div id="venta-editando-aviso" style="display:none;margin-top:8px;padding:8px 10px;background:rgba(var(--o-rgb),0.08);border:1px solid rgba(var(--o-rgb),0.3);border-radius:8px;font-size:12.5px;color:#fff"></div>
           <!-- Elegir el producto con un toque, sin escribir el nombre: la tira de
                arriba filtra por categoría y abajo salen las tarjetas con su foto,
                precio y stock. Tocar una la agrega a la venta. -->
@@ -1982,6 +1984,7 @@ details.fdet>summary{cursor:pointer;font-size:12.5px;color:var(--muted);font-wei
             <div class="vo-chips" id="venta-origen" role="group" aria-label="Canal de la venta"></div>
           </div>
           <button class="btn btn-primary" id="venta-registrar-btn" style="width:100%;margin-top:12px;display:none" onclick="ventaRegistrar()">✅ Registrar venta</button>
+          <button class="btn btn-ghost" id="venta-editar-cancelar" style="width:100%;margin-top:8px;display:none" onclick="ventaCancelarEdicion()">Cancelar edición</button>
         </div>
         <div id="comis-box"></div>
         <div class="section">
@@ -4356,6 +4359,10 @@ function fileName(input, spanId, def){
 }
 /* ============ Registrar venta (usa registrarVentaPedido del motor) ============ */
 let VENTA_CART=[];
+// Venta que se está editando (null = registrando una nueva). Se guarda el
+// objeto entero: hacen falta su id y su fecha originales y sus ítems viejos
+// para el ajuste de stock por diferencia.
+let VENTA_EDITANDO=null;
 // Categoría elegida en la tira ('' = todas).
 let VENTA_CAT = '';
 // El selector se arma aquí y no en el HTML: el catálogo cambia (altas, bajas,
@@ -4513,7 +4520,9 @@ function ventaRenderCart(){
     </div>`;
   }).join('');
   ventaRenderTotales();
-  if(typeof window.tmTarjetaVentaPintar==='function') window.tmTarjetaVentaPintar(VENTA_CART);
+  // Al editar no se muestra el descuento de tarjeta: la venta original ya la
+  // usó (o no la usó) y al guardar la edición no se vuelve a aplicar.
+  if(typeof window.tmTarjetaVentaPintar==='function') window.tmTarjetaVentaPintar(VENTA_EDITANDO?[]:VENTA_CART);
 }
 /* ── ¿Por dónde llegó la venta? ─────────────────────────────────────────
    Cinco canales y un toque. Las claves son las MISMAS que cuenta
@@ -4596,6 +4605,95 @@ function ventaRegistrar(){
   showToast('✅ Venta registrada', cliente.tel
     ? 'Stock ajustado · seguimiento programado a los 3, 30 y 90 días'
     : 'Se guardó y se ajustó el stock');
+}
+
+/* ============ Editar venta (reusa el formulario de registrar) ============ */
+// Reconstruye una línea del carrito desde un ítem ya guardado. El precio y la
+// comisión se toman tal cual se guardaron, no del catálogo: si el precio
+// cambió desde la venta, editar no debe reescribir lo que el cliente pagó.
+function ventaLineaDesdeItem(it){
+  const p = PRODUCTOS.find(x=>String(x.id)===String(it.productoId)) || {};
+  const precio = Number(it.precio);
+  const com = Number(it.comision);
+  let key;
+  // Un digital se vende por importe y la clave del carrito es id~importe: sin
+  // ella, dos importes del mismo producto se fundirían en una sola línea.
+  if(typeof tmEsDigital==='function' && tmEsDigital(p) && Array.isArray(p.importes)){
+    const imp = p.importes.find(i=>Number(i.usd)===Number(it.precio));
+    if(imp) key = String(p.id)+'~'+imp.v;
+  }
+  return {id: it.productoId, key: key, nombre: it.producto||it.nombre||p.nombre||'Producto',
+    precio: isFinite(precio) ? precio : (Number(p.precioActual)||0),
+    moneda: it.moneda||'USD', comision: isFinite(com) ? com : 0,
+    comisionOriginal: isFinite(com) ? com : 0,
+    comisionMoneda: it.comisionMoneda||p.comisionMoneda||'USD',
+    cantidad: Math.max(1, Number(it.cantidad||it.qty)||1)};
+}
+
+function ventaEditar(id){
+  const v=VENTAS.find(x=>String(x.id)===String(id));
+  if(!v){ showToast('No encontré esa venta'); return; }
+  const items=(v.productos||v.items||[]);
+  const lista=items.length?items:[{productoId:v.productoId, producto:v.producto||v.nombre, cantidad:v.cantidad, precio:v.precio, comision:v.comision, comisionMoneda:v.comisionMoneda, moneda:'USD'}];
+  VENTA_EDITANDO=v;
+  VENTA_CART=lista.filter(it=>it && it.productoId).map(ventaLineaDesdeItem);
+  if($('#venta-cliente')) $('#venta-cliente').value=v.cliente||v.nombre||'';
+  if($('#venta-tel')) $('#venta-tel').value=v.telefono||v.tel||'';
+  VENTA_ORIGEN=v.origen||''; VENTA_GRUPO=v.grupo||'';
+  const tit=$('#venta-form-titulo'); if(tit) tit.textContent='✏️ Editar venta';
+  const aviso=$('#venta-editando-aviso');
+  if(aviso){ const d=ventaFecha(v); aviso.textContent='Editando la venta de '+(v.cliente||v.nombre||'sin nombre')+(d?' del '+d.toLocaleDateString('es-CU'):'')+' · la fecha original se mantiene.'; aviso.style.display='block'; }
+  const btn=$('#venta-registrar-btn'); if(btn){ btn.textContent='💾 Guardar cambios'; btn.onclick=ventaGuardarEdicion; }
+  const canc=$('#venta-editar-cancelar'); if(canc) canc.style.display='block';
+  ventaRenderCart(); ventaRenderPicker(); ventaRenderOrigen();
+  if(tit) tit.scrollIntoView({block:'nearest', behavior:'smooth'});
+}
+
+function ventaCancelarEdicion(){
+  VENTA_EDITANDO=null;
+  VENTA_CART=[]; ventaRenderCart(); ventaRenderPicker();
+  VENTA_ORIGEN=''; VENTA_GRUPO=''; ventaRenderOrigen();
+  if($('#venta-cliente')) $('#venta-cliente').value='';
+  if($('#venta-tel')) $('#venta-tel').value='';
+  const tit=$('#venta-form-titulo'); if(tit) tit.textContent='⚡ Registrar venta';
+  const aviso=$('#venta-editando-aviso'); if(aviso) aviso.style.display='none';
+  const btn=$('#venta-registrar-btn'); if(btn){ btn.textContent='✅ Registrar venta'; btn.onclick=ventaRegistrar; }
+  const canc=$('#venta-editar-cancelar'); if(canc) canc.style.display='none';
+  if(typeof window.tmTarjetaVentaPintar==='function') window.tmTarjetaVentaPintar([]);
+}
+
+function ventaGuardarEdicion(){
+  const orig=VENTA_EDITANDO;
+  if(!orig){ showToast('No hay ninguna venta en edición'); return; }
+  if(!VENTA_CART.length) return;
+  if(typeof registrarVentaPedido!=='function'){ showToast('⚠️ Motor no cargado','Recarga la página'); return; }
+  const vendidos=VENTA_CART.map(it=>({productoId:it.id,producto:it.nombre,cantidad:it.cantidad,precio:it.precio,moneda:it.moneda||'USD',comision:it.comision,comisionMoneda:it.comisionMoneda}));
+  // Confirmación, como al anular: una edición cambia stock, comisión y el
+  // seguimiento, y no se puede deshacer de un toque.
+  const tot=VENTA_CART.reduce((a,it)=>{ a[it.moneda==='MN'?'mn':'usd']+=(Number(it.precio)||0)*it.cantidad; return a; }, {usd:0,mn:0});
+  if(!confirm('¿Guardar los cambios de esta venta? Nuevo total: '+dosMonedas(tot)+'. El stock se ajustará por la diferencia y la fecha original se mantiene.')) return;
+  // Stock por diferencia: lo que sale del carrito vuelve al inventario y lo
+  // que entra se descuenta. El patrón es el de ventaAnular (mismo array con
+  // syncProductos), y ajustarStock nunca deja el stock en negativo.
+  syncProductos();
+  const contar=arr=>{ const m={}; const ids={}; (arr||[]).forEach(it=>{ const k=String(it.productoId||''); if(!k) return; m[k]=(m[k]||0)+(Number(it.cantidad||it.qty)||1); if(!(k in ids)) ids[k]=it.productoId; }); return {m:m, ids:ids}; };
+  const viejos=contar(orig.productos||orig.items||[{productoId:orig.productoId, cantidad:orig.cantidad}]);
+  const nuevos=contar(vendidos);
+  Object.keys(Object.assign({}, viejos.m, nuevos.m)).forEach(k=>{
+    const dif=(nuevos.m[k]||0)-(viejos.m[k]||0); // >0: hay que descontar; <0: devolver
+    if(!dif) return;
+    const pid=nuevos.ids[k]||viejos.ids[k];
+    const pd=PRODUCTOS.find(x=>String(x.id)===String(pid));
+    if(!pd || pd.digital) return; // un digital no tiene almacén
+    ajustarStock(pid, -dif, true);
+  });
+  const cliente={ nombre: ($('#venta-cliente') && $('#venta-cliente').value || '').trim(), tel: ($('#venta-tel') && $('#venta-tel').value || '').trim() };
+  const tarjetaOrig=(orig.tarjeta && /^TM[0-9A-Z]{6}$/.test(String(orig.tarjeta))) ? {codigo:String(orig.tarjeta), mn:Number(orig.descTarjetaMN)||0} : undefined;
+  registrarVentaPedido(vendidos, cliente, {origen:VENTA_ORIGEN, grupo:VENTA_GRUPO, editarId:orig.id, fecha:orig.fecha, stockYaDescontado:true, tarjetaOriginal:tarjetaOrig});
+  try{ if(typeof window.tmCopilotOnVenta==='function') window.tmCopilotOnVenta(vendidos); }catch(e){}
+  ventaCancelarEdicion();
+  VENTAS=lsVentas(); renderVentas(); renderProductos(); renderInicio(); renderClientes(); renderAnalytics();
+  showToast('✅ Venta actualizada', 'Stock ajustado · el seguimiento usará los productos nuevos');
 }
 
 function agregarFillSubcats(){
@@ -8532,7 +8630,7 @@ function renderVentas(){
       const tj=(typeof window.tmTarjetaDeVenta==='function')?window.tmTarjetaDeVenta(v):'';
       return `<div class="vh-item"><div class="vh-top"><b>${esc(v.cliente||v.nombre||'Sin nombre')}</b><span>${d?d.toLocaleDateString('es-CU'):'—'}</span></div>
         <div class="vh-prod">${items||'—'}</div>
-        <div class="vh-bot"><span class="vh-tot">${dosMonedas(ventaTotales(v))}</span>${tj}<button class="btn btn-ghost vh-del" title="Anular venta y devolver stock" aria-label="Anular venta" onclick="ventaAnular('${escJsAttr(String(v.id))}')">🗑</button></div></div>`;}).join('')}</div>`:`<div class="empty"><div class="ico">🧾</div>${q||per!=='all'?'Ninguna venta coincide con el filtro.':'Sin ventas registradas en este dispositivo.<br><small>Las ventas se guardan al usar "Registrar venta" en el admin.</small>'}</div>`;
+        <div class="vh-bot"><span class="vh-tot">${dosMonedas(ventaTotales(v))}</span>${tj}<button class="btn btn-ghost vh-edit" title="Editar venta" aria-label="Editar venta" onclick="ventaEditar('${escJsAttr(String(v.id))}')">✏️</button><button class="btn btn-ghost vh-del" title="Anular venta y devolver stock" aria-label="Anular venta" onclick="ventaAnular('${escJsAttr(String(v.id))}')">🗑</button></div></div>`;}).join('')}</div>`:`<div class="empty"><div class="ico">🧾</div>${q||per!=='all'?'Ninguna venta coincide con el filtro.':'Sin ventas registradas en este dispositivo.<br><small>Las ventas se guardan al usar "Registrar venta" en el admin.</small>'}</div>`;
 }
 // Anular una venta: la borra (local + Firebase) y DEVUELVE el stock descontado.
 function ventaAnular(id){
@@ -11518,6 +11616,9 @@ window.ventaAdd=ventaAdd; window.ventaCat=ventaCat; window.ventaCartComision=ven
 window.agenteGuardarKey=agenteGuardarKey; window.agenteBorrarKey=agenteBorrarKey;
 window.catSwitch=catSwitch; window.catAgregar=catAgregar; window.subAgregar=subAgregar; window.cliSwitch=cliSwitch;
 window.guardarFirebaseConfig=guardarFirebaseConfig; window.probarFirebase=probarFirebase; window.ventaAnular=ventaAnular;
+// Editar venta: los dos se llaman desde onclick= en el HTML (el botón ✏️ del
+// historial y el de cancelar del formulario); sin exportarlos quedan mudos.
+window.ventaEditar=ventaEditar; window.ventaCancelarEdicion=ventaCancelarEdicion;
 window.wzToggle=wzToggle; window.wzLimpiar=wzLimpiar; window.wzSoloConStock=wzSoloConStock; window.wzRenderLista=wzRenderLista; window.wzCopiar=wzCopiar; window.wzColaFB=wzColaFB;
 window.plNueva=plNueva; window.plEditar=plEditar; window.plDuplicar=plDuplicar; window.plBorrar=plBorrar; window.plGuardar=plGuardar; window.plCopiar=plCopiar; window.plInsertar=plInsertar; window.plCerrarEditor=plCerrarEditor; window.plRender=plRender;
 window.catColElegir=catColElegir; window.catColAuto=catColAuto; window.catColSubir=catColSubir; window.catSubSel=catSubSel;
