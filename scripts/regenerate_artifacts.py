@@ -1689,11 +1689,11 @@ def regenerate_home_nav(cat_names: list[str], slugs: dict[str, str]) -> bool:
     nav = (
         CATS_INICIO + "\n"
         '            <nav aria-label="Categorías" class="footer-nav" style="text-align:center;padding:14px 0;'
-        'border-top:1px solid rgba(255,255,255,.06);margin-top:8px;">\n                '
-        '<h4 class="footer-nav-tit">Categorías</h4>\n                '
-        '<div class="footer-nav-links">\n                '
+        'border-top:1px solid rgba(255,255,255,.06);margin-top:8px;">\n                <details class="footer-acordeon">\n                '
+        '<summary class="footer-acordeon-tit"><span>Categorías</span><span class="footer-acordeon-chev">›</span></summary>\n                '
+        '<div class="footer-acordeon-lista">\n                '
         + "\n                ".join(enlaces)
-        + "\n                </div>\n            </nav>\n            " + CATS_FIN
+        + "\n                </div>\n            </details>\n            </nav>\n            " + CATS_FIN
     )
     nuevo = html[:i] + nav + html[j + len(CATS_FIN):]
     if nuevo == html:
