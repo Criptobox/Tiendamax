@@ -3142,7 +3142,7 @@
     "imagen": "https://tiendamax.org/imagenes/img_1778906453441.webp",
     "categoria": "MOTOS",
     "subcategoria": "CARGADORES",
-    "stock": 14,
+    "stock": 13,
     "masVendido": false,
     "usado": false,
     "garantia": "",
@@ -3188,7 +3188,7 @@
     "slugsAnteriores": [
       "cargador-bien-72v-5a-84v"
     ],
-    "rev": 1796437674419,
+    "rev": 1796757364437,
     "precioOriginal": 0,
     "comisionMoneda": "USD",
     "imagenes": [
@@ -15209,7 +15209,7 @@
     "precioActual": 12,
     "precioOriginal": 0,
     "descuento": 0,
-    "stock": 13,
+    "stock": 12,
     "comision": 0.6,
     "comisionMoneda": "USD",
     "categoria": "LUBRICANTES",
@@ -15297,11 +15297,11 @@
       "1× Botella de Aceite Mineral para Transmisión FANFARO MAX 5 SAE 80W-90 (1 Litro)"
     ],
     "slug": "aceite-5-8703-sae-80w90-1",
-    "rev": 1796611159499,
+    "rev": 1796757364437,
     "seoTitle": "Aceite Mineral para Transmisión Fanfaro MAX 5… | TiendaMax",
     "seoDescription": "Caja y diferencial protegidos bajo carga extrema: aceite Fanfaro MAX 5 80W-90 de 1 litro, API GL-4 y GL-5 LS para cargas extremas.",
-    "descripcion": "Aceite mineral Fanfaro MAX 5 8703, SAE 80W-90, de 1 litro, para transmisiones, engranajes hipoidales y diferenciales bajo cargas extremas. Su paquete de aditivos protege contra el desgaste y el rayado en pares cónicos, cilíndricos y de tornillo sin fin. API GL-4, GL-5 LS y MIL-L-2105 D.",
-    "almacenId": "alm_1796605239010"
+    "almacenId": "alm_1796605239010",
+    "descripcion": "Aceite mineral Fanfaro MAX 5 8703, SAE 80W-90, de 1 litro, para transmisiones, engranajes hipoidales y diferenciales bajo cargas extremas. Su paquete de aditivos protege contra el desgaste y el rayado en pares cónicos, cilíndricos y de tornillo sin fin. API GL-4, GL-5 LS y MIL-L-2105 D."
   },
   {
     "id": 1795803623797,
