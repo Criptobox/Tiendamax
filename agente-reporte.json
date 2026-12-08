@@ -1,10 +1,10 @@
 {
-  "generado": "2026-12-07T22:20:21.462007+00:00",
-  "productos": 196,
+  "generado": "2026-12-08T21:01:25.873468+00:00",
+  "productos": 198,
   "urgentes": 38,
   "advertencias": 0,
   "info": 7,
-  "resumen": "Anoche revisé tus 196 productos y encontré 38 urgente(s), 7 de info.",
+  "resumen": "Anoche revisé tus 198 productos y encontré 38 urgente(s), 7 de info.",
   "detalle": [
     {
       "tipo": "nombre",
@@ -199,7 +199,7 @@
     {
       "tipo": "stock_bajo",
       "nombre": "Mannol 5W30 5L LONGLIFE",
-      "detalle": "quedan 2"
+      "detalle": "quedan 3"
     },
     {
       "tipo": "stock_bajo",
