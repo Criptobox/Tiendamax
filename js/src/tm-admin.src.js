@@ -759,7 +759,7 @@ function tmLiberarEspacio() {
 const TM_BORRADOR_KEY = 'tm_borrador_producto_v1';
 const _TM_BORRADOR_CAMPOS = [
     'productName', 'productDescription', 'productPriceActual', 'productPrecioOriginal',
-    'productStock', 'productComision', 'productComisionMoneda', 'productCategory',
+    'productStock', 'productComision', 'productComisionPct', 'productComisionMoneda', 'productCategory',
     'productSubcategory', 'productGarantia', 'productSpecs', 'productFicha', 'productMasVendido'
 ];
 let _tmBorradorTimer = null;
@@ -808,7 +808,7 @@ function restaurarBorradorProducto() {
         if (id === '_ts') return;
         const el = document.getElementById(id);
         if (!el) return;
-        if (el.type === 'checkbox') el.checked = !!d[id]; else el.value = d[id];
+        if (el.type === 'checkbox') { el.checked = !!d[id]; if (id === 'productComisionPct') el.dispatchEvent(new Event('change')); } else el.value = d[id];
     });
     if (typeof agregarFillSubcats === 'function') {
         try { agregarFillSubcats(); const sub = document.getElementById('productSubcategory');
