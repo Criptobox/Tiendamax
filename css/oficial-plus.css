@@ -1067,7 +1067,7 @@ html body .footer-premium nav[aria-label="Categorías"] a:hover{
 }
 html body .footer-premium nav[aria-label="Categorías"]{
   border-top:0 !important;padding:0 0 24px !important;margin:0 !important;
-  display:grid !important;grid-template-columns:1fr 1fr !important;justify-items:center !important;gap:8px 18px !important;
+  display:flex !important;justify-content:center !important;flex-wrap:wrap !important;gap:8px 18px !important;
   max-width:800px;margin:0 auto !important;
 }
 /* Pie en bloques con su título: «Categorías» y «Ayuda». El nav de
@@ -1082,7 +1082,7 @@ html body .footer-premium .footer-nav-tit{
   color:var(--op-ink-2) !important;opacity:.7;margin:0 0 8px !important;
 }
 html body .footer-premium .footer-nav-links{
-  display:grid !important;grid-template-columns:1fr 1fr !important;justify-items:center !important;gap:4px 10px !important;
+  display:flex !important;justify-content:center !important;flex-wrap:wrap !important;gap:4px 10px !important;
 }
 html body .footer-premium nav[aria-label="Ayuda"] a{
   color:var(--op-ink-2) !important;font-size:14px !important;
