@@ -2147,7 +2147,7 @@ function _itemsConComision(){
   let ps=[]; try{ ps=JSON.parse(localStorage.getItem('productos')||'[]')||[]; }catch(e){}
   return _valeItems.map(it=>{
     const p=ps.find(x=>String(x.id)===String(it.id))||{};
-    return {nombre:it.nombre, cantidad:it.cantidad, comision:p.comision, comisionMoneda:p.comisionMoneda};
+    return Number(p.comisionPct)>0?{nombre:it.nombre, cantidad:it.cantidad, comision:(Number(it.precio)||0)*(Number(p.comisionPct)||5)/100, comisionMoneda:'USD'}:{nombre:it.nombre, cantidad:it.cantidad, comision:p.comision, comisionMoneda:p.comisionMoneda};
   });
 }
 function renderVentaVale(){

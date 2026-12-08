@@ -524,8 +524,8 @@ mostrarNotificacion('⏳ Subiendo imagen principal...', 'info');
             precioOriginal: parseFloat(document.getElementById('productPrecioOriginal')?.value) || 0,
             descuento: 0,
             stock: parseInt(document.getElementById('productStock').value) || 0,
-            comision: parseFloat(document.getElementById('productComision')?.value) || 0,
-            comisionMoneda: document.getElementById('productComisionMoneda')?.value || 'USD',
+            comisionPct: document.getElementById('productComisionPct')?.checked ? 5 : undefined, comision: document.getElementById('productComisionPct')?.checked ? 0 : (parseFloat(document.getElementById('productComision')?.value) || 0),
+            comisionMoneda: document.getElementById('productComisionPct')?.checked ? 'USD' : (document.getElementById('productComisionMoneda')?.value || 'USD'),
             categoria: document.getElementById('productCategory').value,
             subcategoria: (document.getElementById('productSubcategory') && document.getElementById('productSubcategory').value) ? document.getElementById('productSubcategory').value : '',
             masVendido: masVendidoVal ? masVendidoVal.value === 'true' : false,
@@ -598,7 +598,7 @@ function limpiarFormularioProducto(avisar) {
   const _trs = document.getElementById('productTramos');
   if (_trs) { _trs.innerHTML = ''; _agregarTramoAgregar(); }
     const _mon = document.getElementById('productComisionMoneda');
-    if (_mon) _mon.value = 'USD';
+    if (_mon) { _mon.value = 'USD'; _mon.disabled = false; } const _pct = document.getElementById('productComisionPct'); if (_pct) _pct.checked = false; const _imp = document.getElementById('productComision'); if (_imp) _imp.disabled = false;
     const _tog = document.getElementById('tmMonedaToggle1');
     if (_tog) _tog.querySelectorAll('.tm-moneda-btn').forEach(b => b.classList.toggle('active', b.dataset.moneda === 'USD'));
     // form.reset() vacía los <input type="file"> pero deja el label con el
@@ -759,7 +759,7 @@ function tmLiberarEspacio() {
 const TM_BORRADOR_KEY = 'tm_borrador_producto_v1';
 const _TM_BORRADOR_CAMPOS = [
     'productName', 'productDescription', 'productPriceActual', 'productPrecioOriginal',
-    'productStock', 'productComision', 'productComisionMoneda', 'productCategory',
+    'productStock', 'productComision', 'productComisionPct', 'productComisionMoneda', 'productCategory',
     'productSubcategory', 'productGarantia', 'productSpecs', 'productFicha', 'productMasVendido'
 ];
 let _tmBorradorTimer = null;
@@ -808,7 +808,7 @@ function restaurarBorradorProducto() {
         if (id === '_ts') return;
         const el = document.getElementById(id);
         if (!el) return;
-        if (el.type === 'checkbox') el.checked = !!d[id]; else el.value = d[id];
+        if (el.type === 'checkbox') { el.checked = !!d[id]; if (id === 'productComisionPct') el.dispatchEvent(new Event('change')); } else el.value = d[id];
     });
     if (typeof agregarFillSubcats === 'function') {
         try { agregarFillSubcats(); const sub = document.getElementById('productSubcategory');
@@ -924,3 +924,6 @@ function tmAvisarEspacio() {
             ' KB). Ve a Configuración → Espacio del navegador y pulsa "Liberar espacio" antes de que empiece a fallar el guardado.', 'error');
     }
 }
+
+// Comision 5% del precio: al marcar el checkbox se ignora el importe fijo.
+function tmInitComisionPct(){var pares=[['productComisionPct','productComision','productComisionMoneda'],['pedit-comision-pct','pedit-comision','pedit-comision-moneda']];pares.forEach(function(par){var pct=document.getElementById(par[0]);if(!pct||pct.tmPct)return;pct.tmPct=true;var sync=function(){var off=pct.checked;var a=document.getElementById(par[1]),b=document.getElementById(par[2]);if(a)a.disabled=off;if(b)b.disabled=off;};pct.addEventListener('change',sync);sync();});} tmInitComisionPct();
