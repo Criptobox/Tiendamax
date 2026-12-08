@@ -1,12 +1,12 @@
 {
-  "actualizado": "2026-12-08T00:21:13.462134+00:00",
+  "actualizado": "2026-12-08T22:14:08.405190+00:00",
   "fecha": "2026-12-08",
   "fuentes": [
     "revolico",
     "porlalivre",
     "lelespc"
   ],
-  "tasa": 980.0,
+  "tasa": 975.0,
   "resumen": {
     "vigilados": 8,
     "encimaMercado": 0,
@@ -22,7 +22,7 @@
       "mercado": {
         "min": 600.0,
         "mediana": 640.0,
-        "n": 9
+        "n": 8
       },
       "deltaAyerMediana": -12.5,
       "estado": "competitivo",
@@ -136,6 +136,15 @@
         },
         {
           "fuente": "revolico",
+          "titulo": "620 USD BLUETTI AC180 -620$",
+          "precio": 620.0,
+          "url": "https://www.revolico.com/item/bluetti-ac180-665-55917921",
+          "dias": null,
+          "moneda": "USD",
+          "orig": 620.0
+        },
+        {
+          "fuente": "revolico",
           "titulo": "640 USD Estacion de carga portátil  BLUETTI AC 180.",
           "precio": 640.0,
           "url": "https://www.revolico.com/item/estacion-de-carga-portatil-bluetti-ac-180-58105890",
@@ -154,30 +163,12 @@
         },
         {
           "fuente": "revolico",
-          "titulo": "640 USD BLUETTI AC180 -",
-          "precio": 640.0,
-          "url": "https://www.revolico.com/item/bluetti-ac180-665-55917921",
-          "dias": null,
-          "moneda": "USD",
-          "orig": 640.0
-        },
-        {
-          "fuente": "revolico",
           "titulo": "665 USD Estacion de carga portátil  BLUETTI AC 180.",
           "precio": 665.0,
           "url": "https://www.revolico.com/item/estacion-de-carga-portatil-bluetti-ac-180-57536961",
           "dias": null,
           "moneda": "USD",
           "orig": 665.0
-        },
-        {
-          "fuente": "revolico",
-          "titulo": "700 USD BLUETTI Estación de energía portátil AC180",
-          "precio": 700.0,
-          "url": "https://www.revolico.com/item/bluetti-estacion-de-energia-portatil-ac180-56369746",
-          "dias": null,
-          "moneda": "USD",
-          "orig": 700.0
         },
         {
           "fuente": "revolico",
@@ -745,18 +736,18 @@
         },
         {
           "fuente": "revolico",
-          "titulo": "115 USD Cargador VEVOR 6v, 12v y 24v, 30A Cargador VEVOR 6v, 12v y 24v, 30A. * Potencia de",
-          "precio": 115.0,
-          "url": "https://www.revolico.com/item/cargador-vevor-6v-12v-y-24v-30a-cargador-vevor-6v-12v-y-24v-30a-potencia-de-carga-de-hasta-30-a-con-corriente-y-58660292",
+          "titulo": "105 USD Cargador VEVOR 6v, 12v y 24v,  30A.",
+          "precio": 105.0,
+          "url": "https://www.revolico.com/item/cargador-vevor-6v-12v-y-24v-30a-58297362",
           "dias": null,
           "moneda": "USD",
-          "orig": 115.0
+          "orig": 105.0
         },
         {
           "fuente": "revolico",
-          "titulo": "115 USD Cargador VEVOR 6v, 12v y 24v,  30A.",
+          "titulo": "115 USD Cargador VEVOR 6v, 12v y 24v, 30A Cargador VEVOR 6v, 12v y 24v, 30A. * Potencia de",
           "precio": 115.0,
-          "url": "https://www.revolico.com/item/cargador-vevor-6v-12v-y-24v-30a-58297362",
+          "url": "https://www.revolico.com/item/cargador-vevor-6v-12v-y-24v-30a-cargador-vevor-6v-12v-y-24v-30a-potencia-de-carga-de-hasta-30-a-con-corriente-y-58660292",
           "dias": null,
           "moneda": "USD",
           "orig": 115.0
@@ -944,7 +935,7 @@
       "mercado": {
         "min": 45.0,
         "mediana": 65.0,
-        "n": 12
+        "n": 11
       },
       "deltaAyerMediana": 0.0,
       "estado": "competitivo",
@@ -1079,15 +1070,6 @@
           "titulo": "65 USD Interruptor de (ATS) LSP M2R63-110/3 | Transfer de 3 Polos 63A 110V)",
           "precio": 65.0,
           "url": "https://www.revolico.com/item/interruptor-de-ats-lsp-m2r63-1103-transfer-de-3-polos-63a-110v-58583198",
-          "dias": null,
-          "moneda": "USD",
-          "orig": 65.0
-        },
-        {
-          "fuente": "revolico",
-          "titulo": "65 USD Breaker de transferencia automática 2P  ATS",
-          "precio": 65.0,
-          "url": "https://www.revolico.com/item/breaker-de-transferencia-automatica-2p-ats-56245087",
           "dias": null,
           "moneda": "USD",
           "orig": 65.0
@@ -1373,7 +1355,7 @@
       ],
       "busqueda": "smartphone itel a100c 64gb rom",
       "firma": "981c7ce4dc",
-      "descartados": 5
+      "descartados": 7
     },
     {
       "id": 1793733803341,
@@ -1383,7 +1365,7 @@
       "mercado": {
         "min": 115.0,
         "mediana": 145.0,
-        "n": 9
+        "n": 11
       },
       "deltaAyerMediana": 25.0,
       "estado": "competitivo",
@@ -1512,6 +1494,24 @@
           "dias": null,
           "moneda": "USD",
           "orig": 120.0
+        },
+        {
+          "fuente": "revolico",
+          "titulo": "145 USD Itel A100C S 8GB RAM 128GB Negro",
+          "precio": 145.0,
+          "url": "https://www.revolico.com/item/itel-a100c-s-8gb-ram-128gb-negro-59393723",
+          "dias": null,
+          "moneda": "USD",
+          "orig": 145.0
+        },
+        {
+          "fuente": "revolico",
+          "titulo": "145 USD Itel A100C S 8GB RAM 128GB Negro",
+          "precio": 145.0,
+          "url": "https://www.revolico.com/item/itel-a100c-s-8gb-ram-128gb-negro-59388957",
+          "dias": null,
+          "moneda": "USD",
+          "orig": 145.0
         },
         {
           "fuente": "revolico",
