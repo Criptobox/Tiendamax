@@ -1,6 +1,8 @@
 """
 🎁 Tarjeta de cliente: 1000 MN de descuento en cada una de las 3 compras
-siguientes a la primera, que salen de la comisión del gestor.
+siguientes a la primera, que salen de la comisión del gestor. El descuento
+SOLO vale en Vedado: una venta del almacén de piezas de moto ni descuenta
+ni crea tarjeta, y el cliente se la crea una compra posterior en Vedado.
 
 El flujo entero se prueba en un navegador (tests/tarjeta_check.mjs). Aquí lo
 que se ve sin él, y el QR leído por un lector independiente si hay OpenCV.
@@ -64,6 +66,46 @@ class TarjetaClienteTest(unittest.TestCase):
         self.assertIn('src="js/referido.js?v=', idx)
         # Un wa.me sin número es compartir con un amigo: no se toca.
         self.assertIn("if (!m || !m[1]) return url;", ref)
+
+    def test_el_descuento_solo_vale_en_vedado(self):
+        # La puerta es por ALMACÉN, no por producto: basta un producto del
+        # almacén de moto para que la venta sea de moto; sin almacén asignado
+        # el producto cuenta como Vedado (la tienda principal).
+        self.assertIn("var ALM_MOTO = 'alm_1796605376213';", MOD)
+        self.assertIn("function esMotoVenta(items)", MOD)
+        self.assertIn("function primeraCompraVedado(tl, excluirId)", MOD)
+        # Al registrar la venta: el referido, la tarjeta propia y la creación
+        # de la primera compra miran la puerta antes de descontar o crear.
+        for trozo in ("!esMotoVenta(items) && primeraCompraVedado(tlCli)",
+                      "desc > 0 && !esMotoVenta(items)",
+                      "!esMotoVenta(items) && primeraCompraVedado(v.telefono, v.id)"):
+            self.assertIn(trozo, MOD, trozo)
+        # primeraCompraVedado ignora las ventas de moto: una compra posterior
+        # en Vedado sí crea la tarjeta.
+        self.assertIn("return !esMotoVenta(v.items || []);", MOD)
+        # El formulario no ofrece el descuento en moto, y la reserva ni pregunta.
+        self.assertIn("if (esMotoVenta(items)) return null; // Solo en Vedado", MOD)
+        self.assertIn("esMotoVenta(CARRITO)", MOD)
+        # Los textos lo dicen: la tarjeta, el cartel, Max, t.html y la franja
+        # de referido no prometen el descuento en moto.
+        self.assertIn("compras en Vedado", MOD)
+        idx = (RAIZ / "index.html").read_text(encoding="utf-8")
+        self.assertIn("Solo en Vedado · válido en tus 3 primeras compras", idx)
+        self.assertIn("descuento solo en Vedado", (RAIZ / "js" / "src" / "tm-init.src.js").read_text(encoding="utf-8"))
+        cerebro = (RAIZ / "js" / "src" / "tm-bot-cerebro.src.js").read_text(encoding="utf-8")
+        self.assertIn("compras en Vedado", cerebro)
+        self.assertIn("en su primera compra en Vedado", cerebro)
+        self.assertIn("en tus próximas compras en Vedado", T)
+        self.assertIn("en tu primera compra en Vedado desde $25",
+                      (RAIZ / "js" / "referido.js").read_text(encoding="utf-8"))
+        # El producto de prueba de moto existe: manilla Negra, $40, del
+        # almacén de piezas de moto, con stock.
+        prods = json.loads((RAIZ / "productos.json").read_text(encoding="utf-8"))
+        lista = prods if isinstance(prods, list) else prods["productos"]
+        negra = next(p for p in lista if str(p["id"]) == "1796759874827")
+        self.assertEqual(negra["almacenId"], "alm_1796605376213")
+        self.assertEqual(negra["precioActual"], 40)
+        self.assertGreater(negra["stock"], 0)
 
     def test_la_venta_lleva_la_tarjeta_a_firebase(self):
         # Sin esto el otro teléfono cuenta la comisión entera de una venta que dejó 1000 MN menos.

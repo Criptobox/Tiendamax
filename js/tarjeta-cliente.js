@@ -7,6 +7,18 @@
  * comisión del gestor (lo decidió él, para atraer clientes). Reglas, todas del
  * dueño, y todas aquí y en ningún otro sitio:
  *
+ *  · SOLO EN VEDADO (lo decidió él, 2026-12-09): el descuento solo se aplica
+ *    a compras del almacén VEDADO. Una venta del almacén de piezas de moto
+ *    (PIEZAS DE MOTO, esMoto) no lleva descuento ni crea tarjeta: el cliente
+ *    queda sin tarjeta y se la crea una compra posterior en Vedado. La regla
+ *    es por ALMACÉN, no por producto: ese almacén también tiene productos
+ *    que no son piezas de moto. Basta un producto de allí para que la venta
+ *    sea de moto; un producto sin almacén asignado cuenta como Vedado.
+ *  · QUIÉN DESCUENTA DESDE CUÁNDO: quien se registra por la página o viene
+ *    recomendado descuenta desde su primera compra (en Vedado); quien compra
+ *    sin registrarse recibe la tarjeta al cerrar su primera compra y
+ *    descuenta desde la segunda (en Vedado). Las compras de moto no cuentan
+ *    para esto: ni crean tarjeta ni gastan descuento (primeraCompraVedado).
  *  · POR TRAMOS, mirando el total en USD (es como se vende): menos de $25 no
  *    hay descuento y la tarjeta NO se gasta; desde $25, 500 MN; desde $45,
  *    1000 MN. En lo barato (aceites, anticongelante) la comisión es 230–690 MN
@@ -40,6 +52,7 @@
   var MINIMO = TRAMOS[TRAMOS.length - 1][0];
   var ALF = '23456789ABCDEFGHJKMNPQRSTUVWXYZ';
   var URL_T = 'https://tiendamax.org/t?c=', URL_REF = 'https://tiendamax.org/?ref=';
+  var ALM_MOTO = 'alm_1796605376213';   // PIEZAS DE MOTO: allí no se paga el descuento ni nace tarjeta
 
   function leer() { try { var o = JSON.parse(localStorage.getItem(LS) || '{}'); return (o && typeof o === 'object' && !Array.isArray(o)) ? o : {}; } catch (e) { return {}; } }
   function escribir(o) { try { localStorage.setItem(LS, JSON.stringify(o)); } catch (e) {} }
@@ -92,6 +105,51 @@
     var vs = (typeof cargarVentas === 'function') ? cargarVentas() : [];
     var an = anuladas();
     return !vs.some(function (v) { return tel(v.telefono) === tl && an.indexOf(String(v.id)) === -1; }) && !porTel(tl);
+  }
+
+  /* ── Solo en Vedado ────────────────────────────────────────────────
+     El descuento sale de la comisión del gestor, y en el almacén de moto
+     no hay cómo pagárselo al cliente: allí no descuenta ni nace tarjeta.
+     La regla es por ALMACÉN, no por producto: ese almacén también tiene
+     productos que no son piezas de moto. Basta un producto de allí para
+     que la venta sea de moto; sin almacén asignado el producto cuenta
+     como Vedado (la tienda principal). */
+  function esMotoAlmacen(id) {
+    if (!id) return false;
+    if (String(id) === ALM_MOTO) return true;
+    try { var a = (typeof ALMACENES !== 'undefined') ? ALMACENES : null; return !!(a && a[id] && a[id].esMoto); } catch (e) { return false; }
+  }
+  function prodDe(id) {
+    var ps = null;
+    try { ps = (typeof window !== 'undefined' && window.PRODUCTOS && window.PRODUCTOS.length) ? window.PRODUCTOS : null; } catch (e) {}
+    if (!ps) { try { ps = JSON.parse(localStorage.getItem('productos') || 'null'); } catch (e) { ps = null; } }
+    if (!ps) return null;
+    for (var i = 0; i < ps.length; i++) if (String(ps[i].id) === String(id)) return ps[i];
+    return null;
+  }
+  function esMotoVenta(items) {
+    var list = items || [];
+    for (var i = 0; i < list.length; i++) {
+      var id = list[i] && (list[i].productoId || list[i].id);
+      if (!id) continue;
+      var p = prodDe(id);
+      if (p && p.almacenId && esMotoAlmacen(p.almacenId)) return true;
+    }
+    return false;
+  }
+  /* ¿Primera compra EN VEDADO de ese WhatsApp? Las compras de moto no
+     cuentan: no crean tarjeta ni gastan descuento, así que una compra
+     posterior en Vedado sí crea la tarjeta. */
+  function primeraCompraVedado(tl, excluirId) {
+    tl = tel(tl); if (!tl || porTel(tl)) return false;
+    var an = anuladas();
+    var vs = (typeof cargarVentas === 'function') ? cargarVentas() : [];
+    return !vs.some(function (v) {
+      if (String(v.id) === String(excluirId)) return false;
+      if (tel(v.telefono) !== tl) return false;
+      if (an.indexOf(String(v.id)) !== -1) return false;
+      return !esMotoVenta(v.items || []);
+    });
   }
 
   /* ── El tramo: cuánto se descuenta según el total en USD de la compra ── */
@@ -221,7 +279,7 @@
     g.font = '600 26px ' + sans; g.fillStyle = '#C9C0B5'; g.fillText('Hasta', 64, 330);
     var wH = g.measureText('Hasta ').width;
     g.font = 'italic 700 70px ' + serif; g.fillStyle = '#FF6B35'; g.fillText('1000 MN', 64 + wH, 336);
-    g.font = '500 25px ' + sans; g.fillStyle = '#F5EFE6'; g.fillText('de descuento en tus primeras ' + USOS + ' compras', 64, 380);
+    g.font = '500 25px ' + sans; g.fillStyle = '#F5EFE6'; g.fillText('de descuento en tus primeras ' + USOS + ' compras en Vedado', 64, 380);
     g.font = '600 21px ' + sans; g.fillStyle = '#C9A96E';
     g.fillText('Desde $' + TRAMOS[1][0] + ': ' + TRAMOS[1][1] + ' MN  ·  Desde $' + TRAMOS[0][0] + ': ' + TRAMOS[0][1] + ' MN', 64, 420);
     for (var i = 0; i < USOS; i++) {
@@ -253,7 +311,7 @@
   function textoEnvio(t) {
     var n = pila(t.n);
     return '¡Gracias por tu compra' + (n ? ', ' + n : '') + '! 🎁\n' +
-      'Te regalo tu *Tarjeta TiendaMax*: hasta 1000 MN de descuento en tus primeras ' + USOS + ' compras ' +
+      'Te regalo tu *Tarjeta TiendaMax*: hasta 1000 MN de descuento en tus primeras ' + USOS + ' compras en Vedado ' +
       '(desde $' + TRAMOS[1][0] + ': ' + TRAMOS[1][1] + ' MN · desde $' + TRAMOS[0][0] + ': ' + TRAMOS[0][1] + ' MN)' +
       (t.x ? ', hasta el ' + fechaCorta(t.x) : '') + '.\n\n' +
       'Al pedir, solo dime tu código: *' + bonito(t.c) + '*\n' +
@@ -317,16 +375,17 @@
       opts = Object.assign({}, opts || {});
       var desc = descuentoDe(items), tlCli = tel(cliente && cliente.tel), nuevo = null, refT = null;
       var pedido = opts.tarjeta; delete opts.tarjeta;
-      // Todo se comprueba AQUÍ, no en quien llama: existe, le quedan, no caducó y la compra llega al tramo.
+      // Todo se comprueba AQUÍ, no en quien llama: existe, le quedan, no caducó, la compra llega al tramo
+      // y es en Vedado (en el almacén de moto no se paga el descuento ni nace tarjeta).
       if (pedido && pedido.ref) {
         refT = porCodigo(pedido.ref);
-        if (refT && cfg().on && !vencida(refT) && desc > 0 && tlCli && refT.t !== tlCli && primeraCompra(tlCli)) {
+        if (refT && cfg().on && !vencida(refT) && desc > 0 && tlCli && refT.t !== tlCli && !esMotoVenta(items) && primeraCompraVedado(tlCli)) {
           nuevo = crear(cliente && cliente.nombre, tlCli, null, refT.c);
           opts.tarjeta = { codigo: nuevo.c, mn: desc };
         } else refT = null;
       } else if (pedido && pedido.codigo) {
         var t = porCodigo(pedido.codigo);
-        if (t && restantes(t) > 0 && desc > 0) opts.tarjeta = { codigo: t.c, mn: desc };
+        if (t && restantes(t) > 0 && desc > 0 && !esMotoVenta(items)) opts.tarjeta = { codigo: t.c, mn: desc };
       }
       var v = orig.call(this, items, cliente, opts);
       if (!v) { if (nuevo) { var o0 = leer(); delete o0[nuevo.c]; escribir(o0); } return v; }
@@ -338,7 +397,7 @@
         setTimeout(function () { hoja(leer()[nuevo.c], true); }, 300);
       } else if (v.tarjeta) {
         marcar(v.tarjeta, 'usos', v.id); VENTA_TJ = null; ESC = ''; aplicar = false;
-      } else if (cfg().on && v.telefono && primeraCompraSalvo(v.telefono, v.id)) {
+      } else if (cfg().on && v.telefono && !esMotoVenta(items) && primeraCompraVedado(v.telefono, v.id)) {
         var tn = crear(v.cliente, v.telefono, v.id);
         setTimeout(function () { hoja(tn, true); }, 300);
       } else if (v.telefono) {
@@ -348,13 +407,6 @@
       return v;
     };
   }
-  // ¿Esta venta es la primera de ese WhatsApp? (la propia venta ya está guardada)
-  function primeraCompraSalvo(tl, id) {
-    tl = tel(tl); if (!tl || porTel(tl)) return false;
-    var an = anuladas();
-    return !((typeof cargarVentas === 'function') ? cargarVentas() : []).some(function (v) { return String(v.id) !== String(id) && tel(v.telefono) === tl && an.indexOf(String(v.id)) === -1; });
-  }
-
   /* ── Formulario de venta ── */
   var VENTA_TJ = null, CARRITO = [], aplicar = false, ESC = '', REF = '';
   function comision(cart) {
@@ -379,16 +431,17 @@
     if (!CARRITO.length) { box.innerHTML = ''; VENTA_TJ = null; aplicar = false; return; }
     var telIn = document.getElementById('venta-tel'), codIn = document.getElementById('venta-tj-cod');
     var cod = codIn ? codIn.value : '', tlCli = tel(telIn && telIn.value), desc = descuentoDe(CARRITO);
-    if (cod) { var cc = codigoDe(cod), tc = cc && leer()[cc]; if (tc && tlCli && tc.t !== tlCli && primeraCompra(tlCli)) { REF = cc; ESC = ''; } else { ESC = cc; REF = ''; } }
+    if (cod) { var cc = codigoDe(cod), tc = cc && leer()[cc]; if (tc && tlCli && tc.t !== tlCli && primeraCompraVedado(tlCli)) { REF = cc; ESC = ''; } else { ESC = cc; REF = ''; } }
     var refT = REF ? leer()[REF] : null;
     // Cliente nuevo que viene recomendado.
-    if (refT && tlCli && primeraCompra(tlCli)) {
+    if (refT && tlCli && primeraCompraVedado(tlCli)) {
       var vale = cfg().on && !vencida(refT) && refT.t !== tlCli;
-      VENTA_TJ = vale && desc > 0 ? 'ref:' + refT.c : null;
+      var esMotoRef = esMotoVenta(CARRITO);
+      VENTA_TJ = vale && desc > 0 && !esMotoRef ? 'ref:' + refT.c : null;
       if (!VENTA_TJ) aplicar = false;
       box.innerHTML = '<div style="margin-top:10px;padding:10px 12px;border-radius:10px;border:1px solid ' + (aplicar ? '#FF6B35' : 'rgba(255,255,255,.12)') + ';background:' + (aplicar ? 'rgba(255,107,53,.12)' : 'rgba(255,255,255,.03)') + '">' +
         '<div style="font-size:12px;color:#fff">🤝 Recomendado por <b>' + escH(refT.n || 'un cliente') + '</b> (' + bonito(refT.c) + ')</div>' +
-        '<div style="font-size:11.5px;color:var(--gray);margin-top:3px">' + (vale ? cajaTramo(desc) + (desc > 0 ? ' en su primera compra; nace su tarjeta con ese uso hecho y ' + escH(pila(refT.n) || 'quien lo recomendó') + ' gana un descuento más' + (premios(refT) >= EXTRA_MAX ? ' (ya llegó al tope de ' + EXTRA_MAX + ': no suma)' : '') + '.' : '') : (vencida(refT) ? 'Esa tarjeta caducó.' : 'La campaña está apagada en ⚙️ Configuración.')) + '</div>' +
+        '<div style="font-size:11.5px;color:var(--gray);margin-top:3px">' + (esMotoRef ? 'El descuento solo vale en Vedado: esta venta es del almacén de moto.' : (vale ? cajaTramo(desc) + (desc > 0 ? ' en su primera compra en Vedado; nace su tarjeta con ese uso hecho y ' + escH(pila(refT.n) || 'quien lo recomendó') + ' gana un descuento más' + (premios(refT) >= EXTRA_MAX ? ' (ya llegó al tope de ' + EXTRA_MAX + ': no suma)' : '') + '.' : '') : (vencida(refT) ? 'Esa tarjeta caducó.' : 'La campaña está apagada en ⚙️ Configuración.'))) + '</div>' +
         (VENTA_TJ ? '<button type="button" class="btn ' + (aplicar ? 'btn-primary' : 'btn-ghost') + '" style="padding:5px 11px;font-size:12px;margin-top:7px" onclick="tmTarjetaAplicar()">' + (aplicar ? '✅ −' + desc + ' MN aplicado' : 'Aplicar −' + desc + ' MN') + '</button>' : '') +
         (aplicar ? '<div style="font-size:11.5px;color:var(--gold,#c9a96e);margin-top:6px">' + escH(avisoComision(desc)) + ' Cobra al cliente ' + desc + ' MN menos.</div>' : '') + '</div>';
       return;
@@ -396,7 +449,7 @@
     var t = (ESC && leer()[ESC]) || porTel(tlCli);
     if (!t) {
       VENTA_TJ = null; aplicar = false;
-      var esNuevo = tlCli && primeraCompra(tlCli);
+      var esNuevo = tlCli && primeraCompraVedado(tlCli);
       box.innerHTML = '<div style="margin-top:8px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:11.5px;color:var(--gray)">🎁 ' +
         (esNuevo ? '¿Lo recomendó alguien? Escanea la tarjeta de quien lo envió o escribe su código' : '¿Trae Tarjeta TiendaMax?') + ' ' + BTN_ESC +
         '<input id="venta-tj-cod" class="form-input" placeholder="Código TM-…" style="width:140px;padding:4px 8px;font-size:12px" value="' + escH(cod) + '" oninput="tmTarjetaVentaPintar()"></div>' +
@@ -408,10 +461,13 @@
     VENTA_TJ = t.c;
     if (r <= 0) { aplicar = false; box.innerHTML = '<div style="margin-top:8px;font-size:12px;color:var(--gray)">🎁 ' + escH(t.n || 'Este cliente') + (vencida(t) ? ': su tarjeta ' + bonito(t.c) + ' caducó el ' + fechaCorta(t.x) + '.' : ' ya usó todos sus descuentos (' + bonito(t.c) + ').') + '</div>'; return; }
     if (desc <= 0) aplicar = false;
+    var esMoto = esMotoVenta(CARRITO);
+    if (esMoto) aplicar = false;
     box.innerHTML = '<div style="margin-top:10px;padding:10px 12px;border-radius:10px;border:1px solid ' + (aplicar ? '#FF6B35' : 'rgba(255,255,255,.12)') + ';background:' + (aplicar ? 'rgba(255,107,53,.12)' : 'rgba(255,255,255,.03)') + '">' +
       '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><div style="flex:1;min-width:170px;font-size:12px;color:#fff">🎁 <b>' + escH(t.n || 'Cliente') + '</b> tiene Tarjeta <b>' + bonito(t.c) + '</b><br><span style="color:var(--gray)">Le quedan ' + r + ' descuento' + (r === 1 ? '' : 's') + (t.x ? ' · hasta el ' + fechaCorta(t.x) : '') + '</span></div>' +
-      (desc > 0 ? '<button type="button" class="btn ' + (aplicar ? 'btn-primary' : 'btn-ghost') + '" style="padding:5px 11px;font-size:12px" onclick="tmTarjetaAplicar()">' + (aplicar ? '✅ −' + desc + ' MN aplicado' : 'Aplicar −' + desc + ' MN') + '</button>' : '') + '</div>' +
+      (desc > 0 && !esMoto ? '<button type="button" class="btn ' + (aplicar ? 'btn-primary' : 'btn-ghost') + '" style="padding:5px 11px;font-size:12px" onclick="tmTarjetaAplicar()">' + (aplicar ? '✅ −' + desc + ' MN aplicado' : 'Aplicar −' + desc + ' MN') + '</button>' : '') + '</div>' +
       '<div style="font-size:11.5px;color:var(--gray);margin-top:6px">' + cajaTramo(desc) + '</div>' +
+      (esMoto && desc > 0 ? '<div style="font-size:11.5px;color:var(--gold,#c9a96e);margin-top:4px">Solo vale en Vedado: esta venta es del almacén de moto.</div>' : '') +
       (aplicar ? '<div style="font-size:11.5px;color:var(--gold,#c9a96e);margin-top:4px">' + escH(avisoComision(desc)) + ' Cobra al cliente ' + desc + ' MN menos.</div>' : '') + '</div>';
   }
   window.tmTarjetaVentaPintar = function (cart) { if (cart && !cart.length) { aplicar = false; VENTA_TJ = null; ESC = ''; REF = ''; } pintarVenta(cart); };
@@ -423,14 +479,15 @@
   // La venta desde una reserva (vale entregado): se pregunta, con la tarjeta y el tramo delante.
   window.tmTarjetaPreguntar = function (telefono, items, codigo) {
     var desc = descuentoDe(items), c = codigoDe(codigo), tlCli = tel(telefono);
+    if (esMotoVenta(items)) return null; // Solo en Vedado: la reserva de moto no pregunta ni descuenta.
     // Una tarjeta escaneada en la reserva: es la del cliente, o —si el WhatsApp es
     // nuevo y la tarjeta es de otra persona— la de quien lo recomendó.
     if (c) {
       var te = leer()[c];
       if (!te || desc <= 0) return null;
-      if (tlCli && te.t !== tlCli && primeraCompra(tlCli)) {
+      if (tlCli && te.t !== tlCli && primeraCompraVedado(tlCli)) {
         if (!cfg().on || vencida(te)) return null;
-        return confirm('🤝 Recomendado por ' + (te.n || 'un cliente') + ' (tarjeta ' + bonito(c) + ').\n\nSu primera compra lleva ' + desc + ' MN de descuento y ' + (pila(te.n) || 'quien lo recomendó') + ' gana un uso. Sale de tu comisión.\n\n¿Aplicar?')
+        return confirm('🤝 Recomendado por ' + (te.n || 'un cliente') + ' (tarjeta ' + bonito(c) + ').\n\nSu primera compra en Vedado lleva ' + desc + ' MN de descuento y ' + (pila(te.n) || 'quien lo recomendó') + ' gana un uso. Sale de tu comisión.\n\n¿Aplicar?')
           ? { ref: c } : null;
       }
       if (restantes(te) <= 0) return null;
@@ -456,12 +513,12 @@
     if (!t) { try { await sincronizar(); } catch (e) {} t = leer()[c]; }   // creada en otro teléfono
     if (!t) return { ok: false, msg: 'Esa tarjeta (' + bonito(c) + ') no está en tu cuenta.' };
     var telIn = document.getElementById('venta-tel'), nomIn = document.getElementById('venta-cliente'), tlCli = tel(telIn && telIn.value);
-    if (tlCli && t.t !== tlCli && primeraCompra(tlCli)) { REF = c; ESC = ''; aplicar = cfg().on && !vencida(t); pintarVenta(); return { ok: true, t: t, ref: true }; }
+    if (tlCli && t.t !== tlCli && primeraCompraVedado(tlCli)) { REF = c; ESC = ''; aplicar = cfg().on && !vencida(t) && !esMotoVenta(CARRITO); pintarVenta(); return { ok: true, t: t, ref: true }; }
     if (restantes(t) <= 0) return { ok: false, msg: (t.n || 'Ese cliente') + (vencida(t) ? ': su tarjeta caducó.' : ' ya usó todos sus descuentos.') };
     ESC = c; REF = '';
     if (telIn && !tlCli && t.t) telIn.value = t.t;
     if (nomIn && !nomIn.value.trim() && t.n) nomIn.value = t.n;
-    aplicar = descuentoDe(CARRITO) > 0; pintarVenta();
+    aplicar = descuentoDe(CARRITO) > 0 && !esMotoVenta(CARRITO); pintarVenta();
     return { ok: true, t: t };
   }
   window.tmTarjetaCodigoDe = codigoDe;
@@ -552,7 +609,7 @@
     var t = porTel(tl);
     if (!t) {
       if (!cfg().on) return '';
-      return '<div class="cli-tj cli-tj-nueva"><div class="cli-tj-txt"><b>🎁 Sin tarjeta todavía</b><span>Hasta 1000 MN en sus próximas ' + USOS + ' compras desde $' + MINIMO + '</span></div>' +
+      return '<div class="cli-tj cli-tj-nueva"><div class="cli-tj-txt"><b>🎁 Sin tarjeta todavía</b><span>Hasta 1000 MN en sus próximas ' + USOS + ' compras en Vedado desde $' + MINIMO + '</span></div>' +
         '<button class="btn btn-ghost" onclick="tmTarjetaCrearPara(\'' + tl + '\')">Crear tarjeta</button></div>';
     }
     var r = restantes(t), refs = contar(t.extra), v = vencida(t);
@@ -577,7 +634,7 @@
   window.tmTarjetaCrearPara = function (tl) {
     var vs = (typeof cargarVentas === 'function' ? cargarVentas() : []).filter(function (v) { return tel(v.telefono) === tl; });
     var nombre = (vs.find(function (v) { return v.cliente; }) || {}).cliente || '';
-    if (!confirm('¿Crear la Tarjeta TiendaMax de ' + (nombre || tl) + '?\n\nHasta 1000 MN de descuento en sus próximas ' + USOS + ' compras desde $' + MINIMO + ', durante ' + cfg().dias + ' días. Sale de tu comisión.')) return;
+    if (!confirm('¿Crear la Tarjeta TiendaMax de ' + (nombre || tl) + '?\n\nHasta 1000 MN de descuento en sus próximas ' + USOS + ' compras en Vedado desde $' + MINIMO + ', durante ' + cfg().dias + ' días. Sale de tu comisión.')) return;
     var t = crear(nombre, tl, vs.length ? vs[0].id : null);
     try { if (typeof window.renderClientes === 'function') window.renderClientes(); } catch (e) {}
     hoja(t, true);
@@ -609,7 +666,7 @@
     Object.keys(o).forEach(function (k) { if (restantes(o[k]) > 0) activas++; refs += contar(o[k].extra); });
     box.innerHTML = '<label style="display:flex;align-items:center;gap:10px;cursor:pointer;font-size:13.5px"><input type="checkbox" id="tj-on" ' + (c.on ? 'checked' : '') + ' style="width:18px;height:18px;accent-color:#FF6B35"> Dar tarjeta en la primera compra y aceptar referidos</label>' +
       '<div style="display:flex;align-items:center;gap:8px;margin-top:10px;font-size:13px"><span>Cada tarjeta vale</span><input id="tj-dias" class="form-input" type="number" min="7" max="365" value="' + c.dias + '" style="width:80px"><span>días</span></div>' +
-      '<p style="font-size:12px;color:var(--gray);margin:10px 0 0;line-height:1.5">Tramos: desde $' + TRAMOS[1][0] + ' → ' + TRAMOS[1][1] + ' MN · desde $' + TRAMOS[0][0] + ' → ' + TRAMOS[0][1] + ' MN; por debajo no se gasta. ' + USOS + ' descuentos + hasta ' + EXTRA_MAX + ' por amigos que compren. Apagada: no nacen tarjetas ni premios nuevos; las que hay valen hasta su fecha.<br>' +
+      '<p style="font-size:12px;color:var(--gray);margin:10px 0 0;line-height:1.5">Tramos: desde $' + TRAMOS[1][0] + ' → ' + TRAMOS[1][1] + ' MN · desde $' + TRAMOS[0][0] + ' → ' + TRAMOS[0][1] + ' MN; por debajo no se gasta. El descuento solo vale en Vedado: una venta del almacén de moto no crea tarjeta ni descuenta. ' + USOS + ' descuentos + hasta ' + EXTRA_MAX + ' por amigos que compren. Apagada: no nacen tarjetas ni premios nuevos; las que hay valen hasta su fecha.<br>' +
       '<b style="color:var(--text,#fff)">' + activas + '</b> tarjeta' + (activas === 1 ? '' : 's') + ' con descuentos · <b style="color:var(--text,#fff)">' + refs + '</b> cliente' + (refs === 1 ? '' : 's') + ' traído' + (refs === 1 ? '' : 's') + ' por recomendación.</p>';
     function guardar() {
       var n = { on: box.querySelector('#tj-on').checked, dias: Math.max(7, Math.min(365, parseInt(box.querySelector('#tj-dias').value, 10) || DIAS_DEF)), ts: Date.now() };
