@@ -84,7 +84,9 @@ const mn = n => Math.round(n).toLocaleString('es-ES');
     for(const [q, pal] of [['tienen routers','routers'], ['tienen un router','routers'], ['hay antenas','antenas']]){
         const a = ask(B, q);
         ok(a.intent === 'tipoSinStock', `«${q}» → ${a.intent}`);
-        ok(new RegExp('no tengo ' + pal + ' disponibles', 'i').test(a.texto), `«${q}» dice que no hay ${pal}: ${a.texto.slice(0,140)}`);
+        ok(!new RegExp(pal, 'i').test(a.texto), `«${q}» no debe nombrar el tipo apagado: ${a.texto.slice(0,140)}`);
+        ok(!/no tengo .* disponibles/i.test(a.texto), `«${q}» no dice que no hay, desvía: ${a.texto.slice(0,140)}`);
+        ok(/Categor[ií]as/i.test(a.texto + a.botones), `«${q}» desvía hacia las categorías: ${a.texto.slice(0,140)}`);
         ok(a.prods.length === 0 && !/Av[ií]same/i.test(a.botones + a.texto), `«${q}» no enseña nada ni ofrece «Avísame» de lo apagado`);
         ok(/WhatsApp/.test(a.botones) && /Categor/.test(a.botones), `«${q}» ofrece WhatsApp y categorías`);
         ok(!/\d+ disponibles/.test(a.texto), `«${q}» no suelta el bloque genérico`);

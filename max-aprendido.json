@@ -55,14 +55,12 @@
       "ts": 1796416298401
     },
     "manillas de freno": {
-      "id": "1796093866640",
-      "nombre": "Juego de Manillas Hidráulicas de Freno y Embrague",
-      "ts": 1796416298401
+      "borrado": true,
+      "ts": 1796785660915
     },
     "manillas hidraulicas": {
-      "id": "1796093866640",
-      "nombre": "Juego de Manillas Hidráulicas de Freno y Embrague",
-      "ts": 1796416298401
+      "borrado": true,
+      "ts": 1796785660915
     },
     "luces rgb moto": {
       "id": "1796094189403",
@@ -113,6 +111,11 @@
       "id": "1778906455757",
       "nombre": "Cargador de Litio BIEN 72V 5A (Salida 84V)",
       "ts": 1796431861200
+    },
+    "fanfaro max 5 4 litros": {
+      "id": "1796438190627",
+      "nombre": "Aceite de Transmisión FANFARO MAX 5 80W-90 (4 L)",
+      "ts": 1796785660915
     }
   },
   "demanda": {
