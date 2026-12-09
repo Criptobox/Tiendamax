@@ -1062,9 +1062,14 @@ def _estrellas(n: int) -> str:
 
 
 def _resenas_de(cache: dict, pid: str, limite: int = 3) -> list[dict]:
-    """Las reseñas reales de un producto, de la más nueva a la más vieja."""
+    """Las reseñas reales de un producto, de la más nueva a la más vieja.
+
+    Real es con estrellas: el formulario permite publicar solo con estrellas
+    (comentario opcional), así que filtrar por texto escondía reseñas de
+    verdad y el aggregateRating quedaba por debajo de lo que hay en la caché.
+    """
     por = (cache or {}).get("por_producto") or {}
-    lista = [r for r in (por.get(str(pid)) or []) if (r or {}).get("texto")]
+    lista = [r for r in (por.get(str(pid)) or []) if int((r or {}).get("estrellas") or 0) > 0]
     lista.sort(key=lambda r: r.get("ts") or 0, reverse=True)
     return lista[:limite]
 
