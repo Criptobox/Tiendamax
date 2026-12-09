@@ -907,6 +907,11 @@ function leerHist(){
   catch(e){ return []; }
 }
 function guardarHist(){
+  // Un mismo vale se guarda una sola vez: copiar el vale, copiar el ticket,
+  // enviar por WhatsApp y compartir llamaban aquí cada uno, y cada llamada
+  // metía un registro nuevo con ts distinto, así el mismo vale salía dos
+  // veces en el historial. resetForm() pone el flag en false por cada vale nuevo.
+  if(_valeHistGuardado) return;
   const hist=leerHist();
   hist.unshift({cliente:g('vCliente'),telefono:g('vTelefono'),articulo:g('vArticulo').split('\n')[0],total:document.getElementById('vTotal').textContent,fecha:g('vFecha'),codigo:_valeCodigo,promotor:g('vPromotor'),vendedor:(_valeAlm&&_valeAlm.vendedor)||'',telVendedor:(_valeAlm&&_valeAlm.telefonoVendedor)||'',items:(Array.isArray(_valeItems)?_valeItems.map(function(it){return{nombre:it.nombre,cantidad:it.cantidad,precio:it.precio};}):[]),ts:Date.now(),almacen:_valeAlm?_valeAlm.nombre:'',reserva:_valeReservaHecha||''});
   _valeHistGuardado=true;
@@ -970,8 +975,13 @@ async function sincronizarHist(){
   const hist=leerHist();
   const clave=v=>String(v&&v.ts||'')+'|'+String(v&&v.cliente||'');
   const vistos=new Set(hist.map(clave));
+  // Un vale viejo puede estar guardado dos veces con el mismo codigo (de
+  // antes de que guardarHist() se guardara una sola vez): el ts difiere y la
+  // clave de arriba no lo caza. El codigo sí lo identifica, así que el
+  // remoto que ya está en local por codigo no se añade.
+  const codigos=new Set(hist.filter(v=>v&&v.codigo).map(v=>v.codigo));
   let nuevos=0;
-  remotos.forEach(v=>{ if(v&&!vistos.has(clave(v))){ hist.push(v); vistos.add(clave(v)); nuevos++; } });
+  remotos.forEach(v=>{ if(v&&!vistos.has(clave(v))&&!(v.codigo&&codigos.has(v.codigo))){ hist.push(v); vistos.add(clave(v)); if(v.codigo) codigos.add(v.codigo); nuevos++; } });
   if(nuevos){
     hist.sort((a,b)=>(b.ts||0)-(a.ts||0));
     try{ localStorage.setItem('valesMax',JSON.stringify(hist.slice(0,HIST_MAX))); }catch(e){}
@@ -988,11 +998,17 @@ function renderHist(filtro){
   // Escapa datos del cliente para evitar inyección de HTML/JS al mostrar el historial
   const _e=s=>String(s==null?'':s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
   const q=(filtro||'').trim().toLowerCase();
-  const lista=q?hist.filter(v=>
+  let lista=q?hist.filter(v=>
     (v.cliente||'').toLowerCase().includes(q) ||
     (v.telefono||'').toLowerCase().includes(q) ||
     (v.articulo||'').toLowerCase().includes(q)
   ):hist;
+  // El mismo vale puede estar guardado dos veces (de antes del arreglo):
+  // mismo codigo, ts distinto. Se pinta solo el más nuevo — la lista va de
+  // más nuevo a más viejo, así que el primero es el que queda. Sin codigo
+  // no se toca nada, para no esconder vales viejos.
+  const vistosCod=new Set();
+  lista=lista.filter(v=>{ if(!v||!v.codigo) return true; if(vistosCod.has(v.codigo)) return false; vistosCod.add(v.codigo); return true; });
   if(!lista.length){body.innerHTML='<div class="hist-empty">Sin resultados para "'+_e(q)+'"</div>';return;}
   body.innerHTML=lista.map(v=>`<div class="hist-item"><div style="display:flex;justify-content:space-between;margin-bottom:3px"><div style="font-size:14px;font-weight:500">${_e(v.cliente)}${estadoVale(v)}</div><div style="font-size:11px;color:var(--dim)">${_e(v.fecha)}</div></div><div style="font-size:12px;color:var(--muted)">${v.telefono&&v.telefono!=='—'?'📞 '+_e(v.telefono)+' · ':''}${_e(v.articulo)} · <span style="color:var(--green-light)">${_e(v.total)}</span></div><button class="btn-ghost" style="width:auto;padding:4px 10px;font-size:11px;margin-top:6px" onclick="copiarTicketHist(${v.ts})">📋 Ticket</button></div>`).join('');
 }
