@@ -1141,9 +1141,9 @@
     "slugsAnteriores": [
       "generador-solar-ac180"
     ],
-    "rev": 1796611159499,
-    "descripcion": "En el apagón, el BLUETTI AC180 mantiene encendidos el refrigerador, el ventilador, las luces y el teléfono. Entrega 1800W continuos con picos de 2700W y guarda 1152Wh. Trae varias salidas AC, puertos USB-C y USB-A de carga rápida, salida DC tipo encendedor y pantalla digital. Se carga de la corriente o con panel solar.",
-    "almacenId": "alm_1795330728691"
+    "rev": 1796789552438,
+    "almacenId": "alm_1796605239010",
+    "descripcion": "En el apagón, el BLUETTI AC180 mantiene encendidos el refrigerador, el ventilador, las luces y el teléfono. Entrega 1800W continuos con picos de 2700W y guarda 1152Wh. Trae varias salidas AC, puertos USB-C y USB-A de carga rápida, salida DC tipo encendedor y pantalla digital. Se carga de la corriente o con panel solar."
   },
   {
     "id": 1778104985977,
@@ -4692,9 +4692,9 @@
       "1× Cable de red Ethernet RJ45",
       "1× Guía de instalación rápida"
     ],
-    "rev": 1796611159499,
-    "descripcion": "Router TP-Link Archer C54 de doble banda AC1200 que separa el tráfico en 2.4 GHz y 5 GHz, para ver series en streaming y navegar al mismo tiempo sin que uno le quite velocidad al otro. Compacto, con 4 antenas externas y puertos Fast Ethernet.",
-    "almacenId": "alm_1795330728691"
+    "rev": 1796789552438,
+    "almacenId": "alm_1796605239010",
+    "descripcion": "Router TP-Link Archer C54 de doble banda AC1200 que separa el tráfico en 2.4 GHz y 5 GHz, para ver series en streaming y navegar al mismo tiempo sin que uno le quite velocidad al otro. Compacto, con 4 antenas externas y puertos Fast Ethernet."
   },
   {
     "id": 1781899206341,
