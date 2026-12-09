@@ -114,14 +114,33 @@ class SinBorradoAnonimoTest(unittest.TestCase):
     def test_el_cliente_no_intenta_escribir_lo_que_la_regla_rechaza(self):
         # Si lo intentara, el 403 seria silencioso (.catch vacio) y el admin
         # creeria que la venta se anulo.
+        # Excepción: almBorrar borra el almacén campo a campo. Cada hijo con
+        # nombre de /almacenes/$almId tiene .write solo para el dueño en
+        # firebase-rules.json (y .validate no se evalúa al borrar), y el
+        # borrado va con la sesión del dueño (TMAuth.fetchPrivado). La URL se
+        # arma con la variable del bucle sobre _campos, la lista cerrada de
+        # campos; si esa lista se separa de las reglas, la comprobación de
+        # abajo lo caza.
         for fichero in (RAIZ / "admin.html", RAIZ / "js" / "src" / "tm-ui.src.js"):
             src = fichero.read_text(encoding="utf-8")
             for m in re.finditer(r"/(?:ventas|almacenes)/[^\n]{0,140}", src):
                 trozo = m.group(0).replace(" ", "")
                 if "method:'DELETE'" in trozo and "/productos/" not in trozo:
+                    linea = src[src.rfind("\n", 0, m.start()) + 1:src.find("\n", m.start())]
+                    if "'+c+'.json'" in trozo and "_campos.map" in linea:
+                        continue
                     self.fail(f"{fichero.name}: borra en Firebase → {m.group(0)[:90]}")
                 if "'anulada'" in trozo or '"anulada"' in trozo:
                     self.fail(f"{fichero.name}: marca anulada en Firebase → {m.group(0)[:90]}")
+        # La lista cerrada de campos tiene que ser exactamente los hijos con
+        # nombre que las reglas cubren bajo /almacenes/$almId (sin
+        # "productos", que va por su propio camino y ya se permite arriba).
+        admin = (RAIZ / "admin.html").read_text(encoding="utf-8")
+        en_codigo = set(re.findall(r"'([^']+)'", re.search(r"var _campos=\[(.*?)\]", admin, re.S).group(1)))
+        en_reglas = {k for k in REGLAS["almacenes"]["$almId"]
+                     if not k.startswith(("$", ".")) and k != "productos"}
+        self.assertEqual(en_reglas, en_codigo,
+                         "los campos que almBorrar borra se separaron de firebase-rules.json")
 
     def test_las_anulaciones_viven_en_el_dispositivo(self):
         ui = (RAIZ / "js" / "src" / "tm-ui.src.js").read_text(encoding="utf-8")

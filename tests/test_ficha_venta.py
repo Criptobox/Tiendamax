@@ -238,11 +238,15 @@ class ResenasTest(unittest.TestCase):
         for f in _fichas():
             html = f.read_text(encoding="utf-8")
             pid = pid_de(f)
-            reales = [r for r in (self.por.get(pid) or []) if r.get("texto")]
+            # Real es con estrellas: el formulario permite publicar solo con
+            # estrellas, así que una reseña sin texto sigue siendo una reseña
+            # (mismo criterio que test_las_estrellas_de_google...).
+            reales = [r for r in (self.por.get(pid) or []) if int(r.get("estrellas") or 0) > 0]
             self.assertEqual(bool(reales), 'class="tm-res"' in html,
                              f"{f.name}: bloque de reseñas sin reseñas reales (o al revés)")
             for r in reales[:3]:
-                self.assertIn(r["texto"][:40], html, f"{f.name}: falta el texto de la reseña")
+                if r.get("texto"):
+                    self.assertIn(r["texto"][:40], html, f"{f.name}: falta el texto de la reseña")
 
     def test_las_estrellas_de_google_llevan_reseña_detras(self):
         for f in _fichas():
