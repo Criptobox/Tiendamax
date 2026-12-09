@@ -609,7 +609,7 @@ function actualizarCountdownProductSelect() {
       if (!t || !x) return;
       if (campanaTarjetaOn()) {
            t.textContent = 'Hazte asociado y gana hasta 1000 MN';
-         x.textContent = 'Instala TiendaMax y activa las notificaciones para crear tu tarjeta digital al instante.';
+         x.textContent = 'Instala TiendaMax y activa las notificaciones para crear tu tarjeta digital al instante — descuento solo en Vedado.';
          if (s) s.style.display = '';
       for (i = 0; i < extras.length; i++) extras[i].style.display = '';
       if (btn) btn.textContent = 'Instalar y activar tarjeta';
@@ -690,7 +690,7 @@ function actualizarCountdownProductSelect() {
          enviarSolicitudTarjeta(datos).then(function (ok) {
               if (ok) {
                    try { localStorage.setItem('tm_solicitud_tarjeta', JSON.stringify({ ts: Date.now() })); } catch (e) {}
-                 avisoTarjeta('¡Solicitud enviada! Tu tarjeta se crea ahora: en tu primera compra de $25 o más, dinos tu WhatsApp y se aplica tu descuento de 500 MN.', 'success');
+                 avisoTarjeta('¡Solicitud enviada! Tu tarjeta se crea ahora: en tu primera compra en Vedado de $25 o más, dinos tu WhatsApp y se aplica tu descuento de 500 MN.', 'success');
               } else {
                    avisoTarjeta('TiendaMax instalada, pero no pude enviar tu solicitud. Inténtalo luego desde tu tarjeta.', 'error');
               }
