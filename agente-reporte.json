@@ -1,10 +1,10 @@
 {
-  "generado": "2026-12-08T21:01:25.873468+00:00",
-  "productos": 198,
-  "urgentes": 38,
+  "generado": "2026-12-09T23:47:51.819796+00:00",
+  "productos": 199,
+  "urgentes": 36,
   "advertencias": 0,
-  "info": 7,
-  "resumen": "Anoche revisé tus 198 productos y encontré 38 urgente(s), 7 de info.",
+  "info": 8,
+  "resumen": "Anoche revisé tus 199 productos y encontré 36 urgente(s), 8 de info.",
   "detalle": [
     {
       "tipo": "nombre",
@@ -103,6 +103,11 @@
     },
     {
       "tipo": "nombre",
+      "nombre": "Aditivo Multifuncional para Gasolina Mannol Octane Plus 9954(450 ML)",
+      "detalle": "→ Aditivo Multifuncional Para Gasolina Mannol Octane PLUS 9954(450 ML)"
+    },
+    {
+      "tipo": "nombre",
       "nombre": "Smartphone itel A100C (64GB ROM / Hasta 8GB RAM Extendida)",
       "detalle": "→ Smartphone Itel A100C (64GB ROM / Hasta 8GB RAM Extendida)"
     },
@@ -113,18 +118,8 @@
     },
     {
       "tipo": "nombre",
-      "nombre": "Aceite Mineral para Transmisión DIMASOIL Digear 80W-90 (1 Litro)",
-      "detalle": "→ Aceite Mineral Para Transmisión DIMASOIL Digear 80W-90 (1 Litro)"
-    },
-    {
-      "tipo": "nombre",
-      "nombre": "Aceite Mineral para Transmisión DIMASOIL Digear 80W-90 (5 Litros)",
-      "detalle": "→ Aceite Mineral Para Transmisión DIMASOIL Digear 80W-90 (5 Litros)"
-    },
-    {
-      "tipo": "nombre",
-      "nombre": "Aceite Sintético para Transmisión Automática Fanfaro CVT 8601 (1 Litro)",
-      "detalle": "→ Aceite Sintético Para Transmisión Automática Fanfaro CVT 8601 (1 Litro)"
+      "nombre": "Aflojatodo y Disolvente de Óxido con Disulfuro de Molibdeno Mannol 9932 Rust Dissolver (450 ml)",
+      "detalle": "→ Aflojatodo y Disolvente de Óxido Con Disulfuro de Molibdeno Mannol 9932 Rust Dissolver (450 ml)"
     },
     {
       "tipo": "nombre",
@@ -133,8 +128,8 @@
     },
     {
       "tipo": "nombre",
-      "nombre": "Aditivo Multifuncional para Gasolina Mannol Octane Plus 9954(450 ML)",
-      "detalle": "→ Aditivo Multifuncional Para Gasolina Mannol Octane PLUS 9954(450 ML)"
+      "nombre": "Aceite Sintético para Transmisión Automática Fanfaro CVT 8601 (1 Litro)",
+      "detalle": "→ Aceite Sintético Para Transmisión Automática Fanfaro CVT 8601 (1 Litro)"
     },
     {
       "tipo": "nombre",
@@ -143,13 +138,13 @@
     },
     {
       "tipo": "nombre",
-      "nombre": "Aceite Semisintético para Moto 4T FANFARO S-4T+ 6208 SAE 20W-50 (1 Litro)",
-      "detalle": "→ Aceite Semisintético Para Moto 4T FANFARO S-4T+ 6208 SAE 20W-50 (1 Litro)"
+      "nombre": "Aceite Semisintético para Moto 4T Fanfaro S-4T+ 6208 SAE 20W-50 (1 Litro)",
+      "detalle": "→ Aceite Semisintético Para Moto 4T Fanfaro S-4T+ 6208 SAE 20W-50 (1 Litro)"
     },
     {
       "tipo": "nombre",
-      "nombre": "Aceite Sintético para Moto 4T FANFARO M-4T+ 6201 SAE 10W-40 (1 Litro)",
-      "detalle": "→ Aceite Sintético Para Moto 4T FANFARO M-4T+ 6201 SAE 10W-40 (1 Litro)"
+      "nombre": "Aceite Sintético para Moto 4T Fanfaro M-4T+ 6201 SAE 10W-40 (1 Litro)",
+      "detalle": "→ Aceite Sintético Para Moto 4T Fanfaro M-4T+ 6201 SAE 10W-40 (1 Litro)"
     },
     {
       "tipo": "nombre",
@@ -163,38 +158,33 @@
     },
     {
       "tipo": "nombre",
-      "nombre": "Par de Elevadores / Extensores de Amortiguador Trasero para Moto",
-      "detalle": "→ Par de Elevadores / Extensores de Amortiguador Trasero Para Moto"
+      "nombre": "Par de Extensores de Amortiguador Trasero para Moto Rojo",
+      "detalle": "→ Par de Extensores de Amortiguador Trasero Para Moto Rojo"
     },
     {
       "tipo": "nombre",
-      "nombre": "Líquido de Frenos Sintético MANNOL DOT-4 Brake Fluid 3002 (450 ml)",
-      "detalle": "→ Líquido de Frenos Sintético Mannol DOT-4 Brake Fluid 3002 (450 ml)"
+      "nombre": "Aceite de Transmisión Fanfaro MAX 5 80W-90 (4 L)",
+      "detalle": "→ Aceite de Transmisión Fanfaro MAX 5 80W-90 (4 l)"
     },
     {
       "tipo": "nombre",
-      "nombre": "Aflojatodo y Disolvente de Óxido con Disulfuro de Molibdeno MANNOL 9932 Rust Dissolver (450 ml)",
-      "detalle": "→ Aflojatodo y Disolvente de Óxido Con Disulfuro de Molibdeno Mannol 9932 Rust Dissolver (450 ml)"
+      "nombre": "Fluido ATF Fanfaro ATF III 8603 (4 L)",
+      "detalle": "→ Fluido ATF Fanfaro ATF III 8603 (4 l)"
     },
     {
       "tipo": "nombre",
-      "nombre": "Grasa Multipropósito MANNOL 8028 EP2 Ester (400 g)",
-      "detalle": "→ Grasa Multipropósito Mannol 8028 EP2 Ester (400 g)"
+      "nombre": "Aceite Mineral para Transmisión DIMASOIL Digear 80W-90 (1 Litro)",
+      "detalle": "→ Aceite Mineral Para Transmisión DIMASOIL Digear 80W-90 (1 Litro)"
     },
     {
       "tipo": "nombre",
-      "nombre": "Gamuza Sintética MANNOL 9811 Synthetic Chamois (43 × 32 cm)",
-      "detalle": "→ Gamuza Sintética Mannol 9811 Synthetic Chamois (43 × 32 cm)"
+      "nombre": "Aceite Mineral para Transmisión DIMASOIL Digear 80W-90 (5 Litros)",
+      "detalle": "→ Aceite Mineral Para Transmisión DIMASOIL Digear 80W-90 (5 Litros)"
     },
     {
       "tipo": "nombre",
-      "nombre": "Aceite de Transmisión FANFARO MAX 5 80W-90 (4 L)",
-      "detalle": "→ Aceite de Transmisión FANFARO MAX 5 80W-90 (4 l)"
-    },
-    {
-      "tipo": "nombre",
-      "nombre": "Fluido ATF FANFARO ATF III 8603 (4 L)",
-      "detalle": "→ Fluido ATF FANFARO ATF III 8603 (4 l)"
+      "nombre": "Par de Extensores de Amortiguador Trasero para Moto Cromado",
+      "detalle": "→ Par de Extensores de Amortiguador Trasero Para Moto Cromado"
     },
     {
       "tipo": "stock_bajo",
@@ -208,13 +198,18 @@
     },
     {
       "tipo": "stock_bajo",
+      "nombre": "Controlador MPPT Boost 1200W",
+      "detalle": "quedan 3"
+    },
+    {
+      "tipo": "stock_bajo",
       "nombre": "Bielmeier FLUXMAX140 110V 140A Máquina de Soldadura Multiproceso 3 en 1",
       "detalle": "quedan 2"
     },
     {
       "tipo": "stock_bajo",
       "nombre": "Binoculares de Visión Nocturna Digital 4K 36MP",
-      "detalle": "quedan 3"
+      "detalle": "quedan 2"
     },
     {
       "tipo": "stock_bajo",
@@ -223,7 +218,7 @@
     },
     {
       "tipo": "stock_bajo",
-      "nombre": "Fluido ATF FANFARO ATF III 8603 (4 L)",
+      "nombre": "Fluido ATF Fanfaro ATF III 8603 (4 L)",
       "detalle": "quedan 3"
     },
     {
