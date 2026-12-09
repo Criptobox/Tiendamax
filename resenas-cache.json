@@ -1,6 +1,6 @@
 {
-  "actualizado": "2026-12-08T16:31:09.922760+00:00",
-  "total": 13,
+  "actualizado": "2026-12-09T02:27:52.680871+00:00",
+  "total": 14,
   "por_producto": {
     "1777924173211": [
       {
@@ -128,6 +128,19 @@
         "productoId": "1790963608288",
         "productoNombre": "Binoculares de Visión Nocturna Digital 4K 36MP",
         "comprador": false
+      }
+    ],
+    "1792173470469": [
+      {
+        "id": 1796758682127,
+        "ts": 1796758682822,
+        "autor": "Fidel",
+        "texto": "Todo a la perfección muy buen servicio",
+        "estrellas": 5,
+        "fecha": "8 dic 2026",
+        "productoId": "1792173470469",
+        "productoNombre": "Cargador Inteligente de Baterías LVYUAN BC-400 PRO (12V/24V - 40A) | Para Baterías LiFePO4, Gel, AGM y Plomo-Ácido",
+        "comprador": true
       }
     ],
     "1793392327732": [
