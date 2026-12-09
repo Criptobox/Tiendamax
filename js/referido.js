@@ -63,7 +63,7 @@
       'background:#161412;color:#F5EFE6;border:1px solid rgba(255,107,53,.5);border-radius:16px;padding:12px 40px 12px 14px;' +
       'font:500 13.5px/1.45 Inter,system-ui,sans-serif;box-shadow:0 14px 34px -14px rgba(0,0,0,.7)';
     var quien = ref.n ? String(ref.n).replace(/[<>&"]/g, '') : 'Un amigo';
-    d.innerHTML = '🎁 <b>' + quien + '</b> te regaló <b style="color:#FF6B35">hasta 1000 MN</b> de descuento en tu primera compra desde $25. ' +
+    d.innerHTML = '🎁 <b>' + quien + '</b> te regaló <b style="color:#FF6B35">hasta 1000 MN</b> de descuento en tu primera compra en Vedado desde $25. ' +
       'Pide por WhatsApp como siempre: tu regalo va en el mensaje.' +
       '<button type="button" aria-label="Cerrar" style="position:absolute;top:6px;right:8px;background:none;border:0;color:#A39A8F;font-size:20px;cursor:pointer;padding:4px 8px">×</button>';
     d.querySelector('button').onclick = function () { d.remove(); };
