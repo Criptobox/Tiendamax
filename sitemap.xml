@@ -265,10 +265,10 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://tiendamax.org/p/fanfaro-2t-1l</loc>
+    <loc>https://tiendamax.org/p/mannol-energy-7511-5w30</loc>
     <lastmod>2026-12-09</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.5</priority>
   </url>
   <url>
     <loc>https://tiendamax.org/p/kit-4-camaras-zosi</loc>
@@ -709,19 +709,19 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://tiendamax.org/p/mannol-energy-7511-5w30</loc>
-    <lastmod>2026-12-09</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://tiendamax.org/p/liquido-duty-dot-3-500-ml</loc>
+    <loc>https://tiendamax.org/p/liquido-fluid-dot-4-3002-1l</loc>
     <lastmod>2026-12-09</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://tiendamax.org/p/liquido-fluid-dot-4-3002-1l</loc>
+    <loc>https://tiendamax.org/p/aditivo-plus-9954-450-ml</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://tiendamax.org/p/liquido-dot-4-3002-450-ml</loc>
     <lastmod>2026-12-09</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
@@ -751,19 +751,19 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://tiendamax.org/p/aceite-digear-80w90-1-litro</loc>
+    <loc>https://tiendamax.org/p/aflojatodo-9932-rust-450-ml</loc>
     <lastmod>2026-12-09</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://tiendamax.org/p/aceite-digear-80w90-5-litros</loc>
+    <loc>https://tiendamax.org/p/grasa-8028-ep2-ester-400-g</loc>
     <lastmod>2026-12-09</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://tiendamax.org/p/aceite-cvt-8601-1-litro</loc>
+    <loc>https://tiendamax.org/p/gamuza-mannol-9811-43-32-cm</loc>
     <lastmod>2026-12-09</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
@@ -787,13 +787,13 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://tiendamax.org/p/aditivo-plus-9954-450-ml</loc>
+    <loc>https://tiendamax.org/p/fanfaro-2t-1l</loc>
     <lastmod>2026-12-09</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://tiendamax.org/p/aditivo-veslee-octane-355-ml</loc>
+    <loc>https://tiendamax.org/p/aceite-cvt-8601-1-litro</loc>
     <lastmod>2026-12-09</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
@@ -841,13 +841,37 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://tiendamax.org/p/liquido-dot-4-3002-450-ml</loc>
+    <loc>https://tiendamax.org/p/aceite-max-5-80w90-4-l</loc>
     <lastmod>2026-12-09</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://tiendamax.org/p/aflojatodo-9932-rust-450-ml</loc>
+    <loc>https://tiendamax.org/p/aceite-motor-gsx-50-20w50</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://tiendamax.org/p/liquido-3002-dot-4-450-ml</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://tiendamax.org/p/fluido-atf-atf-iii-8603-4-l</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://tiendamax.org/p/aceite-digear-80w90-1-litro</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://tiendamax.org/p/aceite-digear-80w90-5-litros</loc>
     <lastmod>2026-12-09</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
@@ -877,37 +901,13 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://tiendamax.org/p/grasa-8028-ep2-ester-400-g</loc>
+    <loc>https://tiendamax.org/p/aditivo-veslee-octane-355-ml</loc>
     <lastmod>2026-12-09</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://tiendamax.org/p/gamuza-mannol-9811-43-32-cm</loc>
-    <lastmod>2026-12-09</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://tiendamax.org/p/aceite-max-5-80w90-4-l</loc>
-    <lastmod>2026-12-09</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://tiendamax.org/p/aceite-motor-gsx-50-20w50</loc>
-    <lastmod>2026-12-09</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://tiendamax.org/p/liquido-3002-dot-4-450-ml</loc>
-    <lastmod>2026-12-09</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://tiendamax.org/p/fluido-atf-atf-iii-8603-4-l</loc>
+    <loc>https://tiendamax.org/p/liquido-duty-dot-3-500-ml</loc>
     <lastmod>2026-12-09</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
