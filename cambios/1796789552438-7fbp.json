@@ -1,0 +1,221 @@
+{
+  "v": 1,
+  "creado": "2026-12-09T04:12:32.438Z",
+  "productos": [
+    {
+      "id": 1778104924836,
+      "nombre": "Generador Solar Portátil BLUETTI AC180",
+      "precioActual": 620,
+      "imagen": "https://tiendamax.org/imagenes/img_1778104924836.webp",
+      "categoria": "ENERGIA",
+      "subcategoria": "BATERÍAS",
+      "stock": 8,
+      "masVendido": false,
+      "usado": false,
+      "garantia": "",
+      "devolucion": false,
+      "descuento": 11,
+      "slug": "bluetti-ac180",
+      "comision": 5,
+      "specs": [
+        "⚡ 1800W de Potencia / 1152Wh Capacidad",
+        "🔌 Salidas AC Múltiples y Puertos USB-C / USB-A",
+        "🔋 Estación de Energía Portátil de Alta Capacidad"
+      ],
+      "seoTitle": "Generador Solar Portátil BLUETTI AC180 en Cuba | TiendaMax",
+      "seoDescription": "Luz en el apagón para toda la casa: la estación BLUETTI AC180 entrega 1800W continuos y 1152Wh, con tomas AC, USB-C y USB-A.",
+      "precioOriginal": 700,
+      "comisionMoneda": "USD",
+      "imagenes": [
+        "https://tiendamax.org/imagenes/img_1778104924836.webp"
+      ],
+      "ficha": [
+        {
+          "k": "Marca",
+          "v": "BLUETTI"
+        },
+        {
+          "k": "Modelo",
+          "v": "AC180"
+        },
+        {
+          "k": "Capacidad de Batería",
+          "v": "1152 Wh",
+          "nota": "Química LiFePO4: +3,500 ciclos de vida al 80%"
+        },
+        {
+          "k": "Potencia de Salida AC",
+          "v": "1800W continuos (Modo Power Lifting hasta 2700W para cargas resistivas) — Onda Senoidal Pura"
+        },
+        {
+          "k": "Puertos de Salida",
+          "v": "4× tomas AC 120V, 1× USB-C PD (100W), 4× USB-A (5V/3A), 1× salida 12V/10A DC tipo mechero, 1× base de carga inalámbrica superior (15W)"
+        },
+        {
+          "k": "Entrada de Carga",
+          "v": "Carga rápida de red AC (hasta 1440W), entrada solar MPPT (hasta 500W / 12V-60V), entrada para coche",
+          "nota": "12V/24V"
+        },
+        {
+          "k": "Función UPS",
+          "v": "Conmutación automática en menos de 20 ms"
+        },
+        {
+          "k": "Conectividad",
+          "v": "Bluetooth",
+          "nota": "control y monitoreo desde la app móvil BLUETTI"
+        }
+      ],
+      "caracteristicas": [
+        {
+          "d": "Batería ultra duradera de química LiFePO4 (litio-ferrofosfato), con más de 3,500 ciclos de vida útil garantizados y máxima seguridad contra sobrecalentamiento."
+        },
+        {
+          "d": "Inversor de 1800W continuos de onda senoidal pura con tecnología Power Lifting (hasta 2700W), que permite alimentar aparatos de alta demanda resistiva como calentadores, cafeteras y secadores."
+        },
+        {
+          "d": "Carga ultrarrápida por red eléctrica AC de hasta 1440W: recupera del 0% al 80% en solo 45 minutos y el 100% en aproximadamente 1.3 horas."
+        },
+        {
+          "d": "Controlador de carga solar MPPT integrado de hasta 500W para recarga ecológica y completa en 2.5 a 3.5 horas bajo sol óptimo."
+        },
+        {
+          "d": "Función de UPS (Sistema de Alimentación Ininterrumpida) con tiempo de transferencia ultrarrápido (<20 ms) para evitar que computadoras, servidores o routers se apaguen ante un corte de luz."
+        },
+        {
+          "d": "Base de carga inalámbrica rápida integrada en la parte superior (15W) para teléfonos móviles y audífonos compatibles."
+        },
+        {
+          "d": "Pantalla LCD frontal que detalla en tiempo real la potencia de entrada, salida, porcentaje de batería y tiempo estimado restante."
+        },
+        {
+          "d": "Monitoreo y personalización de modos de carga desde el smartphone mediante la app oficial BLUETTI."
+        }
+      ],
+      "idealPara": [
+        "Seguir con el refrigerador, el ventilador y el router encendidos cuando se va la luz",
+        "Cargar laptops, teléfonos y el televisor durante el apagón",
+        "Trabajar con herramientas eléctricas donde no hay corriente"
+      ],
+      "incluye": [
+        "1× Generador Solar Portátil BLUETTI AC180 (1152 Wh / 1800W)",
+        "1× Cable de carga de pared (AC)",
+        "1× Cable de carga para automóvil (12V mechero a DC)",
+        "1× Cable de carga solar (MC4 a DC)",
+        "1× Tornillo de conexión a tierra",
+        "1× Manual de usuario y tarjeta de garantía"
+      ],
+      "slugsAnteriores": [
+        "generador-solar-ac180"
+      ],
+      "rev": 1796789552438,
+      "almacenId": "alm_1796605239010",
+      "descripcion": "En el apagón, el BLUETTI AC180 mantiene encendidos el refrigerador, el ventilador, las luces y el teléfono. Entrega 1800W continuos con picos de 2700W y guarda 1152Wh. Trae varias salidas AC, puertos USB-C y USB-A de carga rápida, salida DC tipo encendedor y pantalla digital. Se carga de la corriente o con panel solar."
+    },
+    {
+      "id": 1781711424820,
+      "nombre": "TP-Link Archer C54",
+      "precioActual": 70,
+      "precioOriginal": 0,
+      "imagen": "https://tiendamax.org/imagenes/img_1781711422926.webp",
+      "categoria": "WIFI",
+      "subcategoria": "ROUTERS",
+      "stock": 0,
+      "masVendido": false,
+      "usado": true,
+      "garantia": "",
+      "devolucion": false,
+      "descuento": 0,
+      "slug": "tplink-archer-c54",
+      "comision": 10,
+      "comisionMoneda": "USD",
+      "specs": [
+        "⚡ AC1200 Doble Banda",
+        "📶 4 Antenas Externas",
+        "🌐 Puertos Fast Ethernet"
+      ],
+      "seoTitle": "TP-Link Archer C54 en Cuba | TiendaMax",
+      "seoDescription": "WiFi doble banda para ver series y navegar a la vez: TP-Link Archer C54 AC1200 con 4 antenas externas y puertos Fast Ethernet.",
+      "imagenes": [
+        "https://tiendamax.org/imagenes/img_1781711422926.webp"
+      ],
+      "ficha": [
+        {
+          "k": "Marca",
+          "v": "TP-Link"
+        },
+        {
+          "k": "Modelo",
+          "v": "Archer C54"
+        },
+        {
+          "k": "Velocidad Wi-Fi",
+          "v": "AC1200 Doble Banda",
+          "nota": "Wi-Fi 5: hasta 867 Mbps en 5 GHz + 300 Mbps en 2.4 GHz"
+        },
+        {
+          "k": "Puertos",
+          "v": "1× puerto WAN Fast Ethernet + 4× puertos LAN Fast Ethernet",
+          "nota": "10/100 Mbps"
+        },
+        {
+          "k": "Antenas",
+          "v": "4 antenas externas de alta ganancia con tecnología Beamforming"
+        },
+        {
+          "k": "Modos de operación",
+          "v": "Modo Router Wi-Fi, Modo Punto de Acceso (AP), Modo Extensor de Rango",
+          "nota": "Repetidor"
+        },
+        {
+          "k": "Consumo Eléctrico",
+          "v": "Hasta 7.7W (adaptador 9V ⎓ 0.85A)",
+          "nota": "Ficha técnica oficial de TP-Link: alimentación 9V ⎓ 0.85A. Es el máximo que puede entregar el adaptador; el router suele gastar menos."
+        }
+      ],
+      "caracteristicas": [
+        {
+          "d": "Hasta 1167 Mbps teóricos combinados (867 Mbps en la banda de 5 GHz + 300 Mbps en la banda de 2.4 GHz)."
+        },
+        {
+          "t": "Funcionalidad versátil 3 en 1",
+          "d": "opera como Router principal, Punto de Acceso por cable o Repetidor de señal inalámbrica."
+        },
+        {
+          "d": "Tecnología MU-MIMO para atender a múltiples dispositivos de forma simultánea, evitando la saturación de la red."
+        },
+        {
+          "d": "4 antenas externas con tecnología Beamforming, que localizan la posición de los equipos para concentrar la señal inalámbrica directamente hacia ellos."
+        },
+        {
+          "d": "Soporte para funciones de IPTV (IGMP Proxy/Snooping, Modo Puente y Tag VLAN) para streaming de televisión digital sin interrupciones."
+        },
+        {
+          "d": "Diseño ultra compacto y estilizado, ideal para ahorrar espacio en escritorios o para montaje en pared."
+        },
+        {
+          "d": "Seguridad y control con red de invitados independiente, controles parentales para limitar accesos y cifrado moderno WPA/WPA2/WPA3."
+        },
+        {
+          "d": "Gestión y configuración intuitiva desde el teléfono con la app móvil TP-Link Tether (iOS/Android) o a través de navegador web."
+        }
+      ],
+      "idealPara": [
+        "Departamentos, casas pequeñas a medianas y oficinas con conexiones de Internet de hasta 100 Mbps que buscan una señal estable de doble banda.",
+        "Streaming de video en calidad Full HD/4K, teletrabajo, clases virtuales y videollamadas fluidas sin cortes.",
+        "Ampliar la cobertura de una red existente configurándolo de forma rápida como repetidor o punto de acceso secundario."
+      ],
+      "incluye": [
+        "1× Router Wi-Fi AC1200 TP-Link Archer C54",
+        "1× Adaptador de corriente",
+        "1× Cable de red Ethernet RJ45",
+        "1× Guía de instalación rápida"
+      ],
+      "rev": 1796789552438,
+      "almacenId": "alm_1796605239010",
+      "descripcion": "Router TP-Link Archer C54 de doble banda AC1200 que separa el tráfico en 2.4 GHz y 5 GHz, para ver series en streaming y navegar al mismo tiempo sin que uno le quite velocidad al otro. Compacto, con 4 antenas externas y puertos Fast Ethernet."
+    }
+  ],
+  "eliminados": [],
+  "posiciones": {}
+}
