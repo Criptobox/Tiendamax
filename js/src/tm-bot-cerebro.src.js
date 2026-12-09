@@ -1397,6 +1397,7 @@ function _cargarSinonimos(){
       // LAPTOPS está apagada en el panel y ese equipo no se ve en la tienda.
       // Una oferta fija no puede seguir al catálogo; sin oferta no miente.
       ofrecer: '',
+      apagado: true,
       botones: ['📦 Categorías','💬 WhatsApp'] },
     // Lo que no se vende son los de COMBUSTIBLE. "generador" a secas dejaba
     // fuera al generador solar que sí está en la tienda, y con stock.
@@ -1834,6 +1835,10 @@ function _cargarSinonimos(){
       // "con 200 usd", "por 150 dólares": la forma más común de decirlo aquí,
       // y no la cogía ninguno de los patrones de arriba.
       /(?:con|por|para)\s+\$?\s*(\d{2,6})\s*(?:usd|d[oó]lares?|dolares)\b/i,
+      /* «para el apagón con $200»: el signo $ ya dice que son dólares, no
+         hace falta la unidad escrita. Sin el «con/por/para» delante no se
+         caza: «cuesta $620» no es un presupuesto. */
+      /(?:con|por|para)\s+\$\s*(\d{2,6})\b/i,
       /(?:barato|econ[oó]mico).{0,20}\$?\s*(\d{2,6})/i,
     ];
     for(const pat of patterns){
@@ -2350,7 +2355,11 @@ function _cargarSinonimos(){
 
     // La Tarjeta TiendaMax y los referidos. Estrecho a propósito: «pagar con
     // tarjeta» es pago y «tarjeta de PlayStation» es un producto digital.
-    if(/\btarjeta\s+(de\s+)?(tienda\s*max|cliente|descuentos?|regalo)\b|\breferid[oa]s?\b|\breferir\b|recomi?e?nd\w*\s+(la\s+tienda\s+)?(a\s+)?(un\s+|mis?\s+)?amig|como\s+funciona\s+la\s+tarjeta|descuentos?\s+(en|para)\s+(las?\s+|mis\s+)?(proxima|siguiente)/.test(t)) return 'tarjeta';
+    // «¿tienen tarjeta?» sí es la de fidelización, pero solo si no nombra
+    // un producto digital («¿tienen tarjeta visa prepago?» sigue a búsqueda).
+    if(/\btarjeta\s+(de\s+)?(tienda\s*max|cliente|descuentos?|regalo)\b|\breferid[oa]s?\b|\breferir\b|recomi?e?nd\w*\s+(la\s+tienda\s+)?(a\s+)?(un\s+|mis?\s+)?amig|como\s+funciona\s+la\s+tarjeta|descuentos?\s+(en|para)\s+(las?\s+|mis\s+)?(proxima|siguiente)|\basociad[oa]s?\b|qu[eé]\s+descuento\s+me\s+dan|descuento\s+de\s+la\s+tarjeta/.test(t)
+       || (/\btienen\s+(una\s+)?tarjetas?\b/.test(t) && !_nombraDigital(m)
+          && !/\btarjetas?\s+(sim|de\s+memoria|sd|microsd|micro\s*sd|de\s+cr[eé]dito|de\s+d[eé]bito|prepago|visa|mastercard|playstation|psn|xbox|google\s*play)\b/.test(t))) return 'tarjeta';
 
     /* Atajos de una palabra, y pedir una persona. Van antes de todo lo que
        busca productos: «quiero hablar con una persona» llevaba «quiero» y se
@@ -2475,7 +2484,7 @@ function _cargarSinonimos(){
        principio; las palabras sueltas dentro de una consulta se miran al
        final, para que «gracias, ¿y tienen inversores?» sea la consulta.) */
 
-    if(/\b(c[oó]mo compro|c[oó]mo pedir|c[oó]mo hago.*pedido|c[oó]mo comprar|quiero comprar|quiero pedir|hacer.*pedido|proceso.*compra)\b/.test(m)){
+    if(/\b(c[oó]mo compro|c[oó]mo pedir|c[oó]mo hago.*pedido|c[oó]mo se hace (un )?pedido|c[oó]mo comprar|quiero comprar|quiero pedir|hacer.*pedido|proceso.*compra)\b/.test(m)){
       // Querer comprar algo que no se vende no se contesta con el
       // instructivo de cómo comprar. noVendemosPara ya deja pasar la
       // pregunta si el catálogo tiene con stock algo que encaje.
@@ -2485,6 +2494,12 @@ function _cargarSinonimos(){
       if(detectProductMentions(text).length === 1) return 'detalle';
       return 'comprar';
     }
+    /* Venta al por mayor: no hay política fija —ni descuento fijo ni cantidad
+       mínima—: es lo que el dueño ponga en cada producto (precio por cantidad,
+       `preciosCantidad`). No se inventa nada: depende del producto, algunos
+       tienen precio por cantidad (el MC4) y hay que mirar la ficha o preguntar
+       por ese producto en concreto. */
+    if(/\b(por mayor|mayorista|descuento por (cantidad|volumen)|comprar (en|por) cantidad)\b/.test(m)) return 'porMayor';
     // "cobertura" a secas ya NO cuenta: es la palabra con la que se pide un
     // repetidor ("quiero mejorar la cobertura de mi casa"), y hasta el
     // producto se llama "Repetidor Wi-fi Extensor de Cobertura". Se llevaba
@@ -2538,7 +2553,7 @@ function _cargarSinonimos(){
     if(/^(📶|📡)?\s*(ver routers|ver repetidores|equipos compatibles|c[oó]mo los conecto)\s*\??$/i.test(mCmd)) return 'nautaHogar';
     // Nauta Hogar / ETECSA va antes que envíos y pago: "¿venden módems para
     // Nauta Hogar?" lleva palabras que se llevaban esas otras intenciones.
-    if(!_pideDefinicion && /nauta hogar|nautahogar|adsl|rj11|etecsa|m[oó]dem.de.etecsa|m[oó]dem.router|m[oó]dem.para.nauta|ampliar.se[ñn]al.nauta|mejorar.se[ñn]al.nauta/i.test(m)) return 'nautaHogar';
+    if(!_pideDefinicion && !noVendemosPara(text) && /nauta hogar|nautahogar|adsl|rj11|etecsa|m[oó]dem.de.etecsa|m[oó]dem.router|m[oó]dem.para.nauta|ampliar.se[ñn]al.nauta|mejorar.se[ñn]al.nauta|\bnauta\b/i.test(m)) return 'nautaHogar';
     // Con \b al final, "devolverlo" y "me lo cambian" —como se pregunta de
     // verdad— no casaban y se iban a búsqueda de productos.
     // "cambio" suelto NO: "¿a cómo está el cambio?" es la tasa, y se iba a
@@ -2548,7 +2563,12 @@ function _cargarSinonimos(){
        || /llega (roto|mal|da[ñn]ado|defectuoso)|viene (roto|mal|da[ñn]ado)|sale malo|no sirve al llegar|se rompe/.test(m)) return 'devolucion';
     // "con 200 usd, ¿qué me llevo?" no pregunta la tasa: trae presupuesto y una
     // petición. La palabra "usd" se lo llevaba a la conversión del día.
+    // Salvo que hable de apagones: «¿qué me recomiendas para el apagón con
+    // $200?» tiene su respuesta propia (los dos caminos, filtrados por el
+    // presupuesto) y la recomendación genérica le enseñaba los 3 accesorios
+    // más baratos de ENERGIA (un MC4, un protector, un breaker).
     if(detectPresupuesto(text) !== null
+       && !/apag/.test(m)
        && /\b(qu[eé] me (llevo|recomiendas|aconsejas|compro|sugieres)|qu[eé] (puedo|podr[ií]a) comprar|alcanza para|me alcanza|qu[eé] me alcanza)\b/.test(m)) return 'recomendacion';
     if(/\b(tasa|d[oó]lar|usd|mn|cup|peso|cambio|conversi[oó]n|cu[aá]nto.*cuesta.*peso)\b/.test(m)
        || /moneda nacional|en pesos\b/.test(m)) return 'tasa';
@@ -2561,10 +2581,11 @@ function _cargarSinonimos(){
     if(/\b(d[oó]nde est[aá]n|ubicaci[oó]n|direcci[oó]n|d[oó]nde quedan|local|tienda f[ií]sica|est[aá]n en)\b/.test(m)
        // «tienda» a secas no nombra un producto: «¿dónde está la tienda?» es la ubicación.
        || /\bd[oó]nde\s+(est[aá]|queda|se ubica|se encuentra)\s+(la |su |vuestra )?(tienda|local|negocio)\b/.test(m)
+       || /\bd[oó]nde\s+radican\b/.test(m)
        || /\b(ir a ver\w*|pasar (a|por) ver\w*|pasar por (la tienda|all[ií]|el local)|ir (a|hasta) (la tienda|el local)|verlo en persona|ver\w* en persona|presencial\w*|atienden en|visitarlos|visitar la tienda)\b/.test(m)
        || /\b(puedo|podr[ií]a|se puede)\s+(ir|pasar|llegar\w*|acercar\w*)\b/.test(m)
        || /\bme\s+(puedo|podr[ií]a)\s+(acercar|llegar|pasar)\w*\b/.test(m)) return 'ubicacion';
-    if(/\b(horario|hora.*atienden|qu[eé] hora|abren|abierto|cuando atienden)\b/.test(m)) return 'horario';
+    if(/\b(horarios?|hora.*atienden|qu[eé] hora|abren|abierto|cuando atienden)\b/.test(m)) return 'horario';
     if(/\b(m[aá]s vendido|mas vendido|top ventas|m[aá]s popular|bestseller|lo que m[aá]s sale)\b/.test(m)) return 'masVendidos';
     if(/\b(seguimiento|seguir.*pedido|estado.*pedido|mi pedido|rastrear|d[oó]nde est[aá] mi pedido)\b/.test(m)) return 'seguimiento';
 
@@ -2734,7 +2755,12 @@ function _cargarSinonimos(){
          salía el conteo global del catálogo. */
       if(_unico.length > 1){
         const _todos = findProducts(text, 4, { includeAgotados: true });
-        if(_todos.length > 1 && _todos.every(_nombrado)){ _context.stockDe = _todos; return 'stockDe'; }
+        /* Antes exigía que TODOS los candidatos estuvieran nombrados; si un
+           cuarto producto colado por un sinónimo no lo estaba, no entraba a
+           stockDe y caía al conteo global. Se contesta el stock de los
+           nombrados (los dos DOT-4, los dos compresores). */
+        const _nombrados = _todos.filter(_nombrado);
+        if(_nombrados.length > 1){ _context.stockDe = _nombrados; return 'stockDe'; }
       }
     }
     // Va ANTES de categorías: "qué hay disponible" contiene "qué hay" y se lo
@@ -2879,7 +2905,7 @@ function _cargarSinonimos(){
     const paso = (cls, ico, tit, txt) => `<div class="tmb-paso"><div class="tmb-pi ${cls}">${ico}</div><div><b>${tit}</b><p>${txt}</p></div></div>`;
     const html = `<div class="tmb-regalo-det">`
       + `<div class="tmb-rg-cab"><div class="tmb-rg-ico">${_ICO.regalo}</div><div><b>Tarjeta TiendaMax</b><small>Gratis · sin registrarte · con tu WhatsApp</small></div></div>`
-      + paso('n', _ICO.tarjeta, '1. Te llega con tu primera compra o al instalar', 'Al recibir tu pedido te la mandamos por WhatsApp, con su código y su QR. También nace si instalas TiendaMax y activas las notificaciones.')
+      + paso('n', _ICO.tarjeta, '1. Te llega con tu primera compra o al instalar', 'Al recibir tu pedido te la mandamos por WhatsApp, con su código (TM + 6 caracteres) y su QR. También nace si instalas TiendaMax y activas las notificaciones.')
       + paso('t', _ICO.etiqueta, `2. Descuento en tus próximas ${_TARJETA.USOS} compras`,
           `<span class="tmb-tr"><span>Compra de menos de $${bajo[0]}</span><i>no se usa</i><span>Desde $${bajo[0]}</span><i class="d">−${_mnFijo(bajo[1])}</i><span>Desde $${alto[0]}</span><i class="d">−${_mnFijo(alto[1])}</i></span>`)
       + paso('v', _ICO.amigos, '3. Recomienda y gana más', `Comparte tu enlace. Tu amigo estrena su descuento en su primera compra desde $${bajo[0]}, y tú sumas uno más (hasta ${_TARJETA.EXTRA_MAX}).`)
@@ -2982,6 +3008,14 @@ function _cargarSinonimos(){
     };
   }
   R.comprar = () => _pedirYPagar();
+
+  /* Al por mayor depende del producto (ver el trigger en detectIntent): sin
+     descuento fijo ni cantidad mínima. El MC4 es el ejemplo que pone el dueño:
+     baja de precio a partir de 10 unidades (1–9 $2,00; 10–49 $1,75; 50+ $1,50). */
+  R.porMayor = () => ({
+    response: `🛒 Al por mayor depende del producto: algunos tienen precio por cantidad en su ficha — por ejemplo, el conector MC4 baja de precio a partir de 10 unidades. Mira la ficha del producto que te interesa, o dime cuál es y cuántos quieres y te digo si tiene precio por cantidad.`,
+    quickReplies: ['📦 Categorías','💬 WhatsApp']
+  });
 
   /* Las zonas de mensajería las pone el dueño en ⚙️ Configuración → 🚚
      Mensajería y llegan en config.json (tmEnviosCfg, en el bundle de la
@@ -3176,23 +3210,21 @@ function _cargarSinonimos(){
 
   /* Quien pide una persona no quiere un producto: se le da el camino ya, con
      el horario real, y no se le sigue vendiendo. */
-  R.noDisponible = (text) => {
-    const p = _mencionOculto(text);
-    const nombre = p ? String(p.nombre).split('|')[0].trim() : 'Ese producto';
+  /* Categoría cerrada/apagada (TARJETAS, ROPA, JUEGOS, PC Y LAPTOPS, WIFI,
+     CARROS/LLANTAS): para Max no existe. No se nombra el producto ni el tipo,
+     no se dice que no está disponible ni se explica nada: se desvía brevemente
+     hacia lo que sí vende la tienda, sacado del catálogo visible (nunca escrito
+     a mano, para no desmentirse cuando cambie). */
+  function _desvioCerrada(){
     return {
-      response: `😕 <strong>${escapeHtml(nombre)}</strong> no está disponible ahora en la tienda.\n\nSi lo necesitas, escríbenos por WhatsApp y te decimos qué podemos hacer. Toca «📦 Categorías» para ver lo que sí tenemos.`,
+      response: `😕 No manejo eso.\n\n${_loQueSiTengo()}Toca «📦 Categorías» para ver lo que sí tengo, o dime qué necesitas y te lo busco.`,
       quickReplies: ['📦 Categorías','💬 WhatsApp','🔥 Ofertas']
     };
-  };
+  }
 
-  R.tipoSinStock = (text) => {
-    const t = _tipoOcultoPedido(text);
-    const que = t ? t.plural : 'de esos';
-    return {
-      response: `😕 Ahora mismo no tengo <strong>${escapeHtml(que)}</strong> disponibles.\n\nSi necesitas alguno, escríbenos por WhatsApp y te decimos qué podemos hacer. Toca «📦 Categorías» para ver lo que sí tengo.`,
-      quickReplies: ['📦 Categorías','💬 WhatsApp','🔥 Ofertas']
-    };
-  };
+  R.noDisponible = () => _desvioCerrada();
+
+  R.tipoSinStock = () => _desvioCerrada();
 
   R.tipoDe = (text) => {
     const d = _tipoDeX(text);
@@ -4525,16 +4557,29 @@ ${notasHTML}
     const estacion = en.filter(p => _estacionDatos(p)).sort(porPrecio)[0];
     const bateria = en.filter(p => !_estacionDatos(p) && !_esBateriaArranque(p) && /bater/i.test(p.subcategoria || '')).sort(porPrecio)[0];
     const panel = en.filter(p => _esPanelSolar(p)).sort(porPrecio)[0];
-    const prods = [estacion, bateria, panel].filter(Boolean);
+    const todos = [estacion, bateria, panel].filter(Boolean);
+    // Presupuesto del cliente («para el apagón con $200»): antes se ofrecía
+    // el BLUETTI de $620. Solo se muestra lo que cabe en lo que dijo.
+    const pres = _context.presupuesto || null;
+    const prods = pres ? todos.filter(p => (p.precio || 0) <= pres) : todos;
     if(!prods.length){
+      if(todos.length && pres){
+        const barato = todos.slice().sort(porPrecio)[0];
+        return { response: `🔌 Para los apagones lo que sirve es una estación de energía, o batería con inversor. Con tu presupuesto de $${pres} no alcanza para lo que tengo ahora: lo más barato es ${escapeHtml(String(barato.nombre).split('|')[0].trim())} — ${fmtP(barato)}. Si puedes estirarte un poco, escríbenos por WhatsApp y te armamos algo.`,
+                 quickReplies: ['💬 WhatsApp','📦 Categorías'] };
+      }
       return { response: `🔌 Para los apagones lo que sirve es una estación de energía, o batería con inversor. Ahora mismo no tengo ninguno disponible: escríbenos por WhatsApp y te avisamos en cuanto entre.`,
                quickReplies: ['💬 WhatsApp','📦 Categorías'] };
     }
     let body = `🔌 <strong>Para los apagones hay dos caminos:</strong>\n\n`;
     body += `• <strong>Una estación de energía portátil:</strong> batería e inversor en un solo equipo, lo enchufas y ya.\n`;
     body += `• <strong>Armar un sistema:</strong> batería + inversor, y un panel solar si quieres recargar con el sol.\n\n`;
-    body += `Esto es lo que tengo disponible ahora:\n\n`;
+    body += pres ? `Con tu presupuesto de $${pres}, esto es lo que cabe:\n\n` : `Esto es lo que tengo disponible ahora:\n\n`;
     prods.forEach((p, i) => { body += `<strong>${i+1}.</strong> ${escapeHtml(String(p.nombre).split('|')[0].trim())} — ${fmtP(p)} · <em>${stockText(p)}</em>\n`; });
+    if(pres && todos.length > prods.length){
+      const fuera = todos.filter(p => (p.precio || 0) > pres);
+      body += `\nSe pasan de tu presupuesto: ${fuera.map(p => `${escapeHtml(String(p.nombre).split('|')[0].trim())} (${fmtP(p)})`).join(', ')}.`;
+    }
     body += `\n¿Qué quieres mantener encendido: <strong>solo luces y el celular</strong>, o <strong>también nevera y ventilador</strong>? Con eso te armo lo que te conviene.`;
     return { response: body, products: prods, quickReplies: ['💡 Sistema solar básico','🧊 Sistema solar mediano','💬 WhatsApp'] };
   };
@@ -6129,6 +6174,10 @@ ${notasHTML}
     // llega aquí cuando detectIntent ya lo dio por bueno, pero un botón o una
     // llamada directa pueden entrar por la puerta de al lado.
     const hit = noVendemosPara(text) || NO_VENDEMOS[0];
+    /* Línea marcada `apagado`: el producto existe pero su categoría está
+       cerrada (TARJETAS, PC Y LAPTOPS…). Para Max no existe: ni se nombra,
+       ni se dice que no está disponible. Se desvía como en noDisponible. */
+    if(hit.apagado) return _desvioCerrada();
     // La nota es la frase entera: componerla con el nombre delante daba
     // "Laptops no los manejo. No manejo laptops." y fallaba el género.
     let body = `🙅 <strong>${hit.nota}</strong>`;
@@ -6275,7 +6324,12 @@ ${notasHTML}
     'JUEGOS':'juegos', 'ROPA':'ropa', 'PC Y LAPTOPS':'PC y laptops', 'GYM':'gimnasio',
   };
   function _loQueSiTengo(){
-    const cats = [...new Set(PRODUCTOS.filter(p => p.stock > 0 && p.categoria).map(p => p.categoria))]
+    /* Categorías cerradas en categorias.json → apagadas: para Max no existen,
+       ni siquiera en esta lista. En producción no llegan aquí porque la tienda
+       ya filtra `productos` en memoria; la exclusión es para el catálogo
+       entero (tests, primera visita), donde las TARJETAS sí tienen stock. */
+    const _CERRADAS = new Set(['WIFI','TARJETAS','ROPA','JUEGOS','PC Y LAPTOPS']);
+    const cats = [...new Set(PRODUCTOS.filter(p => p.stock > 0 && p.categoria && !_CERRADAS.has(String(p.categoria).toUpperCase())).map(p => p.categoria))]
       .map(c => _CAT_ETIQUETA[String(c).toUpperCase()] || String(c).toLowerCase());
     if(!cats.length) return '';
     const txt = cats.length > 1 ? cats.slice(0, -1).join(', ') + ' y ' + cats[cats.length - 1] : cats[0];
@@ -6720,7 +6774,7 @@ ${notasHTML}
     'detalle','busqueda','familia','recomendacion','categoria','categorias','stock',
     'ofertas','masVendidos','usados','noVendemos',
     // las condiciones
-    'envios','pago','garantia','devolucion','tasa','horario','recogida',
+    'envios','pago','porMayor','garantia','devolucion','tasa','horario','recogida',
     'ubicacion','whatsapp','nautaHogar','tecnico'];
   const _MULTI_CORTE = /\s+y\s+|\s*[,;]\s+|\s+adem[aá]s\s+|\s+tambi[eé]n\s+/i;
   const _MULTI_MAX = 2;          // 3 respuestas en total: más es un muro en el móvil
@@ -6809,12 +6863,21 @@ ${notasHTML}
       if((intent === 'detalle' || intent === 'noVendemos') && t.intent === 'stock') return;
       const d2 = (R[t.intent] || R.fallback)(t.trozo) || {};
       if(!_esTextoPegable(d2)) return;
-    /* Pieza de detalle de un producto que el trozo no nombra ni por
-       sinónimo ni por palabra del nombre (p. ej. «cuánto sale el metro»
-       → el kit Zosi por «20 metros» en sus specs): es ruido del fuzzy,
-       no otra pregunta. Se descarta. */
+      /* «¿Cómo se paga y cómo se hace un pedido?»: los dos trozos resuelven
+         a la misma explicación (_pedirYPagar: R.pago y R.comprar la
+         comparten). Pegarla dos veces con un separador no contesta nada
+         nuevo. Si el texto ya está en otra pieza, no se repite. */
+      if(data.response === d2.response || piezas.some(q => q.data.response === d2.response)) return;
+    /* Pieza de detalle de un producto que el trozo no nombra (regla de
+       nombrado de la PR #256: una frase de 2+ palabras que casa entera y
+       está EN EL NOMBRE cuenta como nombrarlo; p. ej. «cuánto sale el
+       metro» → el kit Zosi por «20 metros» en sus specs): es ruido del
+       fuzzy, no otra pregunta. Se descarta. La prueba vieja pedía además
+       que TODAS las palabras del trozo estuvieran en el arranque del
+       nombre («cuesta» no está en «tp link archer a6») y se comía la
+       segunda pregunta de las dobles del Archer A6. */
     if(t.intent === 'detalle' && d2.products && d2.products.length
-      && !_sinonimoProducto(d2.products[0], _expandirConsulta(cleanForMatch(t.trozo)))) return;
+      && !detectProductMentions(t.trozo).some(x => String(x.id) === String(d2.products[0].id))) return;
       yaHay.add(t.intent);
       piezas.push({ i, data: d2 });
     });
