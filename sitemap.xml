@@ -835,7 +835,7 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://tiendamax.org/p/par-extensores-trasero-moto</loc>
+    <loc>https://tiendamax.org/p/par-trasero-moto-rojo</loc>
     <lastmod>2026-12-09</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
@@ -920,6 +920,12 @@
   </url>
   <url>
     <loc>https://tiendamax.org/p/juego-freno-embrague-rojo</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://tiendamax.org/p/par-trasero-moto-cromado</loc>
     <lastmod>2026-12-09</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
