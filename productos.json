@@ -3201,7 +3201,7 @@
     "imagen": "https://tiendamax.org/imagenes/img_1778906453441.webp",
     "categoria": "MOTOS",
     "subcategoria": "CARGADORES",
-    "stock": 14,
+    "stock": 13,
     "masVendido": false,
     "usado": false,
     "garantia": "",
@@ -3247,7 +3247,7 @@
     "slugsAnteriores": [
       "cargador-bien-72v-5a-84v"
     ],
-    "rev": 1796773275936,
+    "rev": 1796832762482,
     "precioOriginal": 0,
     "comisionMoneda": "USD",
     "imagenes": [
@@ -8390,7 +8390,7 @@
     "precioActual": 75,
     "precioOriginal": 0,
     "descuento": 0,
-    "stock": 4,
+    "stock": 3,
     "comision": 5,
     "comisionMoneda": "USD",
     "categoria": "ENERGIA",
@@ -8478,9 +8478,9 @@
       "1× Manual de usuario e instrucciones de configuración"
     ],
     "slug": "controlador-mppt-boost-1200w",
-    "rev": 1796611159499,
-    "descripcion": "Controlador de carga solar elevador (Boost) con tecnología MPPT y una potencia nominal de 1200W. Está diseñado específicamente para recibir un voltaje de entrada menor (12-60V) y elevarlo para cargar bancos de baterías de mayor tensión (48V, 60V y 72V). Cuenta con una carcasa metálica roja resistente, una pantalla digital a color con métricas detalladas y un botón de configuración frontal.",
-    "almacenId": "alm_1796605239010"
+    "rev": 1796832762482,
+    "almacenId": "alm_1796605239010",
+    "descripcion": "Controlador de carga solar elevador (Boost) con tecnología MPPT y una potencia nominal de 1200W. Está diseñado específicamente para recibir un voltaje de entrada menor (12-60V) y elevarlo para cargar bancos de baterías de mayor tensión (48V, 60V y 72V). Cuenta con una carcasa metálica roja resistente, una pantalla digital a color con métricas detalladas y un botón de configuración frontal."
   },
   {
     "id": 1787157254207,
@@ -16313,7 +16313,7 @@
     "precioActual": 10,
     "precioOriginal": 0,
     "descuento": 0,
-    "stock": 14,
+    "stock": 13,
     "comision": 0.5,
     "comisionMoneda": "USD",
     "categoria": "LUBRICANTES",
@@ -16407,11 +16407,11 @@
       "1× Botella de Aceite Mineral para Transmisión DIMASOIL Digear 80W90 (1 Litro)"
     ],
     "slug": "aceite-digear-80w90-1-litro",
-    "rev": 1796773221515,
+    "rev": 1796832762482,
     "seoTitle": "Aceite Mineral para Transmisión DIMASOIL Digear… | TiendaMax",
     "seoDescription": "El DIMASOIL Digear 80W90 (1 Litro) es un fluido lubricante de base mineral en presentación de 1 litro, formulado especialmente para cajas de cambios…",
-    "descripcion": "El DIMASOIL Digear 80W90 (1 Litro) es un fluido lubricante de base mineral en presentación de 1 litro, formulado especialmente para cajas de cambios manuales, diferenciales, cajas de transferencia y engranajes hipoidales sometidos a cargas severas y presiones extremas (Extreme Pressure / EP). Elaborado con aceites base altamente refinados y un avanzado paquete de aditivos azufre-fósforo, garantiza una protección robusta contra el desgaste metálico, el picado (pitting) y la formación de corrosión en piñones y rodamientos.",
-    "almacenId": "alm_1796605239010"
+    "almacenId": "alm_1796605239010",
+    "descripcion": "El DIMASOIL Digear 80W90 (1 Litro) es un fluido lubricante de base mineral en presentación de 1 litro, formulado especialmente para cajas de cambios manuales, diferenciales, cajas de transferencia y engranajes hipoidales sometidos a cargas severas y presiones extremas (Extreme Pressure / EP). Elaborado con aceites base altamente refinados y un avanzado paquete de aditivos azufre-fósforo, garantiza una protección robusta contra el desgaste metálico, el picado (pitting) y la formación de corrosión en piñones y rodamientos."
   },
   {
     "id": 1793980370363,
