@@ -130,10 +130,11 @@ ok(c2 === true, 'apagar una categoría se detecta');
 const quedan = await pg.evaluate((cat) => productos.filter(p => p.categoria === cat).length, OBJ.categoria);
 ok(quedan === 0, `apagada la categoría, la tienda no debe tener sus productos (quedan ${quedan})`);
 let r5 = await preguntar('tienen estante prueba vivo');
-// Apagada la categoría, Max lo nombra solo para decir que no está disponible: no enseña
+// Apagada la categoría, Max desvía sin nombrar el producto: no enseña
 // su tarjeta ni ofrece avisarle al cliente cuando llegue.
-ok(/no est[aá] disponible/i.test(r5), `Max debe decir que lo de una categoría apagada no está disponible: ${r5.slice(0, 200)}`);
-ok(!/\$12|en stock|disponibles?\b(?!.*no est)|Avísame/i.test(r5.replace(/no est[aá] disponible/ig, '')), `Max no debe enseñar el producto apagado ni ofrecer avisar: ${r5.slice(0, 200)}`);
+ok(!/estante/i.test(r5), `Max no debe nombrar el producto apagado: ${r5.slice(0, 200)}`);
+ok(/Categor[ií]as/i.test(r5), `Max desvía hacia las categorías: ${r5.slice(0, 200)}`);
+ok(!/\$12|en stock|disponibles?|Av[ií]same/i.test(r5), `Max no debe enseñar el producto apagado ni ofrecer avisar: ${r5.slice(0, 200)}`);
 
 ok(errores.length === 0, 'errores de página: ' + JSON.stringify(errores));
 await navegador.close(); servidor.close();

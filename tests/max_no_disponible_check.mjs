@@ -1,5 +1,6 @@
-/* Algo que existe pero la tienda tiene apagado: Max dice «no está disponible
- * ahora», no «no te entendí».
+/* Algo que existe pero la tienda tiene apagado: Max desvía hacia lo que sí
+ * vende, sin nombrar el producto ni decir que no está disponible — para Max
+ * la categoría cerrada no existe — y nunca «no te entendí».
  *
  * Con una categoría apagada en el panel, la tienda quita sus productos de la
  * memoria pero guarda el catálogo ENTERO en localStorage. Quien preguntaba por
@@ -52,7 +53,9 @@ const B = nuevo(visibles, TODOS);
 for(const q of ['nano loco m5', 'cuánto cuesta la nanostation m5 loco', 'tienen la NanoStation M5 Loco?']){
     const a = ask(B, q);
     ok(a.intent === 'noDisponible', `«${q}» → ${a.intent}, esperaba noDisponible`);
-    ok(/no est[aá] disponible/i.test(a.texto) && /NanoStation M5 Loco/i.test(a.texto), `«${q}» debe decir que no está disponible y nombrarlo: ${a.texto.slice(0,120)}`);
+    ok(!/NanoStation M5 Loco/i.test(a.texto), `«${q}» no debe nombrar el producto apagado: ${a.texto.slice(0,120)}`);
+    ok(!/no est[aá] disponible/i.test(a.texto), `«${q}» no dice que no está disponible, desvía: ${a.texto.slice(0,120)}`);
+    ok(/Categor[ií]as/i.test(a.texto + a.botones), `«${q}» desvía hacia las categorías: ${a.texto.slice(0,120)}`);
     ok(a.prods.length === 0, `«${q}» no debe enseñar otro producto: ${a.prods}`);
     ok(/WhatsApp/i.test(a.botones), `«${q}» ofrece WhatsApp`);
     ok(!/no te entend/i.test(a.texto), `«${q}» no es «no te entendí»`);
@@ -82,4 +85,4 @@ for(const q of ['tienen routers', 'hola', 'quiero comprar una antena', 'internet
 }
 
 if(fallos.length){ console.error(`❌ ${fallos.length} comprobación(es) fallida(s):\n - ` + fallos.join('\n - ')); process.exit(1); }
-console.log('✅ Un producto oculto por el panel se contesta con «no está disponible ahora».');
+console.log('✅ Un producto oculto por el panel se desvía sin nombrarlo.');
