@@ -6508,6 +6508,11 @@ document.addEventListener('click', function(ev){
 function apDuplicar(id){
   const p=apFind(id); if(!p){ showToast('No encontré el producto'); return; }
   const copia=Object.assign({}, JSON.parse(JSON.stringify(p)), { id:Date.now(), nombre:(p.nombre||'Producto')+' — Copia', masVendido:false, fechaAgregado:new Date().toISOString() });
+  // La copia es un producto nuevo: nunca vivió en la dirección del original,
+  // así que no hereda su slug ni su historial (si no, el enlace corto choca
+  // con el original y los saltos apuntan al producto equivocado). Al abrir
+  // la edición, apEdit propone un slug nuevo desde el nombre.
+  delete copia.slug; delete copia.slugsAnteriores;
   syncProductos(); PRODUCTOS.unshift(copia); apSaveProds();
   // Marcada ya: si se publica sin pasar por "Guardar", la fusión con el repo
   // tiene que saber que es nueva de aquí y no un producto borrado en otro sitio.
