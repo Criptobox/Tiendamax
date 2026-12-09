@@ -441,6 +441,8 @@ try{var _piel=localStorage.getItem('tm_piel');
   .vp-card:hover { background:rgba(var(--o-rgb),0.09); border-color:rgba(var(--o-rgb),0.35); }
   .vp-card:active { transform:scale(.985); }
   .vp-card.agotado .vp-thumb, .vp-card.agotado .vp-nm { opacity:.55; }
+  .vp-card:disabled { cursor:not-allowed; }
+  .vp-card:disabled .vp-mas { opacity:.45; }
   .vp-thumb { width:46px; height:46px; object-fit:cover; border-radius:11px; flex-shrink:0;
               background:rgba(255,255,255,0.05); }
   .vp-info { flex:1; min-width:0; }
@@ -1313,14 +1315,16 @@ try{var _piel=localStorage.getItem('tm_piel');
   .mnu-ico { width:46px; height:46px; border-radius:15px; display:flex; align-items:center; justify-content:center;
     background:rgba(var(--c),.15); color:rgb(var(--c)); font-size:22px; }
   .mnu-ico svg { width:24px; height:24px; }
-  .mnu-t b { display:block; font-size:15.5px; font-weight:700; line-height:1.15; overflow-wrap:break-word; }
+  .mnu-t b { display:block; font-size:15.5px; font-weight:700; line-height:1.15; }
   .mnu-t small { display:block; font-size:12.5px; color:var(--muted); line-height:1.25; margin-top:3px; }
   .mnu-grid.dos .mnu-t { flex-direction:row; align-items:center; gap:12px; padding:14px; }
   .mnu-grid.dos .mnu-t > span:last-child { min-width:0; }
   .mnu-cuenta { position:absolute; top:10px; right:10px; min-width:20px; height:20px; padding:0 6px;
     border-radius:99px; background:var(--red); color:#fff; font-size:11px; font-weight:800;
     display:flex; align-items:center; justify-content:center; }
-  @media (max-width:359px) { .mnu-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+  /* En móvil las tarjetas a 3 columnas son tan angostas que «Categorías» se
+     partía por la mitad («Categoría s»): a 2 columnas el nombre cabe entero. */
+  @media (max-width:480px) { .mnu-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
   @media (min-width:900px) { .mnu-bg { align-items:center; } .mnu { border-radius:28px; border-bottom:1px solid rgba(255,255,255,.09); } }
   @media (prefers-reduced-motion:reduce) { .mnu { animation:none; } }
 
@@ -1956,6 +1960,7 @@ details.fdet>summary{cursor:pointer;font-size:12.5px;color:var(--muted);font-wei
                precio y stock. Tocar una la agrega a la venta. -->
           <div class="form-group">
             <label class="form-label">Producto</label>
+            <input class="form-input" id="venta-q" placeholder="🔍 Buscar producto…" style="margin-bottom:8px" oninput="ventaRenderPicker()">
             <div class="vp-cats" id="venta-cats"></div>
             <div class="vp-lista" id="venta-lista"></div>
             <!-- Un producto digital (💳) se vende por importe: al tocarlo sale
@@ -4233,6 +4238,10 @@ function tarAplicar(p, silencio){
   }
   if(!silencio){ if(typeof marcarProductoModificado==='function') marcarProductoModificado(p.id); apSaveProds(); }
 }
+// Las cifras de tarjetas se muestran redondeadas a 2 decimales: los precios
+// se calculan con flotantes y salían cosas como 0.9900000095 o 51.259998.
+// Entero tal cual, si no 2 decimales (igual que _tmDigMoney del motor).
+function tarNum(n){ const v=Number(n); if(!isFinite(v)) return '—'; return Number.isInteger(v)?String(v):v.toFixed(2); }
 function tarRender(){
   const box=$('#tar-lista'); if(!box) return;
   const prods=PRODUCTOS.filter(x=>typeof tmEsDigital==='function' && x && x.digital && Array.isArray(x.importes));
@@ -4250,8 +4259,8 @@ function tarRender(){
       const val=tmDigitalValor(p, x.v);
       return `<tr class="${imOn?'':'off'}">
         <td><b>${esc(val)}</b></td>
-        <td><input type="number" min="0" step="0.01" inputmode="decimal" data-act="coste" data-pid="${esc(pid)}" data-v="${esc(String(x.v))}" value="${k.c>0?k.c:''}" aria-label="Coste de ${esc(val)} en USDT">${k.est?' <span class="est">estimado</span>':''}</td>
-        <td>${Number(x.usdt)||'—'} USDT<br><small style="color:var(--gray)">$${Number(x.usd)||'—'}</small></td>
+        <td><input type="number" min="0" step="0.01" inputmode="decimal" data-act="coste" data-pid="${esc(pid)}" data-v="${esc(String(x.v))}" value="${k.c>0?tarNum(k.c):''}" aria-label="Coste de ${esc(val)} en USDT">${k.est?' <span class="est">estimado</span>':''}</td>
+        <td>${Number(x.usdt)?tarNum(x.usdt):'—'} USDT<br><small style="color:var(--gray)">$${Number(x.usd)?tarNum(x.usd):'—'}</small></td>
         <td class="tar-gana${gan!=null&&gan<0.5?' mal':''}">${gan==null?'—':gan.toFixed(2)}</td>
         <td><button type="button" class="cat-sw" role="switch" aria-checked="${imOn}" aria-label="${imOn?'Quitar':'Poner a la venta'} ${esc(val)}" data-act="imp" data-pid="${esc(pid)}" data-v="${esc(String(x.v))}"></button></td>
         <td><button type="button" class="btn btn-ghost" style="padding:2px 8px" data-act="borrar" data-pid="${esc(pid)}" data-v="${esc(String(x.v))}" aria-label="Borrar ${esc(val)}">✕</button></td>
@@ -4323,7 +4332,7 @@ function ventaElegirImporte(p){
   const imps=tmDigitalImportes(p);
   box.innerHTML = `<b>${esc(p.nombre)} · ¿qué importe?</b><div class="btns">`+imps.map(x=>{
     const k=tarCoste(p,x.v), g=k.c>0?tarGanancia(Number(x.usdt),k.c):0;
-    return `<button type="button" data-pid="${esc(String(p.id))}" data-v="${esc(String(x.v))}">${esc(tmDigitalValor(p,x.v))}<small>${x.usdt} USDT · $${x.usd} · ganas ${g.toFixed(2)}</small></button>`;
+    return `<button type="button" data-pid="${esc(String(p.id))}" data-v="${esc(String(x.v))}">${esc(tmDigitalValor(p,x.v))}<small>${tarNum(x.usdt)} USDT · $${tarNum(x.usd)} · ganas ${g.toFixed(2)}</small></button>`;
   }).join('')+`<button type="button" data-cerrar="1">Cancelar</button></div>`;
   box.hidden=false;
   box.scrollIntoView({block:'nearest', behavior:'smooth'});
@@ -4388,11 +4397,20 @@ function ventaRenderPicker(){
   const _orden = VENTA_CAT ? porCat[VENTA_CAT] : nombres.reduce((a,c)=>a.concat(porCat[c]),[]);
   const visibles = _orden.filter(p=>(Number(p.stock)||0)>0)
     .concat(_orden.filter(p=>!((Number(p.stock)||0)>0)));
-  lista.innerHTML = visibles.length ? visibles.map(p=>{
+  // Buscador de arriba: filtra por nombre o categoría, sobre la lista ya
+  // ordenada (con stock primero). Sin texto, se ve todo como antes.
+  // La normalización va en línea (minúsculas, sin espacios de más) para no
+  // depender del `norm` global: igual que él, pero autocontenida.
+  const normTxt = s => String(s||'').toLowerCase().trim().replace(/\s+/g,' ');
+  const q = normTxt((($('#venta-q')||{}).value||''));
+  const listaF = q ? visibles.filter(p=>normTxt(p.nombre).includes(q)||normTxt(p.categoria).includes(q)) : visibles;
+  lista.innerHTML = listaF.length ? listaF.map(p=>{
     const st=Number(p.stock)||0;
-    // Los agotados se dejan a la vista y se pueden vender: a veces la venta es
-    // de algo que acaba de entrar y el stock del panel va por detrás. Se marcan
-    // para que no pase inadvertido.
+    // Los agotados se ven al final y no se pueden tocar: el «+» queda
+    // desactivado (antes se podía vender lo que no había). Los digitales
+    // no tienen stock de almacén y no se desactivan nunca.
+    const esDig = typeof tmEsDigital==='function' && tmEsDigital(p);
+    const sinStock = st<=0 && !esDig;
     const clase = st<=0 ? 'cero' : (st<=3 ? 'bajo' : '');
     const stockTxt = st<=0 ? 'Sin stock' : st+' u.';
     // Un digital puede ir en varias líneas (una por importe): se suman.
@@ -4401,7 +4419,7 @@ function ventaRenderPicker(){
     const img = p.imagen
       ? `<img class="vp-thumb" src="${esc(p.imagen)}" alt="" loading="lazy" onerror="this.style.visibility='hidden'">`
       : `<div class="vp-thumb" style="display:flex;align-items:center;justify-content:center;font-size:20px">${esc(emojiCat(p.categoria))}</div>`;
-    return `<button type="button" class="vp-card${st<=0?' agotado':''}" onclick="ventaAdd('${escJsAttr(String(p.id))}')" title="${esc(p.nombre||'')}">
+    return `<button type="button" class="vp-card${st<=0?' agotado':''}"${sinStock?' disabled':''} onclick="ventaAdd('${escJsAttr(String(p.id))}')" title="${esc(p.nombre||'')}">
       ${img}
       <div class="vp-info">
         <div class="vp-nm">${esc(p.nombre||'')}</div>
@@ -4409,7 +4427,7 @@ function ventaRenderPicker(){
       </div>
       <div class="vp-mas${enCart?' encart':''}">${enCart?('×'+enCart.cantidad):'+'}</div>
     </button>`;
-  }).join('') : '<div class="vp-vacio">No hay productos en esta categoría.</div>';
+  }).join('') : '<div class="vp-vacio">'+(q?'Ningún producto coincide con la búsqueda.':'No hay productos en esta categoría.')+'</div>';
 }
 function ventaCat(c){ VENTA_CAT=c||''; ventaRenderPicker(); const l=$('#venta-lista'); if(l) l.scrollTop=0; }
 // Clave de una línea del carrito: el id del producto, o id~importe en los
@@ -5312,7 +5330,17 @@ function comisMarcar(ids, pagada){
   renderComisPorCobrar(); renderInicio();
   showToast(pagada?'✅ Marcado como cobrado':'↩️ Vuelve a estar por cobrar', (ids||[]).length+' venta'+((ids||[]).length!==1?'s':''));
 }
-function comisUna(id, pagada){ comisMarcar([id], pagada); }
+function comisUna(id, pagada){
+  // La marca por fila es de un toque: antes marcaba sin preguntar y un toque
+  // en falso dejaba la comisión como cobrada (o al revés). Se pregunta con
+  // la venta identificada, igual que ya hacen comisMes y comisGrupo.
+  const v=(VENTAS||[]).find(x=>String(x.id)===String(id));
+  const g=v?gananciasDe([v]):{usd:0,mn:0};
+  const nombre=v?((((v.productos||v.items||[]).map(it=>it.producto||it.nombre||it.nm||'').filter(Boolean).join(', '))||(v.producto||v.nombre||'Venta'))):'esta venta';
+  const cli=v&&v.cliente?(' de '+v.cliente):'';
+  if(!confirm(pagada?('¿Te pagaron la comisión de '+nombre+cli+' ('+dosMonedas(g)+')?'):('¿Volver a poner la comisión de '+nombre+cli+' ('+dosMonedas(g)+') como por cobrar?'))) return;
+  comisMarcar([id], pagada);
+}
 // Todo un mes de golpe. La pregunta y la lista de ventas salen de aquí, no del atributo onclick.
 function comisMes(k, pagada){
   const R=comisResumen(), grupo=(pagada?R.meses:R.cobradas).find(m=>m.k===k);
@@ -7209,6 +7237,10 @@ async function cargarAlmacenes(){
     // no tocar ALMACENES: se queda con lo último que sí cargó bien
   }
   renderAlmacen();
+  // El formulario de Agregar se armó antes de que llegaran los almacenes y
+  // sus chips decían «Sin almacenes todavía»: refrescar la lista ahora que
+  // ya están (chipPicker repinta solo al cambiar las opciones).
+  if(typeof falmLlenarAgregar==='function') falmLlenarAgregar();
 }
 /* /almacenes se escribe solo con la cuenta del dueño. Antes cualquiera podía
    reescribir la dirección de un almacén que ya existía, y esa dirección es la
@@ -11611,7 +11643,7 @@ window.comboBuscar=comboBuscar; window.comboAdd=comboAdd; window.comboRemove=com
 window.comboGuardar=comboGuardar; window.comboDelete=comboDelete; window.comboPublicar=comboPublicar; window.comboQty=comboQty;
 window.comboFoto=comboFoto; window.comboFotoQuitar=comboFotoQuitar;
 window.agregarFillSubcats=agregarFillSubcats; window.fileName=fileName;
-window.ventaAdd=ventaAdd; window.ventaCat=ventaCat; window.ventaCartComision=ventaCartComision; window.ventaCartRemove=ventaCartRemove; window.ventaCartQty=ventaCartQty; window.ventaRegistrar=ventaRegistrar;
+window.ventaAdd=ventaAdd; window.ventaCat=ventaCat; window.ventaCartComision=ventaCartComision; window.ventaCartRemove=ventaCartRemove; window.ventaCartQty=ventaCartQty; window.ventaRegistrar=ventaRegistrar; window.ventaRenderPicker=ventaRenderPicker;
 
 window.agenteGuardarKey=agenteGuardarKey; window.agenteBorrarKey=agenteBorrarKey;
 window.catSwitch=catSwitch; window.catAgregar=catAgregar; window.subAgregar=subAgregar; window.cliSwitch=cliSwitch;
