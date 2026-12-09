@@ -11,6 +11,10 @@
  *  · REFERIDOS: el amigo nuevo, en su primera compra desde $25, recibe su
  *    descuento (primer uso de SU tarjeta) y quien lo trajo gana +1, con tope
  *    de 2; sin tramo, sin campaña, a uno mismo o con tarjeta caducada, nada;
+ *  · SOLO EN VEDADO: una venta del almacén de piezas de moto ni descuenta
+ *    ni crea tarjeta (ni por referido); una compra posterior en Vedado sí
+ *    crea la tarjeta, y allí el descuento se usa como siempre; una venta
+ *    mezclada (moto + Vedado) tampoco descuenta;
  *  · escanear (foto) la aplica y rellena nombre y WhatsApp;
  *  · /privado lleva los datos firmados, /tarjetas/<c> solo {r,n,e,x,f,g};
  *  · otro teléfono vacío lo recupera todo;
@@ -226,6 +230,42 @@ await vender(p, BARATO, 'Mario Pérez', MARIO);             // compra sin usar l
 await p.waitForTimeout(1000);
 ok((DB.tarjetas || {})[C] && DB.tarjetas[C].k === kMario + 1, `cada compra suma una bolsita en la página, use o no la tarjeta: ${kMario} → ${(DB.tarjetas || {})[C] && DB.tarjetas[C].k}`);
 ok(!('p' in (DB.tarjetas[C] || {})) && !JSON.stringify(DB.tarjetas[C]).match(/[A-Za-z]{4,} [A-Z0-9]/), 'el espejo no lleva productos');
+
+// ── 3b) Solo en Vedado ────────────────────────────────────────────────────
+// Producto de moto: manilla Negra, $40, con almacenId del almacén de moto.
+const MOTO = (Array.isArray(CAT) ? CAT : CAT.productos).find(p => String(p.id) === '1796759874827');
+ok(MOTO && MOTO.almacenId === 'alm_1796605376213' && Number(MOTO.precioActual) === 40, 'producto de prueba de moto: ' + JSON.stringify(MOTO && { id: MOTO.id, precio: MOTO.precioActual, alm: MOTO.almacenId }));
+await p.evaluate(id => { [typeof PRODUCTOS !== 'undefined' ? PRODUCTOS : [], typeof productos !== 'undefined' ? productos : []]
+    .forEach(l => (l || []).forEach(x => { if (String(x.id) === id) x.stock = 99; })); }, String(MOTO.id));
+const MOTOCLI = '5355500010', REFMOTO = '5355500011';
+const CJ = (await tarjetaDe(p, JUAN)).c;
+// Una compra de moto no crea tarjeta ni descuenta.
+const rm = await vender(p, MOTO, 'Moto Cliente', MOTOCLI);
+ok(!rm.hoja && !rm.venta.tarjeta && !(await tarjetaDe(p, MOTOCLI)), 'una compra de moto no crea tarjeta: ' + JSON.stringify(rm.venta));
+// La compra posterior en Vedado sí la crea (la de moto no cuenta como primera compra).
+const rv = await vender(p, MEDIO, 'Moto Cliente', MOTOCLI);
+const tm = await tarjetaDe(p, MOTOCLI);
+ok(rv.hoja && tm && tm.r === 3 && !rv.venta.tarjeta, 'la compra posterior en Vedado sí crea la tarjeta: ' + JSON.stringify(tm));
+// Con tarjeta, la venta de moto no ofrece ni aplica descuento y no gasta uso.
+const rM2 = await vender(p, MOTO, 'Moto Cliente', MOTOCLI, { aplicar: true });
+ok(!/Aplicar/.test(rM2.caja) && /Vedado/.test(rM2.caja) && !rM2.venta.tarjeta && (await tarjetaDe(p, MOTOCLI)).r === 3,
+   'con tarjeta, la venta de moto no ofrece ni aplica descuento y no gasta uso: ' + JSON.stringify(rM2.venta) + ' ' + rM2.caja);
+// En Vedado sí descuenta y gasta el uso.
+const rV2 = await vender(p, MEDIO, 'Moto Cliente', MOTOCLI, { aplicar: true });
+ok(/Aplicar −500 MN/.test(rV2.caja) && rV2.venta.tarjeta === tm.c && rV2.venta.desc === 500 && (await tarjetaDe(p, MOTOCLI)).r === 2,
+   'en Vedado sí descuenta y gasta el uso: ' + JSON.stringify(rV2.venta));
+// Referido en moto: no descuenta, no crea tarjeta ni premia a quien recomendó (Juan, 0 premios).
+const rRef = await vender(p, MOTO, 'Ref Moto', REFMOTO, { codigo: CJ, aplicar: true });
+ok(!/Aplicar/.test(rRef.caja) && /Vedado/.test(rRef.caja) && !rRef.venta.tarjeta && !(await tarjetaDe(p, REFMOTO)) && (await tarjetaDe(p, JUAN)).g === 0,
+   'referido en moto: no descuenta, no crea tarjeta ni premia: ' + JSON.stringify(rRef.venta) + ' ' + rRef.caja);
+// Ese mismo amigo, en Vedado, sí: su tarjeta nace con el uso hecho y Juan gana +1.
+const rRefV = await vender(p, MEDIO, 'Ref Moto', REFMOTO, { codigo: CJ, aplicar: true });
+const tRef = await tarjetaDe(p, REFMOTO);
+ok(tRef && tRef.por === CJ && tRef.r === 2 && rRefV.venta.tarjeta === tRef.c && rRefV.venta.desc === 500 && (await tarjetaDe(p, JUAN)).g === 1,
+   'referido en Vedado posterior sí aplica y premia: ' + JSON.stringify({ tRef, v: rRefV.venta }));
+// Venta mezclada (moto + Vedado, $70): tampoco descuenta.
+const mezcla = await p.evaluate(([moto, medio, tel]) => { const v = registrarVentaPedido([{ productoId: moto, cantidad: 1, precio: 40 }, { productoId: medio, cantidad: 1, precio: 30 }], { nombre: 'Moto Cliente', tel }, {}); return [v.tarjeta, v.descTarjetaMN]; }, [String(MOTO.id), String(MEDIO.id), MOTOCLI]);
+ok(!mezcla[0] && !mezcla[1], 'venta mezclada (moto + Vedado) tampoco descuenta: ' + JSON.stringify(mezcla));
 
 // ── 4) Caducidad y campaña apagada ────────────────────────────────────────
 const cad = await p.evaluate(tel => { const o = tmTarjetas.leer(), t = tmTarjetas.porTel(tel); o[t.c].x = Date.now() - 1000; localStorage.setItem('tm_tarjetas_v1', JSON.stringify(o)); return tmTarjetas.restantes(tmTarjetas.porTel(tel)); }, PEDRO);
