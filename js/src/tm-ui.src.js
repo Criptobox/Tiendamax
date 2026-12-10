@@ -580,18 +580,23 @@ async function tmTokenBajarMeta() {
     } catch (e) { return null; }
 }
 
-// Escribe una venta en Firebase RTDB (sin bloquear — fire & forget)
+// Escribe una venta en Firebase RTDB (sin bloquear — fire & forget).
+// Devuelve una promesa que dice si subió: false sin sesión, sin red o si
+// la base la rechaza. Antes tragaba todo en silencio y una venta que no
+// subía no se veía en el otro teléfono sin que nadie lo supiera: así se
+// perdió la de $66 de Cliente 101.
 function _fbGuardarVenta(venta) {
-    (async () => {
+    return (async () => {
         await _fbEnsureConfig();
         const url = _fbRtdbUrl();
-        if (!url) return;
-        await fetch(`${url}/ventas/${venta.id}.json${await _fbAuthQS()}`, {
+        if (!url) return false;
+        const r = await fetch(`${url}/ventas/${venta.id}.json${await _fbAuthQS()}`, {
             method: 'PUT',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(_ventaParaFirebase(venta))
         });
-    })().catch(() => {}); // OPT 3G: silencioso
+        return r.ok;
+    })().catch(() => false);
 }
 
 // Anula una venta. En Firebase NO se toca nada: el nodo es inmutable
@@ -614,6 +619,56 @@ function _fbEliminarVenta(id) {
         if (lista.indexOf(String(id)) === -1) lista.push(String(id));
         localStorage.setItem(VENTAS_ANULADAS_KEY, JSON.stringify(lista.slice(-2000)));
     } catch(e) {}
+}
+
+// Ventas que no llegaron a Firebase. Una subida que falla —sin sesión, sin
+// red, o la base la rechaza— se pierde en silencio si nadie la apunta: la
+// venta queda en este teléfono y en el otro no aparece nunca. La lista vive
+// en localStorage, junto a la venta: al subir con éxito se quita. El PUT es
+// al mismo id, así que reintentar no duplica.
+const TM_VENTAS_PENDIENTES_KEY = 'tm_ventas_pendientes';
+
+function tmVentasPendientes() {
+    try {
+        const v = JSON.parse(localStorage.getItem(TM_VENTAS_PENDIENTES_KEY) || '[]');
+        return Array.isArray(v) ? v.map(String) : [];
+    } catch(e) { return []; }
+}
+function tmVentaMarcarPendiente(id) {
+    try {
+        const lista = tmVentasPendientes();
+        if (lista.indexOf(String(id)) === -1) lista.push(String(id));
+        localStorage.setItem(TM_VENTAS_PENDIENTES_KEY, JSON.stringify(lista.slice(-200)));
+    } catch(e) {}
+    // El aviso se repinta solo: la marca cae segundos después de registrar,
+    // cuando Ventas ya se pintó. Sin esto el aviso no saldría hasta el
+    // próximo render.
+    try { if (typeof window !== 'undefined' && typeof window.tmVentasPintarPendientes === 'function') window.tmVentasPintarPendientes(); } catch(e) {}
+}
+function tmVentaQuitarPendiente(id) {
+    try {
+        const lista = tmVentasPendientes().filter(x => x !== String(id));
+        localStorage.setItem(TM_VENTAS_PENDIENTES_KEY, JSON.stringify(lista));
+    } catch(e) {}
+    try { if (typeof window !== 'undefined' && typeof window.tmVentasPintarPendientes === 'function') window.tmVentasPintarPendientes(); } catch(e) {}
+}
+function tmVentaEsPendiente(id) {
+    return tmVentasPendientes().indexOf(String(id)) !== -1;
+}
+
+// Sube venta + cliente y apunta la venta como pendiente si algo falla. Si no
+// hay nada que subir del cliente (sin nombre ni teléfono), eso no cuenta
+// como fallo: _fbGuardarCliente devuelve false también en ese caso.
+function tmVentaSincronizar(venta) {
+    const hayCliente = String(venta && venta.cliente || '').trim() || String(venta && venta.telefono || '').trim();
+    return Promise.all([
+        _fbGuardarVenta(venta),
+        hayCliente ? _fbGuardarCliente(venta) : Promise.resolve(true)
+    ]).then(res => {
+        if (res[0] && res[1]) { tmVentaQuitarPendiente(venta.id); return true; }
+        tmVentaMarcarPendiente(venta.id);
+        return false;
+    }).catch(() => { tmVentaMarcarPendiente(venta.id); return false; });
 }
 
 
@@ -645,9 +700,10 @@ function guardarVenta(venta) {
     const ventas = cargarVentas();
     ventas.unshift(venta);
     localStorage.setItem('registroVentas', JSON.stringify(ventas.slice(0, 500)));
-    // Persistir en Firebase (no bloquea la UI)
-    _fbGuardarVenta(venta);
-    _fbGuardarCliente(venta);
+    // Persistir en Firebase (no bloquea la UI). Si la subida falla, la
+    // venta queda marcada como pendiente y el panel avisa (ver
+    // tmVentasPintarPendientes en admin.html).
+    tmVentaSincronizar(venta);
 }
 
 // Edición: reemplaza la venta con el mismo id en vez de añadir una nueva.
@@ -659,8 +715,7 @@ function guardarVentaEditada(venta) {
     localStorage.setItem('registroVentas', JSON.stringify(ventas.slice(0, 500)));
     // El PUT a /ventas/<mismo-id> sobrescribe la fila: en el otro teléfono
     // la fusión por id trae la venta editada, no una copia.
-    _fbGuardarVenta(venta);
-    _fbGuardarCliente(venta);
+    tmVentaSincronizar(venta);
 }
 
 

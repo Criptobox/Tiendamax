@@ -1952,6 +1952,7 @@ details.fdet>summary{cursor:pointer;font-size:12.5px;color:var(--muted);font-wei
       <!-- VENTAS -->
       <div id="view-ventas" class="view">
         <div class="ph"><div><h2>💰 Ventas</h2><p id="ventas-sub">Registro real</p></div><div class="ph-actions"><button class="btn btn-ghost" onclick="go('reservas')" title="Vales apartados que aún no son venta">🔒 Reservas<span id="ventas-res-n"></span></button></div></div>
+        <div id="ventas-pendientes"></div>
         <div class="section">
           <h3 id="venta-form-titulo">⚡ Registrar venta</h3>
           <div id="venta-editando-aviso" style="display:none;margin-top:8px;padding:8px 10px;background:rgba(var(--o-rgb),0.08);border:1px solid rgba(var(--o-rgb),0.3);border-radius:8px;font-size:12.5px;color:#fff"></div>
@@ -3554,7 +3555,9 @@ async function cargarVentasFirebase(){
     const base = cfg.databaseURL || (cfg.projectId ? ('https://'+cfg.projectId+'-default-rtdb.firebaseio.com') : null);
     if(!base) return;
     const data = await jget(base+'/ventas.json');
-    if(!data || typeof data!=='object') return;
+    // Sin lectura no hay autocuración de ventasSubirFaltantes, pero las
+    // pendientes sí se pueden intentar: sin sesión se para en seco.
+    if(!data || typeof data!=='object'){ if(typeof tmVentasSubirPendientes==='function') tmVentasSubirPendientes().catch(()=>{}); return; }
     const anuladas = (typeof ventasAnuladas==='function') ? ventasAnuladas() : [];
     // Lo que llega de Firebase es dato ajeno hasta que se demuestre lo
     // contrario: un id que no es un número o un código de tarjeta que no
@@ -3576,7 +3579,10 @@ async function cargarVentasFirebase(){
     renderVentas(); renderInicio(); renderClientes();
     comisSincronizar();
     ventasSubirFaltantes(data);
-  }catch(e){}
+    // Las marcadas como pendientes se reintentan con venta + cliente y solo
+    // se desmarcan si suben las dos cosas (ventasSubirFaltantes no toca la marca).
+    if(typeof tmVentasSubirPendientes==='function') tmVentasSubirPendientes().catch(()=>{});
+  }catch(e){ if(typeof tmVentasSubirPendientes==='function') tmVentasSubirPendientes().catch(()=>{}); }
 }
 /* /ventas solo admite altas firmadas por el dueño (antes las aceptaba de
    cualquiera, y una venta inventada —inmutable— se pintaba aquí). Una alta
@@ -3596,6 +3602,39 @@ async function ventasSubirFaltantes(remoto){
       if(r && r.sinSesion) return;   // sin cuenta no hay nada que intentar
     }
   }catch(e){}
+}
+
+// Reintenta las ventas marcadas como pendientes (las que fallaron al subir).
+// El PUT es al mismo id, así que reintentar no duplica. Sin sesión se para
+// en seco: sin firma /ventas responde 401. Devuelve {ok, siguen, sinSesion}.
+async function tmVentasSubirPendientes(){
+  const ids=(typeof tmVentasPendientes==='function') ? tmVentasPendientes() : [];
+  let ok=0, siguen=0, sinSesion=false;
+  if(!ids.length) return {ok:0, siguen:0, sinSesion:false};
+  if(typeof TMAuth==='undefined' || !TMAuth.fetchPrivado || typeof _ventaParaFirebase!=='function') return {ok:0, siguen:ids.length, sinSesion:true};
+  for(const id of ids){
+    const v=lsVentas().find(x=>String(x.id)===String(id));
+    if(!v){ if(typeof tmVentaQuitarPendiente==='function') tmVentaQuitarPendiente(id); continue; }
+    const r=await TMAuth.fetchPrivado('/ventas/'+v.id+'.json',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(_ventaParaFirebase(v))});
+    if(r && r.sinSesion){ sinSesion=true; break; }
+    if(!r || !r.ok){ siguen++; continue; }
+    if((v.cliente||v.telefono) && typeof _fbGuardarCliente==='function'){
+      let cok=false; try{ cok=await _fbGuardarCliente(v); }catch(e){}
+      if(!cok){ siguen++; continue; }
+    }
+    if(typeof tmVentaQuitarPendiente==='function') tmVentaQuitarPendiente(id);
+    ok++;
+  }
+  return {ok, siguen, sinSesion};
+}
+// Botón «Reintentar ahora» del aviso: lo mismo, con el resultado en pantalla.
+async function tmVentasReintentar(){
+  const r=await tmVentasSubirPendientes();
+  if(typeof renderVentas==='function') renderVentas();
+  if(r.sinSesion) showToast('⚠️ Sin sesión', 'Entra con tu cuenta para reintentar la subida');
+  else if(r.siguen) showToast('⚠️ Quedan '+r.siguen+' sin sincronizar', 'Sin conexión o sin sesión: se reintentará al abrir el panel');
+  else if(r.ok) showToast('✅ Ventas sincronizadas', r.ok+' venta(s) subida(s) a Firebase');
+  else showToast('✅ Nada pendiente', 'Todas las ventas están sincronizadas');
 }
 
 /* Nombre y teléfono: viven en /privado/clientes/<idVenta>, no dentro de la
@@ -8629,7 +8668,21 @@ window.cmpAbrirEnProductos = cmpAbrirEnProductos;
 window.cmpRellenar = cmpRellenar;
 
 /* ============ VENTAS ============ */
+// Aviso de ventas sin sincronizar: una venta que no subió a Firebase no se
+// ve en el otro teléfono. La lista vive en localStorage (tm_ventas_pendientes,
+// la apunta el motor al fallar la subida) y se pinta cada vez que se pinta
+// Ventas, así que el aviso no depende de que la sincronización arranque.
+function tmVentasPintarPendientes(){
+  const box=$('#ventas-pendientes'); if(!box) return;
+  const ids=(typeof tmVentasPendientes==='function') ? tmVentasPendientes() : [];
+  if(!ids.length){ box.innerHTML=''; return; }
+  const n=ids.length;
+  box.innerHTML='<div style="margin:10px 0;padding:10px 12px;background:rgba(231,76,60,0.12);border:1px solid rgba(231,76,60,0.5);border-radius:10px;font-size:13px;line-height:1.5;color:#fff">'
+    +'⚠️ <b>'+n+' venta'+(n>1?'s':'')+' sin sincronizar</b> en Firebase: no se ven en el otro teléfono.'
+    +' <button class="btn btn-primary" style="margin-left:8px;padding:6px 12px" onclick="tmVentasReintentar()">🔄 Reintentar ahora</button></div>';
+}
 function renderVentas(){
+  tmVentasPintarPendientes();
   ventaRenderPicker(); ventaRenderOrigen(); renderComisPorCobrar();
   const total=sumaMonedas(VENTAS, ventaTotales);
   const hoy=hoyKey(); let tHoy={usd:0,mn:0},nHoy=0; VENTAS.forEach(v=>{const d=ventaFecha(v); if(d&&d.toISOString().slice(0,10)===hoy){const t=ventaTotales(v); tHoy.usd+=t.usd; tHoy.mn+=t.mn; nHoy++;}});
@@ -8664,10 +8717,11 @@ function renderVentas(){
   /* Una ficha por venta (antes, una tabla de cinco columnas que en el móvil
      se salía unos 1000 px por la derecha, con el 🗑 fuera de la pantalla). */
   $('#ventas-lista').innerHTML = ult.length?`<div class="vh-list">${ult.map(v=>{const d=ventaFecha(v); const items=((v.productos||v.items||[]).map(it=>esc(it.producto||it.nombre||it.nm||'')).filter(Boolean).join(', '))||esc(v.producto||v.nombre||'—');
+      const pend=(typeof tmVentaEsPendiente==='function')&&tmVentaEsPendiente(v.id);
       const tj=(typeof window.tmTarjetaDeVenta==='function')?window.tmTarjetaDeVenta(v):'';
       return `<div class="vh-item"><div class="vh-top"><b>${esc(v.cliente||v.nombre||'Sin nombre')}</b><span>${d?d.toLocaleDateString('es-CU'):'—'}</span></div>
         <div class="vh-prod">${items||'—'}</div>
-        <div class="vh-bot"><span class="vh-tot">${dosMonedas(ventaTotales(v))}</span>${tj}<button class="btn btn-ghost vh-edit" title="Editar venta" aria-label="Editar venta" onclick="ventaEditar('${escJsAttr(String(v.id))}')">✏️</button><button class="btn btn-ghost vh-del" title="Anular venta y devolver stock" aria-label="Anular venta" onclick="ventaAnular('${escJsAttr(String(v.id))}')">🗑</button></div></div>`;}).join('')}</div>`:`<div class="empty"><div class="ico">🧾</div>${q||per!=='all'?'Ninguna venta coincide con el filtro.':'Sin ventas registradas en este dispositivo.<br><small>Las ventas se guardan al usar "Registrar venta" en el admin.</small>'}</div>`;
+        <div class="vh-bot"><span class="vh-tot">${dosMonedas(ventaTotales(v))}</span>${pend?'<span style="color:var(--red);font-size:11px;font-weight:700" title="Esta venta no se subió a Firebase todavía">⚠️ sin sincronizar</span>':''}${tj}<button class="btn btn-ghost vh-edit" title="Editar venta" aria-label="Editar venta" onclick="ventaEditar('${escJsAttr(String(v.id))}')">✏️</button><button class="btn btn-ghost vh-del" title="Anular venta y devolver stock" aria-label="Anular venta" onclick="ventaAnular('${escJsAttr(String(v.id))}')">🗑</button></div></div>`;}).join('')}</div>`:`<div class="empty"><div class="ico">🧾</div>${q||per!=='all'?'Ninguna venta coincide con el filtro.':'Sin ventas registradas en este dispositivo.<br><small>Las ventas se guardan al usar "Registrar venta" en el admin.</small>'}</div>`;
 }
 // Anular una venta: la borra (local + Firebase) y DEVUELVE el stock descontado.
 function ventaAnular(id){
@@ -8693,6 +8747,8 @@ function ventaAnular(id){
   const rest=VENTAS.filter(x=>String(x.id)!==String(id));
   tmGuardarLS('registroVentas', rest);
   VENTAS=rest;
+  // Anulada: ya no hay nada que subir, así que no queda como pendiente.
+  try{ if(typeof tmVentaQuitarPendiente==='function') tmVentaQuitarPendiente(id); }catch(e){}
   // Quitar de Firebase
   try{ if(typeof _fbEliminarVenta==='function') _fbEliminarVenta(v.id); }catch(e){}
   renderVentas(); renderProductos(); renderInicio(); renderClientes(); renderAnalytics();
@@ -11653,6 +11709,9 @@ window.ventaAdd=ventaAdd; window.ventaCat=ventaCat; window.ventaCartComision=ven
 window.agenteGuardarKey=agenteGuardarKey; window.agenteBorrarKey=agenteBorrarKey;
 window.catSwitch=catSwitch; window.catAgregar=catAgregar; window.subAgregar=subAgregar; window.cliSwitch=cliSwitch;
 window.guardarFirebaseConfig=guardarFirebaseConfig; window.probarFirebase=probarFirebase; window.ventaAnular=ventaAnular;
+// Aviso de ventas sin sincronizar: el botón «Reintentar» es un onclick del
+// HTML y el motor repinta el aviso al marcar; sin exportar quedan mudos.
+window.tmVentasPintarPendientes=tmVentasPintarPendientes; window.tmVentasReintentar=tmVentasReintentar;
 // Editar venta: los dos se llaman desde onclick= en el HTML (el botón ✏️ del
 // historial y el de cancelar del formulario); sin exportarlos quedan mudos.
 window.ventaEditar=ventaEditar; window.ventaCancelarEdicion=ventaCancelarEdicion;
