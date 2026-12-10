@@ -1,42 +1,82 @@
 name: run-tests
 
+
 on:
+
   push:
+
     paths:
+
       - 'scripts/**'
+
       - 'tests/**'
+
+      # Los tests leen los .src.js (cerebro, UI, tarjeta...); sin este
+      # path, tocar js/src no corría los tests.
+
+      - 'js/src/**'
+
       # test_anuncio.py dibuja la imagen de anuncio de los 132 productos y
+
       # comprueba el reparto del lienzo; vive en js/revolico_integration.js y
+
       # saca el color de categoría de js/admin-copilot.js.
+
       - 'js/revolico_integration.js'
+
       - 'js/admin-copilot.js'
+
       - 'productos.json'
+
       # test_admin_handlers.py comprueba que ningún botón de admin.html quede
+
       # mudo por faltarle el export a window.
+
       - 'admin.html'
+
+      # Los tests también leen index.html; sin este path, tocar la tienda
+      # no corría los tests.
+
+      - 'index.html'
+
   pull_request:
     paths:
       - 'scripts/**'
       - 'tests/**'
+      - 'js/src/**'
       - 'js/revolico_integration.js'
       - 'js/admin-copilot.js'
       - 'productos.json'
       - 'admin.html'
+      - 'index.html'
 
 concurrency:
   group: run-tests
   cancel-in-progress: false
 
+
 jobs:
+
   test:
+
     runs-on: ubuntu-latest
+
     timeout-minutes: 10
+
     steps:
+
       - uses: actions/checkout@v5
+
       - uses: actions/setup-python@v6
+
         with:
+
           python-version: '3.11'
+
       - name: Install dependencies
+
         run: pip install -r scripts/requirements.txt
+
       - name: Run tests
+
         run: python -m unittest discover -s tests -v
