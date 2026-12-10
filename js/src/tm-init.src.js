@@ -545,9 +545,14 @@ function actualizarCountdownProductSelect() {
     var banner = null;
     var installBtn = null;
     var dismissBtn = null;
+    var headerBtn = null;
+    var headerCaja = null;
+    var headerAvatar = null;
+    var headerDistintivo = null;
     var STORAGE_KEY = 'tm_pwa_dismiss';
-    var SHOW_DELAY = 3000; // 3 segundos tras carga
-    var DISMISS_DAYS = 7;
+    // Silueta genérica para el avatar cuando hay tarjeta pero aún no se ha
+    // leído el nombre (el espejo tm_mi_tarjeta_dato llega después).
+    var SVG_USUARIO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>';
   // Modo vista: solo en la vista previa de la rama (?ver-cartel=1 y host distinto de tiendamax.org). En la tienda real nunca se activa.
   var modoVista = false;
   try {
@@ -556,27 +561,18 @@ function actualizarCountdownProductSelect() {
     modoVista = _verVista && _hostVista !== 'tiendamax.org' && _hostVista !== 'www.tiendamax.org';
   } catch (e) { modoVista = false; }
 
-    function isDismissed() {
-        try {
-            var ts = localStorage.getItem(STORAGE_KEY);
-            if (!ts) return false;
-            return (Date.now() - parseInt(ts, 10)) < DISMISS_DAYS * 24 * 60 * 60 * 1000;
-        } catch(e) { return false; }
-    }
-
     function markDismissed() {
         try { localStorage.setItem(STORAGE_KEY, String(Date.now())); } catch(e) {}
     }
 
-    function showBanner() {
+    // El cartel ya no se muestra solo: la entrada es el botón de la tarjeta
+    // en el encabezado. Al tocarlo sale sin los frenos del auto-banner
+    // (descarte, tarjeta o solicitud): el botón X sigue marcando el descarte
+    // pero ya no bloquea el icono.
+    function mostrarCartel() {
         if (!banner) return;
-        if (isDismissed()) return;
-    try { if (localStorage.getItem('tm_mi_tarjeta')) return; } catch (e) {}
-        
-      try { if (localStorage.getItem('tm_solicitud_tarjeta')) return; } catch (e) {}
-       
-       aplicarCopyCampana();
-       banner.classList.add('pwa-show');
+        aplicarCopyCampana();
+        banner.classList.add('pwa-show');
         // El header usa position:fixed con un top calculado a partir de
         // --tm-pwa-h (ver actualizarOffsetsUI) para no quedar tapado por
         // este banner — hay que remedirlo cada vez que aparece/desaparece.
@@ -597,6 +593,47 @@ function actualizarCountdownProductSelect() {
              var c = JSON.parse(localStorage.getItem('tm_tarjeta_campana') || 'null');
            return !(c && c.on === false);
         } catch (e) { return true; }
+   }
+   // Botón de tarjeta en el encabezado: caja de regalo si no hay tarjeta,
+   // avatar con la inicial + distintivo con los descuentos que quedan si
+   // ya la hay. Oculto con la campaña apagada o con solicitud pendiente.
+   function actualizarBotonTarjeta() {
+        if (!headerBtn) return;
+        if (!campanaTarjetaOn()) { headerBtn.style.display = 'none'; return; }
+        try { if (localStorage.getItem('tm_solicitud_tarjeta')) { headerBtn.style.display = 'none'; return; } } catch (e) {}
+        var codigo = '', dato = null, inicial = '', restantes = null, vencida = false;
+        try {
+            var tj = JSON.parse(localStorage.getItem('tm_mi_tarjeta') || 'null');
+            if (tj && typeof tj.c === 'string') codigo = tj.c;
+        } catch (e) {}
+        if (codigo) {
+            try { dato = JSON.parse(localStorage.getItem('tm_mi_tarjeta_dato') || 'null'); } catch (e) { dato = null; }
+            if (dato) {
+                if (typeof dato.n === 'string' && dato.n.trim()) inicial = dato.n.trim().charAt(0).toUpperCase();
+                if (typeof dato.r === 'number') restantes = dato.r;
+                vencida = !!(dato.x && Date.now() > dato.x);
+            }
+            if (headerCaja) headerCaja.style.display = 'none';
+            if (headerAvatar) {
+                headerAvatar.style.display = '';
+                if (inicial) headerAvatar.textContent = inicial;
+                else headerAvatar.innerHTML = SVG_USUARIO;
+            }
+            if (headerDistintivo) {
+                if (restantes !== null && !vencida) { headerDistintivo.textContent = String(restantes); headerDistintivo.style.display = ''; }
+                else headerDistintivo.style.display = 'none';
+            }
+            headerBtn.setAttribute('aria-label', 'Mi tarjeta');
+            headerBtn.setAttribute('title', 'Mi tarjeta');
+            headerBtn.style.display = '';
+            return;
+        }
+        if (headerCaja) headerCaja.style.display = '';
+        if (headerAvatar) headerAvatar.style.display = 'none';
+        if (headerDistintivo) headerDistintivo.style.display = 'none';
+        headerBtn.setAttribute('aria-label', 'Hazte asociado');
+        headerBtn.setAttribute('title', 'Hazte asociado');
+        headerBtn.style.display = '';
    }
    function aplicarCopyCampana() {
         if (!banner) return;
@@ -690,6 +727,7 @@ function actualizarCountdownProductSelect() {
          enviarSolicitudTarjeta(datos).then(function (ok) {
               if (ok) {
                    try { localStorage.setItem('tm_solicitud_tarjeta', JSON.stringify({ ts: Date.now() })); } catch (e) {}
+                 actualizarBotonTarjeta();
                  avisoTarjeta('¡Solicitud enviada! Tu tarjeta se crea ahora: en tu primera compra en Vedado de $25 o más, dinos tu WhatsApp y se aplica tu descuento de 500 MN.', 'success');
               } else {
                    avisoTarjeta('TiendaMax instalada, pero no pude enviar tu solicitud. Inténtalo luego desde tu tarjeta.', 'error');
@@ -710,6 +748,20 @@ function actualizarCountdownProductSelect() {
         if (!banner) return;
         installBtn = document.getElementById('pwa-install-btn');
         dismissBtn = document.getElementById('pwa-install-dismiss');
+        headerBtn = document.getElementById('tmTarjetaHeaderBtn');
+        if (headerBtn) {
+            headerCaja = headerBtn.querySelector('.tm-tarjeta-caja');
+            headerAvatar = headerBtn.querySelector('.tm-tarjeta-avatar');
+            headerDistintivo = headerBtn.querySelector('.tm-tarjeta-distintivo');
+            headerBtn.addEventListener('click', function() {
+                var codigo = '';
+                try { var tj = JSON.parse(localStorage.getItem('tm_mi_tarjeta') || 'null'); if (tj && typeof tj.c === 'string') codigo = tj.c; } catch (e) {}
+                if (codigo) { window.location.href = '/t?c=' + encodeURIComponent(codigo); return; }
+                if (banner.classList.contains('pwa-show')) hideBanner();
+                else mostrarCartel();
+            });
+            actualizarBotonTarjeta();
+        }
   if (modoVista) setTimeout(mostrarCartelVista, 500);
 
         if (installBtn) {
@@ -741,13 +793,17 @@ function actualizarCountdownProductSelect() {
         }
     }
 
-    // Escuchar beforeinstallprompt
+    // Escuchar beforeinstallprompt: solo se guarda el evento para el botón
+    // Instalar del cartel. El cartel ya no se muestra solo (ver mostrarCartel).
     window.addEventListener('beforeinstallprompt', function(e) {
         e.preventDefault();
         deferredPrompt = e;
-        // Mostrar banner tras delay (no ser agresivo)
-        setTimeout(showBanner, SHOW_DELAY);
     });
+
+    // La tarjeta puede nacer o cambiar en otra pestaña (o al volver a esta):
+    // repintar el botón del encabezado.
+    window.addEventListener('storage', actualizarBotonTarjeta);
+    window.addEventListener('focus', actualizarBotonTarjeta);
 
     // Tras instalación exitosa, ocultar banner
     window.addEventListener('appinstalled', function() {
