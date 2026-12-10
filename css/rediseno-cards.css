@@ -969,9 +969,20 @@ html body .tarjeta-icon-btn .tm-tarjeta-distintivo {
     border-radius: 999px; background: #E8501E; color: #fff;
     font-size: 10px; font-weight: 800; line-height: 17px; text-align: center;
 }
+/* Punto de notificación en modo caja (sin tarjeta): rojo y pulsante, con
+   la misma animación que el punto del badge "Recién llegado" (tmBadgePulse).
+   En modo avatar lo esconde actualizarBotonTarjeta(); ahí el distintivo
+   con los descuentos que quedan ya cubre ese caso. */
+html body .tarjeta-icon-btn .tm-tarjeta-punto {
+    position: absolute; top: -4px; right: -4px;
+    width: 10px; height: 10px; border-radius: 50%;
+    background: #FF3B30;
+    animation: tmBadgePulse 2s ease-in-out infinite;
+}
 @media (max-width: 768px) {
     html body .header-right .tarjeta-icon-btn .tm-tarjeta-avatar { width: 18px; height: 18px; font-size: 11px; line-height: 18px; }
     html body .header-right .tarjeta-icon-btn .tm-tarjeta-distintivo { min-width: 15px; height: 15px; font-size: 9px; line-height: 15px; top: -5px; right: -5px; }
+    html body .header-right .tarjeta-icon-btn .tm-tarjeta-punto { top: -5px; right: -5px; }
 }
 .carrito-qty-btn{ transition:border-color .15s, color .15s !important; }
 .carrito-item-del{ transition:background-color .15s, color .15s !important; }

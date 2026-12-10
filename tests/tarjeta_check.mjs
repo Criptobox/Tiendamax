@@ -408,15 +408,16 @@ const estadoBoton = pg => pg.evaluate(() => {
     const b = document.getElementById('tmTarjetaHeaderBtn');
     if (!b) return null;
     const vis = el => !!el && getComputedStyle(el).display !== 'none';
-    const caja = b.querySelector('.tm-tarjeta-caja'), av = b.querySelector('.tm-tarjeta-avatar'), dis = b.querySelector('.tm-tarjeta-distintivo');
+    const caja = b.querySelector('.tm-tarjeta-caja'), av = b.querySelector('.tm-tarjeta-avatar'), dis = b.querySelector('.tm-tarjeta-distintivo'), punto = b.querySelector('.tm-tarjeta-punto');
     return { visible: vis(b), caja: vis(caja), avatar: vis(av), inicial: av ? av.textContent : '',
-             distintivo: vis(dis) ? dis.textContent : '',
+             distintivo: vis(dis) ? dis.textContent : '', punto: vis(punto),
              banner: document.getElementById('pwa-install-banner').classList.contains('pwa-show') };
 });
 // Sin tarjeta: caja visible; al tocarla sale el cartel.
 let tb = await tiendaBoton({});
 let eb = await estadoBoton(tb.pg);
 ok(eb && eb.visible && eb.caja && !eb.avatar && !eb.banner, 'sin tarjeta sale la caja de regalo: ' + JSON.stringify(eb));
+ok(eb.punto, 'sin tarjeta sale el punto de notificación en la caja: ' + JSON.stringify(eb));
 await tb.pg.click('#tmTarjetaHeaderBtn');
 await tb.pg.waitForTimeout(400);
 eb = await estadoBoton(tb.pg);
@@ -430,6 +431,7 @@ await tb.c.close();
 tb = await tiendaBoton({ tarjeta: { c: C, ts: Date.now() }, dato: { r: 2, n: 'Mario', e: Date.now(), x: Date.now() + 80 * 864e5, f: 1, g: 1, k: 5 } });
 eb = await estadoBoton(tb.pg);
 ok(eb && eb.visible && !eb.caja && eb.avatar && eb.inicial === 'M' && eb.distintivo === '2', 'con tarjeta sale el avatar con la inicial y 2 descuentos: ' + JSON.stringify(eb));
+ok(!eb.punto, 'con tarjeta no sale el punto (el distintivo ya cubre ese caso): ' + JSON.stringify(eb));
 await tb.pg.click('#tmTarjetaHeaderBtn');
 await tb.pg.waitForTimeout(800);
 ok(tb.pg.url().includes('/t?c=' + C), 'tocar el avatar abre su tarjeta: ' + tb.pg.url());
