@@ -1321,6 +1321,7 @@ function drawValeImg() {
   const prog = _valeProgramaTarjeta();
   const tasaV = _valeTasa();
   const at = leerAten();
+  const atLineas = atenLineasHoy(at.lineas);   // el horario de hoy, igual que en WhatsApp
   const wa = getNumeroTienda();
   const waTxt = '+'+wa.replace(/^(\d{2})(\d{4})(\d{4})$/,'$1 $2 $3');
 
@@ -1342,7 +1343,7 @@ function drawValeImg() {
     lugarL=_vWrap(ctx, recoge ? (alm.direccion||'Dirección no guardada: pregúntala por WhatsApp') : direccion, IW-140, 3);
   }
   ctx.font=F(400,25);
-  const atL=[]; at.lineas.forEach(l=>_vWrap(ctx,l,IW-40,2).forEach((x,k)=>atL.push({x,k})));
+  const atL=[]; atLineas.forEach(l=>_vWrap(ctx,l,IW-40,2).forEach((x,k)=>atL.push({x,k})));
 
   const hHead=200, hCli=132;
   const hProd=58+filas.reduce((a,f)=>a+f.h,0);
@@ -1747,19 +1748,44 @@ function atenClave(){ return (_valeAlm && _valeAlm.id) ? 'valeAtencion_'+_valeAl
    return JSON.parse(JSON.stringify(ATEN_DEF));
 }
 
+   // ¿Está cerrado el almacén a esta hora? El horario del día viene como
+   // «10 AM a 6 PM», «9 AM a 3 PM» o «CERRADO». Si el texto no se entiende,
+   // no se afirma nada: se enseña el horario tal cual, como antes.
+   function _horarioCerrado(h, ahora){
+     const s=String(h||'').trim();
+     if(!s) return false;
+     if(/cerrad/i.test(s)) return true;
+     const m=s.match(/(\d{1,2})(?::(\d{2}))?\s*([AP])\.?\s*M\.?\s*(?:a|[—–-])\s*(\d{1,2})(?::(\d{2}))?\s*([AP])\.?\s*M\.?/i);
+     if(!m) return false;
+     const aMin=(hh,mm,ap)=>{ let x=+hh%12; if(/p/i.test(ap)) x+=12; return x*60+(+mm||0); };
+     const ini=aMin(m[1],m[2],m[3]), fin=aMin(m[4],m[5],m[6]);
+     if(!(fin>ini)) return false;
+     const f=ahora||new Date();
+     const ah=f.getHours()*60+f.getMinutes();
+     return ah<ini || ah>=fin;
+   }
    function horarioHoy(){
       if(!_valeAlm) return '';
       const d=new Date().getDay();
       const dias=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
       const h=(d===0||d===6)?String(_valeAlm.horarioSD||'').trim():String(_valeAlm.horarioLV||'').trim();
-      return h?('Horario de hoy ('+dias[d]+'): '+h):'';
+      if(!h) return '';
+      if(_horarioCerrado(h)) return 'Horario de hoy ('+dias[d]+'): Cerrado';
+      return 'Horario de hoy ('+dias[d]+'): '+h;
+   }
+   // Las condiciones con el horario de hoy: la línea de horario guardada
+   // (que puede ser vieja, de otro almacén) se quita y se pone la de hoy.
+   // Es lo mismo que ya hacía textoAtencion() para WhatsApp; ahora la
+   // imagen del vale y la vista previa usan la misma lista.
+   function atenLineasHoy(lineas){
+     const hoy=horarioHoy();
+     if(!hoy) return (lineas||[]).slice();
+     const sinHorario=(lineas||[]).filter(l=>!/^(horarios?\s+de\s+atenci[oó]n|horario\s+de\s+hoy)/i.test(String(l).trim()));
+     return [hoy].concat(sinHorario);
    }
       function textoAtencion(){
   const a=leerAten();
-    const hoy=horarioHoy();
-         if(!hoy) return (a.titulo?a.titulo+'\n':'')+a.lineas.map(l=>'• '+l).join('\n');
-         const lineas=a.lineas.filter(l=>!/^(horarios?\s+de\s+atenci[oó]n|horario\s+de\s+hoy)/i.test(String(l).trim()));
-         return (a.titulo?a.titulo+'\n':'')+[hoy].concat(lineas).map(l=>'• '+l).join('\n');
+         return (a.titulo?a.titulo+'\n':'')+atenLineasHoy(a.lineas).map(l=>'• '+l).join('\n');
 }
 function renderAtencion(editando){
   const box=document.getElementById('atencionBox'); if(!box) return;
@@ -1774,7 +1800,7 @@ function renderAtencion(editando){
     return;
   }
   box.innerHTML='<div class="aten-hdr"><div class="aten-tit">'+_escA(a.titulo||'Condiciones')+'</div><button class="aten-edit" onclick="renderAtencion(true)">✏️ Editar</button></div>'
-    +'<ul class="aten-lista">'+a.lineas.map(l=>'<li>'+_escA(l)+'</li>').join('')+'</ul>';
+    +'<ul class="aten-lista">'+atenLineasHoy(a.lineas).map(l=>'<li>'+_escA(l)+'</li>').join('')+'</ul>';
 }
 function _guardarAtenLocal(a){
   try{ localStorage.setItem(atenClave(), JSON.stringify(a)); return true; }
