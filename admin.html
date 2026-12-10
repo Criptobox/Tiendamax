@@ -7296,17 +7296,37 @@ async function almEscribir(ruta, opts){
 // Lo que viene de /almacenes se pinta en el panel: el id va dentro de onclick
 // y la ubicación en un href, así que solo pasan con forma conocida.
 const ALM_ID_RE=/^[A-Za-z0-9_-]{1,40}$/;
-function almUbicacionSegura(u){ u=String(u||'').trim(); return /^https:\/\//i.test(u) ? u : ''; }
+// La ubicación puede venir pegada como el bloque entero que comparte
+// Maps.me (varias líneas: título, "Abrir en MAPS.ME:" y el link al final),
+// no solo como la URL sola. Antes se exigía que TODO el campo empezara por
+// https://, así que el bloque se guardaba como '' en Firebase y el panel
+// decía "actualizado" igual. Ahora se extrae la primera URL del texto; si
+// viene sin esquema (maps.me/..., www.google.com/maps/...) se le pone
+// https://. Sin link, sigue devolviendo ''.
+function almUbicacionSegura(u){
+  u=String(u||'').trim();
+  if(!u) return '';
+  var m=u.match(/https?:\/\/[^\s"'<>]+/i);
+  if(m) return m[0].replace(/[.,;:!?)\]]+$/,'').replace(/^https?:\/\//i,'https://');
+  var m2=u.match(/(?:^|[\s"'(\[<])((?:www\.|maps\.me\/|maps\.google\.com\/|maps\.app\.goo\.gl\/|goo\.gl\/|google\.com\/maps\/)[^\s"'<>\])]+)/i);
+  if(m2) return 'https://'+m2[1].replace(/[.,;:!?)\]]+$/,'');
+  return '';
+}
 function almAgregar(){
   const nombre=($('#alm-nombre')&&$('#alm-nombre').value||'').trim();
   const direccion=($('#alm-direccion')&&$('#alm-direccion').value||'').trim();
-  const ubicacion=almUbicacionSegura($('#alm-ubicacion')&&$('#alm-ubicacion').value||'');
+  const ubiTexto=(($('#alm-ubicacion')&&$('#alm-ubicacion').value)||'').trim();
+  const ubicacion=almUbicacionSegura(ubiTexto);
    const esMoto = !!($('#alm-esmoto') && $('#alm-esmoto').checked);
   const vendedor = ($('#alm-vendedor') && $('#alm-vendedor').value || '').trim();
 const telefonoVendedor = ($('#alm-telvend') && $('#alm-telvend').value || '').trim();
  const horarioLV = ($('#alm-horariolv') && $('#alm-horariolv').value || '').trim();
  const horarioSD = ($('#alm-horariosd') && $('#alm-horariosd').value || '').trim();
   if(!nombre){ showToast('⚠️ Ponle un nombre al almacén'); return; }
+  // Texto con ubicación pero sin link: no se crea el almacén con la
+  // ubicación vacía; el link de 500 o más caracteres lo rechaza Firebase.
+  if(ubiTexto && !ubicacion){ showToast('⚠️ No encontré un link en la ubicación que pegaste','Pega solo el link https:// de Maps o Google Maps'); return; }
+  if(ubicacion.length>=500){ showToast('⚠️ El link de ubicación es muy largo ('+ubicacion.length+' caracteres, máximo 500)','Pega el link corto que da Compartir en Maps'); return; }
   const base=rtdbBase(); if(!base){ showToast('⚠️ Configura Firebase primero','En ⚙️ Configuración'); return; }
   const id='alm_'+Date.now();
   const payload=_almPayload(nombre,direccion,ubicacion,esMoto,vendedor,telefonoVendedor,horarioLV,horarioSD);
@@ -7387,12 +7407,19 @@ const _viejo=$('#almedit-modal'); if(_viejo) _viejo.remove();
    $('#almedit-guardar').addEventListener('click',function(){
       const nombre=($('#almedit-nombre')&&$('#almedit-nombre').value||'').trim(); if(!nombre){ showToast('⚠️ Ponle un nombre al almacén'); return; }
       const direccion=($('#almedit-direccion')&&$('#almedit-direccion').value||'').trim();
-      const ubicacion=almUbicacionSegura($('#almedit-ubicacion')&&$('#almedit-ubicacion').value||'');
+      const ubiTexto=(($('#almedit-ubicacion')&&$('#almedit-ubicacion').value)||'').trim();
+      const ubicacion=almUbicacionSegura(ubiTexto);
       const vendedor=($('#almedit-vendedor')&&$('#almedit-vendedor').value||'').trim();
    const telefonoVendedor=($('#almedit-telefono')&&$('#almedit-telefono').value||'').trim();
       const horarioLV=($('#almedit-horarioLV')&&$('#almedit-horarioLV').value||'').trim();
       const horarioSD=($('#almedit-horarioSD')&&$('#almedit-horarioSD').value||'').trim();
       const esMoto=!!($('#almedit-esMoto')&&$('#almedit-esMoto').checked);
+      // Ubicación con texto pero sin link: no se guarda como vacía (el bloque
+      // de Maps.me se perdía así en silencio) ni un link de 500 o más
+      // caracteres que Firebase rechaza. El modal queda abierto para
+      // corregir el campo; vacío a propósito sí borra el link.
+      if(ubiTexto && !ubicacion){ showToast('⚠️ No encontré un link en la ubicación que pegaste','Pega solo el link https:// de Maps o Google Maps'); return; }
+      if(ubicacion.length>=500){ showToast('⚠️ El link de ubicación es muy largo ('+ubicacion.length+' caracteres, máximo 500)','Pega el link corto que da Compartir en Maps'); return; }
       _cerrar();
       // Campo a campo, no al nodo entero. Dos razones: un PUT al nodo se llevaba
       // por delante /productos (el respaldo de que producto esta en que almacen), y
@@ -7400,13 +7427,21 @@ const _viejo=$('#almedit-modal'); if(_viejo) _viejo.remove();
       const base=rtdbBase();
       if(base){
          const campos={nombre:nombre, direccion:direccion, ubicacion:ubicacion, esMoto:esMoto, vendedor:vendedor, telefonoVendedor:telefonoVendedor, horarioLV:horarioLV, horarioSD:horarioSD};
+         // El "actualizado" solo sale si TODOS los campos se guardaron en
+         // Firebase: antes salía siempre y el aviso genérico de después no
+         // decía qué campo falló.
+         var _nomCampo={nombre:'Nombre',direccion:'Dirección',ubicacion:'Ubicación',esMoto:'Moto',vendedor:'Vendedor',telefonoVendedor:'Teléf. vendedor',horarioLV:'Horario lun-vie',horarioSD:'Horario sáb-dom'};
    Promise.all(Object.entries(campos).map(([k,v]) =>
       almEscribir('/almacenes/'+id+'/'+k+'.json',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(v)})
-      .then(r=>r.ok).catch(()=>false)
-                                          )).then(oks=>{ if(oks.some(x=>!x)) showToast('⚠️ Algún campo no se guardó en Firebase'); });
+      .then(function(r){ return {k:k, ok:!!(r&&r.ok)}; }).catch(function(){ return {k:k, ok:false}; })
+                                          )).then(function(res){ var mal=res.filter(function(x){ return !x.ok; }).map(function(x){ return _nomCampo[x.k]||x.k; }); if(mal.length) showToast('⚠️ No se guardó en Firebase: '+mal.join(', ')); else showToast('✏️ Almacén actualizado'); });
+   } else {
+      showToast('⚠️ Configura Firebase primero','En ⚙️ Configuración');
    }
+   // Optimista, como antes: la lista enseña los valores nuevos aunque algún
+   // campo falle en Firebase; el aviso de arriba dice la verdad y al
+   // recargar se vuelve a leer lo que sí quedó guardado.
    ALMACENES[id]=Object.assign({}, ALMACENES[id], {nombre,direccion,ubicacion, esMoto:esMoto, vendedor:vendedor, telefonoVendedor:telefonoVendedor, horarioLV, horarioSD}); renderAlmacen();
-      showToast('✏️ Almacén actualizado');
    });
 }
 // Productos asignables a un almacén: los que ya son suyos (para poder
