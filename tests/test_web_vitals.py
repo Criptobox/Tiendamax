@@ -160,7 +160,7 @@ class ContratoClienteReglasTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         import json
-        cls.snippet = (ROOT / "js" / "web-vitals-snippet.js").read_text(encoding="utf-8")
+        cls.snippet = (ROOT / "js" / "src" / "web-vitals-snippet.src.js").read_text(encoding="utf-8")
         cls.reglas = json.loads((ROOT / "firebase-rules.json").read_text(encoding="utf-8"))["rules"]
 
     def test_la_ruta_del_cliente_existe_en_las_reglas(self):

@@ -226,7 +226,7 @@ class AuthTest(unittest.TestCase):
         propia entrada, cuya clave es su deviceId: no necesita ver las demás.
         Las entradas de formatos viejos las barre el panel, con la cuenta.
         """
-        for rel in ("js/push-fix.js", "js/src/tm-iife.src.js",
+        for rel in ("js/src/push-fix.src.js", "js/src/tm-iife.src.js",
                     "js/src/tm-patches.src.js"):
             with self.subTest(archivo=rel):
                 src = (ROOT / rel).read_text(encoding="utf-8")
