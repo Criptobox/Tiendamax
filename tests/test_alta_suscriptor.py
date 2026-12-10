@@ -19,7 +19,7 @@ from pathlib import Path
 RAIZ = Path(__file__).resolve().parents[1]
 REGLAS = json.loads((RAIZ / "firebase-rules.json").read_text(encoding="utf-8"))["rules"]
 
-FUENTES_QUE_ESCRIBEN = ["js/push-fix.js", "js/src/tm-patches.src.js"]
+FUENTES_QUE_ESCRIBEN = ["js/src/push-fix.src.js", "js/src/tm-patches.src.js"]
 
 
 class SelloDeTiempoDelServidorTest(unittest.TestCase):
@@ -46,7 +46,7 @@ class ElAltaFallidaSeNotaTest(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        cls.push_fix = (RAIZ / "js" / "push-fix.js").read_text(encoding="utf-8")
+        cls.push_fix = (RAIZ / "js" / "src" / "push-fix.src.js").read_text(encoding="utf-8")
 
     def test_registrar_devuelve_false_si_la_escritura_no_entra(self):
         # Antes se anotaba en la consola y se devolvía true igual.

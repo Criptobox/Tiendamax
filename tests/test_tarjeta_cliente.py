@@ -61,9 +61,10 @@ class TarjetaClienteTest(unittest.TestCase):
         self.assertIn(f"<= {usos[1]}", c["g"][".validate"])
 
     def test_el_referido_solo_va_en_pedidos_a_la_tienda(self):
-        ref = (RAIZ / "js" / "referido.js").read_text(encoding="utf-8")
+        ref = (RAIZ / "js" / "src" / "referido.src.js").read_text(encoding="utf-8")
         idx = (RAIZ / "index.html").read_text(encoding="utf-8")
-        self.assertIn('src="js/referido.js?v=', idx)
+        self.assertNotIn('src="js/referido.js', idx)
+        self.assertIn("tmConReferido", ref)
         # Un wa.me sin número es compartir con un amigo: no se toca.
         self.assertIn("if (!m || !m[1]) return url;", ref)
 
@@ -97,7 +98,7 @@ class TarjetaClienteTest(unittest.TestCase):
         self.assertIn("en su primera compra en Vedado", cerebro)
         self.assertIn("en tus próximas compras en Vedado", T)
         self.assertIn("en tu primera compra en Vedado desde $25",
-                      (RAIZ / "js" / "referido.js").read_text(encoding="utf-8"))
+                      (RAIZ / "js" / "src" / "referido.src.js").read_text(encoding="utf-8"))
         # El producto de prueba de moto existe: manilla Negra, $40, del
         # almacén de piezas de moto, con stock.
         prods = json.loads((RAIZ / "productos.json").read_text(encoding="utf-8"))

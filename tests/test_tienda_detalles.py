@@ -28,7 +28,7 @@ class ContratosTest(unittest.TestCase):
     def test_la_pestana_vuelve_a_lo_que_decia_la_pagina(self):
         """El título de vuelta se lee de la página, no de una copia a mano:
         la copia decía «Tu tienda online en Cuba» y el <title> real otra cosa."""
-        src = (ROOT / "js" / "seo-dynamico.js").read_text(encoding="utf-8")
+        src = (ROOT / "js" / "src" / "seo-dynamico.src.js").read_text(encoding="utf-8")
         self.assertNotIn("document.title = 'TiendaMax", src)
         self.assertIn("document.title = _tmSEOAntes.title", src)
 

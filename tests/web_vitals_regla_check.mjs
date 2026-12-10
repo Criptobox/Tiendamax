@@ -75,7 +75,7 @@ function validar(nodoReglas, payload, now) {
 /* ── El payload EXACTO que arma el snippet ───────────────────────────────
    Se saca del fichero, no se escribe a mano: si el snippet cambia de campos,
    este test tiene que enterarse. */
-const SNIPPET = readFileSync(join(RAIZ, 'js/web-vitals-snippet.js'), 'utf8');
+const SNIPPET = readFileSync(join(RAIZ, 'js/src/web-vitals-snippet.src.js'), 'utf8');
 const bloque = SNIPPET.slice(SNIPPET.indexOf('var payload = {'), SNIPPET.indexOf('var conn = _conexion();'));
 const campos = [...bloque.matchAll(/^\s*(\w+):/gm)].map(m => m[1]);
 ok(campos.length > 0, 'no consigo leer los campos del payload en el snippet');

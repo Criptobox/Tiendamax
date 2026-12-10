@@ -17,7 +17,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 CHECK = ROOT / "tests" / "notificaciones_check.mjs"
 SW = ROOT / "firebase-messaging-sw.js"
-PUSH_FIX = ROOT / "js" / "push-fix.js"
+PUSH_FIX = ROOT / "js" / "src" / "push-fix.src.js"
 
 
 class CaducidadTest(unittest.TestCase):
@@ -55,7 +55,7 @@ class LaPaginaAvisaAlWorkerTest(unittest.TestCase):
     def test_los_avisos_del_dueno_no_se_apagan_con_la_tienda(self):
         """Los recordatorios de trabajo llegan al teléfono del dueño con tag
         admin-*. Que abra su propia tienda no puede borrárselos."""
-        for nombre, src in (("js/push-fix.js", self.push),
+        for nombre, src in (("js/src/push-fix.src.js", self.push),
                             ("firebase-messaging-sw.js", self.sw)):
             with self.subTest(archivo=nombre):
                 self.assertIn('"admin"', src.replace("'", '"'),
