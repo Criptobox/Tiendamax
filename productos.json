@@ -1512,7 +1512,7 @@
     "imagen": "https://tiendamax.org/imagenes/img_1783918626441.webp",
     "categoria": "LUBRICANTES",
     "subcategoria": "ACEITE DE MOTOR",
-    "stock": 50,
+    "stock": 49,
     "masVendido": false,
     "usado": false,
     "garantia": "",
@@ -1555,7 +1555,7 @@
     "incluye": [
       "1x Mannol Safari 20W - 50 7404 5L"
     ],
-    "rev": 1796846734640,
+    "rev": 1796913844452,
     "almacenId": "alm_1796605239010",
     "descripcion": "Aceite de motor MANNOL SAFARI 20W-50 (código 7404), API SN/CH-4, con tecnología ESTER. Envase de 5 litros. Recomendado para motores que requieren viscosidad alta, típico de autos más viejos o climas cálidos."
   },
@@ -15832,7 +15832,7 @@
     "precioActual": 4,
     "precioOriginal": 0,
     "descuento": 0,
-    "stock": 51,
+    "stock": 52,
     "comision": 0,
     "comisionMoneda": "USD",
     "categoria": "MOTOS",
@@ -15918,7 +15918,7 @@
       "2× Tuercas hexagonales con arandela integrada"
     ],
     "slug": "par-trasero-moto-rojo",
-    "rev": 1796846734640,
+    "rev": 1796913844452,
     "seoTitle": "Par de Extensores de Amortiguador Trasero para Moto Rojo",
     "seoDescription": "La moto más alta y sin pegar abajo: elevadores de amortiguador trasero que suben la cola unos 5 cm, en aluminio anodizado dorado.",
     "slugsAnteriores": [
