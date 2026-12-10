@@ -549,6 +549,7 @@ function actualizarCountdownProductSelect() {
     var headerCaja = null;
     var headerAvatar = null;
     var headerDistintivo = null;
+    var headerPunto = null;
     var STORAGE_KEY = 'tm_pwa_dismiss';
     // Silueta genérica para el avatar cuando hay tarjeta pero aún no se ha
     // leído el nombre (el espejo tm_mi_tarjeta_dato llega después).
@@ -623,6 +624,7 @@ function actualizarCountdownProductSelect() {
                 if (restantes !== null && !vencida) { headerDistintivo.textContent = String(restantes); headerDistintivo.style.display = ''; }
                 else headerDistintivo.style.display = 'none';
             }
+            if (headerPunto) headerPunto.style.display = 'none';
             headerBtn.setAttribute('aria-label', 'Mi tarjeta');
             headerBtn.setAttribute('title', 'Mi tarjeta');
             headerBtn.style.display = '';
@@ -631,6 +633,7 @@ function actualizarCountdownProductSelect() {
         if (headerCaja) headerCaja.style.display = '';
         if (headerAvatar) headerAvatar.style.display = 'none';
         if (headerDistintivo) headerDistintivo.style.display = 'none';
+        if (headerPunto) headerPunto.style.display = '';
         headerBtn.setAttribute('aria-label', 'Hazte asociado');
         headerBtn.setAttribute('title', 'Hazte asociado');
         headerBtn.style.display = '';
@@ -753,6 +756,7 @@ function actualizarCountdownProductSelect() {
             headerCaja = headerBtn.querySelector('.tm-tarjeta-caja');
             headerAvatar = headerBtn.querySelector('.tm-tarjeta-avatar');
             headerDistintivo = headerBtn.querySelector('.tm-tarjeta-distintivo');
+            headerPunto = headerBtn.querySelector('.tm-tarjeta-punto');
             headerBtn.addEventListener('click', function() {
                 var codigo = '';
                 try { var tj = JSON.parse(localStorage.getItem('tm_mi_tarjeta') || 'null'); if (tj && typeof tj.c === 'string') codigo = tj.c; } catch (e) {}
