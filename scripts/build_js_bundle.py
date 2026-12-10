@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """
 TiendaMax — build_js_bundle.py
-Une los 11 módulos JS del núcleo (js/src/tm-*.js, ya minificados por
-minify_js.py) en un solo archivo (js/tm-bundle.js) para bajar de 11
-requests a 1 al cargar la tienda/admin.
+Une los 28 módulos JS (js/src/*.src.js, ya minificados por
+minify_js.py) en un solo archivo (js/tm-bundle.js) para cargar la
+tienda/admin con una sola petición de bundle.
 
 El orden importa: es el mismo orden EXACTO en que se cargaban los
 <script> individuales en index.html/admin.html (dependencias entre
@@ -53,6 +53,21 @@ ORDEN = [
     # envuelve abrirDetalleProducto y tmComprar, y su comprobación tiene que
     # ir delante de las demás envolturas.
     "tm-digital.js",
+    # 12 módulos antes sueltos en index.html, en su mismo orden relativo
+    # (ver ~/workspace/js-bundle/LEEME.md): van al final para no tocar el
+    # orden del núcleo y porque todos son defer (el DOM ya está parseado).
+    "seo-dynamico.js",
+    "push-fix.js",
+    "subcategorias.js",
+    "event-delegation.js",
+    "tienda-plus.js",
+    "referido.js",
+    "cart-share.js",
+    "urgencia-ventas.js",
+    "banners.js",
+    "combos.js",
+    "hero-efectos.js",
+    "web-vitals-snippet.js",
 ]
 
 # Módulos que se minifican como el resto (js/src/) pero NO van en el bundle:
