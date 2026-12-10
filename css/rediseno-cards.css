@@ -824,7 +824,8 @@ html body .cart-icon-btn,
 html body .heart-icon-btn,
 html body .notif-icon-btn,
 html body .hamburger-btn,
-html body .header-theme-btn {
+html body .header-theme-btn,
+html body .tarjeta-icon-btn {
     min-width: 40px !important;
     min-height: 40px !important;
     width: 40px !important;
@@ -847,7 +848,8 @@ html body:not(.light-mode) .cart-icon-btn:hover,
 html body:not(.light-mode) .heart-icon-btn:hover,
 html body:not(.light-mode) .notif-icon-btn:hover,
 html body:not(.light-mode) .hamburger-btn:hover,
-html body:not(.light-mode) .header-theme-btn:hover {
+html body:not(.light-mode) .header-theme-btn:hover,
+html body:not(.light-mode) .tarjeta-icon-btn:hover {
     background: var(--glass-2) !important;
     border-color: var(--glass-border-strong) !important;
     transform: translateY(-1px) !important;
@@ -857,7 +859,8 @@ html body.light-mode .cart-icon-btn,
 html body.light-mode .heart-icon-btn,
 html body.light-mode .notif-icon-btn,
 html body.light-mode .hamburger-btn,
-html body.light-mode .header-theme-btn {
+html body.light-mode .header-theme-btn,
+html body.light-mode .tarjeta-icon-btn {
     background: rgba(0,0,0,0.04) !important;
     border: 1px solid rgba(0,0,0,0.10) !important;
     color: #1A1A1A !important;
@@ -867,7 +870,8 @@ html body.light-mode .cart-icon-btn:hover,
 html body.light-mode .heart-icon-btn:hover,
 html body.light-mode .notif-icon-btn:hover,
 html body.light-mode .hamburger-btn:hover,
-html body.light-mode .header-theme-btn:hover {
+html body.light-mode .header-theme-btn:hover,
+html body.light-mode .tarjeta-icon-btn:hover {
     background: rgba(232,80,30,0.08) !important;
     border-color: rgba(232,80,30,0.20) !important;
 }
@@ -929,6 +933,7 @@ html body .header {
     html body .header-right .heart-icon-btn,
     html body .header-right .notif-icon-btn,
     html body .header-right .header-theme-btn,
+    html body .header-right .tarjeta-icon-btn,
     html body .header-right .hamburger-btn {
         min-width: 30px !important;
         min-height: 30px !important;
@@ -939,6 +944,7 @@ html body .header {
     }
     html body .header-right .cart-icon-btn svg,
     html body .header-right .heart-icon-btn svg,
+    html body .header-right .tarjeta-icon-btn svg,
     html body .header-right .notif-icon-btn svg {
         width: 15px !important;
         height: 15px !important;
@@ -947,6 +953,25 @@ html body .header {
     html body .header-right .header-theme-btn {
         font-size: 13px !important;
     }
+}
+/* ── Botón tarjeta en el encabezado: caja de regalo, o avatar con inicial ── */
+html body .tarjeta-icon-btn .tm-tarjeta-caja { width: 24px; height: 24px; }
+html body .tarjeta-icon-btn .tm-tarjeta-avatar {
+    width: 24px; height: 24px; border-radius: 50%;
+    background: linear-gradient(135deg, #FF6B35, #E8501E);
+    color: #fff; font-size: 13px; font-weight: 800; line-height: 24px; text-align: center;
+    display: inline-flex; align-items: center; justify-content: center; flex: none;
+}
+html body .tarjeta-icon-btn .tm-tarjeta-avatar svg { width: 15px; height: 15px; }
+html body .tarjeta-icon-btn .tm-tarjeta-distintivo {
+    position: absolute; top: -4px; right: -4px;
+    min-width: 17px; height: 17px; padding: 0 4px; box-sizing: border-box;
+    border-radius: 999px; background: #E8501E; color: #fff;
+    font-size: 10px; font-weight: 800; line-height: 17px; text-align: center;
+}
+@media (max-width: 768px) {
+    html body .header-right .tarjeta-icon-btn .tm-tarjeta-avatar { width: 18px; height: 18px; font-size: 11px; line-height: 18px; }
+    html body .header-right .tarjeta-icon-btn .tm-tarjeta-distintivo { min-width: 15px; height: 15px; font-size: 9px; line-height: 15px; top: -5px; right: -5px; }
 }
 .carrito-qty-btn{ transition:border-color .15s, color .15s !important; }
 .carrito-item-del{ transition:background-color .15s, color .15s !important; }

@@ -384,6 +384,73 @@ ok(mi.ancho <= 390, 'la píldora no ensancha la portada: ' + mi.ancho);
 const borrada = await tiendaCon('TM2345AD');      // ya no existe
 ok(!borrada.txt && !borrada.ls && borrada.chipOculto === false, 'una tarjeta que ya no existe se olvida y vuelve lo de siempre: ' + JSON.stringify(borrada));
 
+// ── 9) Botón de tarjeta en el encabezado ────────────────────────────────────
+// La entrada al cartel ya no es el banner automático (dependía de
+// beforeinstallprompt): es la caja de regalo del encabezado; con tarjeta,
+// avatar con la inicial + distintivo con los descuentos que quedan.
+async function tiendaBoton(setup) {
+    const c = await contexto({ width: 390, height: 844 });
+    const pg = await c.newPage();
+    pg.on('pageerror', e => erroresJs.push('tienda(boton): ' + String(e).slice(0, 160)));
+    await pg.addInitScript(s => {
+        try {
+            if (s.tarjeta) localStorage.setItem('tm_mi_tarjeta', JSON.stringify(s.tarjeta));
+            if (s.dato) localStorage.setItem('tm_mi_tarjeta_dato', JSON.stringify(s.dato));
+            if (s.solicitud) localStorage.setItem('tm_solicitud_tarjeta', JSON.stringify(s.solicitud));
+            if (s.campana) localStorage.setItem('tm_tarjeta_campana', JSON.stringify(s.campana));
+        } catch (e) {}
+    }, setup || {});
+    await pg.goto(`http://localhost:${PUERTO}/index.html`, { waitUntil: 'domcontentloaded' });
+    await pg.waitForTimeout(2500);
+    return { c, pg };
+}
+const estadoBoton = pg => pg.evaluate(() => {
+    const b = document.getElementById('tmTarjetaHeaderBtn');
+    if (!b) return null;
+    const vis = el => !!el && getComputedStyle(el).display !== 'none';
+    const caja = b.querySelector('.tm-tarjeta-caja'), av = b.querySelector('.tm-tarjeta-avatar'), dis = b.querySelector('.tm-tarjeta-distintivo');
+    return { visible: vis(b), caja: vis(caja), avatar: vis(av), inicial: av ? av.textContent : '',
+             distintivo: vis(dis) ? dis.textContent : '',
+             banner: document.getElementById('pwa-install-banner').classList.contains('pwa-show') };
+});
+// Sin tarjeta: caja visible; al tocarla sale el cartel.
+let tb = await tiendaBoton({});
+let eb = await estadoBoton(tb.pg);
+ok(eb && eb.visible && eb.caja && !eb.avatar && !eb.banner, 'sin tarjeta sale la caja de regalo: ' + JSON.stringify(eb));
+await tb.pg.click('#tmTarjetaHeaderBtn');
+await tb.pg.waitForTimeout(400);
+eb = await estadoBoton(tb.pg);
+ok(eb.banner, 'tocar la caja abre el cartel');
+await tb.pg.click('#pwa-install-dismiss');
+await tb.pg.waitForTimeout(400);
+eb = await estadoBoton(tb.pg);
+ok(!eb.banner && eb.visible && eb.caja, 'la X cierra el cartel pero la caja sigue ahí');
+await tb.c.close();
+// Con tarjeta: avatar con la inicial y los descuentos que quedan; al tocarlo abre t.html.
+tb = await tiendaBoton({ tarjeta: { c: C, ts: Date.now() }, dato: { r: 2, n: 'Mario', e: Date.now(), x: Date.now() + 80 * 864e5, f: 1, g: 1, k: 5 } });
+eb = await estadoBoton(tb.pg);
+ok(eb && eb.visible && !eb.caja && eb.avatar && eb.inicial === 'M' && eb.distintivo === '2', 'con tarjeta sale el avatar con la inicial y 2 descuentos: ' + JSON.stringify(eb));
+await tb.pg.click('#tmTarjetaHeaderBtn');
+await tb.pg.waitForTimeout(800);
+ok(tb.pg.url().includes('/t?c=' + C), 'tocar el avatar abre su tarjeta: ' + tb.pg.url());
+await tb.c.close();
+// Solicitud pendiente o campaña apagada: el botón no sale.
+tb = await tiendaBoton({ solicitud: { ts: Date.now() } });
+eb = await estadoBoton(tb.pg);
+ok(eb && !eb.visible, 'con solicitud pendiente el botón se esconde: ' + JSON.stringify(eb));
+await tb.c.close();
+tb = await tiendaBoton({ campana: { on: false } });
+eb = await estadoBoton(tb.pg);
+ok(eb && !eb.visible, 'con la campaña apagada el botón se esconde: ' + JSON.stringify(eb));
+await tb.c.close();
+// beforeinstallprompt ya no abre el cartel solo.
+tb = await tiendaBoton({});
+await tb.pg.evaluate(() => window.dispatchEvent(new Event('beforeinstallprompt')));
+await tb.pg.waitForTimeout(3600);
+eb = await estadoBoton(tb.pg);
+ok(eb && !eb.banner && eb.visible, 'beforeinstallprompt ya no abre el cartel solo: ' + JSON.stringify(eb));
+await tb.c.close();
+
 ok(!erroresJs.length, 'errores de JS: ' + erroresJs.join(' | '));
 await navegador.close(); servidor.close();
 if (fallos.length) { console.log('FALLOS:\n- ' + fallos.join('\n- ')); process.exit(1); }
