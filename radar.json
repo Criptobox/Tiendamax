@@ -1,12 +1,12 @@
 {
-  "actualizado": "2026-12-08T22:14:08.405190+00:00",
-  "fecha": "2026-12-08",
+  "actualizado": "2026-12-10T01:22:17.096240+00:00",
+  "fecha": "2026-12-10",
   "fuentes": [
     "revolico",
     "porlalivre",
     "lelespc"
   ],
-  "tasa": 975.0,
+  "tasa": 970.0,
   "resumen": {
     "vigilados": 8,
     "encimaMercado": 0,
@@ -24,18 +24,12 @@
         "mediana": 640.0,
         "n": 8
       },
-      "deltaAyerMediana": -12.5,
+      "deltaAyerMediana": 0.0,
       "estado": "competitivo",
       "sugerencia": {
         "texto": "Precio competitivo respecto al mercado"
       },
       "historial": [
-        {
-          "fecha": "2026-11-23",
-          "mediana": 700.0,
-          "min": 600.0,
-          "tu": 640.0
-        },
         {
           "fecha": "2026-11-24",
           "mediana": 700.0,
@@ -110,6 +104,12 @@
         },
         {
           "fecha": "2026-12-08",
+          "mediana": 640.0,
+          "min": 600.0,
+          "tu": 620.0
+        },
+        {
+          "fecha": "2026-12-10",
           "mediana": 640.0,
           "min": 600.0,
           "tu": 620.0
@@ -210,12 +210,6 @@
       },
       "historial": [
         {
-          "fecha": "2026-11-23",
-          "mediana": 125.0,
-          "min": 125.0,
-          "tu": 125.0
-        },
-        {
           "fecha": "2026-11-24",
           "mediana": 125.0,
           "min": 125.0,
@@ -289,6 +283,12 @@
         },
         {
           "fecha": "2026-12-08",
+          "mediana": 115.0,
+          "min": 115.0,
+          "tu": 115.0
+        },
+        {
+          "fecha": "2026-12-10",
           "mediana": 115.0,
           "min": 115.0,
           "tu": 115.0
@@ -335,12 +335,6 @@
       },
       "historial": [
         {
-          "fecha": "2026-11-23",
-          "mediana": 130.0,
-          "min": 51.0,
-          "tu": 90.0
-        },
-        {
           "fecha": "2026-11-24",
           "mediana": 130.0,
           "min": 51.0,
@@ -414,6 +408,12 @@
         },
         {
           "fecha": "2026-12-08",
+          "mediana": 112.5,
+          "min": 51.0,
+          "tu": 75.0
+        },
+        {
+          "fecha": "2026-12-10",
           "mediana": 112.5,
           "min": 51.0,
           "tu": 75.0
@@ -594,21 +594,15 @@
       "convertidos": 0,
       "mercado": {
         "min": 78.0,
-        "mediana": 115.0,
-        "n": 13
+        "mediana": 110.0,
+        "n": 12
       },
-      "deltaAyerMediana": 0.0,
+      "deltaAyerMediana": -5.0,
       "estado": "competitivo",
       "sugerencia": {
         "texto": "Precio competitivo respecto al mercado"
       },
       "historial": [
-        {
-          "fecha": "2026-11-23",
-          "mediana": 115.0,
-          "min": 85.0,
-          "tu": 115.0
-        },
         {
           "fecha": "2026-11-24",
           "mediana": 115.0,
@@ -684,6 +678,12 @@
         {
           "fecha": "2026-12-08",
           "mediana": 115.0,
+          "min": 78.0,
+          "tu": 105.0
+        },
+        {
+          "fecha": "2026-12-10",
+          "mediana": 110.0,
           "min": 78.0,
           "tu": 105.0
         }
@@ -756,15 +756,6 @@
           "fuente": "revolico",
           "titulo": "115 USD Cargador VEVOR 6v, 12v y 24v, 30A",
           "precio": 115.0,
-          "url": "https://www.revolico.com/item/cargador-vevor-6v-12v-y-24v-30a-57748809",
-          "dias": null,
-          "moneda": "USD",
-          "orig": 115.0
-        },
-        {
-          "fuente": "revolico",
-          "titulo": "115 USD Cargador VEVOR 6v, 12v y 24v, 30A",
-          "precio": 115.0,
           "url": "https://www.revolico.com/item/cargador-vevor-6v-12v-y-24v-30a-57594667",
           "dias": null,
           "moneda": "USD",
@@ -809,7 +800,7 @@
       ],
       "busqueda": "vevor cargador batería inteligente 30a",
       "firma": "981c7ce4dc",
-      "descartados": 11
+      "descartados": 12
     },
     {
       "id": 1790961637329,
@@ -827,12 +818,6 @@
         "texto": "Estás por debajo de todos (mín $60); hay margen para subir"
       },
       "historial": [
-        {
-          "fecha": "2026-11-23",
-          "mediana": 60.0,
-          "min": 60.0,
-          "tu": 60.0
-        },
         {
           "fecha": "2026-11-24",
           "mediana": 60.0,
@@ -910,6 +895,12 @@
           "mediana": 60.0,
           "min": 60.0,
           "tu": 45.0
+        },
+        {
+          "fecha": "2026-12-10",
+          "mediana": 60.0,
+          "min": 60.0,
+          "tu": 45.0
         }
       ],
       "muestras": [
@@ -943,12 +934,6 @@
         "texto": "Precio competitivo respecto al mercado"
       },
       "historial": [
-        {
-          "fecha": "2026-11-23",
-          "mediana": 65.0,
-          "min": 40.0,
-          "tu": 65.0
-        },
         {
           "fecha": "2026-11-24",
           "mediana": 65.0,
@@ -1023,6 +1008,12 @@
         },
         {
           "fecha": "2026-12-08",
+          "mediana": 65.0,
+          "min": 45.0,
+          "tu": 65.0
+        },
+        {
+          "fecha": "2026-12-10",
           "mediana": 65.0,
           "min": 45.0,
           "tu": 65.0
@@ -1150,12 +1141,6 @@
       },
       "historial": [
         {
-          "fecha": "2026-11-23",
-          "mediana": 100.8,
-          "min": 97.0,
-          "tu": 110.0
-        },
-        {
           "fecha": "2026-11-24",
           "mediana": 100.8,
           "min": 97.0,
@@ -1229,6 +1214,12 @@
         },
         {
           "fecha": "2026-12-08",
+          "mediana": 110.0,
+          "min": 96.96,
+          "tu": 110.0
+        },
+        {
+          "fecha": "2026-12-10",
           "mediana": 110.0,
           "min": 96.96,
           "tu": 110.0
@@ -1355,7 +1346,7 @@
       ],
       "busqueda": "smartphone itel a100c 64gb rom",
       "firma": "981c7ce4dc",
-      "descartados": 7
+      "descartados": 8
     },
     {
       "id": 1793733803341,
@@ -1365,20 +1356,14 @@
       "mercado": {
         "min": 115.0,
         "mediana": 145.0,
-        "n": 11
+        "n": 12
       },
-      "deltaAyerMediana": 25.0,
+      "deltaAyerMediana": 0.0,
       "estado": "competitivo",
       "sugerencia": {
         "texto": "Precio competitivo respecto al mercado"
       },
       "historial": [
-        {
-          "fecha": "2026-11-23",
-          "mediana": 120.0,
-          "min": 115.0,
-          "tu": 120.0
-        },
         {
           "fecha": "2026-11-24",
           "mediana": 120.0,
@@ -1453,6 +1438,12 @@
         },
         {
           "fecha": "2026-12-08",
+          "mediana": 145.0,
+          "min": 115.0,
+          "tu": 120.0
+        },
+        {
+          "fecha": "2026-12-10",
           "mediana": 145.0,
           "min": 115.0,
           "tu": 120.0
@@ -1545,6 +1536,15 @@
           "titulo": "145 USD Itel A100C S 8GB RAM 128GB Negro",
           "precio": 145.0,
           "url": "https://www.revolico.com/item/itel-a100c-s-8gb-ram-128gb-negro-59357785",
+          "dias": null,
+          "moneda": "USD",
+          "orig": 145.0
+        },
+        {
+          "fuente": "revolico",
+          "titulo": "145 USD Table Itel A100C S 8GB RAM 128GB Negro",
+          "precio": 145.0,
+          "url": "https://www.revolico.com/item/table-itel-a100c-s-8gb-ram-128gb-negro-59434539",
           "dias": null,
           "moneda": "USD",
           "orig": 145.0
