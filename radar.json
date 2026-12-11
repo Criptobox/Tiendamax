@@ -1,6 +1,6 @@
 {
-  "actualizado": "2026-12-10T01:22:17.096240+00:00",
-  "fecha": "2026-12-10",
+  "actualizado": "2026-12-11T04:11:18.470144+00:00",
+  "fecha": "2026-12-11",
   "fuentes": [
     "revolico",
     "porlalivre",
@@ -10,7 +10,7 @@
   "resumen": {
     "vigilados": 8,
     "encimaMercado": 0,
-    "bajadasComp": 1,
+    "bajadasComp": 0,
     "sinDatos": 0
   },
   "productos": [
@@ -30,12 +30,6 @@
         "texto": "Precio competitivo respecto al mercado"
       },
       "historial": [
-        {
-          "fecha": "2026-11-24",
-          "mediana": 700.0,
-          "min": 600.0,
-          "tu": 640.0
-        },
         {
           "fecha": "2026-11-25",
           "mediana": 700.0,
@@ -110,6 +104,12 @@
         },
         {
           "fecha": "2026-12-10",
+          "mediana": 640.0,
+          "min": 600.0,
+          "tu": 620.0
+        },
+        {
+          "fecha": "2026-12-11",
           "mediana": 640.0,
           "min": 600.0,
           "tu": 620.0
@@ -210,12 +210,6 @@
       },
       "historial": [
         {
-          "fecha": "2026-11-24",
-          "mediana": 125.0,
-          "min": 125.0,
-          "tu": 125.0
-        },
-        {
           "fecha": "2026-11-25",
           "mediana": 125.0,
           "min": 125.0,
@@ -289,6 +283,12 @@
         },
         {
           "fecha": "2026-12-10",
+          "mediana": 115.0,
+          "min": 115.0,
+          "tu": 115.0
+        },
+        {
+          "fecha": "2026-12-11",
           "mediana": 115.0,
           "min": 115.0,
           "tu": 115.0
@@ -325,21 +325,15 @@
       "convertidos": 0,
       "mercado": {
         "min": 51.0,
-        "mediana": 112.5,
-        "n": 18
+        "mediana": 125.0,
+        "n": 19
       },
-      "deltaAyerMediana": 0.0,
+      "deltaAyerMediana": 12.5,
       "estado": "competitivo",
       "sugerencia": {
         "texto": "Precio competitivo respecto al mercado"
       },
       "historial": [
-        {
-          "fecha": "2026-11-24",
-          "mediana": 130.0,
-          "min": 51.0,
-          "tu": 90.0
-        },
         {
           "fecha": "2026-11-25",
           "mediana": 112.5,
@@ -415,6 +409,12 @@
         {
           "fecha": "2026-12-10",
           "mediana": 112.5,
+          "min": 51.0,
+          "tu": 75.0
+        },
+        {
+          "fecha": "2026-12-11",
+          "mediana": 125.0,
           "min": 51.0,
           "tu": 75.0
         }
@@ -539,6 +539,15 @@
         },
         {
           "fuente": "revolico",
+          "titulo": "135 USD Controlador Solar Boost Q7-LUMINA MPPT 1200W nuevo con mensajería !",
+          "precio": 135.0,
+          "url": "https://www.revolico.com/item/controlador-solar-boost-q7-lumina-mppt-1200w-nuevo-con-mensajeria-56299820",
+          "dias": null,
+          "moneda": "USD",
+          "orig": 135.0
+        },
+        {
+          "fuente": "revolico",
           "titulo": "138 USD Controlador Solar Boost Q7-LUMINA MPPT 1200W",
           "precio": 138.0,
           "url": "https://www.revolico.com/item/controlador-solar-boost-q7-lumina-mppt-1200w-58141393",
@@ -597,18 +606,12 @@
         "mediana": 110.0,
         "n": 12
       },
-      "deltaAyerMediana": -5.0,
+      "deltaAyerMediana": 0.0,
       "estado": "competitivo",
       "sugerencia": {
         "texto": "Precio competitivo respecto al mercado"
       },
       "historial": [
-        {
-          "fecha": "2026-11-24",
-          "mediana": 115.0,
-          "min": 85.0,
-          "tu": 115.0
-        },
         {
           "fecha": "2026-11-25",
           "mediana": 115.0,
@@ -683,6 +686,12 @@
         },
         {
           "fecha": "2026-12-10",
+          "mediana": 110.0,
+          "min": 78.0,
+          "tu": 105.0
+        },
+        {
+          "fecha": "2026-12-11",
           "mediana": 110.0,
           "min": 78.0,
           "tu": 105.0
@@ -819,12 +828,6 @@
       },
       "historial": [
         {
-          "fecha": "2026-11-24",
-          "mediana": 60.0,
-          "min": 60.0,
-          "tu": 60.0
-        },
-        {
           "fecha": "2026-11-25",
           "mediana": 60.0,
           "min": 60.0,
@@ -901,6 +904,12 @@
           "mediana": 60.0,
           "min": 60.0,
           "tu": 45.0
+        },
+        {
+          "fecha": "2026-12-11",
+          "mediana": 60.0,
+          "min": 60.0,
+          "tu": 45.0
         }
       ],
       "muestras": [
@@ -934,12 +943,6 @@
         "texto": "Precio competitivo respecto al mercado"
       },
       "historial": [
-        {
-          "fecha": "2026-11-24",
-          "mediana": 65.0,
-          "min": 45.0,
-          "tu": 65.0
-        },
         {
           "fecha": "2026-11-25",
           "mediana": 65.0,
@@ -1014,6 +1017,12 @@
         },
         {
           "fecha": "2026-12-10",
+          "mediana": 65.0,
+          "min": 45.0,
+          "tu": 65.0
+        },
+        {
+          "fecha": "2026-12-11",
           "mediana": 65.0,
           "min": 45.0,
           "tu": 65.0
@@ -1122,7 +1131,7 @@
       ],
       "busqueda": "interruptor transferencia automática ats lsp",
       "firma": "981c7ce4dc",
-      "descartados": 5
+      "descartados": 4
     },
     {
       "id": 1793733652655,
@@ -1140,12 +1149,6 @@
         "texto": "Precio competitivo respecto al mercado"
       },
       "historial": [
-        {
-          "fecha": "2026-11-24",
-          "mediana": 100.8,
-          "min": 97.0,
-          "tu": 110.0
-        },
         {
           "fecha": "2026-11-25",
           "mediana": 100.8,
@@ -1220,6 +1223,12 @@
         },
         {
           "fecha": "2026-12-10",
+          "mediana": 110.0,
+          "min": 96.96,
+          "tu": 110.0
+        },
+        {
+          "fecha": "2026-12-11",
           "mediana": 110.0,
           "min": 96.96,
           "tu": 110.0
@@ -1365,12 +1374,6 @@
       },
       "historial": [
         {
-          "fecha": "2026-11-24",
-          "mediana": 120.0,
-          "min": 115.0,
-          "tu": 120.0
-        },
-        {
           "fecha": "2026-11-25",
           "mediana": 120.0,
           "min": 115.0,
@@ -1444,6 +1447,12 @@
         },
         {
           "fecha": "2026-12-10",
+          "mediana": 145.0,
+          "min": 115.0,
+          "tu": 120.0
+        },
+        {
+          "fecha": "2026-12-11",
           "mediana": 145.0,
           "min": 115.0,
           "tu": 120.0
