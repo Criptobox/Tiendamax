@@ -1583,6 +1583,84 @@ html body .testimonios-grid{
   background:rgba(255,255,255,.08) !important;
 }
 
+/* ── Formulario de la tarjeta dentro del cartel ──
+   Oculto hasta que el flujo llega a los datos (el cartel añade la
+   clase pwa-form-activo): sustituye a los dos prompt() nativos. */
+.pwa-tarjeta-form{
+  display:none;
+  flex-direction:column;
+  gap:10px;
+}
+#pwa-install-banner.pwa-form-activo .pwa-tarjeta-form{
+  display:flex;
+}
+#pwa-install-banner.pwa-form-activo #pwa-install-btn{
+  display:none;
+}
+.pwa-form-label{
+  color:rgba(255,255,255,.85);
+  font-size:13px;
+  font-weight:700;
+  line-height:1.35;
+}
+.pwa-form-input{
+  width:100%;
+  box-sizing:border-box;
+  background:rgba(255,255,255,.07);
+  border:1px solid rgba(255,255,255,.16);
+  border-radius:12px;
+  color:#fff;
+  font-size:15px;
+  font-family:inherit;
+  padding:12px 14px;
+  outline:none;
+}
+.pwa-form-input::placeholder{
+  color:rgba(255,255,255,.35);
+}
+.pwa-form-input:focus{
+  border-color:#FF8A3D;
+  box-shadow:0 0 0 3px rgba(255,107,53,.25);
+}
+.pwa-form-tel{
+  display:flex;
+  align-items:stretch;
+  gap:8px;
+}
+.pwa-form-prefijo{
+  flex:none;
+  display:flex;
+  align-items:center;
+  background:rgba(255,255,255,.07);
+  border:1px solid rgba(255,255,255,.16);
+  border-radius:12px;
+  color:rgba(255,255,255,.85);
+  font-size:15px;
+  font-weight:700;
+  padding:0 12px;
+}
+.pwa-form-tel .pwa-form-input{
+  flex:1;
+  min-width:0;
+}
+.pwa-form-error{
+  color:#FF7A6B;
+  font-size:12.5px;
+  line-height:1.4;
+}
+.pwa-form-submit:disabled{
+  opacity:.6 !important;
+}
+@media(max-width:480px){
+  .pwa-form-label{
+    font-size:12.5px;
+  }
+  .pwa-form-input{
+    font-size:14px;
+    padding:11px 12px;
+  }
+}
+
 /* ── Modo claro ── */
 body.light-mode .pwa-banner-card{
     background:rgba(10,10,14,0.85);

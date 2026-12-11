@@ -550,6 +550,12 @@ function actualizarCountdownProductSelect() {
     var headerAvatar = null;
     var headerDistintivo = null;
     var headerPunto = null;
+    var tarjetaForm = null;
+    var tarjetaNombre = null;
+    var tarjetaTel = null;
+    var tarjetaError = null;
+    var tarjetaSubmit = null;
+    var enviandoSolicitud = false;
     var STORAGE_KEY = 'tm_pwa_dismiss';
     // Silueta genérica para el avatar cuando hay tarjeta pero aún no se ha
     // leído el nombre (el espejo tm_mi_tarjeta_dato llega después).
@@ -583,6 +589,7 @@ function actualizarCountdownProductSelect() {
     function hideBanner() {
         if (!banner) return;
         banner.classList.remove('pwa-show');
+        ocultarFormularioTarjeta();
         if (typeof actualizarOffsetsUI === 'function') actualizarOffsetsUI();
     }
 
@@ -664,18 +671,80 @@ function actualizarCountdownProductSelect() {
    function avisoTarjeta(texto, tipo) {
         if (typeof mostrarNotificacion === 'function') mostrarNotificacion(texto, tipo);
    }
-   function pedirDatosTarjeta() {
-        var nombre = null;
-      var tel = null;
-      try { nombre = prompt('¿A qué nombre te hacemos tu Tarjeta TiendaMax?'); } catch (e) {}
-      if (nombre == null) return null;
-      nombre = String(nombre).trim().slice(0, 60);
-      if (!nombre) return null;
-      try { tel = prompt('¿Tu WhatsApp? Es el número de tu tarjeta (solo lo usa TiendaMax).', ''); } catch (e) {}
-      if (tel == null) return null;
-      tel = String(tel).replace(/[^0-9+]/g, '').slice(0, 20);
-      if (tel.replace(/[^0-9]/g, '').length < 6) return null;
-      return { n: nombre, t: tel };
+   // Formulario propio dentro del cartel (antes dos prompt() nativos):
+   // nombre obligatorio; WhatsApp con +53 y la misma validación de
+   // siempre (mínimo 6 dígitos), sin endurecerla.
+   function normalizarTelWhatsApp(valor) {
+        var t = String(valor == null ? '' : valor).replace(/[^0-9+]/g, '').slice(0, 20);
+        var digitos = t.replace(/[^0-9]/g, '');
+        if (t.charAt(0) === '+') return { t: t, digitos: digitos };
+        if (digitos.length === 8) return { t: '+53' + digitos, digitos: digitos };
+        if (digitos.length === 10 && digitos.indexOf('53') === 0) return { t: '+' + digitos, digitos: digitos };
+        return { t: digitos, digitos: digitos };
+   }
+   function validarDatosTarjeta() {
+        var nombre = tarjetaNombre ? String(tarjetaNombre.value || '').trim().slice(0, 60) : '';
+        var norm = normalizarTelWhatsApp(tarjetaTel ? tarjetaTel.value : '');
+        if (!nombre) return { error: 'Escribe tu nombre para hacerte la tarjeta.' };
+        if (norm.digitos.length < 6) return { error: 'Revisa tu WhatsApp: escribe al menos 6 dígitos.' };
+        return { datos: { n: nombre, t: norm.t } };
+   }
+   function mostrarErrorFormulario(msg) {
+        if (!tarjetaError) return;
+        if (msg) { tarjetaError.textContent = msg; tarjetaError.hidden = false; }
+        else { tarjetaError.textContent = ''; tarjetaError.hidden = true; }
+   }
+   function mostrarFormularioTarjeta() {
+        if (!banner || !tarjetaForm) return;
+        mostrarCartel();
+        var t = banner.querySelector('.pwa-banner-title');
+        var x = banner.querySelector('.pwa-banner-text');
+        if (t) t.textContent = 'Crea tu Tarjeta TiendaMax';
+        if (x) x.textContent = 'Ya casi: dinos tu nombre y WhatsApp y tu tarjeta queda lista.';
+        mostrarErrorFormulario('');
+        if (tarjetaSubmit) { tarjetaSubmit.disabled = false; tarjetaSubmit.textContent = 'Crear mi tarjeta'; }
+        banner.classList.add('pwa-form-activo');
+        if (typeof actualizarOffsetsUI === 'function') actualizarOffsetsUI();
+        if (tarjetaNombre) { try { tarjetaNombre.focus(); } catch (e) {} }
+   }
+   function ocultarFormularioTarjeta() {
+        if (!banner) return;
+        banner.classList.remove('pwa-form-activo');
+        if (tarjetaForm) { try { tarjetaForm.reset(); } catch (e) {} }
+        mostrarErrorFormulario('');
+        if (tarjetaSubmit) { tarjetaSubmit.disabled = false; tarjetaSubmit.textContent = 'Crear mi tarjeta'; }
+        enviandoSolicitud = false;
+   }
+   function enviarFormularioTarjeta(ev) {
+        if (ev && ev.preventDefault) ev.preventDefault();
+        if (modoVista) {
+             if (typeof mostrarNotificacion === 'function') mostrarNotificacion('Vista previa: el diseño es el real, pero Instalar y la tarjeta solo funcionan en tiendamax.org', 'info');
+             return;
+        }
+        if (enviandoSolicitud || !tarjetaForm) return;
+        var val = validarDatosTarjeta();
+        if (!val.datos) {
+             mostrarErrorFormulario(val.error);
+             var nombreVacio = tarjetaNombre && !String(tarjetaNombre.value || '').trim();
+             var foco = nombreVacio ? tarjetaNombre : tarjetaTel;
+             if (foco) { try { foco.focus(); } catch (e) {} }
+             return;
+        }
+        mostrarErrorFormulario('');
+        enviandoSolicitud = true;
+        if (tarjetaSubmit) { tarjetaSubmit.disabled = true; tarjetaSubmit.textContent = 'Creando tu tarjeta…'; }
+        enviarSolicitudTarjeta(val.datos).then(function (ok) {
+             enviandoSolicitud = false;
+             if (ok) {
+                  try { localStorage.setItem('tm_solicitud_tarjeta', JSON.stringify({ ts: Date.now() })); } catch (e) {}
+                actualizarBotonTarjeta();
+                hideBanner();
+                avisoTarjeta('¡Solicitud enviada! Tu tarjeta se crea ahora: en tu primera compra en Vedado de $25 o más, dinos tu WhatsApp y se aplica tu descuento de 500 MN.', 'success');
+             } else {
+                  if (tarjetaSubmit) { tarjetaSubmit.disabled = false; tarjetaSubmit.textContent = 'Crear mi tarjeta'; }
+                  mostrarErrorFormulario('No pude enviar tu solicitud. Inténtalo luego.');
+             }
+        });
    }
    function enviarSolicitudTarjeta(datos) {
         var did = '';
@@ -699,6 +768,7 @@ function actualizarCountdownProductSelect() {
    function despuesDeInstalar() {
         if (!campanaTarjetaOn()) {
              avisoTarjeta('¡TiendaMax instalada!', 'success');
+             hideBanner();
            return;
         }
       var permiso = 'default';
@@ -722,20 +792,7 @@ function actualizarCountdownProductSelect() {
       var listo = Promise.resolve(reg).then(function () { return true; }, function () { return false; });
       var tope = new Promise(function (res) { setTimeout(function () { res(false); }, 8000); });
       Promise.race([listo, tope]).then(function () {
-           var datos = pedirDatosTarjeta();
-         if (!datos) {
-              avisoTarjeta('TiendaMax instalada. Sin tu nombre y WhatsApp no puedo crear tu tarjeta.', 'info');
-            return;
-         }
-         enviarSolicitudTarjeta(datos).then(function (ok) {
-              if (ok) {
-                   try { localStorage.setItem('tm_solicitud_tarjeta', JSON.stringify({ ts: Date.now() })); } catch (e) {}
-                 actualizarBotonTarjeta();
-                 avisoTarjeta('¡Solicitud enviada! Tu tarjeta se crea ahora: en tu primera compra en Vedado de $25 o más, dinos tu WhatsApp y se aplica tu descuento de 500 MN.', 'success');
-              } else {
-                   avisoTarjeta('TiendaMax instalada, pero no pude enviar tu solicitud. Inténtalo luego desde tu tarjeta.', 'error');
-              }
-         });
+           mostrarFormularioTarjeta();
       });
    }
   // Modo vista: muestra el cartel sin esperar a beforeinstallprompt y sin las comprobaciones del uso real (descarte y solicitud ya enviada).
@@ -751,6 +808,14 @@ function actualizarCountdownProductSelect() {
         if (!banner) return;
         installBtn = document.getElementById('pwa-install-btn');
         dismissBtn = document.getElementById('pwa-install-dismiss');
+        tarjetaForm = document.getElementById('pwa-tarjeta-form');
+        if (tarjetaForm) {
+            tarjetaNombre = document.getElementById('pwa-tarjeta-nombre');
+            tarjetaTel = document.getElementById('pwa-tarjeta-tel');
+            tarjetaError = document.getElementById('pwa-tarjeta-error');
+            tarjetaSubmit = tarjetaForm.querySelector('button[type="submit"]');
+            tarjetaForm.addEventListener('submit', enviarFormularioTarjeta);
+        }
         headerBtn = document.getElementById('tmTarjetaHeaderBtn');
         if (headerBtn) {
             headerCaja = headerBtn.querySelector('.tm-tarjeta-caja');
@@ -779,19 +844,23 @@ function actualizarCountdownProductSelect() {
                     // navegador nunca ofrece instalar (p. ej. iPhone): el
                     // botón no se queda muerto; se salta la instalación y
                     // se sigue con el flujo de la tarjeta (notificaciones
-                    // → nombre/WhatsApp → solicitud).
+                    // → formulario → solicitud). El cartel se queda abierto
+                    // para el formulario.
                     if (campanaTarjetaOn()) despuesDeInstalar();
-                    else avisoTarjeta('En este navegador no se puede instalar desde aquí: usa el menú del navegador para añadir TiendaMax a tu pantalla de inicio.', 'info');
-                    hideBanner();
+                    else {
+                        avisoTarjeta('En este navegador no se puede instalar desde aquí: usa el menú del navegador para añadir TiendaMax a tu pantalla de inicio.', 'info');
+                        hideBanner();
+                    }
                     return;
                 }
                 deferredPrompt.prompt();
                 deferredPrompt.userChoice.then(function(choiceResult) {
+                    deferredPrompt = null;
                     if (choiceResult.outcome === 'accepted') {
                         despuesDeInstalar();
+                    } else {
+                        hideBanner();
                     }
-                    deferredPrompt = null;
-                    hideBanner();
                 }).catch(function() {
                     deferredPrompt = null;
                     hideBanner();
