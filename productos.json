@@ -78,7 +78,7 @@
       "1x Par de pinzas caimán para batería",
       "1x Par de mosfet"
     ],
-    "rev": 1796846734640,
+    "rev": 1797009775590,
     "descripcion": "Cuando se va la luz, el Tataliken 4000W saca corriente de una batería de 12V y la convierte en 110/120V para el refrigerador, el ventilador o el televisor. Entrega 2000W continuos y 4000W de pico, con onda sinusoidal modificada. Sirve con sistemas solares y bancos de baterías de 12V."
   },
   {
@@ -173,7 +173,7 @@
       "1× Cable de alimentación USB (no incluye espiga / adaptador de corriente de pared)",
       "1× Guía de uso rápido"
     ],
-    "rev": 1796846734640,
+    "rev": 1797009775590,
     "descripcion": "Solución eficiente para expandir tu red local. Este switch permite conectar hasta 8 dispositivos cableados simultáneamente, garantizando velocidades de transferencia de datos ultra rápidas sin pérdida de calidad."
   },
   {
@@ -250,7 +250,7 @@
     "idealPara": [
       "Monitoreo de peso personal y control de salud."
     ],
-    "rev": 1796846734640,
+    "rev": 1797009775590,
     "slugsAnteriores": [
       "bascula-digital-alta"
     ],
@@ -323,7 +323,7 @@
     "idealPara": [
       "Soldadura de precisión en acero inoxidable, aluminio y otros metales."
     ],
-    "rev": 1796846734640,
+    "rev": 1797009775590,
     "descripcion": "Para soldar acero inoxidable, aluminio y hierro con precisión, esta antorcha TIG manual deja un cordón limpio y controlado. El kit trae los consumibles para empezar a trabajar de inmediato, sin comprar nada aparte. Herramienta de taller para trabajos finos de soldadura."
   },
   {
@@ -417,7 +417,7 @@
       "1× Batería Automotriz Lubrim (12V - 75Ah)",
       "2× Tapas protectoras de bornes (integradas)"
     ],
-    "rev": 1796846734640,
+    "rev": 1797009775590,
     "almacenId": "alm_1796605239010",
     "descripcion": "Batería de alto rendimiento diseñada específicamente para el sector automotriz, ofreciendo una fuente de energía constante y segura para el encendido y funcionamiento de diversos sistemas eléctricos. Su construcción robusta garantiza una larga vida útil y una respuesta eficiente en condiciones de uso diario."
   },
@@ -493,7 +493,7 @@
     "idealPara": [
       "Recuperación post-entrenamiento, alivio de dolores musculares, mejora de la flexibilidad y relajación diaria."
     ],
-    "rev": 1796846734640,
+    "rev": 1797009775590,
     "descripcion": "Después de entrenar o de un día largo de trabajo, la pistola de percusión afloja la tensión muscular y ayuda a recuperarse. Trae 4 cabezales para cada zona del cuerpo y se carga por USB tipo C, así que no necesita pilas ni cargador especial."
   },
   {
@@ -552,7 +552,7 @@
     "incluye": [
       "1x Cargador Inteligente de 15 Amperes:"
     ],
-    "rev": 1796846734640,
+    "rev": 1797009775590,
     "descripcion": "Cargador inteligente de batería de 15A (12V) / 8A (24V), carga por pulsos de 9 etapas con pantalla digital. Carga y repara baterías de ácido-plomo, calcio, gel y húmedas. Incluye cables con pinzas para conectar directo a la batería."
   },
   {
@@ -647,7 +647,7 @@
       "1× Abrazadera / kit de sujeción para montaje en mástil o poste",
       "1× Manual de usuario"
     ],
-    "rev": 1796846734640,
+    "rev": 1797009775590,
     "slugsAnteriores": [
       "cpe-exterior-kuwfi-4g-wifi"
     ],
@@ -708,7 +708,7 @@
     "incluye": [
       "1x Cargador 10 Amperes"
     ],
-    "rev": 1796846734640,
+    "rev": 1797009775590,
     "descripcion": "Cargador/reparador inteligente de batería de 10A, para 12V y 24V, auto-voltaje (110V y 220V). Soporta baterías de litio, LiFePO4 y plomo-ácido (AGM, GEL, SLA, inundada, WET, EFB). Carga en 10 etapas con pantalla digital, modos para moto, carro y reparación. Incluye cables con pinzas."
   },
   {
@@ -809,7 +809,7 @@
       "1× Controlador Solar MPPT 100A PowMr M100 PRO",
       "1× Manual de usuario e instrucciones de configuración"
     ],
-    "rev": 1796846734640,
+    "rev": 1797009775590,
     "descripcion": "El controlador MPPT 100A de PowMr aprovecha mejor la energía de los paneles solares y carga el banco de baterías sin desperdiciar sol. Trabaja con 12V, 24V, 36V y 48V, en automático o configurado a mano, y trae pantalla LCD para ver los parámetros del sistema."
   },
   {
@@ -895,7 +895,7 @@
     "slugsAnteriores": [
       "inversor-solar-mppt-3-6kw"
     ],
-    "rev": 1796846734640,
+    "rev": 1797009775590,
     "descripcion": "Inversor solar híbrido inteligente PowMr, 3.6KW, MPPT de 120A integrado, entrada de 24V DC a salida de 110V AC. Potencia máxima de paneles solares 4200W, voltaje máximo de entrada 500V. Doble salida (on-grid/off-grid), compatible con baterías de plomo-ácido y litio de 24V. Pantalla con indicadores de carga solar y de batería en tiempo real."
   },
   {
@@ -973,7 +973,7 @@
       "1x Kit de fijación mural",
       "1x Manual de usuario y configuración"
     ],
-    "rev": 1796846734640,
+    "rev": 1797009775590,
     "descripcion": "La solución definitiva para la autonomía energética de tu hogar o negocio. Con una potencia nominal de 5000W, este inversor híbrido gestiona con eficiencia la energía solar, el respaldo de baterías y la red eléctrica, garantizando un suministro continuo y estable."
   },
   {
@@ -1032,7 +1032,7 @@
     "incluye": [
       "1x Controlador de Carga Solar MPPT - 100A"
     ],
-    "rev": 1796846734640,
+    "rev": 1797009775590,
     "descripcion": "Controlador de carga solar MPPT de 100A, automático para sistemas de 12V, 24V, 36V y 48V. Pantalla LCD con indicadores de voltaje de batería y corriente de carga en tiempo real, botones de configuración (reset, menú, encendido/apagado). Medidas 19.5 x 18.3cm, para montar en pared."
   },
   {
@@ -1141,7 +1141,7 @@
     "slugsAnteriores": [
       "generador-solar-ac180"
     ],
-    "rev": 1796846734640,
+    "rev": 1797009775590,
     "almacenId": "alm_1796605239010",
     "descripcion": "En el apagón, el BLUETTI AC180 mantiene encendidos el refrigerador, el ventilador, las luces y el teléfono. Entrega 1800W continuos con picos de 2700W y guarda 1152Wh. Trae varias salidas AC, puertos USB-C y USB-A de carga rápida, salida DC tipo encendedor y pantalla digital. Se carga de la corriente o con panel solar."
   },
@@ -1221,7 +1221,7 @@
     "imagenes": [
       "https://tiendamax.org/imagenes/img_1778104985977.webp"
     ],
-    "rev": 1796846734640,
+    "rev": 1797009775590,
     "descripcion": "La estación BLUETTI AC180P guarda 1440Wh y entrega 1800W continuos para mantener la casa encendida por más horas en el apagón. Tiene 4 tomas de corriente AC, salida DC de 12V y puertos USB-C y USB-A de carga rápida. La pantalla muestra la batería y la entrada y salida de energía en tiempo real, y se carga de la corriente o con panel solar."
   },
   {
@@ -1274,7 +1274,7 @@
     "incluye": [
       "1x Mannol 5W30 5L"
     ],
-    "rev": 1796846734640,
+    "rev": 1797009775590,
     "almacenId": "alm_1796605239010",
     "descripcion": "Aceite de motor Mannol Longlife 504/507, 5W-30, en envase de 5 litros, para motores del grupo Volkswagen y Audi que piden especificación Longlife. Mantiene el motor limpio y protegido entre cambios más espaciados, sin perder viscosidad."
   },
@@ -1318,7 +1318,7 @@
     "slugsAnteriores": [
       "mannol-ag13-40-c-4014-5l"
     ],
-    "rev": 1796846734640,
+    "rev": 1797009775590,
     "precioOriginal": 0,
     "comision": 0.75,
     "comisionMoneda": "USD",
@@ -1369,7 +1369,7 @@
     "slugsAnteriores": [
       "mannol-ag13-40-c-4013-5l"
     ],
-    "rev": 1796846734640,
+    "rev": 1797009775590,
     "precioOriginal": 0,
     "comision": 0.75,
     "comisionMoneda": "USD",
@@ -1420,7 +1420,7 @@
     "slugsAnteriores": [
       "mannol-ag11-40-c-4011-5l"
     ],
-    "rev": 1796846734640,
+    "rev": 1797009775590,
     "precioOriginal": 0,
     "comision": 0.75,
     "comisionMoneda": "USD",
@@ -1502,7 +1502,7 @@
     "slugsAnteriores": [
       "juego-fundas-edicion"
     ],
-    "rev": 1796846734640,
+    "rev": 1797009775590,
     "descripcion": "Protección de alta gama y diseño ergonómico para interiores de vehículo impecables."
   },
   {
@@ -1555,7 +1555,7 @@
     "incluye": [
       "1x Mannol Safari 20W - 50 7404 5L"
     ],
-    "rev": 1796913844452,
+    "rev": 1797009775590,
     "almacenId": "alm_1796605239010",
     "descripcion": "Aceite de motor MANNOL SAFARI 20W-50 (código 7404), API SN/CH-4, con tecnología ESTER. Envase de 5 litros. Recomendado para motores que requieren viscosidad alta, típico de autos más viejos o climas cálidos."
   },
@@ -1608,7 +1608,7 @@
     "incluye": [
       "1x Mannol Special PLUS 10W - 30 7512. 5L"
     ],
-    "rev": 1796846734640,
+    "rev": 1797009775590,
     "almacenId": "alm_1796605239010",
     "descripcion": "Aceite de motor Mannol Special Plus 10W-30, código 7512, sintético con tecnología Ester, API SN y ACEA A3/B4. Envase de 5 litros para motores de gasolina y diésel de Volkswagen y Mercedes Benz que piden 10W-30."
   },
@@ -1678,7 +1678,7 @@
     "idealPara": [
       "Recuperación post-entrenamiento, relajación miofascial y tratamiento de tensiones musculares."
     ],
-    "rev": 1796846734640,
+    "rev": 1797009775590,
     "descripcion": "La pistola triangular de masaje llega a cada zona del cuerpo con sus 8 cabezales: espalda, piernas, brazos y cuello. El masaje de percusión afloja la tensión y ayuda a recuperarse después de entrenar o de una jornada larga."
   },
   {
@@ -1771,7 +1771,7 @@
       "1× Cable de alimentación USB (no incluye espiga / adaptador de corriente de pared)",
       "1× Guía de uso rápido"
     ],
-    "rev": 1796846734640,
+    "rev": 1797009775590,
     "descripcion": "Cuando los puertos del router no alcanzan, este switch de 5 puertos Gigabit conecta más equipos por cable a 1000 Mbps. Conexión estable para la casa o la oficina, sin cortes cuando varios equipos usan la red a la vez."
   },
   {
@@ -1869,7 +1869,7 @@
       "1× Cable de red Ethernet RJ45",
       "1× Guía de instalación rápida"
     ],
-    "rev": 1796846734640,
+    "rev": 1797009775590,
     "descripcion": "El Tenda AC6 reparte WiFi de doble banda por toda la casa a 1200 Mbps: 867 Mbps en 5 GHz y 300 Mbps en 2.4 GHz. Sus 4 antenas externas con Beamforming empujan la señal a cada cuarto, y también funciona como punto de acceso. Se administra desde la aplicación del teléfono."
   },
   {
@@ -1938,7 +1938,7 @@
       "https://tiendamax.org/imagenes/img_1789066844710.webp",
       "https://tiendamax.org/imagenes/img_1778336859697.webp"
     ],
-    "rev": 1796846734640,
+    "rev": 1797009775590,
     "descripcion": "Toldo de sombra rectangular color beige, de 2m x 4m, con tela transpirable que bloquea el 90% de los rayos UV. Se instala amarrado a postes o paredes con sus argollas, para el patio, la piscina o la terraza, sin obra ni herramientas especiales."
   },
   {
@@ -2022,7 +2022,7 @@
     "slugsAnteriores": [
       "camaras-seguridad-v380-pro"
     ],
-    "rev": 1796846734640,
+    "rev": 1797009775590,
     "descripcion": "Cámara de seguridad WiFi V380 Pro, forma de bombillo (rosca estándar E27, se instala en cualquier lámpara). Visión nocturna con LEDs infrarrojos, giro motorizado (pan-tilt) para cubrir más ángulo. Se controla desde el celular con la app V380 Pro."
   },
   {
@@ -2096,7 +2096,7 @@
     "incluye": [
       "1x Cerradura de Puerta Inteligente Biométrica Con Lector de Huellas y Teclado Numérico"
     ],
-    "rev": 1796846734640,
+    "rev": 1797009775590,
     "descripcion": "Cerradura de puerta con huella dactilar, teclado numérico, código de acceso y control por aplicación: abre sin llaves y decide quién entra a la casa o la oficina. El sensor biométrico reconoce la huella al instante y desde el teléfono se administran los accesos y se abre a distancia."
   },
   {
@@ -2173,7 +2173,7 @@
     "incluye": [
       "1x KIT de Cámaras de Seguridad Zosi Con Dvr 8 Canales"
     ],
-    "rev": 1796846734640,
+    "rev": 1797009775590,
     "descripcion": "Kit de videovigilancia Zosi, nuevo en caja, con 4 cámaras y DVR de 8 canales 5MP Lite. Graba de día y de noche con compresión H.265+, y acepta cámaras analógicas, HD-TVI, CVI y AHD, para la casa o el negocio."
   },
   {
@@ -2216,7 +2216,7 @@
     "incluye": [
       "1x Portacelulares"
     ],
-    "rev": 1796846734640,
+    "rev": 1797009775590,
     "descripcion": "Portacelular para bicicleta, marca ThinkRider, se monta en el tubo delantero del cuadro. Ventana táctil transparente para usar el teléfono sin sacarlo, cierre con cremallera, resistente al agua. Con bolsillo de almacenamiento."
   },
   {
@@ -2265,7 +2265,7 @@
     "incluye": [
       "1x Linterna de Cabeza"
     ],
-    "rev": 1796846734640,
+    "rev": 1797009775590,
     "descripcion": "Linterna de cabeza LED de 30W con luz blanca de largo alcance y 3 baterías de litio recargables. Tiene zoom ajustable, indicador de batería con porcentaje y hasta 12 horas de luz, con ajuste de 90 grados. Deja las manos libres en el apagón o trabajando de noche."
   },
   {
@@ -2356,7 +2356,7 @@
     "slugsAnteriores": [
       "adaptador-poe-24v-0-3a"
     ],
-    "rev": 1796846734640,
+    "rev": 1797009775590,
     "descripcion": "Inyector PoE original de Ubiquiti, de 24V y 0.3A, que alimenta puntos de acceso, radios y equipos de red por el mismo cable Ethernet, sin fuente aparte junto al equipo. La alimentación que tus equipos Ubiquiti necesitan, sin adaptaciones."
   },
   {
@@ -2404,7 +2404,7 @@
       "🧰 Cabezales: 3",
       "🔌 Alimentación: Toma del encendedor (cigarrera)"
     ],
-    "rev": 1796846734640,
+    "rev": 1797009775590,
     "descripcion": "Ventilador para carro de 3 cabezales que se conecta a la cigarrera del encendedor. Refresca el interior en los días de calor sin gastar el aire acondicionado, con aire dirigido a cada ocupante y sin instalación: se enchufa y listo."
   },
   {
@@ -2475,7 +2475,7 @@
     "incluye": [
       "1x Timbre de Puerta Inteligente Con Cámara HD e Intercomunicador WiFi"
     ],
-    "rev": 1796846734640,
+    "rev": 1797009775590,
     "descripcion": "Timbre de puerta con cámara HD y WiFi: ves, escuchas y hablas con quien toca, desde el teléfono y estés donde estés, si tienes internet en la casa. Incluye el altavoz chime para interiores y cambio de voz, para la entrada de la casa."
   },
   {
@@ -2532,7 +2532,7 @@
       "📱 Carga inalámbrica: Sí",
       "🔦 Linterna LED: Incorporada"
     ],
-    "rev": 1796846734640,
+    "rev": 1797009775590,
     "descripcion": "Power bank resistente de 30 000mAh con panel solar, carga inalámbrica y linterna LED. Carga el teléfono y otros dispositivos por sus dos puertos USB, y se recarga con corriente normal o con el sol. Para apagones o salidas al campo."
   },
   {
@@ -2586,7 +2586,7 @@
     "imagenes": [
       "https://tiendamax.org/imagenes/img_1778546645170_ext.webp"
     ],
-    "rev": 1796846734640,
+    "rev": 1797009775590,
     "descripcion": "Juego de llantas/rines R14, diseño deportivo de 5 rayos, acabado negro con detalle rojo. Vienen nuevas en su caja."
   },
   {
@@ -2644,7 +2644,7 @@
     "imagenes": [
       "https://tiendamax.org/imagenes/img_1778546857180_ext.webp"
     ],
-    "rev": 1796846734640,
+    "rev": 1797009775590,
     "descripcion": "Juego de llantas/rines R15, marca Ocenti Racing, diseño deportivo de 5 rayos, acabado negro pulido. Vienen nuevas en su caja."
   },
   {
@@ -2688,7 +2688,7 @@
     "incluye": [
       "1x Gamesir X5 LITE"
     ],
-    "rev": 1796846734640,
+    "rev": 1797009775590,
     "descripcion": "Control GameSir X5 Lite Type-C, mando telescópico para celular (se acopla directo al teléfono), compatible con juegos con antidelay. Incluye botones/tapas extra intercambiables."
   },
   {
@@ -2744,7 +2744,7 @@
     "slugsAnteriores": [
       "mannol-ts-4-15w40-7104-5l"
     ],
-    "rev": 1796846734640,
+    "rev": 1797009775590,
     "descripcion": "Aceite de motor MANNOL TS-4 SHPD (código 7104), 15W-40, API CI-4 Plus/CH-4/SL, ACEA E7, especial para camiones. Envase de 5 litros."
   },
   {
@@ -2797,7 +2797,7 @@
     "incluye": [
       "1x Mannol Defender 10W - 40 7507. 5L"
     ],
-    "rev": 1796846734640,
+    "rev": 1797009775590,
     "descripcion": "Aceite de motor Mannol Defender, código 7507, 10W-40 sintético con éster, API SP y ACEA A3/B4. Envase de 5 litros, para motores de gasolina y diésel, de carros nuevos y antiguos. Su base hidrosintética protege el motor en frío y en calor, y ayuda a mantenerlo limpio entre cambios."
   },
   {
@@ -2900,7 +2900,7 @@
       "1× Garrafa de Aceite Sintético MANNOL Energy 7511 5W-30 (Ester Technology)"
     ],
     "slug": "mannol-energy-7511-5w30",
-    "rev": 1796846734640,
+    "rev": 1797009775590,
     "seoTitle": "Mannol Energy 7511 5W-30 en Cuba | TiendaMax",
     "seoDescription": "Aceite Mannol Energy 5W-30 sintético de 5 litros, con tecnología Ester, para motores modernos de gasolina y diésel, con y sin turbo.",
     "almacenId": "alm_1796605239010",
@@ -2964,7 +2964,7 @@
     "slugsAnteriores": [
       "kit-4-zosi-disco-duro"
     ],
-    "rev": 1796846734640,
+    "rev": 1797009775590,
     "descripcion": "Kit de 4 cámaras de seguridad ZOSI con grabador DVR y disco duro de 1TB ya incluido (listo para grabar sin comprar nada más). Cámaras tipo bala con visión nocturna infrarroja, para exterior."
   },
   {
@@ -3035,7 +3035,7 @@
     "idealPara": [
       "Entrenar, correr o el día a día, con secado rápido después del sudor."
     ],
-    "rev": 1796846734640,
+    "rev": 1797009775590,
     "descripcion": "Short deportivo de nylon, cintura elástica con cordón y bolsillo lateral con cierre. La franja reflectiva en la pierna se ve de noche. Talla M, en verde olivo, gris oscuro, azul marino y gris claro. Seca rápido después de lavarlo."
   },
   {
@@ -3101,7 +3101,7 @@
     "incluye": [
       "Estacas de fijación, cuerdas de sujeción y bolsa de transporte."
     ],
-    "rev": 1796846734640,
+    "rev": 1797009775590,
     "idealPara": [
       "Armar sombra en un momento en la playa o el campismo, sin herramientas",
       "Salidas al campo o picnic con la familia"
@@ -3142,7 +3142,7 @@
     "incluye": [
       "1x Linterna Marca Registrada \"Hecloud\""
     ],
-    "rev": 1796846734640,
+    "rev": 1797009775590,
     "descripcion": "Linterna de buceo Hecloud, modelo HCF1187, para buceo, pesca submarina y exploración en aguas profundas. Tiene 3 niveles de brillo: baja, alta y estroboscópica. Incluye batería recargable, cargador, cable USB y correa de mano."
   },
   {
@@ -3191,7 +3191,7 @@
     "incluye": [
       "1x Cargador Inteligente de Alta Potencia 84V 10A"
     ],
-    "rev": 1796846734640,
+    "rev": 1797009775590,
     "descripcion": "Cargador inteligente de alta potencia, 84V 10A, entrada 110V. Pantalla digital que muestra porcentaje de carga y estado (cargando/completo). Para baterías de litio de patinetas o bicicletas eléctricas de 84V."
   },
   {
@@ -3247,7 +3247,7 @@
     "slugsAnteriores": [
       "cargador-bien-72v-5a-84v"
     ],
-    "rev": 1797009492988,
+    "rev": 1797009775590,
     "precioOriginal": 0,
     "comisionMoneda": "USD",
     "imagenes": [
@@ -3292,7 +3292,7 @@
     "incluye": [
       "1x Espejos Retrovisores Deportivos Shenao Stealth Winglet"
     ],
-    "rev": 1796846734640,
+    "rev": 1797009775590,
     "descripcion": "Espejos retrovisores deportivos marca Shenao, estilo winglet/alerón, acabado negro mate. Incluye tornillería para instalación. Para carros deportivos o tuneados."
   },
   {
@@ -3342,7 +3342,7 @@
       "✨ Diseño: Tipo Stealth (alerón)",
       "🔩 Instalación: Incluye tornillería"
     ],
-    "rev": 1796846734640,
+    "rev": 1797009775590,
     "descripcion": "Espejos retrovisores deportivos tipo Stealth, acabado fibra de carbón premium. Incluye tornillería para instalación."
   },
   {
@@ -3395,7 +3395,7 @@
       "🕶️ Cristal: Con tinte",
       "🔩 Instalación: Incluye tornillería"
     ],
-    "rev": 1796846734640,
+    "rev": 1797009775590,
     "precioOriginal": 0,
     "comisionMoneda": "USD",
     "imagenes": [
@@ -3466,7 +3466,7 @@
       "🎨 Color: Negro con blanco",
       "🔧 Conexión: Directo a la tubería de agua"
     ],
-    "rev": 1796846734640,
+    "rev": 1797009775590,
     "descripcion": "Calentador eléctrico instantáneo de agua (sin tanque), panel digital de control, negro con blanco. Incluye ducha de mano y manguera flexible. Se conecta directo a la tubería de agua para dar agua caliente al instante."
   },
   {
@@ -3530,7 +3530,7 @@
     "slugsAnteriores": [
       "cargadores-inteligentes-25a"
     ],
-    "rev": 1796846734640,
+    "rev": 1797009775590,
     "descripcion": "Cargador inteligente de batería de 25A, para 24V. Reconoce automático el voltaje, con modo de reparación de un toque para baterías sulfatadas. Compatible con baterías de plomo-ácido, AGM, GEL, EFB y LiFePO4. Incluye cables con pinzas."
   },
   {
@@ -3604,7 +3604,7 @@
     "slugsAnteriores": [
       "controlador-60-amp-m60-ultra"
     ],
-    "rev": 1796846734640,
+    "rev": 1797009775590,
     "descripcion": "Controlador de carga solar MPPT PowMr M60 Ultra, de 60A. Compatible con sistemas de 12V, 24V, 36V y 48V. Pantalla LCD con botones de configuración y monitoreo en tiempo real."
   },
   {
@@ -3679,7 +3679,7 @@
       "1x Controlador Solar PowMr 80A MPPT",
       "1x Manual de conexión"
     ],
-    "rev": 1796846734640,
+    "rev": 1797009775590,
     "descripcion": "Controlador de carga solar MPPT de 80A que pasa la energía de los paneles a las baterías aprovechando cada rayo de sol. Detecta solo el voltaje del banco, de 12V a 48V, y la pantalla LCD muestra los parámetros del sistema en tiempo real."
   },
   {
@@ -3781,7 +3781,7 @@
       "Llevar de viaje, paseos en bicicleta o caminatas gracias a su formato compacto, ligero y cordón de transporte.",
       "Disfrutar de música, podcasts y películas desde el móvil, tablet o laptop con sonido claro y graves envolventes."
     ],
-    "rev": 1796846734640,
+    "rev": 1797009775590,
     "descripcion": "Bocina portátil Xiaomi Sound Outdoor de 30W, nueva en caja, para escuchar música en el patio, la playa o una reunión. Audio de alta fidelidad con potencia de sobra para exteriores, en un altavoz que se lleva a cualquier lado."
   },
   {
@@ -3853,7 +3853,7 @@
     "slugsAnteriores": [
       "raqueta-electrica-recargable"
     ],
-    "rev": 1796846734640,
+    "rev": 1797009775590,
     "descripcion": "Raqueta eléctrica recargable, verde y negra, para cazar mosquitos y moscas al instante con una descarga en su red central. Sin veneno ni humo, limpia y segura para usar en la casa. Con mango ergonómico para llegar a cada rincón."
   },
   {
@@ -3925,7 +3925,7 @@
     "incluye": [
       "1x Cámara de Seguridad Bullet Zosi"
     ],
-    "rev": 1796846734640,
+    "rev": 1797009775590,
     "descripcion": "Cámara de vigilancia tipo bullet de Zosi, en negro o blanco, para la casa o el negocio. Ve de día y de noche gracias a sus LEDs infrarrojos, y su carcasa resiste la intemperie en exteriores. Para videovigilancia residencial y comercial."
   },
   {
@@ -4031,7 +4031,7 @@
     "slugsAnteriores": [
       "tenda-rx2-pro-wifi-6"
     ],
-    "rev": 1796846734640,
+    "rev": 1797009775590,
     "descripcion": "Router Tenda RX2 Pro con WiFi 6 de doble banda Gigabit: 1201 Mbps en 5 GHz y 300 Mbps en 2.4 GHz, para 1501 Mbps en total. Sus 5 antenas de 6dBi cubren la casa y los puertos Gigabit mantienen la velocidad con varios dispositivos conectados a la vez."
   },
   {
@@ -4104,7 +4104,7 @@
     "incluye": [
       "1x Sistema de Seguridad Zosi Para el Hogar - 8 Canales"
     ],
-    "rev": 1796846734640,
+    "rev": 1797009775590,
     "descripcion": "Sistema completo de videovigilancia Zosi para la casa o el negocio: DVR de 8 canales con 5MP y 8 cámaras de alta definición que graban de forma continua, de día y de noche. El disco duro de 1TB guarda las grabaciones sin borrar nada a cada rato."
   },
   {
@@ -4169,7 +4169,7 @@
     "incluye": [
       "1x Gorro de Buceo / Capucha de Neopreno Gianso 3MM"
     ],
-    "rev": 1796846734640,
+    "rev": 1797009775590,
     "idealPara": [
       "Bucear más rato sin que el frío del agua te saque",
       "Esnórquel y deportes acuáticos"
@@ -4254,7 +4254,7 @@
     "idealPara": [
       "Fiestas y reuniones donde se busca volumen y luces."
     ],
-    "rev": 1796846734640,
+    "rev": 1797009775590,
     "descripcion": "Bocina Bluetooth portátil MSY Audio Beat Boom F10, forma alargada con luces RGB que recorren los laterales al ritmo de la música. Controles en la parte superior."
   },
   {
@@ -4359,7 +4359,7 @@
       "1× Probador Digital de Baterías Automotrices con pinzas tipo caimán integradas",
       "1× Manual de usuario e instrucciones de operación"
     ],
-    "rev": 1796846734640,
+    "rev": 1797009775590,
     "descripcion": "Probador digital de baterías de 12V que mide la salud, la carga y el rendimiento del sistema de arranque del carro, de 100 a 2000 CCA. Pantalla a color y teclado de navegación para hacer la prueba completa en minutos, antes de que la batería te deje botado."
   },
   {
@@ -4416,7 +4416,7 @@
         "d": "Tamaño reducido: entra donde un ventilador de techo normal no cabe."
       }
     ],
-    "rev": 1796846734640,
+    "rev": 1797009775590,
     "descripcion": "Mini ventilador de techo de medio metro de envergadura, con aspas blancas y 3 velocidades, para cuartos donde no cabe uno grande. Sus luces cambian de blanco a amarillo cálido y se regulan, así que ventila e ilumina con un solo equipo."
   },
   {
@@ -4489,7 +4489,7 @@
     "slugsAnteriores": [
       "creatina-luckycare-5000-mg"
     ],
-    "rev": 1796846734640,
+    "rev": 1797009775590,
     "descripcion": "Creatina monohidratada Luckycare, en polvo micronizado, 5000mg por porción. Envase de 500g. Para mejorar el rendimiento en el entrenamiento y la recuperación muscular."
   },
   {
@@ -4587,7 +4587,7 @@
       "1× Extensor de Cobertura Wi-Fi TP-Link TL-WA855RE (N300)",
       "1× Guía de instalación rápida"
     ],
-    "rev": 1796846734640,
+    "rev": 1797009775590,
     "slugsAnteriores": [
       "repetidor-tl-wa855re-n300"
     ],
@@ -4692,7 +4692,7 @@
       "1× Cable de red Ethernet RJ45",
       "1× Guía de instalación rápida"
     ],
-    "rev": 1796846734640,
+    "rev": 1797009775590,
     "almacenId": "alm_1796605239010",
     "descripcion": "Router TP-Link Archer C54 de doble banda AC1200 que separa el tráfico en 2.4 GHz y 5 GHz, para ver series en streaming y navegar al mismo tiempo sin que uno le quite velocidad al otro. Compacto, con 4 antenas externas y puertos Fast Ethernet."
   },
@@ -4776,7 +4776,7 @@
       "1x Manual de instrucciones",
       "1x Garantía de 15 días"
     ],
-    "rev": 1796846734640,
+    "rev": 1797009775590,
     "descripcion": "Inversor solar Must PV15-1524 de 1500W continuos que alimenta la casa con energía del sol y respalda con la red cuando hace falta. Trabaja con baterías de 24V, entrega 120V AC de onda pura a 60Hz y acepta paneles con Voc de hasta 105V."
   },
   {
@@ -4831,7 +4831,7 @@
     "imagenes": [
       "https://tiendamax.org/imagenes/img_1778546731028_ext.webp"
     ],
-    "rev": 1796846734640,
+    "rev": 1797009775590,
     "descripcion": "Juego de llantas/rines R14, marca Ocenti Racing, diseño deportivo de 5 rayos, acabado negro con pulido cromado. Vienen nuevas en su caja."
   },
   {
@@ -4890,7 +4890,7 @@
       "🔩 Patrón de tornillos: 4x100 / 4x114.3",
       "✨ Diseño: 5 rayos"
     ],
-    "rev": 1796846734640,
+    "rev": 1797009775590,
     "descripcion": "Juego de llantas/rines R15, marca Ocenti Racing, diseño de 5 rayos acabado gris/negro. Medida 15x6, patrón de rosca 4x100/114.3. Vienen nuevas en su caja."
   },
   {
@@ -4987,7 +4987,7 @@
       "1× Cable de red Ethernet RJ45",
       "1× Guía de instalación rápida"
     ],
-    "rev": 1796846734640,
+    "rev": 1797009775590,
     "slug": "tplink-archer-ax1450",
     "descripcion": "Router TP-Link Archer AX1450 con WiFi 6 y puertos Gigabit, para modernizar la conexión de la casa. Mantiene la red estable con muchos dispositivos conectados a la vez y baja la latencia en juegos y videollamadas."
   },
@@ -5090,7 +5090,7 @@
       "Disfrutar de música, series y películas en smartphones, tablets o laptops alternando rápidamente entre Bluetooth y cable auxiliar."
     ],
     "slug": "audifonos-gaming-nubwo",
-    "rev": 1796846734640,
+    "rev": 1797009775590,
     "descripcion": "Audífonos de diadema inalámbricos diseñados específicamente para gamers que buscan un rendimiento de audio superior y libertad total de movimiento. Cuentan con un micrófono flexible integrado y un adaptador USB para una conexión estable, brindando máxima comodidad durante largas horas de juego."
   },
   {
@@ -5150,7 +5150,7 @@
       }
     ],
     "slug": "panel-decorativo-hojas",
-    "rev": 1796846734640,
+    "rev": 1797009775590,
     "descripcion": "Paneles decorativos de hojas artificiales, tipo pared verde, en módulos cuadrados que se conectan entre sí para cubrir lo que quieras. Decoran paredes, balcones o negocios con un toque natural, sin riego, sin poda y sin mantenimiento."
   },
   {
@@ -5229,7 +5229,7 @@
     "slugsAnteriores": [
       "transferencia-manual"
     ],
-    "rev": 1796846734640,
+    "rev": 1797009775590,
     "descripcion": "Interruptor de transferencia automática o manual, tipo SMOQ3-100/2P, que monta en riel DIN y conmuta entre la red eléctrica y la planta o generador sin que tengas que cambiarlo a mano. Corriente nominal de 100A, para sistemas donde se alterna entre dos fuentes."
   },
   {
@@ -5276,7 +5276,7 @@
       "1x Batidora Milexus Cristal"
     ],
     "slug": "batidora-milexus-cristal",
-    "rev": 1796846734640,
+    "rev": 1797009775590,
     "descripcion": "Batidora Milexus, modelo ML-L602, con jarra de cristal grueso que no suelta residuos y se lava fácil, y base de acero inoxidable con motor negro. Para batidos, jugos y triturar hielo en la casa. El cristal grueso resiste el uso diario."
   },
   {
@@ -5324,7 +5324,7 @@
       "1x Smart TV Milexus 43\""
     ],
     "slug": "smart-tv-milexus-43",
-    "rev": 1796846734640,
+    "rev": 1797009775590,
     "descripcion": "Smart TV Milexus de 43 pulgadas LED con Google TV integrado, para ver Netflix, YouTube y Disney+ sin caja aparte. Tiene WiFi, Bluetooth, HDMI y control por voz con Hey Google, en tamaño para la sala o el cuarto."
   },
   {
@@ -5377,7 +5377,7 @@
     "slugsAnteriores": [
       "lavadora-doble-tina-9-kg"
     ],
-    "rev": 1796846734640,
+    "rev": 1797009775590,
     "descripcion": "Lavadora Milexus de doble tina, modelo ML-WM-9KGS, con capacidad de 9 kilos para sábanas, colchas y cargas familiares grandes. Lava en un lado y centrifuga con Air-Dry en el otro, con controles manuales por perillas, sin tarjetas electrónicas."
   },
   {
@@ -5424,7 +5424,7 @@
       "1x Split Milexus 1T"
     ],
     "slug": "split-milexus-1t",
-    "rev": 1796846734640,
+    "rev": 1797009775590,
     "descripcion": "Aire acondicionado tipo split Milexus de 1 tonelada, con unidad interior y exterior para instalar en pared. Su recubrimiento Gold Fin protege el evaporador de la humedad y el salitre, y enfría con menos gasto."
   },
   {
@@ -5471,7 +5471,7 @@
       "1x Exhibidor Vertical Milexus 13 Pies"
     ],
     "slug": "exhibidor-milexus-13-pies",
-    "rev": 1796846734640,
+    "rev": 1797009775590,
     "descripcion": "Exhibidor vertical Milexus de 13 pies, con una puerta de cristal templado panorámica que no se empaña y copete iluminado. Varias parrillas ajustables para refrescos, cervezas y lácteos, para el negocio."
   },
   {
@@ -5518,7 +5518,7 @@
       "1x Exhibidor Vertical de Doble Puerta Milexus 20 Pies"
     ],
     "slug": "exhibidor-doble-20-pies",
-    "rev": 1796846734640,
+    "rev": 1797009775590,
     "descripcion": "Exhibidor vertical Milexus de doble puerta y 20 pies, con cristal templado y varias parrillas ajustables. Guarda el doble o el triple de mercancía bien organizada que uno de una sola puerta, para negocios con más volumen de productos refrigerados."
   },
   {
@@ -5566,7 +5566,7 @@
       "1x Nevera Horizontal Milexus 7 Pies"
     ],
     "slug": "nevera-milexus-7-pies",
-    "rev": 1796846734640,
+    "rev": 1797009775590,
     "descripcion": "Nevera horizontal Milexus de 7 pies, modelo ML-CF-200, con 200 litros y canastillo interior para organizar. Tapa superior con manija, color gris oscuro, para carnes, helados o mercancía congelada en la casa o el negocio."
   },
   {
@@ -5642,7 +5642,7 @@
       "1x Diagrama de conexión"
     ],
     "slug": "interruptor-geya-220v",
-    "rev": 1796846734640,
+    "rev": 1797009775590,
     "descripcion": "Interruptor de transferencia automática Geya de 220V y 100A continuos, que alterna entre dos fuentes de energía sin que tengas que hacer nada. Para sistemas híbridos con paneles solares y red eléctrica, en montaje de riel DIN estándar de 35mm."
   },
   {
@@ -5723,7 +5723,7 @@
       "1x Par de mosfet"
     ],
     "slug": "inversor-tataliken-4000w-24v",
-    "rev": 1796846734640,
+    "rev": 1797009775590,
     "descripcion": "Inversor Tataliken para bancos de baterías de 24V: convierte 24V DC en 110/120V AC con 2000W continuos y 4000W de pico, con onda sinusoidal modificada. Al trabajar a 24V pasa menos corriente por el cableado que uno de 12V, para la casa o el sistema solar."
   },
   {
@@ -5825,7 +5825,7 @@
       "1× Guía de instalación rápida"
     ],
     "slug": "tplink-archer-a6",
-    "rev": 1796846734640,
+    "rev": 1797009775590,
     "descripcion": "Router TP-Link Archer A6 de doble banda AC1200 con puertos Gigabit, para que el WiFi no se caiga aunque haya varios equipos conectados a la vez. Conexión estable y rápida para ver series, jugar y trabajar en la casa."
   },
   {
@@ -5927,7 +5927,7 @@
       "1× Guía de instalación rápida"
     ],
     "slug": "tplink-archer-ax21",
-    "rev": 1796846734640,
+    "rev": 1797009775590,
     "descripcion": "Router TP-Link Archer AX21 con WiFi 6 AX1800 y puertos Gigabit, para conectar muchos dispositivos a la vez sin que la red se arrastre. Seguridad WPA3 y más capacidad que un router viejo, para la casa llena de teléfonos, teles y computadoras."
   },
   {
@@ -5993,7 +5993,7 @@
       "1x Cargador Inteligente Corebox 12V 15A"
     ],
     "slug": "cargador-corebox-12v-15a",
-    "rev": 1796846734640,
+    "rev": 1797009775590,
     "descripcion": "Cargador inteligente Corebox de 12V y 15A con pantalla digital que muestra la carga en tiempo real. Sirve para baterías AGM, GEL, EFB y LiFePO4, y carga rápido y seguro sin dañarlas, para que duren más."
   },
   {
@@ -6069,7 +6069,7 @@
       "1x Cargador Inteligente Ntrc 20A"
     ],
     "slug": "cargador-ntrc-20a",
-    "rev": 1796846734640,
+    "rev": 1797009775590,
     "descripcion": "Cargador NTRC de 20A en 12V y 10A en 24V, que carga, mantiene y ayuda a reparar baterías de varios tipos. Su función de reparación recupera baterías descargadas y alarga su vida útil, para el carro, la moto o el banco de energía."
   },
   {
@@ -6145,7 +6145,7 @@
       "1x Cargador Inteligente Ntrc 35A"
     ],
     "slug": "cargador-ntrc-35a",
-    "rev": 1796846734640,
+    "rev": 1797009775590,
     "descripcion": "Cargador NTRC de 35A en 12V y 18A en 24V, para cargar rápido baterías grandes de varios tipos. Con función de reparación que ayuda a recuperar baterías gastadas y a que duren más, en el taller o en la casa."
   },
   {
@@ -6246,7 +6246,7 @@
       "1× Guía de inicio rápido"
     ],
     "slug": "mikrotik-hex-rb750gr3",
-    "rev": 1796846734640,
+    "rev": 1797009775590,
     "descripcion": "Router cableado MikroTik hEX RB750GR3 con CPU dual-core a 880 MHz y 5 puertos Gigabit Ethernet, con RouterOS licencia nivel 4. Para redes pequeñas, oficinas o usuarios avanzados que quieren mandar en su tráfico, su seguridad y su configuración."
   },
   {
@@ -6346,7 +6346,7 @@
       "1× Guía de instalación rápida"
     ],
     "slug": "tenda-ax12-pro",
-    "rev": 1796846734640,
+    "rev": 1797009775590,
     "descripcion": "Router Tenda AX12 Pro con WiFi 6 AX1500 y puertos Gigabit, para que la casa llena de teléfonos, teles y computadoras navegue sin pelearse por la señal. Más capacidad para gestionar varios dispositivos a la vez."
   },
   {
@@ -6448,7 +6448,7 @@
       "1× Guía de inicio rápido",
       "(Nota: El inyector PoE pasivo de 24V Gigabit se vende por separado en la presentación estándar de fábrica)"
     ],
-    "rev": 1796846734640,
+    "rev": 1797009775590,
     "slug": "nanostation-5-ac-loco",
     "descripcion": "Radio Ubiquiti NanoStation 5AC Loco para llevar internet de un punto a otro a larga distancia, punto a punto o punto a multipunto. Compacta, con tecnología airMAX AC y velocidad de más de 450 Mbps, para enlaces exteriores."
   },
@@ -6522,7 +6522,7 @@
     "incluye": [
       "1x Cámara de Seguridad Ptz WiFi Exterior Con Doble Antena"
     ],
-    "rev": 1796846734640,
+    "rev": 1797009775590,
     "slug": "camara-ptz-wifi-exterior",
     "descripcion": "Cámara PTZ WiFi que gira con motor para mirar todo el entorno desde el teléfono, de día y de noche. Inalámbrica, para monitorear la casa o un negocio pequeño sin cablear nada. Su diseño compacto se instala en interior o en exterior protegido, y se controla desde el móvil."
   },
@@ -6621,7 +6621,7 @@
       "1× Guía de instalación rápida"
     ],
     "slug": "wavlink-ac1200",
-    "rev": 1796846734640,
+    "rev": 1797009775590,
     "descripcion": "Router Wavlink AC1200 de doble banda simultánea para WiFi rápido y de gran alcance en la casa o la oficina. Sus antenas externas reparten la señal para streaming, juegos y navegación en varios dispositivos, con 1 puerto WAN y 4 LAN."
   },
   {
@@ -6684,7 +6684,7 @@
       "1x Controlador de Carga Solar MPPT 100A"
     ],
     "slug": "controlador-mppt-100a-usb",
-    "rev": 1796846734640,
+    "rev": 1797009775590,
     "descripcion": "Controlador de carga solar MPPT de 100A que saca lo máximo de los paneles para cargar el banco de baterías. Reconoce solo el voltaje, de 12V a 48V, y trae pantalla LCD y puertos USB para cargar el teléfono directo del controlador."
   },
   {
@@ -6750,7 +6750,7 @@
       "1x Soldadora Inverter MMA-300"
     ],
     "slug": "soldadora-inverter-mma-300",
-    "rev": 1796846734640,
+    "rev": 1797009775590,
     "descripcion": "Soldadora inverter MMA-300 para herrería y construcción, con fusión limpia y estable. Compacta y portátil, con pantalla digital LED que muestra la corriente mientras se suelda, y su kit de accesorios para empezar a trabajar."
   },
   {
@@ -6826,7 +6826,7 @@
     "slugsAnteriores": [
       "sistema-zosi-8-dvr-5mp-1tb"
     ],
-    "rev": 1796846734640,
+    "rev": 1797009775590,
     "descripcion": "Sistema de videovigilancia Zosi con DVR de 8 canales 5MP y 8 cámaras de alta definición que graban de forma continua. El disco duro de 1TB guarda días de video para la casa o el negocio, con monitoreo detallado en todo momento."
   },
   {
@@ -6926,7 +6926,7 @@
       "1× Guía de inicio rápido y garantía"
     ],
     "slug": "asus-rt-ax1800s",
-    "rev": 1796846734640,
+    "rev": 1797009775590,
     "descripcion": "Router Asus RT-AX1800S con WiFi 6 de doble banda, 5 GHz y 2.4 GHz, para conexiones estables con menos latencia y más velocidad. Con 4 antenas externas y puertos Gigabit, aguanta muchos dispositivos conectados sin que la red se caiga."
   },
   {
@@ -7051,7 +7051,7 @@
       "1× Guía de instalación rápida"
     ],
     "slug": "tplink-archer-ax55",
-    "rev": 1796846734640,
+    "rev": 1797009775590,
     "descripcion": "Router TP-Link Archer AX55 con WiFi 6 de doble banda, 5 GHz y 2.4 GHz, para alta velocidad y menos latencia con varios dispositivos a la vez. Tiene 4 antenas externas de alta ganancia y puertos Gigabit con USB."
   },
   {
@@ -7118,7 +7118,7 @@
       "1x Controlador de Carga Solar MPPT 150A"
     ],
     "slug": "controlador-mppt-150a",
-    "rev": 1796846734640,
+    "rev": 1797009775590,
     "descripcion": "Controlador de carga solar MPPT de 150A para instalaciones fotovoltaicas grandes, que exprime los paneles para cargar el banco de baterías. Reconoce el voltaje solo, de 12V a 48V, con varios modos de trabajo y pantalla LCD para ver toda la instalación."
   },
   {
@@ -7190,7 +7190,7 @@
       "1x Cámara de Seguridad Solar Doble Lente QW8-WIFI"
     ],
     "slug": "camara-solar-qw8-wifi",
-    "rev": 1796846734640,
+    "rev": 1797009775590,
     "descripcion": "Cámara de vigilancia exterior con sistema de doble lente que permite cubrir dos campos de visión diferentes al mismo tiempo. Funciona de manera completamente inalámbrica mediante conectividad Wi-Fi y se alimenta con energía solar a través de su panel integrado, evitando instalaciones eléctricas complejas."
   },
   {
@@ -7291,7 +7291,7 @@
       "1× Guía de inicio rápido"
     ],
     "slug": "mikrotik-sxtsq-5-ax",
-    "rev": 1796846734640,
+    "rev": 1797009775590,
     "descripcion": "CPE MikroTik SXTsq 5 AX para exteriores, con WiFi 6 y antena direccional de 16 dBi, para enlaces punto a punto o como estación cliente. Compacto y resistente a la intemperie, con RouterOS licencia nivel 4 para configuraciones avanzadas."
   },
   {
@@ -7393,7 +7393,7 @@
       "1× Brida / abrazadera para montaje en mástil o poste",
       "1× Guía de inicio rápido"
     ],
-    "rev": 1796846734640,
+    "rev": 1797009775590,
     "slug": "nanostation-m5-internacional",
     "descripcion": "NanoStation M5 de Ubiquiti para exteriores en la banda de 5 GHz, para enlaces punto a punto o como estación cliente en redes airMAX. Su antena direccional de polarización dual mantiene el enlace estable a larga distancia, y se alimenta por PoE pasivo."
   },
@@ -7470,7 +7470,7 @@
       "1x Cargador de Batería de Litio BIEN 48V 5A"
     ],
     "slug": "cargador-litio-bien-48v-5a",
-    "rev": 1796846734640,
+    "rev": 1797009775590,
     "descripcion": "Cargador de batería de litio de alta eficiencia y corriente estable, diseñado específicamente para acumuladores de movilidad eléctrica o sistemas de almacenamiento. Cuenta con carcasa robusta de disipación térmica, indicador LED de estado de carga y clavija de conexión tipo US."
   },
   {
@@ -7569,7 +7569,7 @@
       "1× Abrazadera metálica para mástil o torre",
       "1× Soporte de montaje y alineación básica"
     ],
-    "rev": 1796846734640,
+    "rev": 1797009775590,
     "slug": "mikrotik-sxt-sa5-ac",
     "descripcion": "Dispositivo inalámbrico para exteriores diseñado específicamente como estación base sectorial (Sector Access Point) para redes punto a multipunto (PtMP). Cuenta con tecnología 802.11ac de alta velocidad y una antena sectorial integrada que ofrece una cobertura amplia en un ángulo de 90 grados."
   },
@@ -7678,7 +7678,7 @@
       "1× Guía de inicio rápido"
     ],
     "slug": "mikrotik-hap-ac3",
-    "rev": 1796846734640,
+    "rev": 1797009775590,
     "descripcion": "Router MikroTik hAP ac3 de doble banda para interiores, con WiFi 5, 2 antenas externas orientables y puertos Gigabit Ethernet. RouterOS deja configurar la red a tu manera, para hogares y oficinas que quieren una red segura y a su medida."
   },
   {
@@ -7783,7 +7783,7 @@
       "1× Guía de inicio rápido"
     ],
     "slug": "nanostation-m2-internacional",
-    "rev": 1796846734640,
+    "rev": 1797009775590,
     "descripcion": "NanoStation M2 de Ubiquiti para exteriores en la banda de 2.4 GHz, para enlaces punto a punto o como estación cliente en redes airMAX. Su antena direccional de doble polarización rinde bien a media distancia, incluso con interferencias."
   },
   {
@@ -7890,7 +7890,7 @@
       "1× Manual de usuario e instrucciones de configuración rápida"
     ],
     "slug": "protector-tomzn-tovpd1-60",
-    "rev": 1796846734640,
+    "rev": 1797009775590,
     "descripcion": "Protector eléctrico TOMZN TOVPD1-60 para riel DIN que vigila el voltaje y la corriente en tiempo real. Si hay fluctuación peligrosa o sobrecarga, corta el suministro y protege los electrodomésticos. De 63A, con pantalla LED dual y botones de control."
   },
   {
@@ -7996,7 +7996,7 @@
     "slugsAnteriores": [
       "controlador-mppt-120a-h"
     ],
-    "rev": 1796846734640,
+    "rev": 1797009775590,
     "descripcion": "Controlador MPPT Y&H de 120A para sistemas fotovoltaicos exigentes, que trabaja con bancos de baterías de 12V hasta 96V, así el sistema puede crecer. Acepta paneles con Voc de hasta 230VDC, para series más largas y menos cableado."
   },
   {
@@ -8060,7 +8060,7 @@
       "1x Creatina Monohidrato Hearthy Foods 500g"
     ],
     "slug": "creatina-hearthy-foods-500g",
-    "rev": 1796846734640,
+    "rev": 1797009775590,
     "descripcion": "Creatina monohidratada micronizada Hearthy Foods, de 500g y alta pureza, para apoyar la fuerza y la recuperación muscular en el ejercicio. Son 100 porciones de 5g, sin sabor, apta para veganos, sin gluten y probada por terceros."
   },
   {
@@ -8123,7 +8123,7 @@
       "1x Creatina Monohidrato Dorado Nutrition 300g"
     ],
     "slug": "creatina-dorado-300g",
-    "rev": 1796846734640,
+    "rev": 1797009775590,
     "descripcion": "Creatina monohidratada micronizada Dorado Nutrition en polvo, de 300g, para el rendimiento y la nutrición deportiva. Son 60 porciones de 5g, sin sabor y verificada con pruebas de terceros. Se mezcla con agua o jugo y se toma a diario, sin azúcar ni sabor añadido."
   },
   {
@@ -8194,7 +8194,7 @@
     "slugsAnteriores": [
       "proteina-whey-1up-ice-962g"
     ],
-    "rev": 1796846734640,
+    "rev": 1797009775590,
     "descripcion": "Suplemento dietético de proteína de suero de leche de alta calidad 1UP Nutrition, combinando concentrado y aislado para un óptimo rendimiento y recuperación muscular. Presenta un delicioso sabor a helado de coco (Coconut Ice Cream), sin colorantes artificiales y con un contenido neto de 962 gramos."
   },
   {
@@ -8306,7 +8306,7 @@
     "slugsAnteriores": [
       "cargador-baterias-vevor-35a"
     ],
-    "rev": 1796846734640,
+    "rev": 1797009775590,
     "almacenId": "alm_1796605239010",
     "descripcion": "Cargador y mantenedor de baterías VEVOR de 35A que recupera y carga acumuladores AGM, plomo, LiFePO4 y litio. Su pantalla digital a color muestra voltajes, corrientes y modos, y el modo de desulfatación ayuda a revivir baterías gastadas."
   },
@@ -8372,7 +8372,7 @@
     "slugsAnteriores": [
       "soldadora-flux-140-flex"
     ],
-    "rev": 1796846734640,
+    "rev": 1797009775590,
     "almacenId": "alm_1796605239010",
     "descripcion": "Soldadora inverter YESWELDER FLUX-140 FLEX, 3 en 1: electrodo revestido, hilo tubular sin gas y TIG de levantamiento. Compacta y portátil, con pantalla digital LED para ajustar los parámetros y su kit de antorchas, pinzas y rollos de alambre."
   },
@@ -8478,7 +8478,7 @@
       "1× Manual de usuario e instrucciones de configuración"
     ],
     "slug": "controlador-mppt-boost-1200w",
-    "rev": 1796846734640,
+    "rev": 1797009775590,
     "almacenId": "alm_1796605239010",
     "descripcion": "Controlador de carga solar elevador (Boost) con tecnología MPPT y una potencia nominal de 1200W. Está diseñado específicamente para recibir un voltaje de entrada menor (12-60V) y elevarlo para cargar bancos de baterías de mayor tensión (48V, 60V y 72V). Cuenta con una carcasa metálica roja resistente, una pantalla digital a color con métricas detalladas y un botón de configuración frontal."
   },
@@ -8577,7 +8577,7 @@
     "seoTitle": "NanoStation Loco M2 en Cuba | TiendaMax",
     "seoDescription": "Enlace de 2.4 GHz a media distancia en tamaño chico: NanoStation Loco M2 con antena direccional de doble polarización, en tamaño compacto.",
     "slug": "nanostation-loco-m2",
-    "rev": 1796846734640,
+    "rev": 1797009775590,
     "descripcion": "NanoStation Loco M2 de Ubiquiti para exteriores en 2.4 GHz, para enlaces punto a punto o como estación cliente en redes airMAX. Compacta, con antena direccional de doble polarización que se mantiene estable frente a interferencias a media distancia."
   },
   {
@@ -8687,7 +8687,7 @@
     "slugsAnteriores": [
       "cable-red-patch-cord-cat6a"
     ],
-    "rev": 1796846734640,
+    "rev": 1797009775590,
     "descripcion": "Patch cord Ethernet Cat6A de 10 metros, UTP, que transmite hasta 10 Gbps a 500 MHz para aprovechar la fibra al 100%. Para streaming en 4K y 8K, teletrabajo con videollamadas sin cortes y gaming con ping mínimo."
   },
   {
@@ -8805,7 +8805,7 @@
     "seoTitle": "MikroTik SXTsq Lite2 en Cuba | TiendaMax",
     "seoDescription": "Enlace corto o medio en 2.4 GHz sin gastar luz: MikroTik SXTsq Lite2 con antena direccional de 10 dBi, compacto y dos veces más delgado.",
     "slug": "mikrotik-sxtsq-lite2",
-    "rev": 1796846734640,
+    "rev": 1797009775590,
     "descripcion": "MikroTik SXTsq Lite2 para exteriores, compacto y robusto, para enlaces punto a punto de corta y media distancia o como equipo cliente en 2.4 GHz. Su antena direccional de doble polarización con 10 dBi da enlaces estables y de baja latencia, en un chasis dos veces más delgado que los SXT anteriores."
   },
   {
@@ -8930,7 +8930,7 @@
     ],
     "seoTitle": "MikroTik hEX s RB760iGS en Cuba | TiendaMax",
     "seoDescription": "Fibra directa al router y VPN rápido: MikroTik hEX S con puerto SFP de 1.25 Gbps, PoE Out y cifrado IPsec por hardware para VPN.",
-    "rev": 1796846734640,
+    "rev": 1797009775590,
     "slug": "mikrotik-hex-s-rb760igs",
     "descripcion": "MikroTik hEX S RB760iGS con 1 puerto SFP de 1.25 Gbps para conectar fibra óptica directo, sin conversor aparte. Acelera VPN IPsec por hardware hasta unos 470 Mbps y su puerto 5 con PoE Out alimenta antenas, cámaras o puntos de acceso sin adaptadores."
   },
@@ -9060,7 +9060,7 @@
     "seoTitle": "Ubiquiti LiteBeam M5 en Cuba | TiendaMax",
     "seoDescription": "Impulsada por el protocolo propietario airMAX TDMA, la LiteBeam M5 asigna ventanas de tiempo dedicadas a cada transmisión, evitando colisiones de paquetes…",
     "slug": "ubiquiti-litebeam-m5",
-    "rev": 1796846734640,
+    "rev": 1797009775590,
     "descripcion": "Impulsada por el protocolo propietario airMAX TDMA, la LiteBeam M5 asigna ventanas de tiempo dedicadas a cada transmisión, evitando colisiones de paquetes y garantizando transferencias estables con latencia reducida incluso en zonas con alto ruido de radiofrecuencia. Su sistema operativo airOS ofrece herramientas profesionales de diagnóstico en tiempo real, destacando el analizador de espectro airView para ubicar y seleccionar siempre los canales más limpios y libres de interferencia."
   },
   {
@@ -9176,7 +9176,7 @@
     ],
     "seoTitle": "Conectores MC4 10 Pares en Cuba | TiendaMax",
     "seoDescription": "Fabricados con polímero de ingeniería PPO ignífugo de alta densidad, estos conectores ofrecen una resistencia sobresaliente frente al desgaste ocasionado…",
-    "rev": 1796846734640,
+    "rev": 1797009775590,
     "slug": "conectores-mc4-10-pares",
     "almacenId": "alm_1796605239010",
     "descripcion": "Fabricados con polímero de ingeniería PPO ignífugo de alta densidad, estos conectores ofrecen una resistencia sobresaliente frente al desgaste ocasionado por la radiación ultravioleta continua, la intemperie y temperaturas extremas (-40°C a +90°C), evitando deformaciones o quiebres con el paso de los años."
@@ -9307,7 +9307,7 @@
     ],
     "seoTitle": "NanoStation M5 Loco en Cuba | TiendaMax",
     "seoDescription": "Enlace de 5 GHz de varios kilómetros en tamaño de bolsillo: NanoStation M5 Loco, ultracompacto y con PoE de 24V por Ethernet.",
-    "rev": 1796846734640,
+    "rev": 1797009775590,
     "slug": "nanostation-m5-loco",
     "descripcion": "NanoStation M5 Loco para exteriores, ultracompacto, para enlaces punto a punto y cliente en redes punto a multipunto en 5 GHz. Su antena de panel MIMO 2x2 de 8 dBi da hasta 150+ Mbps y llega varios kilómetros con línea de vista despejada, por Ethernet con PoE de 24V."
   },
@@ -9433,7 +9433,7 @@
     "seoTitle": "TP-Link Archer BE230 en Cuba | TiendaMax",
     "seoDescription": "WiFi 7 para exprimir la fibra: TP-Link Archer BE230 BE3600 con puertos de 2.5 Gbps, para casas con mucho consumo a la vez.",
     "slug": "tplink-archer-be230",
-    "rev": 1796846734640,
+    "rev": 1797009775590,
     "descripcion": "Router TP-Link Archer BE230 con WiFi 7 BE3600: hasta 2882 Mbps en 5 GHz y 688 Mbps en 2.4 GHz, con 1 puerto WAN de 2.5 Gbps. Para conexiones de fibra ultrarrápidas y varios dispositivos de alto consumo a la vez, sin retrasos."
   },
   {
@@ -9563,7 +9563,7 @@
       "1× Manual de usuario e instrucciones de funcionamiento"
     ],
     "fechaAgregado": "2026-09-05T16:40:36.047Z",
-    "rev": 1796846734640,
+    "rev": 1797009775590,
     "descripcion": "Inversor Tataliken de 3500W continuos que saca corriente de una batería de 12V y la convierte en 120V AC para la casa en el apagón. Con protección por sobrecarga, para el refrigerador, el ventilador y los equipos esenciales."
   },
   {
@@ -9675,7 +9675,7 @@
     "slugsAnteriores": [
       "vevor-cargador-bateria-30a"
     ],
-    "rev": 1796846734640,
+    "rev": 1797009775590,
     "almacenId": "alm_1796605239010",
     "descripcion": "Cargador inteligente VEVOR de 30A, multivoltaje, que diagnostica, recarga y mantiene baterías de 6V, 12V y 24V. Su corriente de hasta 30A acorta el tiempo de espera, para talleres, flotas, bancos de energía solar y uso exigente en la casa."
   },
@@ -9805,7 +9805,7 @@
     ],
     "seoTitle": "Ubiquiti Networks (LAP-120) en Cuba | TiendaMax",
     "seoDescription": "Internet para muchos clientes a la vez: LiteAP ac de Ubiquiti, sectorial de 120 grados y más de 450 Mbps reales en 5 GHz.",
-    "rev": 1796846734640,
+    "rev": 1797009775590,
     "slug": "ubiquiti-lap-120",
     "slugsAnteriores": [
       "ubiquiti-networks-lap-120"
@@ -9940,7 +9940,7 @@
     ],
     "seoTitle": "MikroTik LHG 5AX en Cuba | TiendaMax",
     "seoDescription": "Enlace largo con WiFi 6: MikroTik LHG 5 ax con antena parabólica de 24.5 dBi y puerto Gigabit, para punto a punto o cliente.",
-    "rev": 1796846734640,
+    "rev": 1797009775590,
     "slug": "mikrotik-lhg-5ax",
     "descripcion": "MikroTik LHG 5 ax para exteriores, con WiFi 6 en 5 GHz y antena parabólica de rejilla de 24.5 dBi para enlaces largos punto a punto o como equipo cliente. Trae puerto Gigabit Ethernet y se mantiene firme en el mástil con su diseño Light Head Grid."
   },
@@ -10016,7 +10016,7 @@
     "slugsAnteriores": [
       "anker-soundcore-motion-300"
     ],
-    "rev": 1796846734640,
+    "rev": 1797009775590,
     "almacenId": "alm_1796605239010",
     "descripcion": "Altavoz Bluetooth portátil Anker Soundcore Select 3, con sonido estéreo de 16W y graves con pegada gracias a la tecnología BassUp. Su batería dura hasta 20 horas y su protección IPX7 lo hace impermeable, para la playa, el patio o un fin de semana entero sin cargar."
   },
@@ -10128,7 +10128,7 @@
     ],
     "seoTitle": "Toldo de Malla 2 x 7 en Cuba | TiendaMax",
     "seoDescription": "Fabricado en polietileno de alta densidad (HDPE) de grado industrial con tratamiento contra rayos UV, este toldo está preparado para soportar intemperie…",
-    "rev": 1796846734640,
+    "rev": 1797009775590,
     "slug": "toldo-malla-2x7",
     "descripcion": "Fabricado en polietileno de alta densidad (HDPE) de grado industrial con tratamiento contra rayos UV, este toldo está preparado para soportar intemperie severa, sol continuo y humedad sin cuartearse, desteñirse ni acumular moho. Su trama de tejido microperforado permite una circulación constante de brisa que ayuda a disipar el calor sofocante y facilita el drenaje suave del agua de lluvia, evitando que se formen bolsas pesadas de agua o el peligroso \"efecto vela\" que suele doblar estructuras bajo ráfagas de viento."
   },
@@ -10256,7 +10256,7 @@
     "seoTitle": "Compresor de Aire en Cuba | TiendaMax",
     "seoDescription": "Equipado con un potente motor de compresión y una batería interna de litio de alta capacidad, este inflador entrega una presión de trabajo de hasta 150…",
     "slug": "compresor-aire",
-    "rev": 1796846734640,
+    "rev": 1797009775590,
     "descripcion": "Equipado con un potente motor de compresión y una batería interna de litio de alta capacidad, este inflador entrega una presión de trabajo de hasta 150 PSI (10.3 BAR). Incorpora una moderna pantalla digital LCD dual retroiluminada que muestra de manera simultánea la presión real del neumático y el valor objetivo deseado. Su tecnología de parada automática detiene el bombeo al alcanzar con exactitud la presión configurada, garantizando un inflado preciso y evitando el riesgo de sobrepresión o roturas accidentales."
   },
   {
@@ -10380,7 +10380,7 @@
     ],
     "seoTitle": "Bielmeier FLUXMAX140 110V 140A Máquina de… | TiendaMax",
     "seoDescription": "Impulsada por tecnología Inverter IGBT de alta eficiencia, la FLUXMAX 140 ofrece un encendido de arco suave, estable y con mínima salpicadura, reduciendo…",
-    "rev": 1796846734640,
+    "rev": 1797009775590,
     "slug": "bielmeier-fluxmax140",
     "slugsAnteriores": [
       "bielmeier-fluxmax140-110v"
@@ -10522,7 +10522,7 @@
     ],
     "seoTitle": "MikroTik SXTsq 5 Lite en Cuba | TiendaMax",
     "seoDescription": "Internet de cliente a 5 u 8 km gastando casi nada: MikroTik SXTsq Lite5 de 6W, con antena de 16 dBi en 5 GHz y alcance de 5 a 8 km.",
-    "rev": 1796846734640,
+    "rev": 1797009775590,
     "slug": "mikrotik-sxtsq-5-lite",
     "descripcion": "MikroTik SXTsq Lite5 para exteriores, ultracompacto y ligero, como equipo cliente en redes WISP o para enlaces punto a punto en 5 GHz. Consume apenas 6W, así que va bien con sistemas solares, bancos de baterías o UPS sin gastar la reserva."
   },
@@ -10645,7 +10645,7 @@
     ],
     "seoTitle": "Ubiquiti LiteBeam 5AC Gen 2 (LBE-5AC-Gen2) | TiendaMax",
     "seoDescription": "Enlace de 15 a 20 km gastando 7W: antena Ubiquiti LiteBeam 5AC Gen 2 de 23 dBi, para punto a punto o cliente WISP de largo alcance.",
-    "rev": 1796846734640,
+    "rev": 1797009775590,
     "slug": "ubiquiti-litebeam-5ac-gen2",
     "slugsAnteriores": [
       "ubiquiti-5ac-2-lbe-5ac-gen2"
@@ -10793,7 +10793,7 @@
     ],
     "seoTitle": "MikroTik hAP Ax³ (C53UiG+5HPaxD2HPaxD) en Cuba | TiendaMax",
     "seoDescription": "El router de la casa con WiFi 6 y de todo: MikroTik hAP ax3 AX1800 con Quad-Core a 1.8 GHz, puerto 2.5G y 4 Gigabit con PoE-Out.",
-    "rev": 1796846734640,
+    "rev": 1797009775590,
     "slug": "mikrotik-hap-ax3",
     "descripcion": "Router MikroTik hAP ax3 con WiFi 6 AX1800 de doble banda y procesador Quad-Core ARM a 1.8 GHz, para la casa o la oficina pequeña con mucho tráfico. Gasta apenas 15W en uso normal y trae puerto 2.5G más 4 Gigabit con PoE-Out para alimentar otros equipos."
   },
@@ -10908,7 +10908,7 @@
     ],
     "seoTitle": "MikroTik hEX PoE Lite (RB750UPr2) en Cuba | TiendaMax",
     "seoDescription": "Red cableada que alimenta los equipos sola: MikroTik hEX PoE Lite de 5 puertos con PoE-Out y solo 3W de consumo en reposo.",
-    "rev": 1796846734640,
+    "rev": 1797009775590,
     "slug": "mikrotik-hex-poe-lite",
     "slugsAnteriores": [
       "mikrotik-hex-poe-rb750upr2"
@@ -11001,7 +11001,7 @@
       "1× Juego completo de tornillos autorroscantes para techo y pernos de fijación para el marco del panel"
     ],
     "slug": "base-paneles",
-    "rev": 1796846734640,
+    "rev": 1797009775590,
     "seoTitle": "Base para Paneles en Cuba | TiendaMax",
     "seoDescription": "Más sol en el panel y menos suciedad encima: soportes inclinables de aluminio anodizado para paneles solares, de 15 a 30 grados.",
     "almacenId": "alm_1796605239010",
@@ -11130,7 +11130,7 @@
       "1× Guía de instalación rápida y configuración"
     ],
     "slug": "tplink-re705x-re605x",
-    "rev": 1796846734640,
+    "rev": 1797009775590,
     "seoTitle": "TP-Link RE705X / RE605X (Repetidor) en Cuba | TiendaMax",
     "seoDescription": "WiFi 6 hasta el último cuarto: extensor TP-Link RE705X de pared con WiFi 6, puerto Gigabit y consumo de apenas 10W en uso.",
     "descripcion": "Extensor de rango TP-Link RE705X / RE605X con WiFi 6 de doble banda, que acaba con las zonas muertas de la casa o la oficina. Se enchufa a la pared, trae 1 puerto Gigabit Ethernet y gasta de 10W a 12.6W como máximo, para andar con inversores, baterías o UPS sin cargar la reserva."
@@ -11250,7 +11250,7 @@
       "1× Manual de usuario e instrucciones de uso"
     ],
     "slug": "binoculares-vision-4k-36mp",
-    "rev": 1796846734640,
+    "rev": 1797009775590,
     "seoTitle": "Binoculares de Visión Nocturna Digital 4K 36MP | TiendaMax",
     "seoDescription": "Ver de noche hasta 300 metros sin que te vean: binoculares digitales 4K de 36MP con infrarrojo de 850 nm, grabación y alcance de 300 m.",
     "almacenId": "alm_1796605239010",
@@ -11382,7 +11382,7 @@
       "Sustitución directa de baterías pesadas de ciclo profundo en instalaciones solares aisladas (Off-Grid)."
     ],
     "slug": "bateria-lifepo4-lp15-12100",
-    "rev": 1796846734640,
+    "rev": 1797009775590,
     "seoTitle": "Batería de Litio LiFePO4 Must LP15-12100 (12.8V… | TiendaMax",
     "seoDescription": "Luz para toda la noche con una sola batería: batería Must LiFePO4 de 12.8V y 100Ah, 1280Wh, con más de 4000 ciclos útiles.",
     "descripcion": "Batería de litio Must LP15-12100 de 12.8V y 100Ah, 1280Wh, de ciclo profundo, para reemplazar las de plomo-ácido, gel o AGM en sistemas solares y respaldos. Su química LiFePO4 aguanta más de 4000 a 6000 ciclos al 80% de descarga, con BMS inteligente, descarga máxima de 100A y carga de 50A."
@@ -11507,7 +11507,7 @@
       "1× Guía básica con diagrama de cableado y especificaciones técnicas"
     ],
     "slug": "interruptor-m2r63-110-3-3",
-    "rev": 1796846734640,
+    "rev": 1797009775590,
     "seoTitle": "Interruptor de Transferencia Automática (ATS)… | TiendaMax",
     "seoDescription": "La luz no se corta aunque se vaya la red: interruptor automático M2R63 de 63A que cambia solo entre dos fuentes en 100 ms.",
     "descripcion": "Interruptor de transferencia automática LSP M2R63-110/3, de 3 polos y 63A, que alterna entre la red y el respaldo en 100 milisegundos o menos. Para sistemas con red pública e inversor solar, planta o banco de respaldo, con voltaje operativo de 220V y control de 110V."
@@ -11626,7 +11626,7 @@
       "1× Manual de usuario e instrucciones de operación"
     ],
     "slug": "cargador-bc-300-lifepo4-agm",
-    "rev": 1796846734640,
+    "rev": 1797009775590,
     "seoTitle": "Cargador Inteligente de Baterías LVYUAN BC-300… | TiendaMax",
     "seoDescription": "Baterías de 12V y 24V cargadas como deben: cargador LVYUAN BC-300 PRO de 30A, con detección automática de tensión y LiFePO4.",
     "slugsAnteriores": [
@@ -11752,7 +11752,7 @@
       "1× Manual de usuario e instrucciones de configuración"
     ],
     "slug": "cargador-bc-400-lifepo4-ag-2",
-    "rev": 1796846734640,
+    "rev": 1797009775590,
     "seoTitle": "Cargador Inteligente de Baterías LVYUAN BC-400… | TiendaMax",
     "seoDescription": "Carga rápida para bancos exigentes de 12V y 24V: cargador LVYUAN BC-400 PRO de 40A, con detección automática de tensión y LiFePO4.",
     "descripcion": "Cargador y mantenedor inteligente LVYUAN BC-400 PRO, por pulsos, para baterías de 12V y 24V con corriente regulable de hasta 40A en 12V y 20A en 24V. Su microprocesador identifica la tensión conectada y aplica la curva de carga según el tipo: LiFePO4, AGM, GEL, EFB o plomo-ácido, cuidando las celdas y el BMS."
@@ -11877,7 +11877,7 @@
       "1× Disyuntor Termomagnético DC TEDDYELE MCB2P-63 (2P 40A / 440V DC)"
     ],
     "slug": "disyuntor-dc-mcb2p-63",
-    "rev": 1796846734640,
+    "rev": 1797009775590,
     "seoTitle": "Disyuntor Termomagnético DC TEDDYELE MCB2P-63… | TiendaMax",
     "seoDescription": "El disyuntor termomagnético de corriente continua TEDDYELE MCB2P-63 (C40) es un interruptor bipolar especializado de 40 Amperios y 440V DC, diseñado…",
     "descripcion": "El disyuntor termomagnético de corriente continua TEDDYELE MCB2P-63 (C40) es un interruptor bipolar especializado de 40 Amperios y 440V DC, diseñado específicamente para brindar protección integral contra sobrecargas y cortocircuitos en instalaciones solares fotovoltaicas, bancos de acumuladores y circuitos de energía continua. A diferencia de los breakers comunes para corriente alterna (AC), este dispositivo incorpora una cámara interna de extinción magnética de arco eléctrico calibrada para sofocar de forma inmediata el arco continuo que genera la corriente directa al abrirse bajo carga, evitando el desgaste prematuro de los contactos y previniendo riesgos de incendio en el tablero eléctrico."
@@ -11954,7 +11954,7 @@
     },
     "seoTitle": "Diamantes Free Fire en Cuba | TiendaMax",
     "seoDescription": "Pagas primero (USDT por la red BEP20, o USD) y te mandamos el código por WhatsApp en 5–30 minutos, de 9:00 a 21:00. Un código enviado no se puede…",
-    "rev": 1796846734640,
+    "rev": 1797009775590,
     "descripcion": "Pagas primero (USDT por la red BEP20, o USD) y te mandamos el código por WhatsApp en 5–30 minutos, de 9:00 a 21:00. Un código enviado no se puede devolver. Va directo a tu cuenta con tu ID de jugador. Mándanos una captura de tu perfil donde se vea el ID: a un ID equivocado no se le pueden quitar."
   },
   {
@@ -12014,7 +12014,7 @@
     },
     "seoTitle": "UC PUBG Mobile en Cuba | TiendaMax",
     "seoDescription": "Pagas primero (USDT por la red BEP20, o USD) y te mandamos el código por WhatsApp en 5–30 minutos, de 9:00 a 21:00. Un código enviado no se puede…",
-    "rev": 1796846734640,
+    "rev": 1797009775590,
     "descripcion": "Pagas primero (USDT por la red BEP20, o USD) y te mandamos el código por WhatsApp en 5–30 minutos, de 9:00 a 21:00. Un código enviado no se puede devolver. Va directo a tu cuenta con tu ID de jugador. Mándanos una captura de tu perfil donde se vea el ID: a un ID equivocado no se le pueden quitar."
   },
   {
@@ -12073,7 +12073,7 @@
     },
     "seoTitle": "Tarjeta PlayStation Store en Cuba | TiendaMax",
     "seoDescription": "Pagas primero (USDT por la red BEP20, o USD) y te mandamos el código por WhatsApp en 5–30 minutos, de 9:00 a 21:00. Un código enviado no se puede…",
-    "rev": 1796846734640,
+    "rev": 1797009775590,
     "descripcion": "Pagas primero (USDT por la red BEP20, o USD) y te mandamos el código por WhatsApp en 5–30 minutos, de 9:00 a 21:00. Un código enviado no se puede devolver. Este código solo funciona en cuentas de Estados Unidos: dinos de qué país es tu cuenta antes de pagar. En la consola: PlayStation Store › Canjear códigos, y escribe los 12 caracteres."
   },
   {
@@ -12132,7 +12132,7 @@
     },
     "seoTitle": "Tarjeta Xbox en Cuba | TiendaMax",
     "seoDescription": "Pagas primero (USDT por la red BEP20, o USD) y te mandamos el código por WhatsApp en 5–30 minutos, de 9:00 a 21:00. Un código enviado no se puede…",
-    "rev": 1796846734640,
+    "rev": 1797009775590,
     "descripcion": "Pagas primero (USDT por la red BEP20, o USD) y te mandamos el código por WhatsApp en 5–30 minutos, de 9:00 a 21:00. Un código enviado no se puede devolver. Este código solo funciona en cuentas de Estados Unidos: dinos de qué país es tu cuenta antes de pagar. En la consola: Tienda › Canjear, y escribe los 25 caracteres."
   },
   {
@@ -12191,7 +12191,7 @@
     },
     "seoTitle": "Saldo Steam en Cuba | TiendaMax",
     "seoDescription": "Pagas primero (USDT por la red BEP20, o USD) y te mandamos el código por WhatsApp en 5–30 minutos, de 9:00 a 21:00. Un código enviado no se puede…",
-    "rev": 1796846734640,
+    "rev": 1797009775590,
     "descripcion": "Pagas primero (USDT por la red BEP20, o USD) y te mandamos el código por WhatsApp en 5–30 minutos, de 9:00 a 21:00. Un código enviado no se puede devolver. Este código solo funciona en cuentas de Estados Unidos: dinos de qué país es tu cuenta antes de pagar. En Steam: tu perfil › Cartera › Canjear código."
   },
   {
@@ -12245,7 +12245,7 @@
     },
     "seoTitle": "Tarjeta Roblox en Cuba | TiendaMax",
     "seoDescription": "Pagas primero (USDT por la red BEP20, o USD) y te mandamos el código por WhatsApp en 5–30 minutos, de 9:00 a 21:00. Un código enviado no se puede…",
-    "rev": 1796846734640,
+    "rev": 1797009775590,
     "descripcion": "Pagas primero (USDT por la red BEP20, o USD) y te mandamos el código por WhatsApp en 5–30 minutos, de 9:00 a 21:00. Un código enviado no se puede devolver. Entra en roblox.com/redeem y escribe el PIN: se convierte en Robux."
   },
   {
@@ -12305,7 +12305,7 @@
     },
     "seoTitle": "Mastercard Prepago Virtual en Cuba | TiendaMax",
     "seoDescription": "Pagas primero (USDT por la red BEP20, o USD) y te mandamos el código por WhatsApp en 5–30 minutos, de 9:00 a 21:00. Un código enviado no se puede…",
-    "rev": 1796846734640,
+    "rev": 1797009775590,
     "descripcion": "Pagas primero (USDT por la red BEP20, o USD) y te mandamos el código por WhatsApp en 5–30 minutos, de 9:00 a 21:00. Un código enviado no se puede devolver. Este código solo funciona en cuentas de Estados Unidos: dinos de qué país es tu cuenta antes de pagar. Recibes número, fecha y CVV, y pagas con ella en la tienda en línea. Si te piden dirección, usa una de EE. UU. Algunas tiendas no aceptan tarjetas prepago."
   },
   {
@@ -12365,7 +12365,7 @@
     },
     "seoTitle": "Visa Prepago Virtual en Cuba | TiendaMax",
     "seoDescription": "Pagas primero (USDT por la red BEP20, o USD) y te mandamos el código por WhatsApp en 5–30 minutos, de 9:00 a 21:00. Un código enviado no se puede…",
-    "rev": 1796846734640,
+    "rev": 1797009775590,
     "descripcion": "Pagas primero (USDT por la red BEP20, o USD) y te mandamos el código por WhatsApp en 5–30 minutos, de 9:00 a 21:00. Un código enviado no se puede devolver. Este código solo funciona en cuentas de Estados Unidos: dinos de qué país es tu cuenta antes de pagar. Recibes número, fecha y CVV, y pagas con ella en la tienda en línea. Si te piden dirección, usa una de EE. UU. Algunas tiendas no aceptan tarjetas prepago."
   },
   {
@@ -12419,7 +12419,7 @@
     },
     "seoTitle": "Tarjeta Netflix en Cuba | TiendaMax",
     "seoDescription": "Pagas primero (USDT por la red BEP20, o USD) y te mandamos el código por WhatsApp en 5–30 minutos, de 9:00 a 21:00. Un código enviado no se puede…",
-    "rev": 1796846734640,
+    "rev": 1797009775590,
     "descripcion": "Pagas primero (USDT por la red BEP20, o USD) y te mandamos el código por WhatsApp en 5–30 minutos, de 9:00 a 21:00. Un código enviado no se puede devolver. Este código solo funciona en cuentas de Estados Unidos: dinos de qué país es tu cuenta antes de pagar. Entra en netflix.com/redeem y escribe el código: el saldo queda en tu cuenta y Netflix cobra de ahí cada mes. Sirve para cuentas que pagan en dólares."
   },
   {
@@ -12473,7 +12473,7 @@
     },
     "seoTitle": "Spotify Premium en Cuba | TiendaMax",
     "seoDescription": "Pagas primero (USDT por la red BEP20, o USD) y te mandamos el código por WhatsApp en 5–30 minutos, de 9:00 a 21:00. Un código enviado no se puede…",
-    "rev": 1796846734640,
+    "rev": 1797009775590,
     "descripcion": "Pagas primero (USDT por la red BEP20, o USD) y te mandamos el código por WhatsApp en 5–30 minutos, de 9:00 a 21:00. Un código enviado no se puede devolver. Este código solo funciona en cuentas de Estados Unidos: dinos de qué país es tu cuenta antes de pagar. Entra en spotify.com/redeem y escribe el código: el saldo paga tus meses de Premium."
   },
   {
@@ -12532,7 +12532,7 @@
     },
     "seoTitle": "Tarjeta Amazon en Cuba | TiendaMax",
     "seoDescription": "Pagas primero (USDT por la red BEP20, o USD) y te mandamos el código por WhatsApp en 5–30 minutos, de 9:00 a 21:00. Un código enviado no se puede…",
-    "rev": 1796846734640,
+    "rev": 1797009775590,
     "descripcion": "Pagas primero (USDT por la red BEP20, o USD) y te mandamos el código por WhatsApp en 5–30 minutos, de 9:00 a 21:00. Un código enviado no se puede devolver. Este código solo funciona en cuentas de Estados Unidos: dinos de qué país es tu cuenta antes de pagar. En amazon.com: Cuenta › Tarjetas regalo › Canjear. El saldo se usa en tus compras de amazon.com."
   },
   {
@@ -12586,7 +12586,7 @@
     },
     "seoTitle": "Saldo Google Play en Cuba | TiendaMax",
     "seoDescription": "Pagas primero (USDT por la red BEP20, o USD) y te mandamos el código por WhatsApp en 5–30 minutos, de 9:00 a 21:00. Un código enviado no se puede…",
-    "rev": 1796846734640,
+    "rev": 1797009775590,
     "descripcion": "Pagas primero (USDT por la red BEP20, o USD) y te mandamos el código por WhatsApp en 5–30 minutos, de 9:00 a 21:00. Un código enviado no se puede devolver. Este código solo funciona en cuentas de Estados Unidos: dinos de qué país es tu cuenta antes de pagar. En Play Store: tu perfil › Pagos › Canjear código."
   },
   {
@@ -12645,7 +12645,7 @@
     },
     "seoTitle": "Apple Gift Card en Cuba | TiendaMax",
     "seoDescription": "Pagas primero (USDT por la red BEP20, o USD) y te mandamos el código por WhatsApp en 5–30 minutos, de 9:00 a 21:00. Un código enviado no se puede…",
-    "rev": 1796846734640,
+    "rev": 1797009775590,
     "descripcion": "Pagas primero (USDT por la red BEP20, o USD) y te mandamos el código por WhatsApp en 5–30 minutos, de 9:00 a 21:00. Un código enviado no se puede devolver. Este código solo funciona en cuentas de Estados Unidos: dinos de qué país es tu cuenta antes de pagar. En el iPhone: App Store › tu perfil › Canjear tarjeta."
   },
   {
@@ -12754,7 +12754,7 @@
       "1× Manual de usuario e instrucciones de cableado"
     ],
     "slug": "camara-reversa",
-    "rev": 1796846734640,
+    "rev": 1797009775590,
     "seoTitle": "Cámara de reversa en Cuba | TiendaMax",
     "seoDescription": "Camara de reversa con luces led para automóvil; con Pantalla LCD de 4.3 pulgadas y guia de estacionamiento para facilitar la maniobra al parquear o…",
     "almacenId": "alm_1796605239010",
@@ -12862,7 +12862,7 @@
       "1× Cuerda/soporte para la estructura del mosquitero (según modelo)"
     ],
     "slug": "hamaca-camping-2en1",
-    "rev": 1796846734640,
+    "rev": 1797009775590,
     "seoTitle": "Hamaca de Camping 2 en 1 con Mosquitero en Cuba | TiendaMax",
     "seoDescription": "Dormir en el apagón sin mosquitos: hamaca de camping 2 en 1 con mosquitero, de nylon 210T, aguanta de 200 a 300 kilos y trae soga.",
     "almacenId": "alm_1796605239010",
@@ -12967,7 +12967,7 @@
       "2× Tapas protectoras de seguridad para bornes (roja/negra)"
     ],
     "slug": "bateria-lubrim-12v-60ah",
-    "rev": 1796846734640,
+    "rev": 1797009775590,
     "seoTitle": "Batería Automotriz Lubrim 12V 60Ah en Cuba | TiendaMax",
     "seoDescription": "Arranque fuerte en frío y en calor: batería Lubrim de 12V y 60Ah, libre de mantenimiento, para carros de gasolina y diésel.",
     "almacenId": "alm_1796605239010",
@@ -13087,7 +13087,7 @@
       "1× Manual de usuario e instrucciones de operación"
     ],
     "slug": "inflador-bateria-luz-led",
-    "rev": 1796846734640,
+    "rev": 1797009775590,
     "seoTitle": "Inflador Digital con Batería Recargable y Luz LED",
     "seoDescription": "Goma baja y sin ponchera cerca: inflador digital ATJ-6988 a batería, hasta 150 PSI, con parada automática, pantalla y luz LED.",
     "almacenId": "alm_1796605239010",
@@ -13209,7 +13209,7 @@
       "1× Guía de instalación rápida"
     ],
     "slug": "tplink-c50-5-ac1200-3en1",
-    "rev": 1796846734640,
+    "rev": 1797009775590,
     "seoTitle": "TP-Link Archer C50 | Router Wi-Fi 5 de Doble… | TiendaMax",
     "seoDescription": "WiFi doble banda que gasta casi nada: TP-Link Archer C50 AC1200, 3 en 1, con 5W a 9W para andar con batería de 12V o mini UPS.",
     "descripcion": "Router TP-Link Archer C50 de doble banda AC1200, 867 Mbps en 5 GHz y 300 Mbps en 2.4 GHz, para la casa o la oficina pequeña. Es 3 en 1: router, punto de acceso y extensor, y gasta de 5W a 9W, para andar sin parar con una batería de 12V o un mini UPS."
@@ -13335,7 +13335,7 @@
       "🎁 Regalos incluidos: 1× Casco de protección + 1× Malla elástica de agarre para carga"
     ],
     "slug": "moto-707-3000w-48v-50ah",
-    "rev": 1796846734640,
+    "rev": 1797009775590,
     "seoTitle": "Moto Eléctrica YOAZAKI 707 (GALACTICA 3000W / 48V 50Ah)",
     "seoDescription": "La scooter eléctrica YOAZAKI 707 (Edición GALACTICA 3000W) es una versión de alto rendimiento optimizada para ofrecer máxima autonomía y potencia en…",
     "almacenId": "alm_1796605239010",
@@ -13440,7 +13440,7 @@
       "1× Botella de Perlas Aromáticas Downy Unstopables Fresh (680g / 24 oz)"
     ],
     "slug": "downy-fresh-680g-24-oz",
-    "rev": 1796846734640,
+    "rev": 1797009775590,
     "seoTitle": "Downy Unstopables Fresh | Perlas de Perfume… | TiendaMax",
     "seoDescription": "El Downy Unstopables Fresh (680g / 24 oz) es un intensificador de aroma en perlas de perfume diseñadas para agregarse directamente al tambor de la…",
     "descripcion": "El Downy Unstopables Fresh (680g / 24 oz) es un intensificador de aroma en perlas de perfume diseñadas para agregarse directamente al tambor de la lavadora antes de introducir la ropa. Formulado con microcápsulas de fragancia que se activan con el movimiento y el roce de las prendas, proporciona un aroma fresco y limpio de larga duración que se mantiene en los tejidos hasta por 12 semanas almacenados en el armario."
@@ -13550,7 +13550,7 @@
       "1× Manual de usuario e instrucciones de configuración"
     ],
     "slug": "protector-vt-srp-02-220v-80a",
-    "rev": 1796846734640,
+    "rev": 1797009775590,
     "seoTitle": "Protector de Sobretensión y Corriente con… | TiendaMax",
     "seoDescription": "Que un sube y baja no te queme la casa: protector VT-SRP-02 de 220V y 80A, con pantalla digital dual y reposición automática.",
     "slugsAnteriores": [
@@ -13658,7 +13658,7 @@
       "1× Botella de Líquido de Frenos Sintético MANNOL Brake Fluid DOT-4 3002"
     ],
     "slug": "liquido-fluid-dot-4-3002-1l",
-    "rev": 1796846734640,
+    "rev": 1797009775590,
     "seoTitle": "Líquido de Frenos Sintético Mannol Brake Fluid DOT-4 3002 1L",
     "seoDescription": "El MANNOL Brake Fluid DOT-4 3002 es un fluido hidráulico sintético de alto rendimiento formulado para sistemas de frenos de disco, tambor y embragues…",
     "almacenId": "alm_1796605239010",
@@ -13766,7 +13766,7 @@
       "1× Botella de Aditivo Multifuncional para Gasolina MANNOL Octane Plus 9954 (450 ml)"
     ],
     "slug": "aditivo-plus-9954-450-ml",
-    "rev": 1796846734640,
+    "rev": 1797009775590,
     "seoTitle": "Aditivo Multifuncional para Gasolina Mannol… | TiendaMax",
     "seoDescription": "El MANNOL Octane Plus 9954 (450 ml)es un aditivo multifuncional concentrado para gasolina (Multifunctional Petrol Fuel Additive) formulado para aumentar…",
     "almacenId": "alm_1796605239010",
@@ -13873,7 +13873,7 @@
       "1× Botella de Líquido de Frenos Sintético MANNOL DOT-4 Brake Fluid 3002 (450 ml)"
     ],
     "slug": "liquido-dot-4-3002-450-ml",
-    "rev": 1796846734640,
+    "rev": 1797009775590,
     "seoTitle": "Líquido de Frenos Sintético MANNOL DOT-4 Brake… | TiendaMax",
     "seoDescription": "Freno firme hasta con el pedal a fondo: líquido Mannol DOT-4 sintético de 450 ml, que hierve a más de 240 grados y fluye a -40.",
     "almacenId": "alm_1796605239010",
@@ -14002,7 +14002,7 @@
       "1× Guía de inicio rápido y manual de usuario"
     ],
     "slug": "smartphone-a100c-64gb-8gb",
-    "rev": 1796846734640,
+    "rev": 1797009775590,
     "seoTitle": "Smartphone itel A100C (64GB ROM / Hasta 8GB RAM Extendida)",
     "seoDescription": "Teléfono barato que rinde para el día a día: itel A100C de 64GB con pantalla HD+ de 6.6 pulgadas a 90Hz, 8GB de RAM y audio DTS.",
     "almacenId": "alm_1796605239010",
@@ -14133,7 +14133,7 @@
       "1× Manual de usuario e instrucciones de uso"
     ],
     "slug": "smartphone-itel-a100c",
-    "rev": 1796846734640,
+    "rev": 1797009775590,
     "seoTitle": "Smartphone itel A100C (128GB ROM / 8GB RAM 3+5GB)",
     "seoDescription": "Más memoria para fotos, videos y aplicaciones: itel A100C de 128GB con 8GB de RAM, pantalla de 6.6 pulgadas a 90Hz y MIL-STD 810H.",
     "almacenId": "alm_1796605239010",
@@ -14256,7 +14256,7 @@
       "Aplicación: Conmutación automática instantánea entre la red eléctrica comercial y plantas eléctricas, inversores solares o bancos de baterías"
     ],
     "slug": "compresor-aire-st-221-air",
-    "rev": 1796846734640,
+    "rev": 1797009775590,
     "seoTitle": "Compresor de Aire Portátil Digital ST-221 (Air Compressor)",
     "seoDescription": "Goma baja y sin ponchera cerca: compresor ST-221 a batería, con pantalla digital, luz LED y modos para auto, moto y bici.",
     "almacenId": "alm_1796605239010",
@@ -14373,7 +14373,7 @@
       "1× Manual de usuario e instrucciones de montaje"
     ],
     "slug": "lampara-fan-e27-40w-rosca",
-    "rev": 1796846734640,
+    "rev": 1797009775590,
     "seoTitle": "Lámpara Ventilador de Techo Flower Fan Light… | TiendaMax",
     "seoDescription": "Ventilador y lámpara en un solo bombillo: Flower Fan de 40W con 6 aspas, rosca E27 y control remoto, sin cableado ni instalación.",
     "almacenId": "alm_1796605239010",
@@ -14474,7 +14474,7 @@
       "1× Aerosol Aflojatodo y Disolvente de Óxido MANNOL 9932 Rust Dissolver (450 ml) con cánula aplicadora roja"
     ],
     "slug": "aflojatodo-9932-rust-450-ml",
-    "rev": 1796846734640,
+    "rev": 1797009775590,
     "seoTitle": "Aflojatodo y Disolvente de Óxido con Disulfuro… | TiendaMax",
     "seoDescription": "Tuerca oxidada que no sale: aflojatodo Mannol 9932 de 450 ml con disulfuro de molibdeno, que penetra y lubrica al momento.",
     "almacenId": "alm_1796605239010",
@@ -14574,7 +14574,7 @@
       "1× Cartucho de Grasa Multipropósito MANNOL 8028 Universal Multi-MoS2 Grease EP2 Ester (400 g)"
     ],
     "slug": "grasa-8028-ep2-ester-400-g",
-    "rev": 1796846734640,
+    "rev": 1797009775590,
     "seoTitle": "Grasa Multipropósito MANNOL 8028 EP2 Ester (400 g)",
     "seoDescription": "La MANNOL 8028 Universal Multi-MoS2 Grease EP2 Ester (400 g) es una grasa lubricante multipropósito de jabón de litio para extrema presión (Extreme…",
     "almacenId": "alm_1796605239010",
@@ -14669,7 +14669,7 @@
       "1× Estuche cilíndrico rígido de almacenamiento con tapa"
     ],
     "slug": "gamuza-mannol-9811-43-32-cm",
-    "rev": 1796846734640,
+    "rev": 1797009775590,
     "seoTitle": "Gamuza Sintética MANNOL 9811 Synthetic Chamois (43 × 32 cm)",
     "seoDescription": "Carro seco y sin manchas después de lavarlo: gamuza sintética Mannol 9811 de 43 por 32 cm, con textura perforada y estuche cilíndrico.",
     "almacenId": "alm_1796605239010",
@@ -14794,7 +14794,7 @@
       "1× Conector solar MC4 hembra (Carcasa plástica + Pin metálico interno)"
     ],
     "slug": "conectores-mc4-macho-hembra",
-    "rev": 1796846734640,
+    "rev": 1797009775590,
     "seoTitle": "Conectores Solares Fotovoltaicos MC4 (Macho y Hembra)",
     "seoDescription": "Los Conectores Solares MC4 son los componentes estándar de la industria fotovoltaica para realizar conexiones eléctricas seguras, herméticas y de baja…",
     "almacenId": "alm_1796605239010",
@@ -14921,7 +14921,7 @@
       "1× Manual de usuario e instrucciones de conexión"
     ],
     "slug": "bateria-lifepo4-12-8v-100ah",
-    "rev": 1796846734640,
+    "rev": 1797009775590,
     "seoTitle": "Batería Recargable de Litio LiFePO4 POERUNI… | TiendaMax",
     "seoDescription": "Energía para toda la noche en la mitad de peso: batería POERUNI LiFePO4 de 12.8V y 100Ah, 1280Wh, con BMS inteligente de 100A.",
     "almacenId": "alm_1796605239010",
@@ -15028,7 +15028,7 @@
       "1× Panel Solar Fotovoltaico GCL Solar GCL-NT12/66GD-620W (620W) con cables de salida y conectores MC4 integrados"
     ],
     "slug": "panel-gcl-gcl-nt12-66gd-620w",
-    "rev": 1796846734640,
+    "rev": 1797009775590,
     "seoTitle": "Panel Solar Fotovoltaico GCL Solar GCL-NT12/66GD-620W",
     "seoDescription": "620W de sol en un solo panel: GCL monocristalino de 620W con tolerancia de 0 a +3%, para la casa, el negocio o la industria.",
     "descripcion": "Panel solar GCL de 620W, monocristalino, con tolerancia positiva de 0 a +3% y celdas divididas de alto rendimiento. Entrega 40.95V y 15.15A en su punto máximo, y capta bien hasta con poca luz, para la casa, el negocio o instalaciones industriales. Con marco reforzado que aguanta el clima."
@@ -15070,7 +15070,7 @@
     "incluye": [
       "1x Fanfaro 2T 1L"
     ],
-    "rev": 1796846734640,
+    "rev": 1797009775590,
     "precioOriginal": 0,
     "comision": 0.4,
     "comisionMoneda": "USD",
@@ -15174,7 +15174,7 @@
       "1× Botella de Aceite Sintético para Transmisión FANFARO CVT 8601 (1 Litro)"
     ],
     "slug": "aceite-cvt-8601-1-litro",
-    "rev": 1796846734640,
+    "rev": 1797009775590,
     "seoTitle": "Aceite Sintético para Transmisión Automática… | TiendaMax",
     "seoDescription": "Cambios suaves sin tirones en la caja CVT: fluido sintético Fanfaro CVT 8601 de 1 litro, MB 236.20 y estándares CVT universales.",
     "almacenId": "alm_1796605239010",
@@ -15278,7 +15278,7 @@
       "1× Botella de Aceite Mineral para Transmisión FANFARO MAX 5 SAE 80W-90 (1 Litro)"
     ],
     "slug": "aceite-5-8703-sae-80w90-1",
-    "rev": 1796846734640,
+    "rev": 1797009775590,
     "seoTitle": "Aceite Mineral para Transmisión Fanfaro MAX 5… | TiendaMax",
     "seoDescription": "Caja y diferencial protegidos bajo carga extrema: aceite Fanfaro MAX 5 80W-90 de 1 litro, API GL-4 y GL-5 LS para cargas extremas.",
     "almacenId": "alm_1796605239010",
@@ -15386,7 +15386,7 @@
     "incluye": [
       "1× Botella de Aceite para Motor de Moto 4T FANFARO S-4T+ 6208 SAE 20W-50 (1 Litro)"
     ],
-    "rev": 1796846734640,
+    "rev": 1797009775590,
     "seoTitle": "Aceite Semisintético para Moto 4T FANFARO S-4T+… | TiendaMax",
     "seoDescription": "El FANFARO S-4T+ 6208 (SAE 20W-50, 1 Litro) es un aceite de motor semisintético (Synthetic Blend) enriquecido con tecnología de ésteres (SCT Ester…",
     "almacenId": "alm_1796605239010",
@@ -15495,7 +15495,7 @@
       "1× Botella de Aceite para Motor de Moto 4T FANFARO M-4T+ 6201 SAE 10W-40 (1 Litro)"
     ],
     "slug": "aceite-4t-m-4t-6201-10w40-1",
-    "rev": 1796846734640,
+    "rev": 1797009775590,
     "seoTitle": "Aceite Sintético para Moto 4T FANFARO M-4T+… | TiendaMax",
     "seoDescription": "El FANFARO M-4T+ 6201 (SAE 10W-40, 1 Litro) es un aceite de motor sintético (Synthetic 4-Stroke Engine Oil) enriquecido con tecnología de ésteres (SCT…",
     "almacenId": "alm_1796605239010",
@@ -15601,7 +15601,7 @@
       "2× Tornillos banjo con arandelas de sellado instalados en las salidas hidráulicas"
     ],
     "slug": "juego-freno-embrague-azul",
-    "rev": 1796846734640,
+    "rev": 1797009775590,
     "seoTitle": "Juego de Manillas Hidráulicas de Freno y Embrague",
     "seoDescription": "El Juego de Manillas Hidráulicas de Freno y Embrague (\"Bomba-Bomba\") es un conjunto completo de accionamiento hidráulico para el manillar de la…",
     "slugsAnteriores": [
@@ -15723,7 +15723,7 @@
       "1× Caja de presentación original"
     ],
     "slug": "sistema-luces-led-rgb-moto",
-    "rev": 1796846734640,
+    "rev": 1797009775590,
     "seoTitle": "Sistema de Luces LED RGB para Moto con Control Bluetooth",
     "seoDescription": "La moto que se ve de noche y se nota: kit de luces LED RGB con control Bluetooth, tiras selladas IP68 y música sincronizada.",
     "descripcion": "Kit de luces LED RGB para moto con control por Bluetooth desde la aplicación, que cambia de color y se sincroniza con la música. Las tiras flexibles selladas IP68 van en el chasis, el motor, los guardabarros y el carenado, para motos de 12V DC, y se fijan con cinta industrial y toallitas promotoras."
@@ -15817,7 +15817,7 @@
       "2× Posapiés / Estriberas abatibles de aluminio plateado (Par izquierdo y derecho)"
     ],
     "slug": "par-moto-traseros-90",
-    "rev": 1796846734640,
+    "rev": 1797009775590,
     "seoTitle": "Par de Posapiés / Estriberas Abatibles de… | TiendaMax",
     "seoDescription": "Apoyo firme para el pasajero sin resbalar: posapiés de aluminio abatibles a 90 grados, con superficie estriada antideslizante.",
     "descripcion": "Par de posapiés de aluminio para moto, abatibles a 90 grados, con superficie estriada antideslizante para que el pie no se mueva. De aleación de aluminio ligera y resistente, aguantan el peso y las vibraciones de la conducción diaria y de carretera."
@@ -15918,7 +15918,7 @@
       "2× Tuercas hexagonales con arandela integrada"
     ],
     "slug": "par-trasero-moto-rojo",
-    "rev": 1796913844452,
+    "rev": 1797009775590,
     "seoTitle": "Par de Extensores de Amortiguador Trasero para Moto Rojo",
     "seoDescription": "La moto más alta y sin pegar abajo: elevadores de amortiguador trasero que suben la cola unos 5 cm, en aluminio anodizado dorado.",
     "slugsAnteriores": [
@@ -16033,7 +16033,7 @@
       "1× Garrafa de Aceite de Transmisión FANFARO MAX 5 80W-90 (4 L)"
     ],
     "slug": "aceite-max-5-80w90-4-l",
-    "rev": 1796846734640,
+    "rev": 1797009775590,
     "seoTitle": "Aceite de Transmisión FANFARO MAX 5 80W-90 (4 L) | TiendaMax",
     "seoDescription": "Garrafa de 4 litros para caja y diferencial: aceite Fanfaro MAX 5 80W-90 en garrafa de 4 litros, API GL-4 y GL-5 LS, para cargas severas.",
     "almacenId": "alm_1796605239010",
@@ -16121,7 +16121,7 @@
       "1× Garrafa de Aceite de Motor FANFARO GSX 50 20W-50 (5 L)"
     ],
     "slug": "aceite-motor-gsx-50-20w50",
-    "rev": 1796846734640,
+    "rev": 1797009775590,
     "seoTitle": "Aceite de Motor FANFARO GSX 50 20W-50 en Cuba | TiendaMax",
     "seoDescription": "El FANFARO GSX 50 20W-50 (Código 6403, formato 5 L) es un aceite de motor universal multigrado formulado con aceites base minerales altamente refinados…",
     "almacenId": "alm_1796605239010",
@@ -16209,7 +16209,7 @@
       "1× Botella de Líquido de Frenos FANFARO 3002 DOT-4 (450 ml)"
     ],
     "slug": "liquido-3002-dot-4-450-ml",
-    "rev": 1796846734640,
+    "rev": 1797009775590,
     "seoTitle": "Líquido de Frenos FANFARO 3002 DOT-4 (450 ml) | TiendaMax",
     "seoDescription": "El FANFARO 3002 DOT-4 es un líquido 100% sintético para sistemas hidráulicos de frenos y embragues. Incorpora inhibidores de corrosión y oxidación para…",
     "almacenId": "alm_1796605239010",
@@ -16297,7 +16297,7 @@
       "1× Garrafa de Fluido para Transmisión Automática FANFARO ATF III 8603 (4 L)"
     ],
     "slug": "fluido-atf-atf-iii-8603-4-l",
-    "rev": 1796846734640,
+    "rev": 1797009775590,
     "seoTitle": "Fluido ATF Fanfaro ATF III 8603 (4 L) en Cuba | TiendaMax",
     "seoDescription": "Cambios suaves en la caja automática: fluido Fanfaro ATF III de 4 litros, Dexron III y Mercon V, que trabaja hasta -45 grados.",
     "almacenId": "alm_1796605239010",
@@ -16407,7 +16407,7 @@
       "1× Botella de Aceite Mineral para Transmisión DIMASOIL Digear 80W90 (1 Litro)"
     ],
     "slug": "aceite-digear-80w90-1-litro",
-    "rev": 1796846734640,
+    "rev": 1797009775590,
     "seoTitle": "Aceite Mineral para Transmisión DIMASOIL Digear… | TiendaMax",
     "seoDescription": "El DIMASOIL Digear 80W90 (1 Litro) es un fluido lubricante de base mineral en presentación de 1 litro, formulado especialmente para cajas de cambios…",
     "almacenId": "alm_1796605239010",
@@ -16517,7 +16517,7 @@
       "1× Garrafa de Aceite Mineral para Transmisión DIMASOIL Digear 80W90 (5 Litros)"
     ],
     "slug": "aceite-digear-80w90-5-litros",
-    "rev": 1796846734640,
+    "rev": 1797009775590,
     "seoTitle": "Aceite Mineral para Transmisión DIMASOIL Digear… | TiendaMax",
     "seoDescription": "El DIMASOIL Digear 80W90 (Garrafa de 5 Litros) es un fluido lubricante de base mineral en formato económico de gran volumen, formulado especialmente para…",
     "almacenId": "alm_1796605239010",
@@ -16619,7 +16619,7 @@
       "1× Caja de empaque original SCT Germany"
     ],
     "slug": "filtro-aceite-sct-sm165",
-    "rev": 1796846734640,
+    "rev": 1797009775590,
     "seoTitle": "Filtro de Aceite Automotriz SCT Germany SM165 | TiendaMax",
     "seoDescription": "El SCT Germany SM165 es un filtro de aceite automotriz tipo roscado (Spin-On Filter) fabricado bajo estándares de calidad de equipo original (Original…",
     "almacenId": "alm_1796605239010",
@@ -16725,7 +16725,7 @@
       "1× Caja de empaque original SCT Germany"
     ],
     "slug": "filtro-aceite-sct-sm142",
-    "rev": 1796846734640,
+    "rev": 1797009775590,
     "seoTitle": "Filtro de Aceite Automotriz SCT Germany SM142 | TiendaMax",
     "seoDescription": "El SCT Germany SM142 es un filtro de aceite automotriz tipo roscado (Spin-On Filter) fabricado bajo estándares de calidad de equipo original (Original…",
     "almacenId": "alm_1796605239010",
@@ -16825,7 +16825,7 @@
       "1× Caja de empaque original SCT Germany"
     ],
     "slug": "filtro-aceite-sct-sh4035p",
-    "rev": 1796846734640,
+    "rev": 1797009775590,
     "seoTitle": "Filtro de Aceite Tipo Cartucho / Elemento SCT… | TiendaMax",
     "seoDescription": "El SCT Germany SH4035P es un filtro de aceite tipo cartucho o elemento (Filter Insert) fabricado bajo estándares de calidad de equipo original (Original…",
     "almacenId": "alm_1796605239010",
@@ -16934,7 +16934,7 @@
       "1× Caja de empaque original SCT Germany"
     ],
     "slug": "filtro-diesel-sct-st307",
-    "rev": 1796846734640,
+    "rev": 1797009775590,
     "seoTitle": "Filtro de Combustible / Diésel SCT Germany ST307 | TiendaMax",
     "seoDescription": "El SCT Germany ST307 es un filtro de combustible roscado (Spin-On Fuel Filter) fabricado bajo estándares de calidad de equipo original (Original Equipment…",
     "almacenId": "alm_1796605239010",
@@ -17031,7 +17031,7 @@
       "1× Botella de Aditivo Elevador de Octanaje VESLEE Octane Booster (355 ml)"
     ],
     "slug": "aditivo-veslee-octane-355-ml",
-    "rev": 1796846734640,
+    "rev": 1797009775590,
     "seoTitle": "Aditivo Elevador de Octanaje VESLEE Octane Booster (355 ml)",
     "seoDescription": "Gasolina mala, motor sin cascabeleo: aditivo VESLEE Octane Booster de 355 ml que sube el octanaje y cuida el motor del cascabeleo.",
     "almacenId": "alm_1796605239010",
@@ -17047,7 +17047,7 @@
     "precioActual": 5,
     "precioOriginal": 0,
     "descuento": 0,
-    "stock": 13,
+    "stock": 15,
     "comision": 0.25,
     "comisionMoneda": "USD",
     "categoria": "LUBRICANTES",
@@ -17136,7 +17136,7 @@
       "1× Botella de Líquido de Frenos Sintético ROYAL Super Heavy Duty DOT 3 (500 ml)"
     ],
     "slug": "liquido-duty-dot-3-500-ml",
-    "rev": 1796846734640,
+    "rev": 1797009775590,
     "seoTitle": "Líquido de Frenos Sintético ROYAL Super Heavy… | TiendaMax",
     "seoDescription": "El ROYAL Super Heavy Duty Synthetic Brake Fluid DOT 3 (500 ml) es un fluido hidráulico sintético de alto rendimiento formulado para responder a las…",
     "almacenId": "alm_1796605239010",
@@ -17255,7 +17255,7 @@
       }
     ],
     "slug": "juego-freno-embrague-negra",
-    "rev": 1796846734640,
+    "rev": 1797009775590,
     "seoTitle": "Juego de Manillas Hidráulicas de Freno y Embrague Negra",
     "seoDescription": "El Juego de Manillas Hidráulicas de Freno y Embrague (\"Bomba-Bomba\") es un conjunto completo de accionamiento hidráulico para el manillar de la…",
     "descripcion": "El Juego de Manillas Hidráulicas de Freno y Embrague (\"Bomba-Bomba\") es un conjunto completo de accionamiento hidráulico para el manillar de la motocicleta, compuesto por ambas manetas (derecha de freno delantero e izquierda de embrague) equipadas con sus respectivas bombas maestras y depósitos de líquido integrados. Fabricado en aleación de aluminio con acabado negro resistente, ofrece una respuesta de frenado y embrague mucho más suave, precisa y progresiva que los sistemas convencionales de cable mecánico."
@@ -17373,7 +17373,7 @@
       }
     ],
     "slug": "juego-freno-embrague-rojo",
-    "rev": 1796846734640,
+    "rev": 1797009775590,
     "seoTitle": "Juego de Manillas Hidráulicas de Freno y Embrague Rojo",
     "seoDescription": "El Juego de Manillas Hidráulicas de Freno y Embrague (\"Bomba-Bomba\") es un conjunto completo de accionamiento hidráulico para el manillar de la…",
     "descripcion": "El Juego de Manillas Hidráulicas de Freno y Embrague (\"Bomba-Bomba\") es un conjunto completo de accionamiento hidráulico para el manillar de la motocicleta, compuesto por ambas manetas (derecha de freno delantero e izquierda de embrague) equipadas con sus respectivas bombas maestras y depósitos de líquido integrados. Fabricado en aleación de aluminio con acabado negro resistente, ofrece una respuesta de frenado y embrague mucho más suave, precisa y progresiva que los sistemas convencionales de cable mecánico"
@@ -17474,7 +17474,7 @@
       "2× Tuercas hexagonales con arandela integrada"
     ],
     "slug": "par-trasero-moto-cromado",
-    "rev": 1796846734640,
+    "rev": 1797009775590,
     "seoTitle": "Par de Extensores de Amortiguador Trasero para Moto Cromado",
     "seoDescription": "La moto más alta y sin pegar abajo: elevadores de amortiguador trasero que suben la cola unos 5 cm, en aluminio anodizado dorado.",
     "preciosCantidad": [
@@ -17525,7 +17525,7 @@
     ],
     "fechaAgregado": "2026-12-11T16:10:34.239Z",
     "slug": "cargador-litio-bien-72v-7a",
-    "rev": 1797009492988,
+    "rev": 1797009775590,
     "seoTitle": "Cargador de Batería de Litio BIEN 72V 7A en Cuba | TiendaMax",
     "seoDescription": "El Cargador BIEN 72V 7A (Li) está diseñado específicamente para baterías de litio de 72V en motocicletas y triciclos eléctricos, ofreciendo una carga…",
     "descripcion": "El Cargador BIEN 72V 7A (Li) está diseñado específicamente para baterías de litio de 72V en motocicletas y triciclos eléctricos, ofreciendo una carga rápida, estable y segura. Su carcasa robusta con ventilación activa y circuito inteligente de control regula la entrega de corriente para cuidar las celdas y prolongar la vida útil del banco de baterías."
