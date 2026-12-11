@@ -440,6 +440,9 @@ function _ventaParaFirebase(venta) {
     // La tarjeta TiendaMax usada y su descuento: sin ellos, el otro teléfono
     // contaría la comisión entera de una venta que dejó 1000 MN menos.
     if (venta.tarjeta) { v.tarjeta = venta.tarjeta; v.descTarjetaMN = venta.descTarjetaMN; }
+    // El id de la reserva de la que nació la venta (si la hay): es el enlace
+    // con el vale del historial, un dato interno como el canal o el grupo.
+    if (venta.reserva) v.reserva = venta.reserva;
     return v;
 }
 
@@ -824,6 +827,13 @@ function registrarVentaPedido(items, cliente, opts) {
         venta.tarjeta = String(opts.tarjetaOriginal.codigo);
         venta.descTarjetaMN = Number(opts.tarjetaOriginal.mn);
     }
+
+    // Enlace con el vale: la venta que nace de una reserva guarda su id, para
+    // que al editarla el historial de vales sepa qué registro actualizar
+    // (tmValeHistSincronizarVenta, en admin.html). No es dato del cliente:
+    // viaja a /ventas como el canal o el grupo, y la regla lo admite porque
+    // .validate solo exige los campos de siempre.
+    if (opts && opts.reservaId) venta.reserva = String(opts.reservaId);
 
     // Nombre y teléfono del cliente. El tab Clientes ya los leía (v.cliente /
     // v.telefono) y salía vacío porque nadie los escribía nunca.
