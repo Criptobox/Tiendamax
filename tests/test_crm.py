@@ -40,8 +40,8 @@ class DatosDelClienteTest(unittest.TestCase):
         público, pero en este mismo proyecto /tokens, /avisos_stock y
         /wishlist_avisos estuvieron abiertos por descuido, y una regla que se
         republica floja no devuelve lo que ya subió. Además ese nodo es
-        inmutable (".write": "!data.exists()"): lo que entra no se corrige
-        desde el panel.
+        solo lo escribe el dueño: una venta ya guardada solo se corrige
+        desde el panel con la edición de ventas.
 
     Los dos payloads se arman con lista blanca, no borrando campos: con una
     lista negra, el próximo campo del formulario sube solo.
