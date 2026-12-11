@@ -17506,11 +17506,11 @@
       "https://tiendamax.org/imagenes/img_1797005428324.webp",
       "https://tiendamax.org/imagenes/img_1797005431888.webp"
     ],
-    "precioActual": 70,
+    "precioActual": 60,
     "precioOriginal": 0,
     "descuento": 0,
-    "stock": 63,
-    "comision": 0,
+    "stock": 13,
+    "comision": 3,
     "comisionMoneda": "USD",
     "categoria": "MOTOS",
     "subcategoria": "CARGADORES",
@@ -17525,28 +17525,10 @@
     ],
     "fechaAgregado": "2026-12-11T16:10:34.239Z",
     "slug": "cargador-litio-bien-72v-7a",
-    "rev": 1797011093053,
+    "rev": 1797011415382,
     "seoTitle": "Cargador de Batería de Litio BIEN 72V 7A en Cuba | TiendaMax",
     "seoDescription": "El Cargador BIEN 72V 7A (Li) está diseñado específicamente para baterías de litio de 72V en motocicletas y triciclos eléctricos, ofreciendo una carga…",
     "descripcion": "El Cargador BIEN 72V 7A (Li) está diseñado específicamente para baterías de litio de 72V en motocicletas y triciclos eléctricos, ofreciendo una carga rápida, estable y segura. Su carcasa robusta con ventilación activa y circuito inteligente de control regula la entrega de corriente para cuidar las celdas y prolongar la vida útil del banco de baterías.",
-    "preciosCantidad": [
-      {
-        "desde": 1,
-        "hasta": 9,
-        "precio": 70
-      },
-      {
-        "desde": 10,
-        "hasta": 49,
-        "precio": 60
-      },
-      {
-        "desde": 50,
-        "hasta": "",
-        "precio": 50
-      }
-    ],
-    "comisionPct": 5,
     "almacenId": "alm_1796605376213"
   }
 ]
