@@ -572,6 +572,23 @@ function renderizarSimilaresCarrito() {
     }
 }
 
+// ── Id de pedido aleatorio ──
+// /pedidos/$id es de lectura pública y el id era Date.now(), un timestamp
+// enumerable: cualquiera podía adivinar el id de un pedido ajeno y leerlo.
+// Un UUID no se adivina. El fallback (timestamp + aleatorio) es para
+// navegadores viejos sin crypto.randomUUID. Se usa en guardarPedidoCliente
+// (tm-patches.src.js, pedido del cliente) y en registrarVentaPedido
+// (tm-ui.src.js, pedido que deja la venta registrada en el panel).
+// OJO: esto es solo la CLAVE del pedido. venta.id se queda como Date.now():
+// es el timestamp de la venta y lo usan los seguimientos (la regla exige
+// ts numérico), tmVentaTs y el panel (filtro /^\d{6,16}$/ y orden por id).
+function tmIdPedido() {
+    try {
+        if (typeof crypto !== 'undefined' && crypto.randomUUID) return crypto.randomUUID();
+    } catch (e) {}
+    return 'p' + Date.now().toString(36) + Math.random().toString(36).slice(2, 10) + Math.random().toString(36).slice(2, 6);
+}
+
 // ── Helper compartido: construye el mensaje premium para WhatsApp ──
 // Recibe un array de items { id?, nombre, precio, cantidad } y devuelve
 // el mensaje YA encoded listo para meter en `?text=`.

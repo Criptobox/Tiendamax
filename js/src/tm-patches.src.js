@@ -249,7 +249,7 @@ function cerrarVistaMeGusta() {
 function guardarPedidoCliente(itemsCarrito) {
     const pedidos = tmParseArray(localStorage.getItem('pedidos_cliente_v1'));
     const total   = itemsCarrito.reduce((s, i) => s + i.precio * i.cantidad, 0);
-    const pedidoId = Date.now();
+    const pedidoId = tmIdPedido();
     const fechaStr = new Date().toLocaleDateString('es-ES', { day:'numeric', month:'short', year:'numeric', hour:'2-digit', minute:'2-digit' });
     pedidos.unshift({
         id:     pedidoId,
@@ -324,8 +324,8 @@ function mostrarVistaPedidos() {
               `).join('')}
             </div>
             <div class="pedido-card-actions" style="display:flex;gap:8px;flex-wrap:wrap;">
-                <button class="pedido-btn-repetir" onclick="repetirPedido(${p.id})">🔄 Pedir de nuevo</button>
-                <button class="pedido-btn-seguir" onclick="seguirPedido(${p.id})" style="background:linear-gradient(135deg,#E8501E,#ff6b35);color:white;border:none;padding:8px 14px;border-radius:8px;cursor:pointer;font-size:13px;font-weight:600;">📦 Seguir pedido</button>
+                <button class="pedido-btn-repetir" onclick="repetirPedido('${p.id}')">🔄 Pedir de nuevo</button>
+                <button class="pedido-btn-seguir" onclick="seguirPedido('${p.id}')" style="background:linear-gradient(135deg,#E8501E,#ff6b35);color:white;border:none;padding:8px 14px;border-radius:8px;cursor:pointer;font-size:13px;font-weight:600;">📦 Seguir pedido</button>
             </div>
           </div>
         `).join('');
@@ -341,7 +341,7 @@ function cerrarVistaPedidos() {
 
 function repetirPedido(pedidoId) {
     const pedidos = tmParseArray(localStorage.getItem('pedidos_cliente_v1'));
-    const pedido  = pedidos.find(p => p.id === pedidoId);
+    const pedido  = pedidos.find(p => String(p.id) === String(pedidoId));
     if (!pedido) return;
     pedido.items.forEach(item => {
         const p = productos.find(x => x.id === item.id);
