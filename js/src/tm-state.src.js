@@ -550,7 +550,7 @@ function renderizarCategoriasHome() {
     });
     const maxMV = Math.max(...Object.values(mvPorCat), 0);
 
-    const _catDisplayNames = { 'WIFI': 'REDES' };
+    const _catDisplayNames = { 'WIFI': 'REDES', 'ENERGIA': 'ENERGÍA', 'UTILES': 'ÚTILES' };
     const _extras = [];
     let _tmMostradas = 0;
     // Incluye las categorías que solo existen dentro de los productos: si no,

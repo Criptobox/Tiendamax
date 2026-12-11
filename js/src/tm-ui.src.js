@@ -85,7 +85,7 @@ function renderizarCategoriasHomeInstant() {
     // Mismo orden que renderizarCategoriasHome (más disponibles primero)
     const _catsI = (typeof tmCatsPorDisponibles === 'function') ? tmCatsPorDisponibles(localProds, _catsI0) : _catsI0;
     const maxCount = _catsI.length ? Math.max(..._catsI.map(cat => _dispI(localProds.filter(p => p.categoria === cat)))) : 0;
-    const _dn = { 'WIFI': 'REDES' };
+    const _dn = { 'WIFI': 'REDES', 'ENERGIA': 'ENERGÍA', 'UTILES': 'ÚTILES' };
     const _extrasI = [];
     let _mostradasI = 0;
     const _minI = (typeof TM_CAT_MIN !== 'undefined') ? TM_CAT_MIN : 3;
