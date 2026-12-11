@@ -58,15 +58,19 @@ def _concede_sobrescritura(expr) -> bool:
 
 class SinBorradoAnonimoTest(unittest.TestCase):
 
-    def test_el_historial_de_ventas_es_inmutable(self):
+    def test_solo_el_dueno_escribe_ventas(self):
         # Marcarlo todo como anulado vacia el panel igual que borrarlo, y sin
         # autenticacion ese flag lo puede poner cualquiera. Y `newData.exists()`
         # a secas dejaba pisar una venta entera leyendo antes su fecha, que es
-        # publica. Solo alta.
+        # publica. Por eso la escritura es solo del dueño; lo que cambió es
+        # que ya no es "solo alta": editar una venta (#270) conserva el mismo
+        # id y hace PUT al mismo /ventas/<id>, así que con !data.exists() cada
+        # edición daba 403 y quedaba pendiente para siempre.
         v = REGLAS["ventas"]["$ventaId"]
-        # Solo alta, y solo el dueño: abierta a cualquiera, una venta inventada
-        # (inmutable) se pintaba en el panel y descuadraba las comisiones.
-        self.assertEqual("!data.exists() && auth != null && auth.uid === root.child('admin_uid').val()", v[".write"])
+        # Solo el dueño, para crear o para actualizar: abierta a cualquiera,
+        # una venta inventada se pintaba en el panel y descuadraba las
+        # comisiones; y sin poder actualizar, la edición no sincroniza nunca.
+        self.assertEqual("auth != null && auth.uid === root.child('admin_uid').val()", v[".write"])
         self.assertNotIn("anulada", v, "un flag anulada abierto vacia el panel")
 
     def test_ningun_flag_de_borrado_logico_es_publico(self):

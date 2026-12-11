@@ -91,21 +91,19 @@ class AuthTest(unittest.TestCase):
         self.assertIn("reclamada por OTRA cuenta", AUTH_JS)
         self.assertIn("admin_uid", ADMIN, "el aviso debe decir qué nodo borrar en la consola")
 
-    def test_la_escritura_de_ventas_no_se_toca(self):
-        """Solo se cierra la LECTURA, que es lo que exponía los ingresos.
+    def test_solo_el_dueno_escribe_ventas(self):
+        """Solo el dueño escribe ventas, para crear o para actualizar.
 
-        La escritura se queda en "solo alta" tal cual estaba, por dos motivos.
-        Exigir cuenta la haría fallar con el token caducado, y esas escrituras
-        son fire-and-forget: la venta no llegaría a Firebase y no se enteraría
-        nadie. Y permitir sobrescribir no lo necesita nada del código — abrir
-        una puerta que nadie usa solo añade superficie."""
-        # Ahora también pide la cuenta del dueño: abierta, cualquiera creaba
-        # ventas inmutables que se pintaban en el panel. Lo que se pierda sin
-        # sesión lo vuelve a subir ventasSubirFaltantes (admin.html).
+        La regla era "solo alta" (!data.exists()): una venta escrita no se
+        pisaba. Pero editar una venta (#270) conserva el mismo id y hace PUT
+        al mismo /ventas/<id>, así que con "solo alta" cada edición daba 403,
+        la venta quedaba pendiente y "Reintentar ahora" no podía funcionar
+        nunca. La puerta que se abre es solo para el dueño: nadie más puede
+        crear ni pisar ventas, y .validate sigue exigiendo los campos."""
         self.assertEqual(
-            "!data.exists() && auth != null && auth.uid === root.child('admin_uid').val()",
+            "auth != null && auth.uid === root.child('admin_uid').val()",
             REGLAS["ventas"]["$ventaId"].get(".write"),
-            "una venta escrita no se pisa y solo la crea el dueño",
+            "solo el dueño escribe ventas, para crear o para actualizar",
         )
 
     # ── Lo que NO se puede tocar ────────────────────────────────────────

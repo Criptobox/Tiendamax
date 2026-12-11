@@ -26,9 +26,13 @@ def _sin_espacios(s):
 
 
 class ReglasTest(unittest.TestCase):
-    def test_solo_el_dueno_crea_ventas(self):
+    def test_solo_el_dueno_escribe_ventas(self):
+        # Ya no es "solo alta": editar una venta (#270) conserva el mismo id
+        # y hace PUT al mismo /ventas/<id>, así que !data.exists() rechazaba
+        # cada edición con 403. Solo el dueño escribe, para crear o para
+        # actualizar; nadie más puede inventar ni pisar ventas.
         w = _sin_espacios(REGLAS["ventas"]["$ventaId"][".write"])
-        self.assertIn("!data.exists()", w)
+        self.assertNotIn("!data.exists()", w)
         self.assertIn(DUENO, w)
 
     def test_almacenes_solo_los_escribe_el_dueno(self):

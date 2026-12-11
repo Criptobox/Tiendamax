@@ -448,7 +448,7 @@
       ".read": "auth != null && auth.uid === root.child('admin_uid').val()",
       ".write": false,
       "$ventaId": {
-        ".write": "!data.exists() && auth != null && auth.uid === root.child('admin_uid').val()",
+        ".write": "auth != null && auth.uid === root.child('admin_uid').val()",
         ".validate": "newData.hasChildren(['producto', 'precio', 'cantidad', 'total', 'fecha']) && newData.child('producto').isString() && newData.child('producto').val().length > 0 && newData.child('producto').val().length <= 200 && newData.child('precio').isNumber() && newData.child('precio').val() >= 0 && newData.child('cantidad').isNumber() && newData.child('cantidad').val() >= 0 && newData.child('total').isNumber() && newData.child('total').val() >= 0"
       }
     },
