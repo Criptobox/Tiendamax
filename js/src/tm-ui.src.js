@@ -84,7 +84,6 @@ function renderizarCategoriasHomeInstant() {
         ? tmCategoriasVisibles(localProds, localCats) : localCats;
     // Mismo orden que renderizarCategoriasHome (más disponibles primero)
     const _catsI = (typeof tmCatsPorDisponibles === 'function') ? tmCatsPorDisponibles(localProds, _catsI0) : _catsI0;
-    const maxCount = _catsI.length ? Math.max(..._catsI.map(cat => _dispI(localProds.filter(p => p.categoria === cat)))) : 0;
     const _dn = { 'WIFI': 'REDES', 'ENERGIA': 'ENERGÍA', 'UTILES': 'ÚTILES' };
     const _extrasI = [];
     let _mostradasI = 0;
@@ -104,9 +103,14 @@ function renderizarCategoriasHomeInstant() {
         // Mismo color que el renderer con datos frescos: si no, el pintado
         // instantáneo (caché) parpadearía de un tono a otro al llegar la red.
         if (typeof tmPintarCategoria === 'function') tmPintarCategoria(card, cat);
-        const badge = (count > 0 && count === maxCount) ? '<span class="cat-badge">🔥 Popular</span>' : '';
+        // Sin badge aquí: el «Popular» lo decide SOLO el renderer con datos
+        // frescos (masVendidos, en renderizarCategoriasHome). El instantáneo
+        // pintaba 🔥 Popular en la de más disponibles (LUBRICANTES) y al
+        // llegar la red el fresco lo movía a la de más más-vendidos (MOTOS):
+        // con la conexión lenta el badge saltaba de tarjeta. Sin pintarlo
+        // hasta el dato definitivo, sale una sola vez y en su sitio final.
         const cta = '<span class="cat-cta">→ Explorar</span>';
-        card.innerHTML = `${badge}<span class="cat-wm">${icon}</span><span class="cat-icon">${_svgCatI(cat) || icon}</span><span class="cat-name">${_dn[cat] || cat}</span><span class="cat-count">${count + ' disponible' + (count !== 1 ? 's' : '')}</span>${cta}`;
+        card.innerHTML = `<span class="cat-wm">${icon}</span><span class="cat-icon">${_svgCatI(cat) || icon}</span><span class="cat-name">${_dn[cat] || cat}</span><span class="cat-count">${count + ' disponible' + (count !== 1 ? 's' : '')}</span>${cta}`;
         card.onclick = () => mostrarVistaCategoria(cat);
         grid.appendChild(card);
     });
