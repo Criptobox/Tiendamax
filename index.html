@@ -383,32 +383,69 @@ window.tmTemaCSS = function(){
 <a class="skip-link" href="#vistaInicio">Saltar al contenido</a>
 
 
-    <!-- Banner PWA Instalar -->
+    <!-- Banner PWA Instalar: hoja desde abajo (maqueta aprobada) -->
     <div id="pwa-install-banner">
         <div class="pwa-banner-card">
-            <div class="pwa-banner-top">  
+            <span class="pwa-banner-tirador" aria-hidden="true"></span>
+            <div class="pwa-banner-top">
                 <span class="pwa-banner-iconbox"><img class="pwa-banner-icon" src="iconos/icon-192.png" alt="" width="40" height="40"></span>
                 <span class="pwa-banner-pill">★ PROGRAMA ASOCIADO</span>
                 <button type="button" id="pwa-install-dismiss" class="pwa-dismiss-btn" aria-label="Cerrar">&times;</button>
             </div>
-            <strong class="pwa-banner-title">Hazte asociado y gana hasta 1000 MN</strong>
-            <span class="pwa-banner-text">Instala TiendaMax y activa las notificaciones para crear tu tarjeta digital al instante — descuento solo en Vedado.</span>
-            <span class="pwa-banner-chip">Compra desde $25 → <b>+500 MN</b></span>
-            <span class="pwa-banner-chip">Compra desde $45 → <b>+1000 MN</b></span>
-            <button type="button" id="pwa-install-btn" class="pwa-install-btn">Instalar y activar tarjeta</button>
+            <div class="pwa-vista-instalar">
+                <strong class="pwa-banner-title">Hazte asociado y gana hasta 1000 MN</strong>
+                <span class="pwa-banner-text">Instala TiendaMax y activa las notificaciones para crear tu tarjeta digital al instante — descuento solo en Vedado.</span>
+                <span class="pwa-banner-chip">Compra desde $25 → <b>+500 MN</b></span>
+                <span class="pwa-banner-chip">Compra desde $45 → <b>+1000 MN</b></span>
+                <button type="button" id="pwa-install-btn" class="pwa-install-btn">Instalar y activar tarjeta</button>
+                <span class="pwa-banner-note">Solo tu nombre y WhatsApp, sin registro ni contraseña</span>
+                <span class="pwa-banner-note">Solo en Vedado · válido en tus 3 primeras compras</span>
+            </div>
             <form id="pwa-tarjeta-form" class="pwa-tarjeta-form" novalidate>
-                <label class="pwa-form-label" for="pwa-tarjeta-nombre">¿A qué nombre te hacemos tu Tarjeta TiendaMax?</label>
-                <input id="pwa-tarjeta-nombre" class="pwa-form-input" type="text" maxlength="60" autocomplete="name" placeholder="Tu nombre">
-                <label class="pwa-form-label" for="pwa-tarjeta-tel">¿Tu WhatsApp? Es el número de tu tarjeta (solo lo usa TiendaMax).</label>
+                <div class="pwa-form-cabecera">
+                    <span class="pwa-form-insignia" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#E5383B" d="M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/><rect x="3" y="8" width="18" height="4" rx="1" fill="#E8501E"/><rect x="5" y="12" width="14" height="9" rx="1" fill="#FF6B35"/><rect x="11" y="8" width="2" height="13" fill="#E5383B"/></svg></span>
+                    <strong class="pwa-form-titulo">Tu Tarjeta TiendaMax</strong>
+                    <span class="pwa-form-sub">Déjanos tu nombre y tu WhatsApp y te la creamos al momento.</span>
+                </div>
+                <div class="pwa-form-beneficios">
+                    <span class="pwa-form-beneficio"><b>500 MN</b> de descuento desde $25</span>
+                    <span class="pwa-form-beneficio"><b>1.000 MN</b> de descuento desde $45</span>
+                </div>
+                <span class="pwa-form-beneficios-linea">En tus 3 primeras compras en el Vedado · Vence a los 90 días</span>
+                <div class="pwa-form-previa" aria-hidden="true">
+                    <div class="pwa-previa-tarjeta">
+                        <div class="pwa-previa-arriba"><span>TARJETA TIENDAMAX</span><span>VEDADO</span></div>
+                        <div class="pwa-previa-nombre">Tu nombre</div>
+                        <div class="pwa-previa-codigo">TM-••••••</div>
+                    </div>
+                </div>
+                <label class="pwa-form-label" for="pwa-tarjeta-nombre">¿A qué nombre te la hacemos?</label>
+                <input id="pwa-tarjeta-nombre" class="pwa-form-input" type="text" maxlength="30" autocomplete="name" placeholder="Ej. Yunior">
+                <label class="pwa-form-label" for="pwa-tarjeta-tel">Tu WhatsApp</label>
                 <div class="pwa-form-tel">
                     <span class="pwa-form-prefijo" aria-hidden="true">+53</span>
-                    <input id="pwa-tarjeta-tel" class="pwa-form-input pwa-form-tel-input" type="tel" inputmode="tel" autocomplete="tel" placeholder="5XXXXXXX">
+                    <input id="pwa-tarjeta-tel" class="pwa-form-input pwa-form-tel-input" type="tel" inputmode="numeric" autocomplete="tel" placeholder="5XXX XXXX">
                 </div>
+                <span class="pwa-form-pista">Ahí te enviamos tu tarjeta. Sin registro ni contraseña.</span>
                 <span class="pwa-form-error" id="pwa-tarjeta-error" role="alert" hidden></span>
                 <button type="submit" class="pwa-install-btn pwa-form-submit">Crear mi tarjeta</button>
+                <button type="button" class="pwa-form-ahora-no" id="pwa-tarjeta-ahora-no">Ahora no</button>
             </form>
-            <span class="pwa-banner-note">Solo tu nombre y WhatsApp, sin registro ni contraseña</span>
-            <span class="pwa-banner-note">Solo en Vedado · válido en tus 3 primeras compras</span>
+            <div class="pwa-tarjeta-exito" id="pwa-tarjeta-exito" hidden>
+                <span class="pwa-exito-check" aria-hidden="true">✓</span>
+                <strong class="pwa-exito-titulo" id="pwa-exito-titulo">¡Tarjeta creada!</strong>
+                <span class="pwa-exito-sub" id="pwa-exito-sub"></span>
+                <div class="pwa-form-previa" aria-hidden="true">
+                    <div class="pwa-previa-tarjeta">
+                        <div class="pwa-previa-arriba"><span>TARJETA TIENDAMAX</span><span>VEDADO</span></div>
+                        <div class="pwa-previa-nombre">Tu nombre</div>
+                        <div class="pwa-previa-codigo">TM-••••••</div>
+                    </div>
+                </div>
+                <span class="pwa-exito-descuentos"><span class="pwa-exito-punto" aria-hidden="true"></span><span class="pwa-exito-punto" aria-hidden="true"></span><span class="pwa-exito-punto" aria-hidden="true"></span> 3 descuentos por usar</span>
+                <button type="button" class="pwa-install-btn" id="pwa-exito-listo">Listo, a comprar</button>
+                <button type="button" class="pwa-form-ahora-no" id="pwa-exito-otra-vez">Probar otra vez</button>
+            </div>
         </div>
     </div>
 
