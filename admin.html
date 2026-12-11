@@ -9336,6 +9336,9 @@ let CLI_VIEW='clientes', CLI_Q='', CLI_FILTRO='todos';
 function cliSwitch(v){ CLI_VIEW=v; renderClientes(); }
 function cliFiltro(k){ CLI_FILTRO=k; renderClientes(); }
 window.cliFiltro=cliFiltro;
+// 🎁 Tarjetas: buscador y filtro de la lista de tarjetas (pestaña «Tarjetas»).
+let CLI_TJ_Q='', CLI_TJ_FILTRO='todos';
+function cliTjFiltro(k){ CLI_TJ_FILTRO=k; renderClientes(); }
 function renderClientes(){
   // Un cliente por fila, con el seguimiento dentro. Se probó como pestaña
   // aparte y era el mismo dato en dos sitios: aquí el nombre y el teléfono,
@@ -9375,10 +9378,13 @@ function renderClientes(){
   list.forEach(c=>{ c.res=(!c.seg&&c.tel)?resenaDeCliente(c):null; });
   const nResPedir=list.filter(c=>c.res&&c.res.estado==='pedir').length;
   const nResPedida=list.filter(c=>c.res&&c.res.estado==='pedida').length;
-  $('#cli-sub').textContent = list.length+' clientes · '+porContactar+' por contactar · '+nResPedir+' para pedir reseña';
+  // 🎁 Tarjetas: todas las creadas, incluidas las de gente que aún no ha
+  // comprado (las fichas de Clientes solo salen de VENTAS).
+  const nTjTotal=(window.tmTarjetas?Object.keys(window.tmTarjetas.leer()).length:0);
+  $('#cli-sub').textContent = CLI_VIEW==='tarjetas' ? (nTjTotal+' tarjetas de fidelización · incluidas las que aún no han comprado') : (list.length+' clientes · '+porContactar+' por contactar · '+nResPedir+' para pedir reseña');
   const P=$('#cli-pills');
   if(P){ const pill=(v,l)=>`<button class="btn ${CLI_VIEW===v?'btn-primary':'btn-ghost'}" onclick="cliSwitch('${v}')">${l}</button>`;
-    P.innerHTML = pill('clientes','👥 Clientes ('+list.length+')')+pill('avisos','🔔 Avísame')+pill('reviews','⭐ Reviews')+pill('carritos','🛒 Carritos'); }
+    P.innerHTML = pill('clientes','👥 Clientes ('+list.length+')')+pill('tarjetas','🎁 Tarjetas ('+nTjTotal+')')+pill('avisos','🔔 Avísame')+pill('reviews','⭐ Reviews')+pill('carritos','🛒 Carritos'); }
   const box=$('#cli-lista'); if(!box) return;
   if(CLI_VIEW==='clientes'){
     const fecha=ts=>ts?esc(new Date(ts).toLocaleDateString('es-ES',{day:'numeric',month:'short',year:'numeric'})):'—';
@@ -9452,6 +9458,49 @@ function renderClientes(){
     renderReviewsReal(box);
   } else if(CLI_VIEW==='avisos'){
     renderAvisos(box);
+  } else if(CLI_VIEW==='tarjetas'){
+    // 🎁 Lista de TODAS las tarjetas de fidelización: la fuente es
+    // tmTarjetas.leer() (/privado/tarjetas, ya sincronizada al abrir el
+    // panel), no las fichas de Clientes, así que salen también las de gente
+    // que aún no ha comprado. Solo lectura y presentación: no se toca nada
+    // de tramos, Vedado, Max, vales, recogida de solicitudes ni reglas.
+    const TJ=window.tmTarjetas||null;
+    const COD_RE=/^TM[0-9A-Z]{6}$/;
+    const todas=TJ?Object.values(TJ.leer()).filter(t=>t&&COD_RE.test(String(t.c))).sort((a,b)=>(b.e||0)-(a.e||0)):[];
+    const fecha=ts=>ts?esc(new Date(ts).toLocaleDateString('es-ES',{day:'numeric',month:'short',year:'numeric'})):'—';
+    const bonito=c=>String(c).slice(0,2)+'-'+String(c).slice(2);
+    const estado=t=>TJ.vencida(t)?'caducada':(TJ.restantes(t)<=0?'gastada':'activa');
+    const nAct=todas.filter(t=>estado(t)==='activa').length;
+    const nCad=todas.filter(t=>estado(t)==='caducada').length;
+    const nGas=todas.filter(t=>estado(t)==='gastada').length;
+    const ficha=t=>{
+      const r=TJ.restantes(t), v=TJ.vencida(t), est=estado(t);
+      const ini=esc(((t.n||'?').trim()[0]||'?').toUpperCase());
+      const estTxt=v?('Caducó el '+fecha(t.x)):(est==='gastada'?'Sin descuentos':('Le quedan '+r+' descuento'+(r===1?'':'s')+' · hasta el '+fecha(t.x)));
+      return `<div class="cli-card${v?' cli-tj-vieja':''}">
+        <div class="cli-top"><div class="cli-av">${ini}</div>
+          <div class="cli-id"><b>${esc(t.n||'(sin nombre)')}</b><span>${esc(t.t||'sin WhatsApp')} · 🎁 ${bonito(t.c)}</span></div>
+          <div class="cli-num"><b>${r}</b><span>descuento${r===1?'':'s'}</span></div></div>
+        <div class="cli-meta">Creada ${fecha(t.e)} · vence ${fecha(t.x)} · ${TJ.compras(t)} compra${TJ.compras(t)===1?'':'s'} · 🤝 ${TJ.premios(t)} traído${TJ.premios(t)===1?'':'s'} · ${estTxt}</div>
+        <div class="cli-seg"><div style="display:flex;gap:6px;flex-wrap:wrap">
+          <button class="btn btn-primary" style="padding:5px 11px;font-size:12px" onclick="tmTarjetaCompartir('${t.c}')">📤 Compartir</button>
+          <button class="btn btn-ghost" style="padding:5px 11px;font-size:12px" onclick="tmTarjetaVer('${t.c}')">Ver</button></div></div>
+      </div>`;
+    };
+    const pintar=()=>{
+      const q=norm(CLI_TJ_Q||''), qd=(CLI_TJ_Q||'').replace(/\D/g,''), qc=(CLI_TJ_Q||'').toUpperCase().replace(/[^0-9A-Z]/g,'');
+      const vis=todas.filter(t=>(CLI_TJ_FILTRO==='todos'||estado(t)===CLI_TJ_FILTRO)
+        && (!q||norm(t.n||'').includes(q)||(qd.length>=3&&String(t.t||'').includes(qd))||(qc&&String(t.c).includes(qc))));
+      const cards=$('#tj-cards'); if(!cards) return;
+      cards.innerHTML=vis.length?vis.map(ficha).join(''):`<div class="empty" style="grid-column:1/-1">Nadie coincide con «${esc(CLI_TJ_Q||'')}».</div>`;
+    };
+    const chip=(k,t)=>`<button type="button" class="vo-chip" aria-pressed="${CLI_TJ_FILTRO===k}" onclick="cliTjFiltro('${k}')">${t}</button>`;
+    box.innerHTML=(todas.length?'':`<div class="section"><div class="empty"><div class="ico">🎁</div>Aún no hay tarjetas.<br><small>Nacen solas con la primera compra en Vedado o al recoger la solicitud del cartel «Hazte asociado».</small></div></div>`)
+      +(todas.length?`<div class="cli-barra"><input class="form-input" id="tj-buscar" type="search" placeholder="Buscar por nombre, WhatsApp o código TM-…" value="${esc(CLI_TJ_Q||'')}" autocomplete="off">
+        <div class="cli-chips">${chip('todos','Todas ('+todas.length+')')}${chip('activa','✅ Activas ('+nAct+')')}${chip('gastada','Sin descuentos ('+nGas+')')}${chip('caducada','Caducadas ('+nCad+')')}</div></div>
+      <div class="cli-grid" id="tj-cards"></div>`:'');
+    const inp=$('#tj-buscar'); if(inp) inp.oninput=()=>{ CLI_TJ_Q=inp.value; pintar(); };
+    pintar();
   } else {
     // La pestaña "WhatsApp" vivía aquí y solo servía para explicar que no había
     // nada que enseñar. Ahora los mensajes al cliente salen de la propia tabla
@@ -11742,7 +11791,7 @@ window.agregarFillSubcats=agregarFillSubcats; window.fileName=fileName;
 window.ventaAdd=ventaAdd; window.ventaCat=ventaCat; window.ventaCartComision=ventaCartComision; window.ventaCartRemove=ventaCartRemove; window.ventaCartQty=ventaCartQty; window.ventaRegistrar=ventaRegistrar; window.ventaRenderPicker=ventaRenderPicker;
 
 window.agenteGuardarKey=agenteGuardarKey; window.agenteBorrarKey=agenteBorrarKey;
-window.catSwitch=catSwitch; window.catAgregar=catAgregar; window.subAgregar=subAgregar; window.cliSwitch=cliSwitch;
+window.catSwitch=catSwitch; window.catAgregar=catAgregar; window.subAgregar=subAgregar; window.cliSwitch=cliSwitch; window.cliTjFiltro=cliTjFiltro;
 window.guardarFirebaseConfig=guardarFirebaseConfig; window.probarFirebase=probarFirebase; window.ventaAnular=ventaAnular;
 // Aviso de ventas sin sincronizar: el botón «Reintentar» es un onclick del
 // HTML y el motor repinta el aviso al marcar; sin exportar quedan mudos.
