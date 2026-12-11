@@ -15,18 +15,16 @@ function actualizarOffsetsUI() {
         const header = document.querySelector('.header');
         const headerContent = document.querySelector('.header-content');
         const currencyBar = document.getElementById('currencyBar');
-        const pwaBanner = document.getElementById('pwa-install-banner');
         const topBarVisible = topBar && getComputedStyle(topBar).display !== 'none';
         const topBarH = topBarVisible ? Math.ceil(topBar.getBoundingClientRect().height) : 0;
         root.style.setProperty('--tm-topbar-h', topBarH + 'px');
         const urgVisible = urg && getComputedStyle(urg).display !== 'none';
         const urgH = urgVisible ? Math.ceil(urg.getBoundingClientRect().height) : 0;
-        // El banner de instalar PWA es fixed:top:0 y flota por encima de todo
-        // (z-index más alto que el header) — cuando está visible hay que
-        // empujar el header hacia abajo su altura real, si no lo tapa.
-        const pwaVisible = pwaBanner && pwaBanner.classList.contains('pwa-show');
-        const pwaH = pwaVisible ? Math.ceil(pwaBanner.getBoundingClientRect().height) : 0;
-        root.style.setProperty('--tm-pwa-h', pwaH + 'px');
+        // El cartel de la tarjeta es una hoja desde abajo (fixed:bottom):
+        // no tapa el header, así que --tm-pwa-h queda en 0 aunque la
+        // hoja esté visible. (Antes era fixed:top:0 y empujaba el
+        // header su altura real.)
+        root.style.setProperty('--tm-pwa-h', '0px');
         // --tm-header-h debe representar solo la fila superior del header.
         // Antes se medía .header completo, que incluye la barra de moneda; eso
         // duplicaba el offset y podía provocar saltos/solapes al hacer scroll.

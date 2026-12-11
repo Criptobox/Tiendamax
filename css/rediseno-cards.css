@@ -1406,46 +1406,67 @@ html body .testimonios-grid{
    Light: fondo blanco + acento coral
    ══════════════════════════════════════════════════════════════ */
 
-@keyframes pwaSlideDown{
-  from{transform:translateY(-16px);opacity:0}
+@keyframes pwaRise{
+  from{transform:translateY(100%);opacity:.4}
   to{transform:translateY(0);opacity:1}
 }
 
-/* El wrapper solo posiciona: pantalla completa de ancho, transparente.
-   La tarjeta visible es .pwa-banner-card adentro — así flota separada del
-   borde en vez de ser una barra pegada de punta a punta. */
+/* El wrapper cubre toda la pantalla y oscurece + difumina la tienda
+   detrás; la hoja (.pwa-banner-card) se ancla abajo y sube con la
+   animación pwaRise. Los clics fuera de la hoja siguen pasando a la
+   tienda (pointer-events:none), como antes. */
 #pwa-install-banner{
   position:fixed;
-  top:0;left:0;right:0;
+  top:0;left:0;right:0;bottom:0;
   z-index:var(--z-above-header);
   display:none !important;
   justify-content:center;
-  padding:14px 16px 0;
-  pointer-events:none; /* deja pasar clics fuera de la tarjeta */
+  align-items:flex-end;
+  padding:0;
+  pointer-events:none;
+  background:rgba(5,5,8,.55);
+  backdrop-filter:blur(3px);
+  -webkit-backdrop-filter:blur(3px);
 }
 #pwa-install-banner.pwa-show{
   display:flex !important;
 }
 #pwa-install-banner .pwa-banner-card{
-  animation:pwaSlideDown .4s var(--ease-out) both;
+  animation:pwaRise .35s var(--ease-out) both;
 }
 
 .pwa-banner-card{
   pointer-events:auto;
   display:flex;
-    flex-direction:column;
+  flex-direction:column;
   align-items:stretch;
-    gap:10px;
+  gap:10px;
   width:100%;
-  max-width:460px;
-    padding:16px;
-  border-radius:18px;
+  max-width:480px;
+  padding:10px 16px 18px;
+  border-radius:30px 30px 0 0;
   background:linear-gradient(165deg,rgba(28,28,38,.97) 0%,rgba(16,16,22,.97) 100%);
   border:1px solid rgba(255,255,255,.09);
-  box-shadow:0 16px 40px rgba(0,0,0,.4),0 0 0 1px rgba(255,107,53,.12),0 0 28px rgba(255,107,53,.10);
-  
-  
-  font-family:var(--font-body,'DM Sans','Segoe UI',sans-serif);background:rgba(10,10,14,0.85)}
+  border-bottom:none;
+  box-shadow:0 -16px 40px rgba(0,0,0,.4),0 0 0 1px rgba(255,107,53,.12),0 0 28px rgba(255,107,53,.10);
+  max-height:92vh;
+  max-height:92dvh;
+  overflow-y:auto;
+  font-family:var(--font-body,'DM Sans','Segoe UI',sans-serif);
+}
+.pwa-banner-tirador{
+  flex:none;
+  width:40px;
+  height:5px;
+  margin:2px auto 0;
+  border-radius:999px;
+  background:rgba(255,255,255,.25);
+}
+@media(min-width:768px){
+  .pwa-banner-card{
+    max-height:720px;
+  }
+}
 
 
 .pwa-banner-top{
@@ -1583,9 +1604,19 @@ html body .testimonios-grid{
   background:rgba(255,255,255,.08) !important;
 }
 
-/* ── Formulario de la tarjeta dentro del cartel ──
-   Oculto hasta que el flujo llega a los datos (el cartel añade la
-   clase pwa-form-activo): sustituye a los dos prompt() nativos. */
+/* ── Hoja desde abajo: vistas del cartel ──
+   Tres vistas dentro de la misma hoja: instalar, formulario (maqueta)
+   y éxito. Solo una visible a la vez, según la clase del wrapper:
+   .pwa-form-activo o .pwa-exito-activo. */
+.pwa-vista-instalar{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+#pwa-install-banner.pwa-form-activo .pwa-vista-instalar,
+#pwa-install-banner.pwa-exito-activo .pwa-vista-instalar{
+  display:none;
+}
 .pwa-tarjeta-form{
   display:none;
   flex-direction:column;
@@ -1594,8 +1625,112 @@ html body .testimonios-grid{
 #pwa-install-banner.pwa-form-activo .pwa-tarjeta-form{
   display:flex;
 }
-#pwa-install-banner.pwa-form-activo #pwa-install-btn{
+.pwa-tarjeta-exito{
   display:none;
+  flex-direction:column;
+  align-items:center;
+  gap:10px;
+  text-align:center;
+}
+#pwa-install-banner.pwa-exito-activo .pwa-tarjeta-exito{
+  display:flex;
+}
+.pwa-form-cabecera{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:4px;
+  text-align:center;
+}
+.pwa-form-insignia{
+  flex:none;
+  width:52px;
+  height:52px;
+  border-radius:16px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:linear-gradient(135deg,var(--coral,#FF6B35),var(--coral-deep,#E8501E));
+  box-shadow:0 4px 14px rgba(255,107,53,.35);
+}
+.pwa-form-insignia svg{
+  width:30px;
+  height:30px;
+  display:block;
+}
+.pwa-form-titulo{
+  color:#fff;
+  font-size:20px;
+  font-weight:800;
+  letter-spacing:-.1px;
+  line-height:1.2;
+}
+.pwa-form-sub{
+  color:rgba(255,255,255,.75);
+  font-size:13px;
+  line-height:1.45;
+}
+.pwa-form-beneficios{
+  display:flex;
+  gap:8px;
+}
+.pwa-form-beneficio{
+  flex:1;
+  min-width:0;
+  border:1px solid rgba(255,255,255,.16);
+  border-radius:10px;
+  padding:9px 10px;
+  font-size:12.5px;
+  line-height:1.35;
+  color:rgba(255,255,255,.85);
+  text-align:center;
+}
+.pwa-form-beneficio b{
+  display:block;
+  color:#FF8A3D;
+  font-size:15px;
+  font-weight:800;
+}
+.pwa-form-beneficios-linea{
+  text-align:center;
+  color:rgba(255,255,255,.5);
+  font-size:11px;
+  line-height:1.4;
+}
+.pwa-form-previa{
+  width:100%;
+}
+.pwa-previa-tarjeta{
+  background:linear-gradient(120deg,#FF6B35 0%,#E8501E 45%,#C81E3A 100%);
+  border-radius:16px;
+  padding:14px 16px;
+  color:#fff;
+  text-align:left;
+  box-shadow:0 8px 20px rgba(232,80,30,.35);
+}
+.pwa-previa-arriba{
+  display:flex;
+  justify-content:space-between;
+  gap:8px;
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:1.5px;
+  opacity:.9;
+}
+.pwa-previa-nombre{
+  font-size:20px;
+  font-weight:800;
+  line-height:1.2;
+  margin-top:14px;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+.pwa-previa-codigo{
+  font-size:12px;
+  letter-spacing:2px;
+  opacity:.85;
+  margin-top:2px;
 }
 .pwa-form-label{
   color:rgba(255,255,255,.85);
@@ -1622,6 +1757,10 @@ html body .testimonios-grid{
   border-color:#FF8A3D;
   box-shadow:0 0 0 3px rgba(255,107,53,.25);
 }
+.pwa-form-input.pwa-input-error{
+  border-color:#FF5A4E;
+  box-shadow:0 0 0 3px rgba(255,90,78,.25);
+}
 .pwa-form-tel{
   display:flex;
   align-items:stretch;
@@ -1643,6 +1782,11 @@ html body .testimonios-grid{
   flex:1;
   min-width:0;
 }
+.pwa-form-pista{
+  color:rgba(255,255,255,.5);
+  font-size:11.5px;
+  line-height:1.4;
+}
 .pwa-form-error{
   color:#FF7A6B;
   font-size:12.5px;
@@ -1651,6 +1795,60 @@ html body .testimonios-grid{
 .pwa-form-submit:disabled{
   opacity:.6 !important;
 }
+.pwa-form-ahora-no{
+  background:none;
+  border:none;
+  color:rgba(255,255,255,.6);
+  font-size:13px;
+  font-weight:700;
+  font-family:inherit;
+  cursor:pointer;
+  padding:8px;
+}
+.pwa-form-ahora-no:hover{
+  color:#fff;
+}
+.pwa-exito-check{
+  flex:none;
+  width:56px;
+  height:56px;
+  border-radius:50%;
+  background:#22C55E;
+  color:#fff;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:30px;
+  font-weight:800;
+  line-height:1;
+}
+.pwa-exito-titulo{
+  color:#fff;
+  font-size:19px;
+  font-weight:800;
+  line-height:1.25;
+}
+.pwa-exito-sub{
+  color:rgba(255,255,255,.75);
+  font-size:13px;
+  line-height:1.45;
+}
+.pwa-exito-descuentos{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  color:rgba(255,255,255,.85);
+  font-size:13px;
+  font-weight:700;
+}
+.pwa-exito-punto{
+  width:10px;
+  height:10px;
+  border-radius:50%;
+  background:#FF6B35;
+  flex:none;
+}
 @media(max-width:480px){
   .pwa-form-label{
     font-size:12.5px;
@@ -1658,6 +1856,15 @@ html body .testimonios-grid{
   .pwa-form-input{
     font-size:14px;
     padding:11px 12px;
+  }
+  .pwa-form-titulo{
+    font-size:17px;
+  }
+  .pwa-form-beneficio{
+    font-size:12px;
+  }
+  .pwa-previa-nombre{
+    font-size:18px;
   }
 }
 
@@ -1793,13 +2000,10 @@ html body .hsb-sug-empty{
 
 /* ── Responsive: compacto en móvil ── */
 @media(max-width:480px){
-  #pwa-install-banner{
-    padding:10px 10px 0;
-  }
   .pwa-banner-card{
-        padding:14px;
+        padding:8px 14px 16px;
     gap:10px;
-    border-radius:16px;
+    border-radius:24px 24px 0 0;
   }
     .pwa-banner-iconbox{
         width:40px;
@@ -1831,13 +2035,11 @@ html body .hsb-sug-empty{
   }
 }
 
-/* El banner PWA es fixed:top:0 con z-index por encima del header — al
-   mostrarse tapaba el nav. El header normalmente usa top:8px fijo (la
-   regla de arriba, "floating pill" — el margen de 8px del look flotante).
-   Se suma --tm-pwa-h encima de ese 8px en vez de reemplazar la fórmula
-   entera, para no tocar el offset normal. --tm-pwa-h lo mide
-   actualizarOffsetsUI() (tm-state.src.js) y vale 0px cuando el banner
-   está oculto, así que esto no mueve nada el resto del tiempo. */
+/* El cartel de la tarjeta es una hoja desde abajo (fixed:bottom): no
+   tapa el header, así que --tm-pwa-h queda en 0 aunque la hoja esté
+   visible (lo fija actualizarOffsetsUI() en tm-state.src.js). La
+   fórmula se conserva por si el cartel volviera arriba; con 0px no
+   mueve nada. */
 html body header.header,
 html body .header {
   top: calc(var(--tm-safe-top,0px) + var(--tm-topbar-h,0px) + var(--tm-urgencia-h,0px) + 8px + var(--tm-pwa-h,0px)) !important;
