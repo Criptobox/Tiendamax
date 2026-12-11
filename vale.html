@@ -797,11 +797,21 @@ function _ticketVentaTexto(d){
   if(d.promotor)L.push('👉 Va de parte de: '+d.promotor+' · TiendaMax');
   if(d.fecha)L.push('📅 Fecha: '+d.fecha);
   if(d.items&&d.items.length===1){
-    L.push('🛍️ Producto: '+d.items[0].nombre);
-    L.push('🔢 Cantidad: '+(Number(d.items[0].cantidad)||1));
-    L.push('💰 Precio: '+fmtUSD(Number(d.items[0].precio)||0)+' USD');
+    // El ticket va al vendedor del almacén: tiene que llevar los datos
+    // reales, cantidad × precio y el total a cobrar, no solo el precio c/u.
+    const it=d.items[0], q=Number(it.cantidad)||1, p=Number(it.precio)||0;
+    L.push('🛍️ Producto: '+it.nombre);
+    L.push('🔢 Cantidad: '+q);
+    L.push('💰 Precio: '+fmtUSD(p)+' USD'+(q>1?' c/u':''));
+    if(q>1) L.push('💰 Total a cobrar: '+fmtUSD(p*q)+' USD');
   }else if(d.items&&d.items.length>1){
-    d.items.forEach(function(it){L.push('🛍️ '+(Number(it.cantidad)||1)+'x '+it.nombre+' — '+fmtUSD(Number(it.precio)||0)+' USD c/u');});
+    let tot=0;
+    d.items.forEach(function(it){
+      const q=Number(it.cantidad)||1, p=Number(it.precio)||0;
+      tot+=q*p;
+      L.push('🛍️ '+q+'x '+it.nombre+' — '+fmtUSD(p)+' USD c/u'+(q>1?' · Total: '+fmtUSD(q*p)+' USD':''));
+    });
+    L.push('💰 Total a cobrar: '+fmtUSD(tot)+' USD');
   }else{
     if(d.articulo)L.push('🛍️ Producto: '+d.articulo);
     L.push('🔢 Cantidad: 1');
