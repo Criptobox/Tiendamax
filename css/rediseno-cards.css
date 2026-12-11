@@ -1625,6 +1625,13 @@ html body .testimonios-grid{
 #pwa-install-banner.pwa-form-activo .pwa-tarjeta-form{
   display:flex;
 }
+/* En formulario y éxito no hay fila superior (icono M + píldora + ×),
+   como en la maqueta: el cierre es «Ahora no» (y «Listo, a comprar»
+   en el éxito). En la vista de instalar la fila se queda. */
+#pwa-install-banner.pwa-form-activo .pwa-banner-top,
+#pwa-install-banner.pwa-exito-activo .pwa-banner-top{
+  display:none;
+}
 .pwa-tarjeta-exito{
   display:none;
   flex-direction:column;
@@ -1637,10 +1644,17 @@ html body .testimonios-grid{
 }
 .pwa-form-cabecera{
   display:flex;
+  flex-direction:row;
+  align-items:flex-start;
+  gap:12px;
+  text-align:left;
+}
+.pwa-form-cabecera-texto{
+  flex:1;
+  min-width:0;
+  display:flex;
   flex-direction:column;
-  align-items:center;
   gap:4px;
-  text-align:center;
 }
 .pwa-form-insignia{
   flex:none;
@@ -1660,10 +1674,15 @@ html body .testimonios-grid{
 }
 .pwa-form-titulo{
   color:#fff;
-  font-size:20px;
-  font-weight:800;
-  letter-spacing:-.1px;
-  line-height:1.2;
+  font-family:var(--font-display,'Playfair Display',Georgia,serif);
+  font-size:22px;
+  font-weight:900;
+  letter-spacing:0;
+  line-height:1.15;
+}
+.pwa-form-titulo em{
+  color:#FF8A3D;
+  font-style:italic;
 }
 .pwa-form-sub{
   color:rgba(255,255,255,.75);
@@ -1683,7 +1702,7 @@ html body .testimonios-grid{
   font-size:12.5px;
   line-height:1.35;
   color:rgba(255,255,255,.85);
-  text-align:center;
+  text-align:left;
 }
 .pwa-form-beneficio b{
   display:block;
@@ -1701,12 +1720,31 @@ html body .testimonios-grid{
   width:100%;
 }
 .pwa-previa-tarjeta{
+  position:relative;
+  overflow:hidden;
   background:linear-gradient(120deg,#FF6B35 0%,#E8501E 45%,#C81E3A 100%);
   border-radius:16px;
   padding:14px 16px;
   color:#fff;
   text-align:left;
   box-shadow:0 8px 20px rgba(232,80,30,.35);
+}
+/* Círculo grande translúcido decorativo a la derecha, como en la maqueta. */
+.pwa-previa-tarjeta::after{
+  content:'';
+  position:absolute;
+  right:-64px;
+  top:50%;
+  transform:translateY(-50%);
+  width:190px;
+  height:190px;
+  border-radius:50%;
+  background:rgba(255,255,255,.15);
+  pointer-events:none;
+}
+.pwa-previa-tarjeta>*{
+  position:relative;
+  z-index:1;
 }
 .pwa-previa-arriba{
   display:flex;
@@ -1718,8 +1756,9 @@ html body .testimonios-grid{
   opacity:.9;
 }
 .pwa-previa-nombre{
+  font-family:var(--font-display,'Playfair Display',Georgia,serif);
   font-size:20px;
-  font-weight:800;
+  font-weight:900;
   line-height:1.2;
   margin-top:14px;
   overflow:hidden;
@@ -1762,25 +1801,26 @@ html body .testimonios-grid{
   box-shadow:0 0 0 3px rgba(255,90,78,.25);
 }
 .pwa-form-tel{
-  display:flex;
-  align-items:stretch;
-  gap:8px;
+  position:relative;
+  display:block;
 }
 .pwa-form-prefijo{
-  flex:none;
-  display:flex;
-  align-items:center;
-  background:rgba(255,255,255,.07);
-  border:1px solid rgba(255,255,255,.16);
-  border-radius:12px;
+  position:absolute;
+  left:14px;
+  top:50%;
+  transform:translateY(-50%);
+  background:none;
+  border:none;
+  border-radius:0;
+  padding:0;
   color:rgba(255,255,255,.85);
   font-size:15px;
   font-weight:700;
-  padding:0 12px;
+  pointer-events:none;
 }
 .pwa-form-tel .pwa-form-input{
-  flex:1;
-  min-width:0;
+  width:100%;
+  padding-left:58px;
 }
 .pwa-form-pista{
   color:rgba(255,255,255,.5);
@@ -1858,7 +1898,7 @@ html body .testimonios-grid{
     padding:11px 12px;
   }
   .pwa-form-titulo{
-    font-size:17px;
+    font-size:19px;
   }
   .pwa-form-beneficio{
     font-size:12px;
