@@ -4112,7 +4112,7 @@ function reservaVender(id){
   const telV=r.telefono||(esc1&&esc1.t)||'';
   const tarjeta=(typeof window.tmTarjetaPreguntar==='function') ? window.tmTarjetaPreguntar(telV, items, esc1&&esc1.c) : null;
   if(esc1){ const m=_resTarjetas(); delete m[id]; _resTarjetaGuardar(m); }
-  registrarVentaPedido(items, {nombre:r.cliente, tel:telV}, {stockYaDescontado:true, tarjeta:tarjeta||undefined});
+  registrarVentaPedido(items, {nombre:r.cliente, tel:telV}, {stockYaDescontado:true, tarjeta:tarjeta||undefined, reservaId:id});
   // Si la reserva era de otro dispositivo, el descuento acaba de hacerse en
   // localStorage: traerlo a la memoria del panel y decirlo.
   if(m.descontado){
@@ -4746,11 +4746,132 @@ function ventaGuardarEdicion(){
   });
   const cliente={ nombre: ($('#venta-cliente') && $('#venta-cliente').value || '').trim(), tel: ($('#venta-tel') && $('#venta-tel').value || '').trim() };
   const tarjetaOrig=(orig.tarjeta && /^TM[0-9A-Z]{6}$/.test(String(orig.tarjeta))) ? {codigo:String(orig.tarjeta), mn:Number(orig.descTarjetaMN)||0} : undefined;
-  registrarVentaPedido(vendidos, cliente, {origen:VENTA_ORIGEN, grupo:VENTA_GRUPO, editarId:orig.id, fecha:orig.fecha, stockYaDescontado:true, tarjetaOriginal:tarjetaOrig});
+  const ventaNueva=registrarVentaPedido(vendidos, cliente, {origen:VENTA_ORIGEN, grupo:VENTA_GRUPO, editarId:orig.id, fecha:orig.fecha, stockYaDescontado:true, tarjetaOriginal:tarjetaOrig, reservaId:orig.reserva||undefined});
+  tmValeHistSincronizarVenta(orig, ventaNueva);
   try{ if(typeof window.tmCopilotOnVenta==='function') window.tmCopilotOnVenta(vendidos); }catch(e){}
   ventaCancelarEdicion();
   VENTAS=lsVentas(); renderVentas(); renderProductos(); renderInicio(); renderClientes(); renderAnalytics();
   showToast('✅ Venta actualizada', 'Stock ajustado · el seguimiento usará los productos nuevos');
+}
+
+/* ── El vale del historial sigue a la venta editada ──────────────────────
+   El historial de vales («Vales Recientes» en vale.html, localStorage
+   'valesMax') es una foto del vale al crearlo: al editar la venta, Ventas y
+   Firebase se actualizan pero esa foto quedaba con los productos y el total
+   viejos, y el Ticket copiado desde el historial también salía viejo.
+   Esto actualiza la foto con los productos y totales nuevos de la venta.
+   Si la venta no tiene vale, no hace nada. Si el emparejamiento es ambiguo,
+   tampoco: escribir los productos de un cliente en el vale de otro es peor
+   que dejar el registro viejo. Nunca toca la reserva, el stock ni el vale. */
+function tmValeHistSincronizarVenta(orig, nueva){
+  try{
+    if(!orig || !nueva) return;
+    const itemsNuevos=(nueva.items||[]).filter(function(d){ return d && d.producto; }).map(function(d){
+      return {nombre:String(d.producto), cantidad:Number(d.cantidad)||1, precio:Number(d.precio)||0, moneda:(d.moneda==='MN'?'MN':'USD')};
+    });
+    // Venta editada sin productos: no hay nada que poner en el vale, y
+    // vaciar el registro borraría el único rastro del pedido. No se toca nada.
+    if(!itemsNuevos.length) return;
+    let hist; try{ hist=JSON.parse(localStorage.getItem('valesMax')||'[]'); }catch(e){ return; }
+    if(!Array.isArray(hist) || !hist.length) return;
+    const normTel=function(t){
+      let d=String(t||'').replace(/\D/g,'');
+      if(d.length>8 && d.indexOf('53')===0) d=d.slice(2); // quitar el +53
+      return d.length>8?d.slice(-8):d;
+    };
+    const normNom=function(n){ return String(n||'').trim().toLowerCase().replace(/\s+/g,' '); };
+    // Productos originales de la venta, para el emparejamiento de respaldo.
+    // Una venta vieja de un solo producto puede no traer `items`: se usa su
+    // producto/cantidad/precio de siempre.
+    let itemsOrig=(orig.items||orig.productos||[]).filter(function(d){ return d && (d.producto||d.nombre); }).map(function(d){
+      return {nombre:String(d.producto||d.nombre), cantidad:Number(d.cantidad||d.qty)||1, precio:Number(d.precio)||0};
+    });
+    if(!itemsOrig.length && (orig.producto||orig.nombre)){
+      itemsOrig=[{nombre:String(orig.producto||orig.nombre), cantidad:Number(orig.cantidad)||1, precio:Number(orig.precio)||0}];
+    }
+    // Sin productos originales ni enlace por reserva no hay con qué emparejar.
+    const rid=String(nueva.reserva||orig.reserva||'');
+    if(!itemsOrig.length && !rid) return;
+    const mismosItems=function(a, b){
+      if(a.length!==b.length) return false;
+      const clave=function(x){ return normNom(x.nombre)+'|'+x.cantidad+'|'+Number(x.precio); };
+      const resto={}; a.forEach(function(x){ const k=clave(x); resto[k]=(resto[k]||0)+1; });
+      return b.every(function(x){ const k=clave(x); if(!resto[k]) return false; resto[k]--; return true; });
+    };
+    let candidatos=[];
+    // 1) Enlace fiable: la venta guarda el id de la reserva desde la que
+    // nació (reservaVender → registrarVentaPedido). El registro de vale
+    // lleva ese mismo id en `reserva`.
+    if(rid) candidatos=hist.filter(function(v){ return v && String(v.reserva||'')===rid; });
+    // 2) Respaldo para ventas de antes del enlace: mismo teléfono + mismos
+    // productos originales + la fecha más cercana a la creación de la venta.
+    if(!candidatos.length){
+      const tel=normTel(nueva.telefono||orig.telefono||orig.tel||'');
+      const base=hist.filter(function(v){
+        return v && tel && normTel(v.telefono)===tel && (v.items||[]).length && mismosItems(v.items, itemsOrig);
+      });
+      if(base.length===1) candidatos=base;
+      else if(base.length>1){
+        const sid=Number(orig.id)||0;
+        base.sort(function(a,b){ return Math.abs((a.ts||0)-sid)-Math.abs((b.ts||0)-sid); });
+        // Ambiguo si los dos más cercanos empatan: no se actualiza nada.
+        if(Math.abs((base[0].ts||0)-sid)===Math.abs((base[1].ts||0)-sid)) return;
+        candidatos=[base[0]];
+      }
+    }
+    if(!candidatos.length) return;
+    // Un mismo vale puede estar guardado dos veces (mismo codigo, ts
+    // distinto, de antes del arreglo): se actualizan todas sus copias.
+    const objetivos=candidatos.slice();
+    const codigos={}; candidatos.forEach(function(v){ if(v && v.codigo) codigos[v.codigo]=true; });
+    if(Object.keys(codigos).length){
+      hist.forEach(function(v){ if(v && v.codigo && codigos[v.codigo] && objetivos.indexOf(v)===-1) objetivos.push(v); });
+    }
+    // Nuevos items / articulo / total. La línea es la del vale («2x Nombre
+    // — $35.00 USD c/u», agregarProductoVale) y el total es el de MN
+    // (vTotal). El total en MN no se recalcula con la tasa actual: se escala
+    // el total guardado con el cambio en USD —así la cifra no se mueve solo
+    // porque se movió la tasa— y se le suman los productos en MN de la
+    // venta, que no se convierten. Si no se puede calcular la tasa que usó
+    // el vale (total viejo sin leer o sin productos en USD), se usa el
+    // totalMN de la venta si lo hay; si no, el total se deja como está.
+    // Miles con punto, nunca coma (fmtMN de vale.html): «60.000 CUP», como
+    // todos los totales del historial.
+    const fmtMN=function(n){ return String(Math.round(Number(n)||0)).replace(/\B(?=(\d{3})+(?!\d))/g,'.'); };
+    const lineaArticulo=function(it){
+      const q=Number(it.cantidad)||1, p=Number(it.precio)||0;
+      if(it.moneda==='MN') return q+'x '+it.nombre+' — '+fmtMN(p)+' MN c/u';
+      return q+'x '+it.nombre+' — $'+p.toFixed(2)+' USD c/u';
+    };
+    const articuloNuevo=lineaArticulo(itemsNuevos[0]);
+    const itemsVale=objetivos[0].items||[];
+    const usdViejo=itemsVale.reduce(function(s,it){ return s+(Number(it.cantidad)||1)*(Number(it.precio)||0); },0);
+    const mnViejo=Number(String(objetivos[0].total||'').replace(/[^\d]/g,''))||0;
+    const usdNuevo=Number(nueva.total)||0, mnNuevoItems=Number(nueva.totalMN)||0;
+    let totalNuevo=null;
+    if(usdViejo>0 && mnViejo>0) totalNuevo=Math.round(usdNuevo*(mnViejo/usdViejo))+mnNuevoItems;
+    else if(mnNuevoItems>0) totalNuevo=mnNuevoItems;
+    const totalNuevoTxt=(totalNuevo!=null && totalNuevo>0)?fmtMN(totalNuevo)+' CUP':null;
+    objetivos.forEach(function(v){
+      v.items=itemsNuevos.map(function(it){ return {nombre:it.nombre, cantidad:it.cantidad, precio:it.precio}; });
+      v.articulo=articuloNuevo;
+      if(totalNuevoTxt) v.total=totalNuevoTxt;
+    });
+    try{ localStorage.setItem('valesMax', JSON.stringify(hist)); }catch(e){ return; }
+    // Espejo a Firebase para el otro teléfono (mismo PATCH por clave que
+    // espejarHist en vale.html). Silencioso: si no hay sesión o falla, el
+    // próximo espejarHist desde vale.html sube el registro actualizado igual,
+    // porque manda el mapa local entero.
+    try{
+      if(typeof TMAuth!=='undefined' && TMAuth.fetchPrivado){
+        const mapa={};
+        objetivos.forEach(function(v){ if(v && v.ts) mapa['v'+String(v.ts)]=v; });
+        if(Object.keys(mapa).length){
+          TMAuth.fetchPrivado('/privado/vales.json',{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify(mapa)}).catch(function(){});
+        }
+      }
+    }catch(e){}
+  }catch(e){}
 }
 
 function agregarFillSubcats(){
