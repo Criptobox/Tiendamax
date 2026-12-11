@@ -851,15 +851,20 @@ function registrarVentaPedido(items, cliente, opts) {
     // autenticación, así que cada pedido lo puede leer cualquiera: mandar
     // venta.cliente o venta.telefono sería publicar el nombre y el número de
     // la persona. Esos dos se quedan en localStorage.
+    //
+    // La CLAVE del pedido es aleatoria (tmIdPedido, en tm-config.src.js): antes
+    // era venta.id, un Date.now() enumerable. venta.id NO cambia: es el
+    // timestamp de la venta y lo usan los seguimientos, tmVentaTs y el panel.
     (async () => {
         try {
             const base = (typeof _fbRtdbUrl === 'function') ? _fbRtdbUrl() : null;
             if (!base) return;
-            await fetch(base + '/pedidos/' + venta.id + '.json', {
+            const pedidoId = tmIdPedido();
+            await fetch(base + '/pedidos/' + pedidoId + '.json', {
                 method: 'PUT',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({
-                    id: venta.id,
+                    id: pedidoId,
                     fecha: venta.fecha,
                     items: detalle.map(d => ({ id: d.productoId, nombre: d.producto, cantidad: d.cantidad, precio: d.precio, moneda: d.moneda })),
                     total: total,
