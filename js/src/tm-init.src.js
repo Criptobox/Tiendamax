@@ -652,7 +652,7 @@ function actualizarCountdownProductSelect() {
          x.textContent = 'Instala TiendaMax y activa las notificaciones para crear tu tarjeta digital al instante — descuento solo en Vedado.';
          if (s) s.style.display = '';
       for (i = 0; i < extras.length; i++) extras[i].style.display = '';
-      if (btn) btn.textContent = 'Instalar y activar tarjeta';
+      if (btn) btn.textContent = deferredPrompt ? 'Instalar y activar tarjeta' : 'Crear mi tarjeta';
       } else {
            t.textContent = 'Instala TiendaMax';
          x.textContent = 'Acceso directo, más rápido, sin navegador';
@@ -774,7 +774,17 @@ function actualizarCountdownProductSelect() {
         if (typeof mostrarNotificacion === 'function') mostrarNotificacion('Vista previa: el diseño es el real, pero Instalar y la tarjeta solo funcionan en tiendamax.org', 'info');
         return;
       }
-                if (!deferredPrompt) return;
+                if (!deferredPrompt) {
+                    // Sin prompt guardado la app ya está instalada o el
+                    // navegador nunca ofrece instalar (p. ej. iPhone): el
+                    // botón no se queda muerto; se salta la instalación y
+                    // se sigue con el flujo de la tarjeta (notificaciones
+                    // → nombre/WhatsApp → solicitud).
+                    if (campanaTarjetaOn()) despuesDeInstalar();
+                    else avisoTarjeta('En este navegador no se puede instalar desde aquí: usa el menú del navegador para añadir TiendaMax a tu pantalla de inicio.', 'info');
+                    hideBanner();
+                    return;
+                }
                 deferredPrompt.prompt();
                 deferredPrompt.userChoice.then(function(choiceResult) {
                     if (choiceResult.outcome === 'accepted') {
@@ -802,6 +812,8 @@ function actualizarCountdownProductSelect() {
     window.addEventListener('beforeinstallprompt', function(e) {
         e.preventDefault();
         deferredPrompt = e;
+        // Si el cartel está abierto, el botón pasa a ofrecer instalar.
+        if (banner && banner.classList.contains('pwa-show')) aplicarCopyCampana();
     });
 
     // La tarjeta puede nacer o cambiar en otra pestaña (o al volver a esta):
