@@ -396,6 +396,17 @@ window.tmTemaCSS = function(){
             <span class="pwa-banner-chip">Compra desde $25 → <b>+500 MN</b></span>
             <span class="pwa-banner-chip">Compra desde $45 → <b>+1000 MN</b></span>
             <button type="button" id="pwa-install-btn" class="pwa-install-btn">Instalar y activar tarjeta</button>
+            <form id="pwa-tarjeta-form" class="pwa-tarjeta-form" novalidate>
+                <label class="pwa-form-label" for="pwa-tarjeta-nombre">¿A qué nombre te hacemos tu Tarjeta TiendaMax?</label>
+                <input id="pwa-tarjeta-nombre" class="pwa-form-input" type="text" maxlength="60" autocomplete="name" placeholder="Tu nombre">
+                <label class="pwa-form-label" for="pwa-tarjeta-tel">¿Tu WhatsApp? Es el número de tu tarjeta (solo lo usa TiendaMax).</label>
+                <div class="pwa-form-tel">
+                    <span class="pwa-form-prefijo" aria-hidden="true">+53</span>
+                    <input id="pwa-tarjeta-tel" class="pwa-form-input pwa-form-tel-input" type="tel" inputmode="tel" autocomplete="tel" placeholder="5XXXXXXX">
+                </div>
+                <span class="pwa-form-error" id="pwa-tarjeta-error" role="alert" hidden></span>
+                <button type="submit" class="pwa-install-btn pwa-form-submit">Crear mi tarjeta</button>
+            </form>
             <span class="pwa-banner-note">Solo tu nombre y WhatsApp, sin registro ni contraseña</span>
             <span class="pwa-banner-note">Solo en Vedado · válido en tus 3 primeras compras</span>
         </div>
