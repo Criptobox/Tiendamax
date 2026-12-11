@@ -1038,7 +1038,7 @@
   {
     "id": 1778104924836,
     "nombre": "Generador Solar Portátil BLUETTI AC180",
-    "precioActual": 620,
+    "precioActual": 565,
     "imagen": "https://tiendamax.org/imagenes/img_1778104924836.webp",
     "categoria": "ENERGIA",
     "subcategoria": "BATERÍAS",
@@ -1047,7 +1047,7 @@
     "usado": false,
     "garantia": "",
     "devolucion": false,
-    "descuento": 11,
+    "descuento": 19,
     "slug": "bluetti-ac180",
     "comision": 5,
     "specs": [
@@ -1141,7 +1141,7 @@
     "slugsAnteriores": [
       "generador-solar-ac180"
     ],
-    "rev": 1797009775590,
+    "rev": 1797018481299,
     "almacenId": "alm_1796605239010",
     "descripcion": "En el apagón, el BLUETTI AC180 mantiene encendidos el refrigerador, el ventilador, las luces y el teléfono. Entrega 1800W continuos con picos de 2700W y guarda 1152Wh. Trae varias salidas AC, puertos USB-C y USB-A de carga rápida, salida DC tipo encendedor y pantalla digital. Se carga de la corriente o con panel solar."
   },
