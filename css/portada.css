@@ -321,7 +321,7 @@ html body .cta-final .tm-channels-btns .btn-large { font-family: inherit !import
 }
 html:root body #categorias-home .categoria-card .cat-popular-badge { font-size: 10px !important; }
 /* Móviles estrechos: «+ Popular» se reduce a una estrella para no tapar el contador */
-@media (max-width: 360px) {
+@media (max-width: 899px) {
   html:root body #categorias-home .categoria-card .cat-popular-badge { font-size: 0 !important; padding: 4px 8px !important; }
   html:root body #categorias-home .categoria-card .cat-popular-badge::before { content: "★"; font-size: 11px; }
 }
