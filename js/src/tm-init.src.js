@@ -555,6 +555,12 @@ function actualizarCountdownProductSelect() {
     var tarjetaTel = null;
     var tarjetaError = null;
     var tarjetaSubmit = null;
+    var tarjetaExito = null;
+    var tarjetaExitoTitulo = null;
+    var tarjetaExitoSub = null;
+    var tarjetaExitoListo = null;
+    var tarjetaExitoOtraVez = null;
+    var tarjetaAhoraNo = null;
     var enviandoSolicitud = false;
     var STORAGE_KEY = 'tm_pwa_dismiss';
     // Silueta genérica para el avatar cuando hay tarjeta pero aún no se ha
@@ -671,49 +677,77 @@ function actualizarCountdownProductSelect() {
    function avisoTarjeta(texto, tipo) {
         if (typeof mostrarNotificacion === 'function') mostrarNotificacion(texto, tipo);
    }
-   // Formulario propio dentro del cartel (antes dos prompt() nativos):
-   // nombre obligatorio; WhatsApp con +53 y la misma validación de
-   // siempre (mínimo 6 dígitos), sin endurecerla.
-   function normalizarTelWhatsApp(valor) {
-        var t = String(valor == null ? '' : valor).replace(/[^0-9+]/g, '').slice(0, 20);
-        var digitos = t.replace(/[^0-9]/g, '');
-        if (t.charAt(0) === '+') return { t: t, digitos: digitos };
-        if (digitos.length === 8) return { t: '+53' + digitos, digitos: digitos };
-        if (digitos.length === 10 && digitos.indexOf('53') === 0) return { t: '+' + digitos, digitos: digitos };
-        return { t: digitos, digitos: digitos };
+   // Formulario de la tarjeta dentro de la hoja desde abajo (maqueta):
+   // vista previa en vivo, nombre + WhatsApp con +53 fijo, y éxito
+   // dentro de la hoja. El código real de la tarjeta nace solo cuando
+   // la solicitud se recoge en el panel: la previa y el éxito enseñan
+   // «TM-••••••», nunca un código inventado.
+   function capitalizarNombre(v) {
+        var s = String(v == null ? '' : v).trim().replace(/\s+/g, ' ');
+        return s ? s.charAt(0).toUpperCase() + s.slice(1) : '';
+   }
+   function formatearTelWhatsApp(v) {
+        var d = String(v == null ? '' : v).replace(/[^0-9]/g, '').slice(0, 8);
+        if (d.length > 4) return d.slice(0, 4) + ' ' + d.slice(4);
+        return d;
+   }
+   function digitosTelWhatsApp() {
+        return String(tarjetaTel ? tarjetaTel.value : '').replace(/[^0-9]/g, '').slice(0, 8);
+   }
+   // La previa vive en el formulario y en el éxito: las dos enseñan el
+   // nombre que se escribe (primera letra en mayúscula) y «TM-••••••».
+   function actualizarPreviaTarjeta() {
+        var nombre = capitalizarNombre(tarjetaNombre ? tarjetaNombre.value : '') || 'Tu nombre';
+        if (!banner) return;
+        var els = banner.querySelectorAll('.pwa-previa-nombre');
+        for (var i = 0; i < els.length; i++) els[i].textContent = nombre;
    }
    function validarDatosTarjeta() {
-        var nombre = tarjetaNombre ? String(tarjetaNombre.value || '').trim().slice(0, 60) : '';
-        var norm = normalizarTelWhatsApp(tarjetaTel ? tarjetaTel.value : '');
-        if (!nombre) return { error: 'Escribe tu nombre para hacerte la tarjeta.' };
-        if (norm.digitos.length < 6) return { error: 'Revisa tu WhatsApp: escribe al menos 6 dígitos.' };
-        return { datos: { n: nombre, t: norm.t } };
+        var nombre = capitalizarNombre(tarjetaNombre ? tarjetaNombre.value : '');
+        var digitos = digitosTelWhatsApp();
+        if (nombre.length < 2) return { error: 'Escribe tu nombre para ponerlo en la tarjeta.', campo: tarjetaNombre };
+        if (digitos.length !== 8) return { error: 'El número debe tener 8 dígitos.', campo: tarjetaTel };
+        return { datos: { n: nombre, t: '+53' + digitos, telFormateado: formatearTelWhatsApp(digitos) } };
    }
-   function mostrarErrorFormulario(msg) {
-        if (!tarjetaError) return;
-        if (msg) { tarjetaError.textContent = msg; tarjetaError.hidden = false; }
-        else { tarjetaError.textContent = ''; tarjetaError.hidden = true; }
+   function mostrarErrorFormulario(msg, campo) {
+        if (tarjetaError) {
+            if (msg) { tarjetaError.textContent = msg; tarjetaError.hidden = false; }
+            else { tarjetaError.textContent = ''; tarjetaError.hidden = true; }
+        }
+        if (tarjetaNombre) tarjetaNombre.classList.toggle('pwa-input-error', campo === tarjetaNombre);
+        if (tarjetaTel) tarjetaTel.classList.toggle('pwa-input-error', campo === tarjetaTel);
    }
    function mostrarFormularioTarjeta() {
         if (!banner || !tarjetaForm) return;
         mostrarCartel();
-        var t = banner.querySelector('.pwa-banner-title');
-        var x = banner.querySelector('.pwa-banner-text');
-        if (t) t.textContent = 'Crea tu Tarjeta TiendaMax';
-        if (x) x.textContent = 'Ya casi: dinos tu nombre y WhatsApp y tu tarjeta queda lista.';
+        if (tarjetaForm) { try { tarjetaForm.reset(); } catch (e) {} }
         mostrarErrorFormulario('');
         if (tarjetaSubmit) { tarjetaSubmit.disabled = false; tarjetaSubmit.textContent = 'Crear mi tarjeta'; }
+        banner.classList.remove('pwa-exito-activo');
         banner.classList.add('pwa-form-activo');
+        actualizarPreviaTarjeta();
         if (typeof actualizarOffsetsUI === 'function') actualizarOffsetsUI();
         if (tarjetaNombre) { try { tarjetaNombre.focus(); } catch (e) {} }
    }
    function ocultarFormularioTarjeta() {
         if (!banner) return;
         banner.classList.remove('pwa-form-activo');
+        banner.classList.remove('pwa-exito-activo');
         if (tarjetaForm) { try { tarjetaForm.reset(); } catch (e) {} }
         mostrarErrorFormulario('');
+        actualizarPreviaTarjeta();
         if (tarjetaSubmit) { tarjetaSubmit.disabled = false; tarjetaSubmit.textContent = 'Crear mi tarjeta'; }
         enviandoSolicitud = false;
+   }
+   function mostrarExitoTarjeta(datos) {
+        if (!banner) return;
+        var primer = String(datos.n || '').split(' ')[0] || '';
+        if (tarjetaExitoTitulo) tarjetaExitoTitulo.textContent = '¡Tarjeta creada, ' + (primer || 'Tu nombre') + '!';
+        if (tarjetaExitoSub) tarjetaExitoSub.textContent = 'Te la enviamos por WhatsApp al +53 ' + datos.telFormateado + '. Guárdala: con ella pides tu descuento en el Vedado.';
+        actualizarPreviaTarjeta();
+        banner.classList.remove('pwa-form-activo');
+        banner.classList.add('pwa-exito-activo');
+        if (typeof actualizarOffsetsUI === 'function') actualizarOffsetsUI();
    }
    function enviarFormularioTarjeta(ev) {
         if (ev && ev.preventDefault) ev.preventDefault();
@@ -724,10 +758,8 @@ function actualizarCountdownProductSelect() {
         if (enviandoSolicitud || !tarjetaForm) return;
         var val = validarDatosTarjeta();
         if (!val.datos) {
-             mostrarErrorFormulario(val.error);
-             var nombreVacio = tarjetaNombre && !String(tarjetaNombre.value || '').trim();
-             var foco = nombreVacio ? tarjetaNombre : tarjetaTel;
-             if (foco) { try { foco.focus(); } catch (e) {} }
+             mostrarErrorFormulario(val.error, val.campo);
+             if (val.campo) { try { val.campo.focus(); } catch (e) {} }
              return;
         }
         mostrarErrorFormulario('');
@@ -738,11 +770,10 @@ function actualizarCountdownProductSelect() {
              if (ok) {
                   try { localStorage.setItem('tm_solicitud_tarjeta', JSON.stringify({ ts: Date.now() })); } catch (e) {}
                 actualizarBotonTarjeta();
-                hideBanner();
-                avisoTarjeta('¡Solicitud enviada! Tu tarjeta se crea ahora: en tu primera compra en Vedado de $25 o más, dinos tu WhatsApp y se aplica tu descuento de 500 MN.', 'success');
+                mostrarExitoTarjeta(val.datos);
              } else {
                   if (tarjetaSubmit) { tarjetaSubmit.disabled = false; tarjetaSubmit.textContent = 'Crear mi tarjeta'; }
-                  mostrarErrorFormulario('No pude enviar tu solicitud. Inténtalo luego.');
+                  mostrarErrorFormulario('No pude enviar tu solicitud. Inténtalo luego.', null);
              }
         });
    }
@@ -815,7 +846,25 @@ function actualizarCountdownProductSelect() {
             tarjetaError = document.getElementById('pwa-tarjeta-error');
             tarjetaSubmit = tarjetaForm.querySelector('button[type="submit"]');
             tarjetaForm.addEventListener('submit', enviarFormularioTarjeta);
+            if (tarjetaNombre) tarjetaNombre.addEventListener('input', function() {
+                mostrarErrorFormulario('');
+                actualizarPreviaTarjeta();
+            });
+            if (tarjetaTel) tarjetaTel.addEventListener('input', function() {
+                mostrarErrorFormulario('');
+                tarjetaTel.value = formatearTelWhatsApp(tarjetaTel.value);
+                try { tarjetaTel.setSelectionRange(tarjetaTel.value.length, tarjetaTel.value.length); } catch (e) {}
+            });
         }
+        tarjetaExito = document.getElementById('pwa-tarjeta-exito');
+        tarjetaExitoTitulo = document.getElementById('pwa-exito-titulo');
+        tarjetaExitoSub = document.getElementById('pwa-exito-sub');
+        tarjetaExitoListo = document.getElementById('pwa-exito-listo');
+        tarjetaExitoOtraVez = document.getElementById('pwa-exito-otra-vez');
+        tarjetaAhoraNo = document.getElementById('pwa-tarjeta-ahora-no');
+        if (tarjetaAhoraNo) tarjetaAhoraNo.addEventListener('click', function() { hideBanner(); });
+        if (tarjetaExitoListo) tarjetaExitoListo.addEventListener('click', function() { hideBanner(); });
+        if (tarjetaExitoOtraVez) tarjetaExitoOtraVez.addEventListener('click', function() { mostrarFormularioTarjeta(); });
         headerBtn = document.getElementById('tmTarjetaHeaderBtn');
         if (headerBtn) {
             headerCaja = headerBtn.querySelector('.tm-tarjeta-caja');
