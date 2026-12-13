@@ -59,7 +59,15 @@ CARPETA = "cambios"
 # `gancho` (la frase de venta que el gestor aprobó): un teléfono con el catálogo
 # de antes de que existiera lo subiría sin él y se perdería ese trabajo. Borrarlo
 # a propósito se guarda como "" (la clave existe), y eso sí se respeta.
-CONSERVAR = ("descripcion", "slug", "slugsAnteriores", "gancho")
+CONSERVAR = ("descripcion", "slug", "slugsAnteriores", "gancho",
+             # Detalle que el lite ya no trae (build-productos-lite.py): el
+             # panel trabaja sobre el lite recortado, así que un producto
+             # editado llega sin estos campos y reemplazarlo entero los
+             # borraría del catálogo. Si la clave viene (aunque sea [] o ""),
+             # es el gestor quien la dejó así y se respeta.
+             "ficha", "caracteristicas", "idealPara", "incluye", "specs",
+             "seoTitle", "seoDescription", "imagenes", "recomendados",
+             "fechaAgregado")
 
 
 def _seo_al_dia(p: dict) -> dict:
@@ -117,12 +125,13 @@ def aplicar(catalogo: list, cambios: list[tuple[str, dict]]) -> list:
             i = next((k for k, q in enumerate(out) if str(q.get("id")) == pid), None)
             if i is not None:
                 nuevo = dict(p)
+                nuevo.pop("buscar", None)  # generado para el lite, no es dato del producto
                 for k in CONSERVAR:
                     if k not in nuevo and k in out[i]:
                         nuevo[k] = out[i][k]
                 out[i] = _seo_al_dia(nuevo)
                 continue
-            p = _seo_al_dia(p)
+            p = _seo_al_dia({k: v for k, v in p.items() if k != "buscar"})
             if pid in pos and pos[pid] is None:
                 out.insert(0, dict(p))
                 continue
