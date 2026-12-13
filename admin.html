@@ -3524,10 +3524,27 @@ async function cargarDatos(recargar){
     const fullArr = Array.isArray(full)?full:(full&&full.productos)||[];
     const byId = {}; fullArr.forEach(p=>{ byId[String(p.id)]=p; });
     let n=0;
+    // El lite de la tienda ya no trae el detalle (ficha, características,
+    // ideal, incluye, seo*): se rellena TODO campo que falte, no solo la
+    // descripción, o al editar y publicar ese producto se subiría sin su
+    // ficha. Lo editado sin publicar manda: solo se rellena lo ausente.
     PRODUCTOS.forEach(p=>{
-      if(!(p.descripcion||'').trim()){
-        const f=byId[String(p.id)];
-        if(f && (f.descripcion||'').trim()){ p.descripcion=f.descripcion; n++; }
+      const f=byId[String(p.id)];
+      if(!f) return;
+      Object.keys(f).forEach(k=>{
+        if(p[k]===undefined){ p[k]=f[k]; n++; }
+      });
+      delete p.buscar; // generado para el lite, no es dato del producto
+    });
+    // Y los productos que la copia local no traiga (p. ej. si el lite
+    // recortara por categoría) vuelven desde el repo, salvo los que el
+    // gestor borró aquí y aún no ha publicado.
+    const _enLocal = new Set(PRODUCTOS.map(p=>String(p.id)));
+    const _borrados = new Set((typeof obtenerProductosEliminados==='function'
+      ? obtenerProductosEliminados() : []).map(String));
+    fullArr.forEach(f=>{
+      if(!_enLocal.has(String(f.id)) && !_borrados.has(String(f.id))){
+        PRODUCTOS.push(f); n++;
       }
     });
     if(n) tmGuardarLS('productos', PRODUCTOS);
