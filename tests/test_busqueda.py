@@ -38,7 +38,7 @@ FILTROS = {
 
 def _texto_buscable(p):
     """Espejo de _tmTextoBuscable() en js/src/tm-data.src.js."""
-    trozos = [p.get("nombre"), p.get("descripcion"), p.get("categoria"), p.get("subcategoria")]
+    trozos = [p.get("nombre"), p.get("descripcion"), p.get("categoria"), p.get("subcategoria"), p.get("buscar")]
     for f in p.get("ficha") or []:
         if isinstance(f, dict):
             trozos += [f.get("k"), f.get("v"), f.get("nota")]
