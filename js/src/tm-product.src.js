@@ -826,6 +826,10 @@ if (_detailPrecioMNEl) {
         });
     }
 
+    // Repintable: el lite ya no trae ficha/características/ideal/incluye,
+    // así que los bloques se pintan con lo que haya y otra vez cuando
+    // llegue detalle/<slug>.json (ver la carga de la descripción, abajo).
+    const _tmRepintarBloques = () => {
     _tmPintarBloque('detailFicha', p.ficha, 'Ficha técnica', function (filas) {
         return '<div class="tmf-tabla">' + filas.map(function (f) {
             const k = _tmIcoDe(f && f.k);
@@ -875,6 +879,8 @@ if (_detailPrecioMNEl) {
 
     _tmPintarBloque('detailIdealPara', p.idealPara, 'Ideal para', _tmLista('tmf-ideal', '🎯'), true);
     _tmPintarBloque('detailIncluye', p.incluye, 'Qué incluye', _tmLista('tmf-caja', '📦'), true);
+    };
+    _tmRepintarBloques();
 
     // Trust badges dinámicos: tarjetas con ícono (envío y pago siempre reales;
     // garantía/devolución solo si el producto los tiene de verdad).
@@ -934,28 +940,46 @@ if (_detailPrecioMNEl) {
     // Descripción — misma frase real del admin, separada en intro + lista con
     // checks (estilo mockup) en vez de un párrafo plano. Es solo formato: no
     // se agrega ni un carácter que el admin no haya escrito.
-    // OPT 3G: si la descripción no está (vino de productos-lite.json), fetch on-demand.
+    // OPT 3G: el detalle no viene en productos-lite.json; fetch on-demand.
     const descEl = document.getElementById('detailProductDescription');
     if (p.descripcion) {
         _renderDescripcionChecklist(descEl, p.descripcion);
     } else {
         descEl.textContent = 'Cargando descripción…';
+    }
+    // El lite ya no trae el detalle (descripcion/ficha/características/
+    // ideal/incluye/seo*): se pide la ficha de ESTE producto
+    // (detalle/<slug>.json, ~2,6 KB) en vez de productos.json entero
+    // (665 KB) como se hacía antes solo para la descripción.
+    if (!p.descripcion || !Array.isArray(p.ficha)) {
         (async () => {
             try {
-                const res = await fetch('productos.json', { cache: 'no-cache' });
-                if (!res.ok) throw new Error('no ok');
-                const full = await res.json();
-                const fp = full.find(x => String(x.id) === String(p.id));
-                if (fp && fp.descripcion) {
-                    p.descripcion = fp.descripcion;
-                    _renderDescripcionChecklist(descEl, fp.descripcion);
-                    if (fp.seoTitle) p.seoTitle = fp.seoTitle;
-                    if (fp.seoDescription) p.seoDescription = fp.seoDescription;
-                } else {
+                let fp = null;
+                if (p.slug) {
+                    const res = await fetch('detalle/' + encodeURIComponent(p.slug) + '.json', { cache: 'no-cache' });
+                    if (res.ok) fp = await res.json();
+                }
+                if (!fp || String(fp.id) !== String(p.id)) {
+                    // Respaldo (ficha aún no generada o slug cambiado):
+                    // el catálogo entero, como antes.
+                    const res = await fetch('productos.json', { cache: 'no-cache' });
+                    if (!res.ok) throw new Error('no ok');
+                    const full = await res.json();
+                    fp = full.find(x => String(x.id) === String(p.id)) || null;
+                }
+                if (fp) {
+                    ['descripcion', 'ficha', 'caracteristicas', 'idealPara',
+                     'incluye', 'seoTitle', 'seoDescription'].forEach(k => {
+                        if (fp[k] !== undefined && p[k] === undefined) p[k] = fp[k];
+                    });
+                    if (p.descripcion) _renderDescripcionChecklist(descEl, p.descripcion);
+                    else descEl.textContent = '';
+                    _tmRepintarBloques();
+                } else if (!p.descripcion) {
                     descEl.textContent = '';
                 }
             } catch(e) {
-                descEl.textContent = '';
+                if (!p.descripcion) descEl.textContent = '';
             }
         })();
     }

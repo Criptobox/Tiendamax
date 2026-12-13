@@ -1400,7 +1400,7 @@ window.addEventListener('storage', (event) => {
 function _tmTextoBuscable(p) {
     if (!p) return '';
     if (p._tmBuscable) return p._tmBuscable;   // se calcula una vez por producto
-    const trozos = [p.nombre, p.descripcion, p.categoria, p.subcategoria];
+    const trozos = [p.nombre, p.descripcion, p.categoria, p.subcategoria, p.buscar];
     if (Array.isArray(p.ficha)) {
         for (const f of p.ficha) {
             if (f && typeof f === 'object') trozos.push(f.k, f.v, f.nota);

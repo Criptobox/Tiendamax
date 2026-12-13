@@ -1895,7 +1895,7 @@ async function _enviarValeImagenWA(){
 // ═══════════════════════════════════════════════
 // CATÁLOGO — elegir productos (por categoría, sin agotados)
 // ═══════════════════════════════════════════════
-let _catProductos = null;     // cache del productos.json
+let _catProductos = null;     // cache del catálogo (lite)
 let _catCategoria = '';       // categoría activa ('' = todas)
 
 async function abrirCatalogo(){
@@ -1914,7 +1914,10 @@ async function abrirCatalogo(){
   }catch(e){}
   try{
     const ctrl=new AbortController(); const t=setTimeout(()=>ctrl.abort(),8000);
-    const r=await fetch('/productos.json?t='+Date.now(),{signal:ctrl.signal});
+    // El lite trae todo lo que el vale usa (nombre, precio, stock,
+    // categoría, almacén, comisión, tramos) y pesa la quinta parte que
+    // productos.json entero; el detalle de cada ficha no hace falta aquí.
+    const r=await fetch('/productos-lite.json?t='+Date.now(),{signal:ctrl.signal});
     clearTimeout(t);
     if(!r.ok) throw new Error('http '+r.status);
     const data=await r.json();

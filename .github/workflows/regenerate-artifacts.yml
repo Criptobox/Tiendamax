@@ -12,6 +12,7 @@ on:
       - 'subcategorias.json'
       - 'categorias.json'
       - 'scripts/regenerate_artifacts.py'
+      - 'scripts/build-productos-lite.py'
       - 'scripts/build_og_images.py'
       # Las tarjetas OG llevan la foto dentro: si cambia la foto (subida nueva,
       # o una pasada de optimize_images.py), la tarjeta hay que rehacerla.
@@ -67,7 +68,7 @@ jobs:
           for i in 1 2 3 4; do
             python scripts/aplicar_cambios.py
             python scripts/build-productos-lite.py
-            git add -A -- productos.json productos-lite.json
+            git add -A -- productos.json productos-lite.json max-detalle.json detalle
             if [ -d cambios ] || git ls-files --error-unmatch cambios >/dev/null 2>&1; then
               git add -A -- cambios
             fi
@@ -140,7 +141,7 @@ jobs:
           # se perdía al terminar el job en vez de quedar publicado.
           # index.html va aquí porque regenerate_home_nav() reescribe la lista
           # de categorías del pie.
-          RUTAS="p/ c/ og/ sitemap.xml subcategorias.json comisiones.json productos.json productos-lite.json index.html"
+          RUTAS="p/ c/ og/ detalle/ sitemap.xml subcategorias.json comisiones.json productos.json productos-lite.json max-detalle.json index.html"
 
           # Una ruta por vuelta, y NO todas en un solo `git add`: git add es
           # atómico sobre sus pathspecs, así que uno que no coincida aborta el
@@ -163,7 +164,7 @@ jobs:
                 git add -- "$ruta" || { echo "::error::no se pudo indexar $ruta"; exit 1; }
               fi
             done
-            git ls-files --others --exclude-standard -- p/ c/ og/ | xargs -r git add
+            git ls-files --others --exclude-standard -- p/ c/ og/ detalle/ | xargs -r git add
           }
 
           indexar
