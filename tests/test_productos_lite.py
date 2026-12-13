@@ -20,6 +20,10 @@ max-detalle.json al abrir el chat. Este test fija el contrato:
   · max-detalle.json solo trae visibles, con descripcion y ficha
 """
 import json
+import shutil
+import subprocess
+import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -32,8 +36,31 @@ DETALLE = {"descripcion", "ficha", "caracteristicas", "idealPara",
 class ProductosLiteTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
+        # Los artefactos se generan aquí, en un temporal, con el generador
+        # de la rama: en una PR que cambia el generador, los commiteados
+        # todavía son los del generador anterior (se regeneran al fusionar)
+        # y el contrato que importa es el de lo que el generador produce.
         cls.full = json.loads((RAIZ / "productos.json").read_text(encoding="utf-8"))
-        cls.lite = json.loads((RAIZ / "productos-lite.json").read_text(encoding="utf-8"))
+        cls.tmp = Path(tempfile.mkdtemp(prefix="lite-test-"))
+        (cls.tmp / "scripts").mkdir()
+        shutil.copy(RAIZ / "scripts" / "build-productos-lite.py",
+                    cls.tmp / "scripts" / "build-productos-lite.py")
+        # El generador importa categorias_apagadas desde scripts/ para
+        # dejar lo apagado fuera de max-detalle.json; sin copiarlo caería
+        # en su respaldo (todos los productos) y el test no probaría nada.
+        modulo = RAIZ / "scripts" / "categorias_apagadas.py"
+        if modulo.exists():
+            shutil.copy(modulo, cls.tmp / "scripts" / "categorias_apagadas.py")
+        shutil.copy(RAIZ / "productos.json", cls.tmp / "productos.json")
+        shutil.copy(RAIZ / "categorias.json", cls.tmp / "categorias.json")
+        subprocess.run([sys.executable,
+                        str(cls.tmp / "scripts" / "build-productos-lite.py")],
+                       check=True, capture_output=True, text=True)
+        cls.lite = json.loads((cls.tmp / "productos-lite.json").read_text(encoding="utf-8"))
+
+    @classmethod
+    def tearDownClass(cls):
+        shutil.rmtree(cls.tmp, ignore_errors=True)
 
     def test_el_lite_trae_todos_los_productos(self):
         self.assertEqual([p["id"] for p in self.lite],
@@ -54,14 +81,14 @@ class ProductosLiteTest(unittest.TestCase):
 
     def test_cada_producto_tiene_su_detalle(self):
         for p in self.full:
-            ruta = RAIZ / "detalle" / f"{p.get('slug')}.json"
+            ruta = self.tmp / "detalle" / f"{p.get('slug')}.json"
             self.assertTrue(ruta.exists(), f"falta {ruta}")
             d = json.loads(ruta.read_text(encoding="utf-8"))
             self.assertEqual(str(d["id"]), str(p["id"]))
             self.assertEqual(d.get("descripcion"), p.get("descripcion"))
 
     def test_max_detalle_solo_visibles(self):
-        maxd = json.loads((RAIZ / "max-detalle.json").read_text(encoding="utf-8"))
+        maxd = json.loads((self.tmp / "max-detalle.json").read_text(encoding="utf-8"))
         self.assertTrue(maxd, "max-detalle.json vacío")
         for pid, d in maxd.items():
             self.assertIn("descripcion", d)
