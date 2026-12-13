@@ -135,11 +135,20 @@
     // ¿Ya vienen completas? (pasa si alguien abrió una ficha antes)
     const vivos = _productosVivos();
     if (vivos.length && !vivos.some(p => !p.descripcion)) return;
-    fetch('productos.json', { cache: 'force-cache' })
+    // max-detalle.json: {id: {descripcion, ficha}} de los visibles.
+    // Antes se bajaba productos.json entero (665 KB) solo para esto.
+    fetch('max-detalle.json', { cache: 'no-cache' })
       .then(r => r.ok ? r.json() : null)
-      .then(full => {
-        if (!Array.isArray(full)) return;
-        full.forEach(p => { if (p && p.descripcion) _descCache[p.id] = p.descripcion; });
+      .then(det => {
+        if (!det || typeof det !== 'object') return;
+        const vivos = {};
+        _productosVivos().forEach(p => { if (p && p.id != null) vivos[String(p.id)] = p; });
+        Object.keys(det).forEach(id => {
+          const d = det[id] || {};
+          if (d.descripcion) _descCache[id] = d.descripcion;
+          const prod = vivos[id];
+          if (prod && !Array.isArray(prod.ficha) && Array.isArray(d.ficha)) prod.ficha = d.ficha;
+        });
         _descVersion++;
         refrescarCatalogo(true);
       })
