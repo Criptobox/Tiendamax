@@ -1509,27 +1509,29 @@
     "id": 1778213940333,
     "nombre": "Mannol Safari 20W - 50 7404 5L",
     "precioActual": 25,
-    "imagen": "https://tiendamax.org/imagenes/img_1783918626441.webp",
-    "categoria": "LUBRICANTES",
-    "subcategoria": "ACEITE DE MOTOR",
-    "stock": 49,
-    "masVendido": false,
-    "usado": false,
-    "garantia": "",
-    "devolucion": false,
-    "descuento": 0,
-    "slug": "mannol-safari-20w50-7404-5l",
-    "seoTitle": "Mannol Safari 20W - 50 7404 5L en Cuba | TiendaMax",
-    "seoDescription": "Aceite de motor universal semisintético, con una mezcla de componentes sintéticos y una base mineral de alta pureza, para motores modernos de gasolina y…",
-    "comision": 1.25,
     "precioOriginal": 0,
-    "comisionMoneda": "USD",
-    "specs": [
-      "⚙ Viscosidad (SAE): 20W-50"
-    ],
+    "descuento": 0,
+    "imagen": "https://tiendamax.org/imagenes/img_1783918626441.webp",
     "imagenes": [
       "https://tiendamax.org/imagenes/img_1783918626441.webp"
     ],
+    "categoria": "LUBRICANTES",
+    "subcategoria": "ACEITE DE MOTOR",
+    "stock": 41,
+    "masVendido": false,
+    "usado": false,
+    "slug": "mannol-safari-20w50-7404-5l",
+    "comision": 1.25,
+    "comisionMoneda": "USD",
+    "almacenId": "alm_1796605239010",
+    "garantia": "",
+    "devolucion": false,
+    "rev": 1797261042479,
+    "specs": [
+      "⚙ Viscosidad (SAE): 20W-50"
+    ],
+    "seoTitle": "Mannol Safari 20W - 50 7404 5L en Cuba | TiendaMax",
+    "seoDescription": "Aceite de motor universal semisintético, con una mezcla de componentes sintéticos y una base mineral de alta pureza, para motores modernos de gasolina y…",
     "ficha": [
       {
         "k": "Marca",
@@ -1555,8 +1557,6 @@
     "incluye": [
       "1x Mannol Safari 20W - 50 7404 5L"
     ],
-    "rev": 1797009775590,
-    "almacenId": "alm_1796605239010",
     "descripcion": "Aceite de motor MANNOL SAFARI 20W-50 (código 7404), API SN/CH-4, con tecnología ESTER. Envase de 5 litros. Recomendado para motores que requieren viscosidad alta, típico de autos más viejos o climas cálidos."
   },
   {
@@ -7400,30 +7400,32 @@
   {
     "id": 1785866159148,
     "nombre": "Cargador de Batería de Litio BIEN 48V 5A",
+    "precioActual": 35,
+    "precioOriginal": 0,
+    "descuento": 0,
     "imagen": "https://tiendamax.org/imagenes/img_1785866153002.webp",
     "imagenes": [
       "https://tiendamax.org/imagenes/img_1785866153002.webp",
       "https://tiendamax.org/imagenes/img_1785866155608.webp",
       "https://tiendamax.org/imagenes/img_1785866157414.webp"
     ],
-    "precioActual": 35,
-    "precioOriginal": 0,
-    "descuento": 0,
-    "stock": 23,
-    "comision": 1.75,
-    "comisionMoneda": "USD",
     "categoria": "MOTOS",
     "subcategoria": "CARGADORES",
+    "stock": 23,
     "masVendido": false,
     "usado": false,
+    "slug": "cargador-litio-bien-48v-5a",
+    "fechaAgregado": "2026-08-04T17:55:59.149Z",
+    "comision": 1.75,
+    "comisionMoneda": "USD",
     "garantia": "",
     "devolucion": false,
+    "rev": 1797261042479,
     "specs": [
       "⚡ Salida de 48V / 5A (54.6V)",
       "🔌 Conector Tipo US Pin",
       "🔋 Carga Rápida para Litio-Ion"
     ],
-    "fechaAgregado": "2026-08-04T17:55:59.149Z",
     "seoTitle": "Cargador de Batería de Litio BIEN 48V 5A en Cuba | TiendaMax",
     "seoDescription": "Cargador de batería de litio de alta eficiencia y corriente estable, diseñado específicamente para acumuladores de movilidad eléctrica o sistemas de…",
     "ficha": [
@@ -7469,9 +7471,8 @@
     "incluye": [
       "1x Cargador de Batería de Litio BIEN 48V 5A"
     ],
-    "slug": "cargador-litio-bien-48v-5a",
-    "rev": 1797009775590,
-    "descripcion": "Cargador de batería de litio de alta eficiencia y corriente estable, diseñado específicamente para acumuladores de movilidad eléctrica o sistemas de almacenamiento. Cuenta con carcasa robusta de disipación térmica, indicador LED de estado de carga y clavija de conexión tipo US."
+    "descripcion": "Cargador de batería de litio de alta eficiencia y corriente estable, diseñado específicamente para acumuladores de movilidad eléctrica o sistemas de almacenamiento. Cuenta con carcasa robusta de disipación térmica, indicador LED de estado de carga y clavija de conexión tipo US.",
+    "almacenId": "alm_1796605376213"
   },
   {
     "id": 1786631549331,
@@ -10918,27 +10919,30 @@
   {
     "id": 1790961637329,
     "nombre": "Base para Paneles",
+    "precioActual": 45,
+    "precioOriginal": 0,
+    "descuento": 0,
     "imagen": "https://tiendamax.org/imagenes/img_1790961633359.webp",
     "imagenes": [
       "https://tiendamax.org/imagenes/img_1790961633359.webp"
     ],
-    "precioActual": 45,
-    "precioOriginal": 0,
-    "descuento": 0,
-    "stock": 8,
-    "comision": 5,
-    "comisionMoneda": "USD",
     "categoria": "ENERGIA",
     "subcategoria": "ACCESORIOS",
+    "stock": 7,
     "masVendido": false,
     "usado": false,
+    "slug": "base-paneles",
+    "fechaAgregado": "2026-10-02T17:20:37.330Z",
+    "comision": 5,
+    "comisionMoneda": "USD",
+    "almacenId": "alm_1796605239010",
     "garantia": "",
     "devolucion": false,
+    "rev": 1797261042479,
     "specs": [
       "📐 Inclinación Ajustable (15° a 30°)",
       "🔩 Aluminio Anodizado Anticorrosión"
     ],
-    "fechaAgregado": "2026-10-02T17:20:37.330Z",
     "ficha": [
       {
         "k": "Tipo de Producto",
@@ -11000,11 +11004,8 @@
       "4× Almohadillas de goma aislantes / selladoras",
       "1× Juego completo de tornillos autorroscantes para techo y pernos de fijación para el marco del panel"
     ],
-    "slug": "base-paneles",
-    "rev": 1797009775590,
     "seoTitle": "Base para Paneles en Cuba | TiendaMax",
     "seoDescription": "Más sol en el panel y menos suciedad encima: soportes inclinables de aluminio anodizado para paneles solares, de 15 a 30 grados.",
-    "almacenId": "alm_1796605239010",
     "descripcion": "Kit de soportes inclinables para paneles solares, de aluminio anodizado anticorrosión, que deja poner el módulo con la inclinación correcta según la estación y la latitud. De 15 a 30 grados, capta hasta 25% o 30% más de sol directo que un panel plano y escurre el agua y la suciedad."
   },
   {
@@ -12871,29 +12872,32 @@
   {
     "id": 1793392791910,
     "nombre": "Batería Automotriz Lubrim 12V 60Ah",
+    "precioActual": 70,
+    "precioOriginal": 0,
+    "descuento": 0,
     "imagen": "https://tiendamax.org/imagenes/img_1793392775198.webp",
     "imagenes": [
       "https://tiendamax.org/imagenes/img_1793392775198.webp"
     ],
-    "precioActual": 70,
-    "precioOriginal": 0,
-    "descuento": 0,
-    "stock": 5,
-    "comision": 5,
-    "comisionMoneda": "USD",
     "categoria": "ENERGIA",
     "subcategoria": "BATERÍAS",
+    "stock": 4,
     "masVendido": false,
     "usado": false,
+    "slug": "bateria-lubrim-12v-60ah",
+    "fechaAgregado": "2026-10-30T20:39:51.910Z",
+    "comision": 5,
+    "comisionMoneda": "USD",
+    "almacenId": "alm_1796605239010",
     "garantia": "",
     "devolucion": false,
+    "rev": 1797261042479,
     "specs": [
       "⚡ Voltaje: 12V / Capacidad: 60Ah",
       "🚗 Tecnología Plomo-Calcio (Ca/Ca)",
       "🔄 Libre de Mantenimiento / Formato DIN",
       "📐242 mm de largo × 175 mm de ancho × 190 mm de alto"
     ],
-    "fechaAgregado": "2026-10-30T20:39:51.910Z",
     "ficha": [
       {
         "k": "Marca",
@@ -12966,11 +12970,8 @@
       "1× Batería automotriz LUBRIM 12V 60Ah",
       "2× Tapas protectoras de seguridad para bornes (roja/negra)"
     ],
-    "slug": "bateria-lubrim-12v-60ah",
-    "rev": 1797115663384,
     "seoTitle": "Batería Automotriz Lubrim 12V 60Ah en Cuba | TiendaMax",
     "seoDescription": "Arranque fuerte en frío y en calor: batería Lubrim de 12V y 60Ah, libre de mantenimiento, para carros de gasolina y diésel.",
-    "almacenId": "alm_1796605239010",
     "descripcion": "Batería automotriz Lubrim de 12V y 60Ah, para arrancar carros de gasolina y diésel de cilindrada pequeña a mediana. Sus placas de plomo-calcio se descargan poco solas, dan más fuerza de arranque en frío y resisten la corrosión y el calor del motor. Libre de mantenimiento, formato DIN."
   },
   {
@@ -15504,28 +15505,42 @@
   {
     "id": 1796093866640,
     "nombre": "Juego de Manillas Hidráulicas de Freno y Embrague Azul",
+    "precioActual": 40,
+    "precioOriginal": 0,
+    "descuento": 0,
     "imagen": "https://tiendamax.org/imagenes/img_1796093854955.webp",
     "imagenes": [
       "https://tiendamax.org/imagenes/img_1796093854955.webp"
     ],
-    "precioActual": 40,
-    "precioOriginal": 0,
-    "descuento": 0,
-    "stock": 19,
-    "comision": 2,
-    "comisionMoneda": "USD",
     "categoria": "MOTOS",
     "subcategoria": "PARTES Y PIEZAS",
+    "stock": 19,
     "masVendido": false,
     "usado": false,
+    "slug": "juego-freno-embrague-azul",
+    "preciosCantidad": [
+      {
+        "desde": 1,
+        "hasta": 4,
+        "precio": 40
+      },
+      {
+        "desde": 5,
+        "hasta": "",
+        "precio": 35
+      }
+    ],
+    "fechaAgregado": "2026-12-01T02:57:46.641Z",
+    "comision": 2,
+    "comisionMoneda": "USD",
     "garantia": "",
     "devolucion": false,
+    "rev": 1797261042479,
     "specs": [
       "🛠️ Sistema Doble Hidráulico (Freno + Embrague)",
       "🪞 Incluye Soporte Roscado para Espejos",
       "⚙️ Manillas Ajustables de Aluminio Negro con Visor de Nivel Transparente"
     ],
-    "fechaAgregado": "2026-12-01T02:57:46.641Z",
     "ficha": [
       {
         "k": "Tipo de Producto",
@@ -15600,26 +15615,13 @@
       "1× Manilla izquierda con bomba maestra hidráulica de embrague, visor de nivel, cable interruptor y soporte para espejo",
       "2× Tornillos banjo con arandelas de sellado instalados en las salidas hidráulicas"
     ],
-    "slug": "juego-freno-embrague-azul",
-    "rev": 1797128608918,
     "seoTitle": "Juego de Manillas Hidráulicas de Freno y Embrague Azul",
     "seoDescription": "Freno y embrague suaves y precisos: manillas hidráulicas Bomba-Bomba en azul, juego completo para el manillar de tu moto.",
     "slugsAnteriores": [
       "juego-freno-embrague"
     ],
-    "preciosCantidad": [
-      {
-        "desde": 1,
-        "hasta": 4,
-        "precio": 40
-      },
-      {
-        "desde": 5,
-        "hasta": "",
-        "precio": 35
-      }
-    ],
-    "descripcion": "El Juego de Manillas Hidráulicas de Freno y Embrague (\"Bomba-Bomba\") es un conjunto completo de accionamiento hidráulico para el manillar de la motocicleta, compuesto por ambas manetas (derecha de freno delantero e izquierda de embrague) equipadas con sus respectivas bombas maestras y depósitos de líquido integrados. Fabricado en aleación de aluminio con acabado negro resistente, ofrece una respuesta de frenado y embrague mucho más suave, precisa y progresiva que los sistemas convencionales de cable mecánico."
+    "descripcion": "El Juego de Manillas Hidráulicas de Freno y Embrague (\"Bomba-Bomba\") es un conjunto completo de accionamiento hidráulico para el manillar de la motocicleta, compuesto por ambas manetas (derecha de freno delantero e izquierda de embrague) equipadas con sus respectivas bombas maestras y depósitos de líquido integrados. Fabricado en aleación de aluminio con acabado negro resistente, ofrece una respuesta de frenado y embrague mucho más suave, precisa y progresiva que los sistemas convencionales de cable mecánico.",
+    "almacenId": "alm_1796605376213"
   },
   {
     "id": 1796094189403,
@@ -16306,29 +16308,32 @@
   {
     "id": 1793980162525,
     "nombre": "Aceite Mineral para Transmisión DIMASOIL Digear 80W-90 (1 Litro)",
+    "precioActual": 10,
+    "precioOriginal": 0,
+    "descuento": 0,
     "imagen": "https://tiendamax.org/imagenes/img_1793980160899.webp",
     "imagenes": [
       "https://tiendamax.org/imagenes/img_1793980160899.webp"
     ],
-    "precioActual": 10,
-    "precioOriginal": 0,
-    "descuento": 0,
-    "stock": 13,
-    "comision": 0.5,
-    "comisionMoneda": "USD",
     "categoria": "LUBRICANTES",
     "subcategoria": "ACEITE DE TRANSMISIÓN",
+    "stock": 12,
     "masVendido": false,
     "usado": false,
+    "slug": "aceite-digear-80w90-1-litro",
+    "fechaAgregado": "2026-11-06T15:49:22.526Z",
+    "comision": 0.5,
+    "comisionMoneda": "USD",
+    "almacenId": "alm_1796605239010",
     "garantia": "",
     "devolucion": false,
+    "rev": 1797261042479,
     "specs": [
       "💧 Contenido Neto: 1 Litro",
       "🛢️ Viscosidad: SAE 80W-90",
       "🧪 Base Mineral de Alta Calidad (Mineral)",
       "🛡️ Especificaciones: API GL-4 / GL-5 / MT-1 / MIL-L-2105D"
     ],
-    "fechaAgregado": "2026-11-06T15:49:22.526Z",
     "ficha": [
       {
         "k": "Marca",
@@ -16406,11 +16411,8 @@
     "incluye": [
       "1× Botella de Aceite Mineral para Transmisión DIMASOIL Digear 80W90 (1 Litro)"
     ],
-    "slug": "aceite-digear-80w90-1-litro",
-    "rev": 1797128608918,
     "seoTitle": "Aceite Mineral para Transmisión DIMASOIL Digear 80W-90 (1 Litro)",
     "seoDescription": "Caja de cambios protegida y suave: aceite mineral DIMASOIL Digear 80W-90, presentación de 1 litro para tu transmisión.",
-    "almacenId": "alm_1796605239010",
     "descripcion": "El DIMASOIL Digear 80W90 (1 Litro) es un fluido lubricante de base mineral en presentación de 1 litro, formulado especialmente para cajas de cambios manuales, diferenciales, cajas de transferencia y engranajes hipoidales sometidos a cargas severas y presiones extremas (Extreme Pressure / EP). Elaborado con aceites base altamente refinados y un avanzado paquete de aditivos azufre-fósforo, garantiza una protección robusta contra el desgaste metálico, el picado (pitting) y la formación de corrosión en piñones y rodamientos."
   },
   {
