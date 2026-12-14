@@ -1,6 +1,6 @@
 {
-  "actualizado": "2026-12-13T02:34:35.742006+00:00",
-  "fecha": "2026-12-13",
+  "actualizado": "2026-12-14T02:21:34.872703+00:00",
+  "fecha": "2026-12-14",
   "fuentes": [
     "revolico",
     "porlalivre",
@@ -20,22 +20,16 @@
       "tuPrecio": 565.0,
       "convertidos": 0,
       "mercado": {
-        "min": 570.0,
-        "mediana": 640.0,
+        "min": 565.0,
+        "mediana": 630.0,
         "n": 8
       },
-      "deltaAyerMediana": 0.0,
-      "estado": "barato",
+      "deltaAyerMediana": -10.0,
+      "estado": "competitivo",
       "sugerencia": {
-        "texto": "Estás por debajo de todos (mín $570); hay margen para subir"
+        "texto": "Precio competitivo respecto al mercado"
       },
       "historial": [
-        {
-          "fecha": "2026-11-27",
-          "mediana": 700.0,
-          "min": 600.0,
-          "tu": 620.0
-        },
         {
           "fecha": "2026-11-28",
           "mediana": 700.0,
@@ -113,9 +107,24 @@
           "mediana": 640.0,
           "min": 570.0,
           "tu": 565.0
+        },
+        {
+          "fecha": "2026-12-14",
+          "mediana": 630.0,
+          "min": 565.0,
+          "tu": 565.0
         }
       ],
       "muestras": [
+        {
+          "fuente": "revolico",
+          "titulo": "565 USD Generador Solar Portátil BLUETTI AC180",
+          "precio": 565.0,
+          "url": "https://www.revolico.com/item/generador-solar-portatil-bluetti-ac180-59525088",
+          "dias": null,
+          "moneda": "USD",
+          "orig": 565.0
+        },
         {
           "fuente": "revolico",
           "titulo": "570 USD BLUETTI AC180 -570$",
@@ -142,15 +151,6 @@
           "dias": null,
           "moneda": "USD",
           "orig": 620.0
-        },
-        {
-          "fuente": "revolico",
-          "titulo": "640 USD Estacion de carga portátil  BLUETTI AC 180.",
-          "precio": 640.0,
-          "url": "https://www.revolico.com/item/estacion-de-carga-portatil-bluetti-ac-180-58105890",
-          "dias": null,
-          "moneda": "USD",
-          "orig": 640.0
         },
         {
           "fuente": "revolico",
@@ -209,12 +209,6 @@
         "texto": "Precio competitivo respecto al mercado"
       },
       "historial": [
-        {
-          "fecha": "2026-11-27",
-          "mediana": 115.0,
-          "min": 115.0,
-          "tu": 115.0
-        },
         {
           "fecha": "2026-11-28",
           "mediana": 115.0,
@@ -292,6 +286,12 @@
           "mediana": 115.0,
           "min": 115.0,
           "tu": 115.0
+        },
+        {
+          "fecha": "2026-12-14",
+          "mediana": 115.0,
+          "min": 115.0,
+          "tu": 115.0
         }
       ],
       "muestras": [
@@ -328,18 +328,12 @@
         "mediana": 125.0,
         "n": 19
       },
-      "deltaAyerMediana": -2.5,
+      "deltaAyerMediana": 0.0,
       "estado": "competitivo",
       "sugerencia": {
         "texto": "Precio competitivo respecto al mercado"
       },
       "historial": [
-        {
-          "fecha": "2026-11-27",
-          "mediana": 112.5,
-          "min": 51.0,
-          "tu": 75.0
-        },
         {
           "fecha": "2026-11-28",
           "mediana": 100.0,
@@ -414,6 +408,12 @@
         },
         {
           "fecha": "2026-12-13",
+          "mediana": 125.0,
+          "min": 51.0,
+          "tu": 75.0
+        },
+        {
+          "fecha": "2026-12-14",
           "mediana": 125.0,
           "min": 51.0,
           "tu": 75.0
@@ -613,12 +613,6 @@
       },
       "historial": [
         {
-          "fecha": "2026-11-27",
-          "mediana": 115.0,
-          "min": 85.0,
-          "tu": 105.0
-        },
-        {
           "fecha": "2026-11-28",
           "mediana": 115.0,
           "min": 85.0,
@@ -692,6 +686,12 @@
         },
         {
           "fecha": "2026-12-13",
+          "mediana": 110.0,
+          "min": 78.0,
+          "tu": 105.0
+        },
+        {
+          "fecha": "2026-12-14",
           "mediana": 110.0,
           "min": 78.0,
           "tu": 105.0
@@ -828,12 +828,6 @@
       },
       "historial": [
         {
-          "fecha": "2026-11-27",
-          "mediana": 60.0,
-          "min": 60.0,
-          "tu": 45.0
-        },
-        {
           "fecha": "2026-11-28",
           "mediana": 60.0,
           "min": 60.0,
@@ -907,6 +901,12 @@
         },
         {
           "fecha": "2026-12-13",
+          "mediana": 60.0,
+          "min": 60.0,
+          "tu": 45.0
+        },
+        {
+          "fecha": "2026-12-14",
           "mediana": 60.0,
           "min": 60.0,
           "tu": 45.0
@@ -953,12 +953,6 @@
       },
       "historial": [
         {
-          "fecha": "2026-11-27",
-          "mediana": 65.0,
-          "min": 45.0,
-          "tu": 65.0
-        },
-        {
           "fecha": "2026-11-28",
           "mediana": 65.0,
           "min": 45.0,
@@ -1032,6 +1026,12 @@
         },
         {
           "fecha": "2026-12-13",
+          "mediana": 67.0,
+          "min": 45.0,
+          "tu": 65.0
+        },
+        {
+          "fecha": "2026-12-14",
           "mediana": 67.0,
           "min": 45.0,
           "tu": 65.0
@@ -1150,12 +1150,6 @@
       },
       "historial": [
         {
-          "fecha": "2026-11-27",
-          "mediana": 101.0,
-          "min": 97.0,
-          "tu": 110.0
-        },
-        {
           "fecha": "2026-11-28",
           "mediana": 105.5,
           "min": 97.0,
@@ -1229,6 +1223,12 @@
         },
         {
           "fecha": "2026-12-13",
+          "mediana": 110.0,
+          "min": 96.96,
+          "tu": 110.0
+        },
+        {
+          "fecha": "2026-12-14",
           "mediana": 110.0,
           "min": 96.96,
           "tu": 110.0
@@ -1374,12 +1374,6 @@
       },
       "historial": [
         {
-          "fecha": "2026-11-27",
-          "mediana": 120.0,
-          "min": 115.0,
-          "tu": 120.0
-        },
-        {
           "fecha": "2026-11-28",
           "mediana": 120.0,
           "min": 115.0,
@@ -1453,6 +1447,12 @@
         },
         {
           "fecha": "2026-12-13",
+          "mediana": 145.0,
+          "min": 115.0,
+          "tu": 120.0
+        },
+        {
+          "fecha": "2026-12-14",
           "mediana": 145.0,
           "min": 115.0,
           "tu": 120.0
