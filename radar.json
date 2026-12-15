@@ -1,6 +1,6 @@
 {
-  "actualizado": "2026-12-14T02:21:34.872703+00:00",
-  "fecha": "2026-12-14",
+  "actualizado": "2026-12-15T08:19:39.699542+00:00",
+  "fecha": "2026-12-15",
   "fuentes": [
     "revolico",
     "porlalivre",
@@ -20,9 +20,9 @@
       "tuPrecio": 565.0,
       "convertidos": 0,
       "mercado": {
-        "min": 565.0,
-        "mediana": 630.0,
-        "n": 8
+        "min": 500.0,
+        "mediana": 620.0,
+        "n": 9
       },
       "deltaAyerMediana": -10.0,
       "estado": "competitivo",
@@ -30,12 +30,6 @@
         "texto": "Precio competitivo respecto al mercado"
       },
       "historial": [
-        {
-          "fecha": "2026-11-28",
-          "mediana": 700.0,
-          "min": 600.0,
-          "tu": 620.0
-        },
         {
           "fecha": "2026-11-29",
           "mediana": 700.0,
@@ -113,9 +107,24 @@
           "mediana": 630.0,
           "min": 565.0,
           "tu": 565.0
+        },
+        {
+          "fecha": "2026-12-15",
+          "mediana": 620.0,
+          "min": 500.0,
+          "tu": 565.0
         }
       ],
       "muestras": [
+        {
+          "fuente": "revolico",
+          "titulo": "500 USD Bluetti Generador solar . Contamos con mensajería",
+          "precio": 500.0,
+          "url": "https://www.revolico.com/item/bluetti-generador-solar-contamos-con-mensajeria-59565894",
+          "dias": null,
+          "moneda": "USD",
+          "orig": 500.0
+        },
         {
           "fuente": "revolico",
           "titulo": "565 USD Generador Solar Portátil BLUETTI AC180",
@@ -210,12 +219,6 @@
       },
       "historial": [
         {
-          "fecha": "2026-11-28",
-          "mediana": 115.0,
-          "min": 115.0,
-          "tu": 115.0
-        },
-        {
           "fecha": "2026-11-29",
           "mediana": 115.0,
           "min": 115.0,
@@ -292,6 +295,12 @@
           "mediana": 115.0,
           "min": 115.0,
           "tu": 115.0
+        },
+        {
+          "fecha": "2026-12-15",
+          "mediana": 115.0,
+          "min": 115.0,
+          "tu": 115.0
         }
       ],
       "muestras": [
@@ -334,12 +343,6 @@
         "texto": "Precio competitivo respecto al mercado"
       },
       "historial": [
-        {
-          "fecha": "2026-11-28",
-          "mediana": 100.0,
-          "min": 51.0,
-          "tu": 75.0
-        },
         {
           "fecha": "2026-11-29",
           "mediana": 125.0,
@@ -417,6 +420,12 @@
           "mediana": 125.0,
           "min": 51.0,
           "tu": 75.0
+        },
+        {
+          "fecha": "2026-12-15",
+          "mediana": 125.0,
+          "min": 51.0,
+          "tu": 75.0
         }
       ],
       "muestras": [
@@ -467,15 +476,6 @@
         },
         {
           "fuente": "revolico",
-          "titulo": "90 USD Controlador solar MPPT boost 1200w",
-          "precio": 90.0,
-          "url": "https://www.revolico.com/item/controlador-solar-mppt-boost-1200w-58386836",
-          "dias": null,
-          "moneda": "USD",
-          "orig": 90.0
-        },
-        {
-          "fuente": "revolico",
           "titulo": "90 USD ⚡ CONTROLADOR SOLAR BOOST MPPT 1200W ⚡  ¿Buscas el controlador perfecto para tu tri",
           "precio": 90.0,
           "url": "https://www.revolico.com/item/controlador-solar-boost-mppt-1200w-buscas-el-controlador-perfecto-para-tu-triciclo-llego-lo-que-necesitas-59203893",
@@ -497,6 +497,15 @@
           "titulo": "100 USD 🚫🚫 ULTIMAS UNIDADE Controlador solar Mppt 1200w Boost trabaja en 48,60 y 72v.",
           "precio": 100.0,
           "url": "https://www.revolico.com/item/ultimas-unidade-controlador-solar-mppt-1200w-boost-trabaja-en-4860-y-72v-56615518",
+          "dias": null,
+          "moneda": "USD",
+          "orig": 100.0
+        },
+        {
+          "fuente": "revolico",
+          "titulo": "100 USD MPPT Solar Boost Controller 1200W (Controlador de carga solar MPPT Boost de 1200 W",
+          "precio": 100.0,
+          "url": "https://www.revolico.com/item/mppt-solar-boost-controller-1200w-controlador-de-carga-solar-mppt-boost-de-1200-w-100-59557581",
           "dias": null,
           "moneda": "USD",
           "orig": 100.0
@@ -539,21 +548,21 @@
         },
         {
           "fuente": "revolico",
+          "titulo": "130 USD Controlador Solar Boost Q7-LUMINA MPPT 1200W  ✅ Potencia máxima: 1200W en 130 usd",
+          "precio": 130.0,
+          "url": "https://www.revolico.com/item/controlador-solar-boost-q7-lumina-mppt-1200w-potencia-maxima-1200w-en-140-usd-56279997",
+          "dias": null,
+          "moneda": "USD",
+          "orig": 130.0
+        },
+        {
+          "fuente": "revolico",
           "titulo": "135 USD Controlador solar Boost Q7 Lumina Mppt 1200w",
           "precio": 135.0,
           "url": "https://www.revolico.com/item/controlador-solar-boost-q7-lumina-mppt-1200w-58408912",
           "dias": null,
           "moneda": "USD",
           "orig": 135.0
-        },
-        {
-          "fuente": "revolico",
-          "titulo": "138 USD Controlador Solar Boost Q7-LUMINA MPPT 1200W",
-          "precio": 138.0,
-          "url": "https://www.revolico.com/item/controlador-solar-boost-q7-lumina-mppt-1200w-58141393",
-          "dias": null,
-          "moneda": "USD",
-          "orig": 138.0
         },
         {
           "fuente": "revolico",
@@ -612,12 +621,6 @@
         "texto": "Precio competitivo respecto al mercado"
       },
       "historial": [
-        {
-          "fecha": "2026-11-28",
-          "mediana": 115.0,
-          "min": 85.0,
-          "tu": 105.0
-        },
         {
           "fecha": "2026-11-29",
           "mediana": 115.0,
@@ -692,6 +695,12 @@
         },
         {
           "fecha": "2026-12-14",
+          "mediana": 110.0,
+          "min": 78.0,
+          "tu": 105.0
+        },
+        {
+          "fecha": "2026-12-15",
           "mediana": 110.0,
           "min": 78.0,
           "tu": 105.0
@@ -819,7 +828,7 @@
       "mercado": {
         "min": 60.0,
         "mediana": 60.0,
-        "n": 2
+        "n": 1
       },
       "deltaAyerMediana": 0.0,
       "estado": "barato",
@@ -827,12 +836,6 @@
         "texto": "Estás por debajo de todos (mín $60); hay margen para subir"
       },
       "historial": [
-        {
-          "fecha": "2026-11-28",
-          "mediana": 60.0,
-          "min": 60.0,
-          "tu": 45.0
-        },
         {
           "fecha": "2026-11-29",
           "mediana": 60.0,
@@ -910,18 +913,15 @@
           "mediana": 60.0,
           "min": 60.0,
           "tu": 45.0
+        },
+        {
+          "fecha": "2026-12-15",
+          "mediana": 60.0,
+          "min": 60.0,
+          "tu": 45.0
         }
       ],
       "muestras": [
-        {
-          "fuente": "revolico",
-          "titulo": "60 USD Soportes, Bases para Paneles Solares Ajustables de Aluminio",
-          "precio": 60.0,
-          "url": "https://www.revolico.com/item/en-oferta-cargador-portatil-50000mah-carga-rapida-57859318?p",
-          "dias": null,
-          "moneda": "USD",
-          "orig": 60.0
-        },
         {
           "fuente": "revolico",
           "titulo": "60 USD Base paneles",
@@ -953,12 +953,6 @@
       },
       "historial": [
         {
-          "fecha": "2026-11-28",
-          "mediana": 65.0,
-          "min": 45.0,
-          "tu": 65.0
-        },
-        {
           "fecha": "2026-11-29",
           "mediana": 67.0,
           "min": 45.0,
@@ -1032,6 +1026,12 @@
         },
         {
           "fecha": "2026-12-14",
+          "mediana": 67.0,
+          "min": 45.0,
+          "tu": 65.0
+        },
+        {
+          "fecha": "2026-12-15",
           "mediana": 67.0,
           "min": 45.0,
           "tu": 65.0
@@ -1150,12 +1150,6 @@
       },
       "historial": [
         {
-          "fecha": "2026-11-28",
-          "mediana": 105.5,
-          "min": 97.0,
-          "tu": 110.0
-        },
-        {
           "fecha": "2026-11-29",
           "mediana": 101.0,
           "min": 96.96,
@@ -1229,6 +1223,12 @@
         },
         {
           "fecha": "2026-12-14",
+          "mediana": 110.0,
+          "min": 96.96,
+          "tu": 110.0
+        },
+        {
+          "fecha": "2026-12-15",
           "mediana": 110.0,
           "min": 96.96,
           "tu": 110.0
@@ -1374,12 +1374,6 @@
       },
       "historial": [
         {
-          "fecha": "2026-11-28",
-          "mediana": 120.0,
-          "min": 115.0,
-          "tu": 120.0
-        },
-        {
           "fecha": "2026-11-29",
           "mediana": 120.0,
           "min": 115.0,
@@ -1453,6 +1447,12 @@
         },
         {
           "fecha": "2026-12-14",
+          "mediana": 145.0,
+          "min": 115.0,
+          "tu": 120.0
+        },
+        {
+          "fecha": "2026-12-15",
           "mediana": 145.0,
           "min": 115.0,
           "tu": 120.0
