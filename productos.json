@@ -12891,13 +12891,16 @@
     "almacenId": "alm_1796605239010",
     "garantia": "",
     "devolucion": false,
-    "rev": 1797261968626,
+    "rev": 1797371233418,
     "specs": [
       "⚡ Voltaje: 12V / Capacidad: 60Ah",
       "🚗 Tecnología Plomo-Calcio (Ca/Ca)",
       "🔄 Libre de Mantenimiento / Formato DIN",
       "📐242 mm de largo × 175 mm de ancho × 190 mm de alto"
     ],
+    "descripcion": "Batería automotriz Lubrim de 12V y 60Ah, para arrancar carros de gasolina y diésel de cilindrada pequeña a mediana. Sus placas de plomo-calcio se descargan poco solas, dan más fuerza de arranque en frío y resisten la corrosión y el calor del motor. Libre de mantenimiento, formato DIN.",
+    "seoTitle": "Batería Automotriz Lubrim 12V 60Ah en Cuba | TiendaMax",
+    "seoDescription": "Arranque fuerte en frío y en calor: batería Lubrim de 12V y 60Ah, libre de mantenimiento, para carros de gasolina y diésel.",
     "ficha": [
       {
         "k": "Marca",
@@ -12969,10 +12972,7 @@
     "incluye": [
       "1× Batería automotriz LUBRIM 12V 60Ah",
       "2× Tapas protectoras de seguridad para bornes (roja/negra)"
-    ],
-    "seoTitle": "Batería Automotriz Lubrim 12V 60Ah en Cuba | TiendaMax",
-    "seoDescription": "Arranque fuerte en frío y en calor: batería Lubrim de 12V y 60Ah, libre de mantenimiento, para carros de gasolina y diésel.",
-    "descripcion": "Batería automotriz Lubrim de 12V y 60Ah, para arrancar carros de gasolina y diésel de cilindrada pequeña a mediana. Sus placas de plomo-calcio se descargan poco solas, dan más fuerza de arranque en frío y resisten la corrosión y el calor del motor. Libre de mantenimiento, formato DIN."
+    ]
   },
   {
     "id": 1793571457168,
@@ -15038,16 +15038,25 @@
     "id": 1778602314518,
     "nombre": "Fanfaro 2T 1L",
     "precioActual": 8,
+    "precioOriginal": 0,
+    "descuento": 0,
     "imagen": "https://tiendamax.org/imagenes/img_1778602312238.webp",
+    "imagenes": [
+      "https://tiendamax.org/imagenes/img_1778602312238.webp"
+    ],
     "categoria": "LUBRICANTES",
     "subcategoria": "ACEITE PARA MOTOS",
-    "stock": 38,
+    "stock": 37,
     "masVendido": false,
     "usado": false,
+    "slug": "fanfaro-2t-1l",
+    "comision": 0.4,
+    "comisionMoneda": "USD",
     "garantia": "",
     "devolucion": false,
-    "descuento": 0,
-    "slug": "fanfaro-2t-1l",
+    "rev": 1797371233418,
+    "specs": [],
+    "descripcion": "Aceite FANFARO M-2T (código G2102) para motores de 2 tiempos, API TC, JASO FB. Envase de 1 litro.",
     "seoTitle": "Fanfaro 2T 1L en Cuba | TiendaMax",
     "seoDescription": "ESPECIFICACIONES TÉCNICAS: -Categoría: Aceite para Motores de 2 Tiempos -Viscosidad: SAE 20W(SAE 2T) -Clasificación de Rendimiento: APITC…",
     "ficha": [
@@ -15070,16 +15079,7 @@
     ],
     "incluye": [
       "1x Fanfaro 2T 1L"
-    ],
-    "rev": 1797009775590,
-    "precioOriginal": 0,
-    "comision": 0.4,
-    "comisionMoneda": "USD",
-    "specs": [],
-    "imagenes": [
-      "https://tiendamax.org/imagenes/img_1778602312238.webp"
-    ],
-    "descripcion": "Aceite FANFARO M-2T (código G2102) para motores de 2 tiempos, API TC, JASO FB. Envase de 1 litro."
+    ]
   },
   {
     "id": 1793980583146,
