@@ -1,10 +1,10 @@
 {
-  "generado": "2026-12-16T04:00:12.710932+00:00",
+  "generado": "2026-12-16T19:13:49.564431+00:00",
   "productos": 200,
   "urgentes": 36,
   "advertencias": 0,
-  "info": 8,
-  "resumen": "Anoche revisé tus 200 productos y encontré 36 urgente(s), 8 de info.",
+  "info": 15,
+  "resumen": "Anoche revisé tus 200 productos y encontré 36 urgente(s), 15 de info.",
   "detalle": [
     {
       "tipo": "nombre",
@@ -188,12 +188,42 @@
     },
     {
       "tipo": "stock_bajo",
+      "nombre": "Controlador MPPT 100A POWMR",
+      "detalle": "quedan 2"
+    },
+    {
+      "tipo": "stock_bajo",
       "nombre": "Mannol 5W30 5L LONGLIFE",
       "detalle": "quedan 3"
     },
     {
       "tipo": "stock_bajo",
+      "nombre": "Cerradura Inteligente Biométrica con Huella y Teclado",
+      "detalle": "quedan 2"
+    },
+    {
+      "tipo": "stock_bajo",
+      "nombre": "Controlador Solar de 60 Amp POWMR M60 ULTRA",
+      "detalle": "quedan 3"
+    },
+    {
+      "tipo": "stock_bajo",
       "nombre": "Gorro de Buceo / Capucha de Neopreno Gianso 3MM",
+      "detalle": "quedan 2"
+    },
+    {
+      "tipo": "stock_bajo",
+      "nombre": "TP-Link Archer C54",
+      "detalle": "quedan 1"
+    },
+    {
+      "tipo": "stock_bajo",
+      "nombre": "Inversor Tataliken 4000W (24V)",
+      "detalle": "quedan 1"
+    },
+    {
+      "tipo": "stock_bajo",
+      "nombre": "Cámara Solar QW8-WIFI",
       "detalle": "quedan 2"
     },
     {
@@ -204,6 +234,11 @@
     {
       "tipo": "stock_bajo",
       "nombre": "Bielmeier FLUXMAX140 110V 140A Máquina de Soldadura Multiproceso 3 en 1",
+      "detalle": "quedan 2"
+    },
+    {
+      "tipo": "stock_bajo",
+      "nombre": "TP-Link RE705X / RE605X (Repetidor)",
       "detalle": "quedan 2"
     },
     {
@@ -223,8 +258,8 @@
     },
     {
       "tipo": "agotados",
-      "nombre": "123 agotados",
-      "detalle": "Inversor Tataliken 4000W, Switch Gigabit de 8 Puertos, Báscula Digital de Alta Definición y 120 más"
+      "nombre": "111 agotados",
+      "detalle": "Inversor Tataliken 4000W, Switch Gigabit de 8 Puertos, Báscula Digital de Alta Definición y 108 más"
     }
   ]
 }
