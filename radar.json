@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-16T04:57:24.515896+00:00",
+  "actualizado": "2026-12-16T20:10:18.275766+00:00",
   "fecha": "2026-12-16",
   "fuentes": [
     "revolico",
@@ -335,7 +335,7 @@
       "mercado": {
         "min": 51.0,
         "mediana": 100.0,
-        "n": 19
+        "n": 18
       },
       "deltaAyerMediana": -25.0,
       "estado": "competitivo",
@@ -542,15 +542,6 @@
           "titulo": "130 USD Controlador Solar Boost Q7-LUMINA MPPT 1200W  ✅ Potencia máxima: 1200W. ✅ Tecnolog",
           "precio": 130.0,
           "url": "https://www.revolico.com/item/controlador-solar-boost-q7-lumina-mppt-1200w-potencia-maxima-1200w-tecnologia-mppt-para-mayor-eficiencia-de-carga-59093206",
-          "dias": null,
-          "moneda": "USD",
-          "orig": 130.0
-        },
-        {
-          "fuente": "revolico",
-          "titulo": "130 USD Controlador Solar Boost Q7-LUMINA MPPT 1200W nuevo con mensajería !",
-          "precio": 130.0,
-          "url": "https://www.revolico.com/item/controlador-solar-boost-q7-lumina-mppt-1200w-nuevo-con-mensajeria-56299820",
           "dias": null,
           "moneda": "USD",
           "orig": 130.0
