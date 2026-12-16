@@ -1,0 +1,218 @@
+{
+  "v": 1,
+  "creado": "2026-12-16T19:19:40.105Z",
+  "productos": [
+    {
+      "id": 1790961637329,
+      "nombre": "Base para Paneles",
+      "precioActual": 45,
+      "precioOriginal": 0,
+      "descuento": 0,
+      "imagen": "https://tiendamax.org/imagenes/img_1790961633359.webp",
+      "imagenes": [
+        "https://tiendamax.org/imagenes/img_1790961633359.webp"
+      ],
+      "categoria": "ENERGIA",
+      "subcategoria": "ACCESORIOS",
+      "stock": 15,
+      "masVendido": false,
+      "usado": false,
+      "slug": "base-paneles",
+      "fechaAgregado": "2026-10-02T17:20:37.330Z",
+      "comision": 5,
+      "comisionMoneda": "USD",
+      "almacenId": "alm_1796605239010",
+      "garantia": "",
+      "devolucion": false,
+      "rev": 1797448780105,
+      "specs": [
+        "📐 Inclinación Ajustable (15° a 30°)",
+        "🔩 Aluminio Anodizado Anticorrosión"
+      ],
+      "ficha": [
+        {
+          "k": "Tipo de Producto",
+          "v": "Kit de montaje inclinable para módulo fotovoltaico"
+        },
+        {
+          "k": "Rango de Inclinación",
+          "v": "Ajustable entre 15° y 30°",
+          "nota": "según extensión del brazo telescópico y tamaño del panel"
+        },
+        {
+          "k": "Material del Perfil",
+          "v": "Aleación de aluminio de alta resistencia",
+          "nota": "tratamiento anodizado para exteriores"
+        },
+        {
+          "k": "Tornillería y Herrajes",
+          "v": "Acero inoxidable resistente a la intemperie"
+        },
+        {
+          "k": "Compatibilidad de Paneles",
+          "v": "Módulos solares de 50W, 100W, 150W, 200W hasta 300W+ con marco de aluminio estándar"
+        },
+        {
+          "k": "Superficies de Montaje",
+          "v": "Techos de teja, hormigón plano, lámina metálica, cubiertas de vehículos recreativos, embarcaciones o suelo firme"
+        }
+      ],
+      "caracteristicas": [
+        {
+          "t": "Patas Telescópicas Extensibles",
+          "d": "permiten calibrar la inclinación estacional aflojando únicamente los tornillos de ajuste."
+        },
+        {
+          "t": "Construcción en Aluminio Anodizado",
+          "d": "previene la formación de óxido y corrosión salina, garantizando años de vida útil a la intemperie."
+        },
+        {
+          "t": "Bases Pivotantes Articuladas",
+          "d": "rótulas delantera y trasera que se adaptan a techos planos o con pendientes leves."
+        },
+        {
+          "t": "Almohadillas de Goma Protectoras",
+          "d": "protegen la superficie del techo, amortiguan vibraciones por viento y sellan los orificios para evitar filtraciones."
+        },
+        {
+          "t": "Tornillería Inoxidable Incluida",
+          "d": "ensamble firme con pernos allen y tornillos autorroscantes para fijación estructural segura."
+        }
+      ],
+      "idealPara": [
+        "Poner los paneles solares en el techo con la inclinación que más carga da",
+        "Montarlos en el suelo o en una azotea plana",
+        "Sacarle el máximo a cada panel de tu sistema de respaldo"
+      ],
+      "incluye": [
+        "2× Brazos telescópicos traseros ajustables con soporte de inclinación",
+        "2× Soportes articulados pivotantes delanteros",
+        "4× Almohadillas de goma aislantes / selladoras",
+        "1× Juego completo de tornillos autorroscantes para techo y pernos de fijación para el marco del panel"
+      ],
+      "seoTitle": "Base para Paneles en Cuba | TiendaMax",
+      "seoDescription": "Más sol en el panel y menos suciedad encima: soportes inclinables de aluminio anodizado para paneles solares, de 15 a 30 grados.",
+      "descripcion": "Kit de soportes inclinables para paneles solares, de aluminio anodizado anticorrosión, que deja poner el módulo con la inclinación correcta según la estación y la latitud. De 15 a 30 grados, capta hasta 25% o 30% más de sol directo que un panel plano y escurre el agua y la suciedad."
+    },
+    {
+      "id": 1795371607824,
+      "nombre": "Panel Solar Fotovoltaico GCL Solar GCL-NT12/66GD-620W",
+      "imagen": "https://tiendamax.org/imagenes/img_1795371591984.webp",
+      "imagenes": [
+        "https://tiendamax.org/imagenes/img_1795371591984.webp"
+      ],
+      "precioActual": 125,
+      "precioOriginal": 0,
+      "descuento": 0,
+      "stock": 700,
+      "comision": 3,
+      "comisionMoneda": "USD",
+      "categoria": "ENERGIA",
+      "subcategoria": "ACCESORIOS",
+      "masVendido": false,
+      "usado": false,
+      "garantia": "",
+      "devolucion": false,
+      "specs": [
+        "⚡ Potencia Máxima (P_{max}): 620W (0~+3%)",
+        "🔋 Voltaje (V_{mp}): 40.95V / Corriente (I_{mp}): 15.15A",
+        "🛡️ Voltaje Máximo del Sistema: 1500V DC | Fusible Máximo en Serie: 30A"
+      ],
+      "fechaAgregado": "2026-11-22T18:20:07.825Z",
+      "ficha": [
+        {
+          "k": "Marca",
+          "v": "GCL Solar"
+        },
+        {
+          "k": "Modelo",
+          "v": "GCL-NT12/66GD-620W"
+        },
+        {
+          "k": "Potencia Máxima (P_{max})",
+          "v": "620 W",
+          "nota": "Tolerancia 0~+3%"
+        },
+        {
+          "k": "Voltaje de Máxima Potencia (V_{mp})",
+          "v": "40.95 V"
+        },
+        {
+          "k": "Corriente de Máxima Potencia (I_{mp})",
+          "v": "15.15 A"
+        },
+        {
+          "k": "Voltaje en Circuito Abierto (V_{oc})",
+          "v": "48.40 V",
+          "nota": "+/-3%"
+        },
+        {
+          "k": "Corriente de Cortocircuito (I_{sc})",
+          "v": "15.95 A",
+          "nota": "+/-4%"
+        },
+        {
+          "k": "Voltaje Máximo del Sistema",
+          "v": "1500 V DC"
+        },
+        {
+          "k": "Fusible Máximo en Serie",
+          "v": "30 A"
+        },
+        {
+          "k": "Construcción y Marco",
+          "v": "Celdas fotovoltaicas de alta eficiencia con marco de aluminio anodizado resistente a la intemperie y caja de conexiones sellada con conectores estándar MC4"
+        }
+      ],
+      "caracteristicas": [
+        {
+          "t": "Alta Eficiencia y Mayor Ahorro",
+          "d": "entrega hasta 620W por módulo, reduciendo la cantidad de paneles, soportes y cableado necesarios para alcanzar la potencia deseada."
+        },
+        {
+          "t": "Excelente Rendimiento con Poca Luz",
+          "d": "optimizado para mantener una generación constante durante días nublados, amaneceres y atardeceres."
+        },
+        {
+          "t": "Gran Durabilidad Estructural",
+          "d": "diseñado para soportar exposición prolongada a radiación UV, humedad, lluvia y cargas de viento."
+        },
+        {
+          "t": "Tolerancia Positiva (0~+3%)",
+          "d": "asegura que cada panel entregue al menos su potencia nominal especificada."
+        },
+        {
+          "t": "Alta Compatibilidad de Sistema (1500V)",
+          "d": "apto tanto para bancos residenciales aislados como para cadenas de alto voltaje en instalaciones comerciales."
+        }
+      ],
+      "idealPara": [
+        "Sistemas solares residenciales para respaldo energético continuo en el hogar.",
+        "Instalaciones fotovoltaicas comerciales e industriales que buscan alta densidad de potencia por metro cuadrado.",
+        "Sistemas híbridos y autónomos (off-grid) con inversores solares y reguladores MPPT compatibles con rangos de entrada de 40V–50V por panel."
+      ],
+      "incluye": [
+        "1× Panel Solar Fotovoltaico GCL Solar GCL-NT12/66GD-620W (620W) con cables de salida y conectores MC4 integrados"
+      ],
+      "slug": "panel-gcl-gcl-nt12-66gd-620w",
+      "rev": 1797448780105,
+      "seoTitle": "Panel Solar Fotovoltaico GCL Solar GCL-NT12/66GD-620W",
+      "seoDescription": "620W de sol en un solo panel: GCL monocristalino de 620W con tolerancia de 0 a +3%, para la casa, el negocio o la industria.",
+      "descripcion": "Panel solar GCL de 620W, monocristalino, con tolerancia positiva de 0 a +3% y celdas divididas de alto rendimiento. Entrega 40.95V y 15.15A en su punto máximo, y capta bien hasta con poca luz, para la casa, el negocio o instalaciones industriales. Con marco reforzado que aguanta el clima.",
+      "preciosCantidad": [
+        {
+          "desde": 1,
+          "hasta": 35,
+          "precio": 125
+        },
+        {
+          "desde": 36,
+          "hasta": "",
+          "precio": 120
+        }
+      ]
+    }
+  ],
+  "eliminados": [],
+  "posiciones": {}
+}
