@@ -70,8 +70,8 @@
         "ts": 1793733843460
       },
       "WIFI": {
-        "off": true,
-        "ts": 1795292615699
+        "off": false,
+        "ts": 1797431092777
       },
       "TARJETAS": {
         "off": true,
