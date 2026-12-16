@@ -12885,7 +12885,7 @@
     ],
     "categoria": "ENERGIA",
     "subcategoria": "BATERÍAS",
-    "stock": 5,
+    "stock": 6,
     "masVendido": false,
     "usado": false,
     "slug": "bateria-lubrim-12v-60ah",
@@ -12895,7 +12895,7 @@
     "almacenId": "alm_1796605239010",
     "garantia": "",
     "devolucion": false,
-    "rev": 1797371249787,
+    "rev": 1797449041244,
     "specs": [
       "⚡ Voltaje: 12V / Capacidad: 60Ah",
       "🚗 Tecnología Plomo-Calcio (Ca/Ca)",
