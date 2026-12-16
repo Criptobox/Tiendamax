@@ -714,7 +714,7 @@
   {
     "id": 1778104512761,
     "nombre": "Controlador MPPT 100A POWMR",
-    "precioActual": 260,
+    "precioActual": 220,
     "precioOriginal": 0,
     "descuento": 0,
     "imagen": "https://tiendamax.org/imagenes/img_1785284197964.webp",
@@ -732,7 +732,7 @@
     "comisionMoneda": "USD",
     "garantia": "",
     "devolucion": false,
-    "rev": 1797431115194,
+    "rev": 1797436987732,
     "specs": [
       "⚡ Tecnología MPPT de Alta Eficiencia (100A)",
       "🔋 Compatibilidad Universal (12V/24V/36V/48V)",
@@ -810,7 +810,8 @@
       "1× Controlador Solar MPPT 100A PowMr M100 PRO",
       "1× Manual de usuario e instrucciones de configuración"
     ],
-    "descripcion": "El controlador MPPT 100A de PowMr aprovecha mejor la energía de los paneles solares y carga el banco de baterías sin desperdiciar sol. Trabaja con 12V, 24V, 36V y 48V, en automático o configurado a mano, y trae pantalla LCD para ver los parámetros del sistema."
+    "descripcion": "El controlador MPPT 100A de PowMr aprovecha mejor la energía de los paneles solares y carga el banco de baterías sin desperdiciar sol. Trabaja con 12V, 24V, 36V y 48V, en automático o configurado a mano, y trae pantalla LCD para ver los parámetros del sistema.",
+    "almacenId": "alm_1796605239010"
   },
   {
     "id": 1778104599386,
@@ -3536,7 +3537,7 @@
   {
     "id": 1779208523952,
     "nombre": "Controlador Solar de 60 Amp POWMR M60 ULTRA",
-    "precioActual": 180,
+    "precioActual": 160,
     "precioOriginal": 0,
     "descuento": 0,
     "imagen": "https://tiendamax.org/imagenes/img_1788979605648.webp",
@@ -3554,7 +3555,7 @@
     "comisionMoneda": "USD",
     "garantia": "",
     "devolucion": false,
-    "rev": 1797431115194,
+    "rev": 1797436987732,
     "specs": [
       "⚡ Voltaje: 12V / 24V / 36V / 48V"
     ],
@@ -3605,12 +3606,13 @@
     "slugsAnteriores": [
       "controlador-60-amp-m60-ultra"
     ],
-    "descripcion": "Controlador de carga solar MPPT PowMr M60 Ultra, de 60A. Compatible con sistemas de 12V, 24V, 36V y 48V. Pantalla LCD con botones de configuración y monitoreo en tiempo real."
+    "descripcion": "Controlador de carga solar MPPT PowMr M60 Ultra, de 60A. Compatible con sistemas de 12V, 24V, 36V y 48V. Pantalla LCD con botones de configuración y monitoreo en tiempo real.",
+    "almacenId": "alm_1796605239010"
   },
   {
     "id": 1779562612951,
     "nombre": "Controlador MPPT 80A POWMR",
-    "precioActual": 220,
+    "precioActual": 200,
     "precioOriginal": 0,
     "descuento": 0,
     "imagen": "https://tiendamax.org/imagenes/img_1785284197964.webp",
@@ -3627,7 +3629,7 @@
     "comisionMoneda": "USD",
     "garantia": "",
     "devolucion": false,
-    "rev": 1797431115194,
+    "rev": 1797436987732,
     "specs": [
       "⚡ 80A MPPT",
       "🔋 12V / 24V / 36V / 48V Auto",
@@ -3680,7 +3682,8 @@
       "1x Controlador Solar PowMr 80A MPPT",
       "1x Manual de conexión"
     ],
-    "descripcion": "Controlador de carga solar MPPT de 80A que pasa la energía de los paneles a las baterías aprovechando cada rayo de sol. Detecta solo el voltaje del banco, de 12V a 48V, y la pantalla LCD muestra los parámetros del sistema en tiempo real."
+    "descripcion": "Controlador de carga solar MPPT de 80A que pasa la energía de los paneles a las baterías aprovechando cada rayo de sol. Detecta solo el voltaje del banco, de 12V a 48V, y la pantalla LCD muestra los parámetros del sistema en tiempo real.",
+    "almacenId": "alm_1796605239010"
   },
   {
     "id": 1780017975657,
@@ -5648,7 +5651,7 @@
   {
     "id": 1783179800783,
     "nombre": "Inversor Tataliken 4000W (24V)",
-    "precioActual": 180,
+    "precioActual": 140,
     "precioOriginal": 0,
     "descuento": 0,
     "imagen": "https://tiendamax.org/imagenes/img_1785946325577.webp",
@@ -5666,7 +5669,7 @@
     "comisionMoneda": "USD",
     "garantia": "",
     "devolucion": false,
-    "rev": 1797431115194,
+    "rev": 1797436987732,
     "specs": [
       "⚡ Potencia: 2000W continuos / 4000W pico",
       "🔋 Conversión 24V DC a AC",
@@ -5724,7 +5727,8 @@
       "1x Par de pinzas caimán reforzadas",
       "1x Par de mosfet"
     ],
-    "descripcion": "Inversor Tataliken para bancos de baterías de 24V: convierte 24V DC en 110/120V AC con 2000W continuos y 4000W de pico, con onda sinusoidal modificada. Al trabajar a 24V pasa menos corriente por el cableado que uno de 12V, para la casa o el sistema solar."
+    "descripcion": "Inversor Tataliken para bancos de baterías de 24V: convierte 24V DC en 110/120V AC con 2000W continuos y 4000W de pico, con onda sinusoidal modificada. Al trabajar a 24V pasa menos corriente por el cableado que uno de 12V, para la casa o el sistema solar.",
+    "almacenId": "alm_1796605239010"
   },
   {
     "id": 1783453597496,
