@@ -10932,7 +10932,7 @@
     ],
     "categoria": "ENERGIA",
     "subcategoria": "ACCESORIOS",
-    "stock": 7,
+    "stock": 15,
     "masVendido": false,
     "usado": false,
     "slug": "base-paneles",
@@ -10942,7 +10942,7 @@
     "almacenId": "alm_1796605239010",
     "garantia": "",
     "devolucion": false,
-    "rev": 1797261042479,
+    "rev": 1797448780105,
     "specs": [
       "📐 Inclinación Ajustable (15° a 30°)",
       "🔩 Aluminio Anodizado Anticorrosión"
@@ -14939,10 +14939,10 @@
     "imagenes": [
       "https://tiendamax.org/imagenes/img_1795371591984.webp"
     ],
-    "precioActual": 130,
+    "precioActual": 125,
     "precioOriginal": 0,
     "descuento": 0,
-    "stock": 17,
+    "stock": 700,
     "comision": 3,
     "comisionMoneda": "USD",
     "categoria": "ENERGIA",
@@ -15033,10 +15033,22 @@
       "1× Panel Solar Fotovoltaico GCL Solar GCL-NT12/66GD-620W (620W) con cables de salida y conectores MC4 integrados"
     ],
     "slug": "panel-gcl-gcl-nt12-66gd-620w",
-    "rev": 1797009775590,
+    "rev": 1797448780105,
     "seoTitle": "Panel Solar Fotovoltaico GCL Solar GCL-NT12/66GD-620W",
     "seoDescription": "620W de sol en un solo panel: GCL monocristalino de 620W con tolerancia de 0 a +3%, para la casa, el negocio o la industria.",
-    "descripcion": "Panel solar GCL de 620W, monocristalino, con tolerancia positiva de 0 a +3% y celdas divididas de alto rendimiento. Entrega 40.95V y 15.15A en su punto máximo, y capta bien hasta con poca luz, para la casa, el negocio o instalaciones industriales. Con marco reforzado que aguanta el clima."
+    "descripcion": "Panel solar GCL de 620W, monocristalino, con tolerancia positiva de 0 a +3% y celdas divididas de alto rendimiento. Entrega 40.95V y 15.15A en su punto máximo, y capta bien hasta con poca luz, para la casa, el negocio o instalaciones industriales. Con marco reforzado que aguanta el clima.",
+    "preciosCantidad": [
+      {
+        "desde": 1,
+        "hasta": 35,
+        "precio": 125
+      },
+      {
+        "desde": 36,
+        "hasta": "",
+        "precio": 120
+      }
+    ]
   },
   {
     "id": 1778602314518,
