@@ -10932,7 +10932,7 @@
     ],
     "categoria": "ENERGIA",
     "subcategoria": "ACCESORIOS",
-    "stock": 15,
+    "stock": 7,
     "masVendido": false,
     "usado": false,
     "slug": "base-paneles",
@@ -10942,7 +10942,7 @@
     "almacenId": "alm_1796605239010",
     "garantia": "",
     "devolucion": false,
-    "rev": 1797448780105,
+    "rev": 1797449019983,
     "specs": [
       "📐 Inclinación Ajustable (15° a 30°)",
       "🔩 Aluminio Anodizado Anticorrosión"
