@@ -1,6 +1,6 @@
 {
-  "actualizado": "2026-12-15T08:19:39.699542+00:00",
-  "fecha": "2026-12-15",
+  "actualizado": "2026-12-16T04:57:24.515896+00:00",
+  "fecha": "2026-12-16",
   "fuentes": [
     "revolico",
     "porlalivre",
@@ -24,18 +24,12 @@
         "mediana": 620.0,
         "n": 9
       },
-      "deltaAyerMediana": -10.0,
+      "deltaAyerMediana": 0.0,
       "estado": "competitivo",
       "sugerencia": {
         "texto": "Precio competitivo respecto al mercado"
       },
       "historial": [
-        {
-          "fecha": "2026-11-29",
-          "mediana": 700.0,
-          "min": 600.0,
-          "tu": 620.0
-        },
         {
           "fecha": "2026-11-30",
           "mediana": 700.0,
@@ -110,6 +104,12 @@
         },
         {
           "fecha": "2026-12-15",
+          "mediana": 620.0,
+          "min": 500.0,
+          "tu": 565.0
+        },
+        {
+          "fecha": "2026-12-16",
           "mediana": 620.0,
           "min": 500.0,
           "tu": 565.0
@@ -219,12 +219,6 @@
       },
       "historial": [
         {
-          "fecha": "2026-11-29",
-          "mediana": 115.0,
-          "min": 115.0,
-          "tu": 115.0
-        },
-        {
           "fecha": "2026-11-30",
           "mediana": 115.0,
           "min": 115.0,
@@ -301,6 +295,12 @@
           "mediana": 115.0,
           "min": 115.0,
           "tu": 115.0
+        },
+        {
+          "fecha": "2026-12-16",
+          "mediana": 115.0,
+          "min": 115.0,
+          "tu": 115.0
         }
       ],
       "muestras": [
@@ -334,21 +334,15 @@
       "convertidos": 0,
       "mercado": {
         "min": 51.0,
-        "mediana": 125.0,
+        "mediana": 100.0,
         "n": 19
       },
-      "deltaAyerMediana": 0.0,
+      "deltaAyerMediana": -25.0,
       "estado": "competitivo",
       "sugerencia": {
         "texto": "Precio competitivo respecto al mercado"
       },
       "historial": [
-        {
-          "fecha": "2026-11-29",
-          "mediana": 125.0,
-          "min": 51.0,
-          "tu": 75.0
-        },
         {
           "fecha": "2026-11-30",
           "mediana": 112.5,
@@ -426,6 +420,12 @@
           "mediana": 125.0,
           "min": 51.0,
           "tu": 75.0
+        },
+        {
+          "fecha": "2026-12-16",
+          "mediana": 100.0,
+          "min": 51.0,
+          "tu": 75.0
         }
       ],
       "muestras": [
@@ -443,6 +443,15 @@
           "titulo": "75 USD Controlador MPPT Boost 1200W · 12V a 60V DC",
           "precio": 75.0,
           "url": "https://www.revolico.com/item/controlador-mppt-boost-1200w-12v-a-60v-dc-58583389",
+          "dias": null,
+          "moneda": "USD",
+          "orig": 75.0
+        },
+        {
+          "fuente": "revolico",
+          "titulo": "75 USD Controlador solar MPPT Boost 1200W para motorina 48V 60V 72V Pinar del Río",
+          "precio": 75.0,
+          "url": "https://www.revolico.com/item/controlador-solar-mppt-boost-1200w-para-motorina-48v-60v-72v-pinar-del-rio-59593864",
           "dias": null,
           "moneda": "USD",
           "orig": 75.0
@@ -548,15 +557,6 @@
         },
         {
           "fuente": "revolico",
-          "titulo": "130 USD Controlador Solar Boost Q7-LUMINA MPPT 1200W  ✅ Potencia máxima: 1200W en 130 usd",
-          "precio": 130.0,
-          "url": "https://www.revolico.com/item/controlador-solar-boost-q7-lumina-mppt-1200w-potencia-maxima-1200w-en-140-usd-56279997",
-          "dias": null,
-          "moneda": "USD",
-          "orig": 130.0
-        },
-        {
-          "fuente": "revolico",
           "titulo": "135 USD Controlador solar Boost Q7 Lumina Mppt 1200w",
           "precio": 135.0,
           "url": "https://www.revolico.com/item/controlador-solar-boost-q7-lumina-mppt-1200w-58408912",
@@ -621,12 +621,6 @@
         "texto": "Precio competitivo respecto al mercado"
       },
       "historial": [
-        {
-          "fecha": "2026-11-29",
-          "mediana": 115.0,
-          "min": 85.0,
-          "tu": 105.0
-        },
         {
           "fecha": "2026-11-30",
           "mediana": 115.0,
@@ -701,6 +695,12 @@
         },
         {
           "fecha": "2026-12-15",
+          "mediana": 110.0,
+          "min": 78.0,
+          "tu": 105.0
+        },
+        {
+          "fecha": "2026-12-16",
           "mediana": 110.0,
           "min": 78.0,
           "tu": 105.0
@@ -837,12 +837,6 @@
       },
       "historial": [
         {
-          "fecha": "2026-11-29",
-          "mediana": 60.0,
-          "min": 60.0,
-          "tu": 45.0
-        },
-        {
           "fecha": "2026-11-30",
           "mediana": 60.0,
           "min": 60.0,
@@ -916,6 +910,12 @@
         },
         {
           "fecha": "2026-12-15",
+          "mediana": 60.0,
+          "min": 60.0,
+          "tu": 45.0
+        },
+        {
+          "fecha": "2026-12-16",
           "mediana": 60.0,
           "min": 60.0,
           "tu": 45.0
@@ -953,12 +953,6 @@
       },
       "historial": [
         {
-          "fecha": "2026-11-29",
-          "mediana": 67.0,
-          "min": 45.0,
-          "tu": 65.0
-        },
-        {
           "fecha": "2026-11-30",
           "mediana": 65.0,
           "min": 45.0,
@@ -1032,6 +1026,12 @@
         },
         {
           "fecha": "2026-12-15",
+          "mediana": 67.0,
+          "min": 45.0,
+          "tu": 65.0
+        },
+        {
+          "fecha": "2026-12-16",
           "mediana": 67.0,
           "min": 45.0,
           "tu": 65.0
@@ -1150,12 +1150,6 @@
       },
       "historial": [
         {
-          "fecha": "2026-11-29",
-          "mediana": 101.0,
-          "min": 96.96,
-          "tu": 110.0
-        },
-        {
           "fecha": "2026-11-30",
           "mediana": 101.0,
           "min": 96.96,
@@ -1229,6 +1223,12 @@
         },
         {
           "fecha": "2026-12-15",
+          "mediana": 110.0,
+          "min": 96.96,
+          "tu": 110.0
+        },
+        {
+          "fecha": "2026-12-16",
           "mediana": 110.0,
           "min": 96.96,
           "tu": 110.0
@@ -1374,12 +1374,6 @@
       },
       "historial": [
         {
-          "fecha": "2026-11-29",
-          "mediana": 120.0,
-          "min": 115.0,
-          "tu": 120.0
-        },
-        {
           "fecha": "2026-11-30",
           "mediana": 120.0,
           "min": 115.0,
@@ -1453,6 +1447,12 @@
         },
         {
           "fecha": "2026-12-15",
+          "mediana": 145.0,
+          "min": 115.0,
+          "tu": 120.0
+        },
+        {
+          "fecha": "2026-12-16",
           "mediana": 145.0,
           "min": 115.0,
           "tu": 120.0
