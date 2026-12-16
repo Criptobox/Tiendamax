@@ -715,17 +715,24 @@
     "id": 1778104512761,
     "nombre": "Controlador MPPT 100A POWMR",
     "precioActual": 260,
+    "precioOriginal": 0,
+    "descuento": 0,
     "imagen": "https://tiendamax.org/imagenes/img_1785284197964.webp",
+    "imagenes": [
+      "https://tiendamax.org/imagenes/img_1785284197964.webp",
+      "https://tiendamax.org/imagenes/img_1778104512761.webp"
+    ],
     "categoria": "ENERGIA",
     "subcategoria": "CONTROLADORES SOLARES",
-    "stock": 0,
+    "stock": 2,
     "masVendido": false,
     "usado": false,
-    "garantia": "",
-    "devolucion": false,
-    "descuento": 0,
     "slug": "controlador-mppt-100a-powmr",
     "comision": 10,
+    "comisionMoneda": "USD",
+    "garantia": "",
+    "devolucion": false,
+    "rev": 1797431115194,
     "specs": [
       "⚡ Tecnología MPPT de Alta Eficiencia (100A)",
       "🔋 Compatibilidad Universal (12V/24V/36V/48V)",
@@ -733,12 +740,6 @@
     ],
     "seoTitle": "Controlador MPPT 100A POWMR en Cuba | TiendaMax",
     "seoDescription": "Saca más energía de tus paneles: controlador MPPT de 100A para baterías de 12V a 48V, con pantalla LCD y control inteligente.",
-    "precioOriginal": 0,
-    "comisionMoneda": "USD",
-    "imagenes": [
-      "https://tiendamax.org/imagenes/img_1785284197964.webp",
-      "https://tiendamax.org/imagenes/img_1778104512761.webp"
-    ],
     "ficha": [
       {
         "k": "Marca",
@@ -809,7 +810,6 @@
       "1× Controlador Solar MPPT 100A PowMr M100 PRO",
       "1× Manual de usuario e instrucciones de configuración"
     ],
-    "rev": 1797009775590,
     "descripcion": "El controlador MPPT 100A de PowMr aprovecha mejor la energía de los paneles solares y carga el banco de baterías sin desperdiciar sol. Trabaja con 12V, 24V, 36V y 48V, en automático o configurado a mano, y trae pantalla LCD para ver los parámetros del sistema."
   },
   {
@@ -2029,30 +2029,31 @@
     "id": 1778384158283,
     "nombre": "Cerradura Inteligente Biométrica con Huella y Teclado",
     "precioActual": 60,
+    "precioOriginal": 0,
+    "descuento": 0,
     "imagen": "https://tiendamax.org/imagenes/img_1784572438933.webp",
+    "imagenes": [
+      "https://tiendamax.org/imagenes/img_1784572438933.webp",
+      "https://tiendamax.org/imagenes/img_1778384158283_ext.webp"
+    ],
     "categoria": "SEGURIDAD",
     "subcategoria": "CERRADURAS",
-    "stock": 0,
+    "stock": 2,
     "masVendido": false,
     "usado": false,
-    "garantia": "",
-    "devolucion": false,
-    "descuento": 0,
     "slug": "cerradura-huella-teclado",
     "comision": 5,
-    "seoTitle": "Cerradura Inteligente Biométrica con Huella y Teclado",
-    "seoDescription": "Entra con la huella y olvídate de las llaves: cerradura inteligente con huella dactilar, teclado, código y control por aplicación.",
-    "precioOriginal": 0,
     "comisionMoneda": "USD",
+    "garantia": "",
+    "devolucion": false,
+    "rev": 1797431115194,
     "specs": [
       "🔑 Cerradura Inteligente Biométrica con Acceso por App",
       "🛡️ Seguridad Moderna y Control de Acceso Avanzado",
       "📱 Gestión de Usuarios y Apertura Remota desde el Móvil"
     ],
-    "imagenes": [
-      "https://tiendamax.org/imagenes/img_1784572438933.webp",
-      "https://tiendamax.org/imagenes/img_1778384158283_ext.webp"
-    ],
+    "seoTitle": "Cerradura Inteligente Biométrica con Huella y Teclado",
+    "seoDescription": "Entra con la huella y olvídate de las llaves: cerradura inteligente con huella dactilar, teclado, código y control por aplicación.",
     "ficha": [
       {
         "k": "Tecnología / Tipo",
@@ -2096,7 +2097,6 @@
     "incluye": [
       "1x Cerradura de Puerta Inteligente Biométrica Con Lector de Huellas y Teclado Numérico"
     ],
-    "rev": 1797009775590,
     "descripcion": "Cerradura de puerta con huella dactilar, teclado numérico, código de acceso y control por aplicación: abre sin llaves y decide quién entra a la casa o la oficina. El sensor biométrico reconoce la huella al instante y desde el teléfono se administran los accesos y se abre a distancia."
   },
   {
@@ -3538,23 +3538,28 @@
     "nombre": "Controlador Solar de 60 Amp POWMR M60 ULTRA",
     "precioActual": 180,
     "precioOriginal": 0,
+    "descuento": 0,
     "imagen": "https://tiendamax.org/imagenes/img_1788979605648.webp",
+    "imagenes": [
+      "https://tiendamax.org/imagenes/img_1788979605648.webp",
+      "https://tiendamax.org/imagenes/img_1788979620287.webp"
+    ],
     "categoria": "ENERGIA",
     "subcategoria": "CONTROLADORES SOLARES",
-    "stock": 0,
+    "stock": 3,
     "masVendido": false,
     "usado": false,
-    "garantia": "",
-    "devolucion": false,
-    "descuento": 0,
     "slug": "controlador-powmr-m60-ultra",
     "comision": 10,
+    "comisionMoneda": "USD",
+    "garantia": "",
+    "devolucion": false,
+    "rev": 1797431115194,
     "specs": [
       "⚡ Voltaje: 12V / 24V / 36V / 48V"
     ],
     "seoTitle": "Controlador Solar de 60 Amp POWMR M60 ULTRA | TiendaMax",
     "seoDescription": "♻️CONTROLADOR SOLAR DE 60 AMP POWMR M60 ULTRA♻️ 🔴PARA BATERIAS DE 12V,24V,36V,48V🔴 ♻️Características Principales y Técnicas♻️ 1. ♻️Tecnología MPPT…",
-    "comisionMoneda": "USD",
     "ficha": [
       {
         "k": "Marca",
@@ -3597,14 +3602,9 @@
       "1x Controlador MPPT PowMr 60A",
       "1x Manual de usuario"
     ],
-    "imagenes": [
-      "https://tiendamax.org/imagenes/img_1788979605648.webp",
-      "https://tiendamax.org/imagenes/img_1788979620287.webp"
-    ],
     "slugsAnteriores": [
       "controlador-60-amp-m60-ultra"
     ],
-    "rev": 1797009775590,
     "descripcion": "Controlador de carga solar MPPT PowMr M60 Ultra, de 60A. Compatible con sistemas de 12V, 24V, 36V y 48V. Pantalla LCD con botones de configuración y monitoreo en tiempo real."
   },
   {
@@ -3612,17 +3612,22 @@
     "nombre": "Controlador MPPT 80A POWMR",
     "precioActual": 220,
     "precioOriginal": 0,
+    "descuento": 0,
     "imagen": "https://tiendamax.org/imagenes/img_1785284197964.webp",
+    "imagenes": [
+      "https://tiendamax.org/imagenes/img_1785284197964.webp"
+    ],
     "categoria": "ENERGIA",
     "subcategoria": "CONTROLADORES SOLARES",
-    "stock": 0,
+    "stock": 4,
     "masVendido": false,
     "usado": false,
-    "garantia": "",
-    "devolucion": false,
-    "descuento": 0,
     "slug": "controlador-mppt-80a-powmr",
     "comision": 10,
+    "comisionMoneda": "USD",
+    "garantia": "",
+    "devolucion": false,
+    "rev": 1797431115194,
     "specs": [
       "⚡ 80A MPPT",
       "🔋 12V / 24V / 36V / 48V Auto",
@@ -3630,10 +3635,6 @@
     ],
     "seoTitle": "Controlador MPPT 80A POWMR en Cuba | TiendaMax",
     "seoDescription": "Carga las baterías con el sol sin desperdiciar nada: controlador MPPT de 80A para bancos de 12V a 48V, con pantalla LCD.",
-    "comisionMoneda": "USD",
-    "imagenes": [
-      "https://tiendamax.org/imagenes/img_1785284197964.webp"
-    ],
     "ficha": [
       {
         "k": "Marca",
@@ -3679,7 +3680,6 @@
       "1x Controlador Solar PowMr 80A MPPT",
       "1x Manual de conexión"
     ],
-    "rev": 1797009775590,
     "descripcion": "Controlador de carga solar MPPT de 80A que pasa la energía de los paneles a las baterías aprovechando cada rayo de sol. Detecta solo el voltaje del banco, de 12V a 48V, y la pantalla LCD muestra los parámetros del sistema en tiempo real."
   },
   {
@@ -4598,18 +4598,23 @@
     "nombre": "TP-Link Archer C54",
     "precioActual": 70,
     "precioOriginal": 0,
+    "descuento": 0,
     "imagen": "https://tiendamax.org/imagenes/img_1781711422926.webp",
+    "imagenes": [
+      "https://tiendamax.org/imagenes/img_1781711422926.webp"
+    ],
     "categoria": "WIFI",
     "subcategoria": "ROUTERS",
-    "stock": 0,
+    "stock": 1,
     "masVendido": false,
     "usado": true,
-    "garantia": "",
-    "devolucion": false,
-    "descuento": 0,
     "slug": "tplink-archer-c54",
     "comision": 10,
     "comisionMoneda": "USD",
+    "almacenId": "alm_1796605239010",
+    "garantia": "",
+    "devolucion": false,
+    "rev": 1797431115194,
     "specs": [
       "⚡ AC1200 Doble Banda",
       "📶 4 Antenas Externas",
@@ -4617,9 +4622,6 @@
     ],
     "seoTitle": "TP-Link Archer C54 en Cuba | TiendaMax",
     "seoDescription": "WiFi doble banda para ver series y navegar a la vez: TP-Link Archer C54 AC1200 con 4 antenas externas y puertos Fast Ethernet.",
-    "imagenes": [
-      "https://tiendamax.org/imagenes/img_1781711422926.webp"
-    ],
     "ficha": [
       {
         "k": "Marca",
@@ -4692,8 +4694,6 @@
       "1× Cable de red Ethernet RJ45",
       "1× Guía de instalación rápida"
     ],
-    "rev": 1797009775590,
-    "almacenId": "alm_1796605239010",
     "descripcion": "Router TP-Link Archer C54 de doble banda AC1200 que separa el tráfico en 2.4 GHz y 5 GHz, para ver series en streaming y navegar al mismo tiempo sin que uno le quite velocidad al otro. Compacto, con 4 antenas externas y puertos Fast Ethernet."
   },
   {
@@ -4896,26 +4896,28 @@
   {
     "id": 1782438922547,
     "nombre": "TP-Link Archer AX1450",
+    "precioActual": 80,
+    "precioOriginal": 0,
+    "descuento": 0,
     "imagen": "https://tiendamax.org/imagenes/img_1782438920638_220090.webp",
     "imagenes": [
       "https://tiendamax.org/imagenes/img_1782438920638_220090.webp"
     ],
-    "precioActual": 80,
-    "precioOriginal": 0,
-    "descuento": 0,
-    "stock": 0,
-    "comision": 10,
-    "comisionMoneda": "USD",
     "categoria": "WIFI",
     "subcategoria": "ROUTERS",
+    "stock": 5,
     "masVendido": false,
     "usado": false,
+    "slug": "tplink-archer-ax1450",
+    "fechaAgregado": "2026-06-26T01:55:22.547Z",
+    "comision": 10,
+    "comisionMoneda": "USD",
     "garantia": "",
     "devolucion": false,
+    "rev": 1797431115194,
     "specs": [
       "⚡ Gigabit"
     ],
-    "fechaAgregado": "2026-06-26T01:55:22.547Z",
     "nombreNormalizadoAt": "2026-06-27T12:16:34.731Z",
     "seoTitle": "TP-Link Archer AX1450 en Cuba | TiendaMax",
     "seoDescription": "WiFi 6 para la casa con muchos equipos conectados: TP-Link Archer AX1450 Gigabit, con más estabilidad y menos latencia en juegos y video.",
@@ -4987,8 +4989,6 @@
       "1× Cable de red Ethernet RJ45",
       "1× Guía de instalación rápida"
     ],
-    "rev": 1797009775590,
-    "slug": "tplink-archer-ax1450",
     "descripcion": "Router TP-Link Archer AX1450 con WiFi 6 y puertos Gigabit, para modernizar la conexión de la casa. Mantiene la red estable con muchos dispositivos conectados a la vez y baja la latencia en juegos y videollamadas."
   },
   {
@@ -5648,29 +5648,31 @@
   {
     "id": 1783179800783,
     "nombre": "Inversor Tataliken 4000W (24V)",
+    "precioActual": 180,
+    "precioOriginal": 0,
+    "descuento": 0,
     "imagen": "https://tiendamax.org/imagenes/img_1785946325577.webp",
     "imagenes": [
       "https://tiendamax.org/imagenes/img_1785946325577.webp"
     ],
-    "precioActual": 180,
-    "precioOriginal": 0,
-    "descuento": 0,
-    "stock": 0,
-    "comision": 10,
-    "comisionMoneda": "USD",
     "categoria": "ENERGIA",
     "subcategoria": "INVERSORES",
+    "stock": 1,
     "masVendido": false,
     "usado": false,
+    "slug": "inversor-tataliken-4000w-24v",
+    "fechaAgregado": "2026-07-04T15:43:20.783Z",
+    "comision": 10,
+    "comisionMoneda": "USD",
     "garantia": "",
     "devolucion": false,
+    "rev": 1797431115194,
     "specs": [
       "⚡ Potencia: 2000W continuos / 4000W pico",
       "🔋 Conversión 24V DC a AC",
       "🔌 Salida: 110V / 120V AC",
       "〰️ Tipo de onda: Sinusoidal modificada"
     ],
-    "fechaAgregado": "2026-07-04T15:43:20.783Z",
     "seoTitle": "Inversor Tataliken 4000W (24V) en Cuba | TiendaMax",
     "seoDescription": "Luz y corriente en el apagón con baterías de 24V: el Tataliken convierte 24V en 110/120V, con 2000W continuos y 4000W de pico.",
     "ficha": [
@@ -5722,8 +5724,6 @@
       "1x Par de pinzas caimán reforzadas",
       "1x Par de mosfet"
     ],
-    "slug": "inversor-tataliken-4000w-24v",
-    "rev": 1797009775590,
     "descripcion": "Inversor Tataliken para bancos de baterías de 24V: convierte 24V DC en 110/120V AC con 2000W continuos y 4000W de pico, con onda sinusoidal modificada. Al trabajar a 24V pasa menos corriente por el cableado que uno de 12V, para la casa o el sistema solar."
   },
   {
@@ -6529,27 +6529,29 @@
   {
     "id": 1784569265085,
     "nombre": "Wavlink AC1200",
+    "precioActual": 70,
+    "precioOriginal": 0,
+    "descuento": 0,
     "imagen": "https://tiendamax.org/imagenes/img_1784569263882.webp",
     "imagenes": [
       "https://tiendamax.org/imagenes/img_1784569263882.webp"
     ],
-    "precioActual": 70,
-    "precioOriginal": 0,
-    "descuento": 0,
-    "stock": 0,
-    "comision": 10,
-    "comisionMoneda": "USD",
     "categoria": "WIFI",
     "subcategoria": "ROUTERS",
+    "stock": 6,
     "masVendido": false,
     "usado": false,
+    "slug": "wavlink-ac1200",
+    "fechaAgregado": "2026-07-20T17:41:05.086Z",
+    "comision": 10,
+    "comisionMoneda": "USD",
     "garantia": "",
     "devolucion": false,
+    "rev": 1797431115194,
     "specs": [
       "📶 Velocidad Wi-Fi: AC1200 Doble Banda",
       "🔌 Puertos: 1× puerto WAN RJ45 + 4× puertos LAN RJ45"
     ],
-    "fechaAgregado": "2026-07-20T17:41:05.086Z",
     "seoTitle": "Wavlink AC1200 en Cuba | TiendaMax",
     "seoDescription": "WiFi doble banda con más alcance para toda la casa: router Wavlink AC1200 con varias antenas externas y 5 puertos entre WAN y LAN.",
     "ficha": [
@@ -6620,8 +6622,6 @@
       "1× Cable de red Ethernet RJ45",
       "1× Guía de instalación rápida"
     ],
-    "slug": "wavlink-ac1200",
-    "rev": 1797009775590,
     "descripcion": "Router Wavlink AC1200 de doble banda simultánea para WiFi rápido y de gran alcance en la casa o la oficina. Sus antenas externas reparten la señal para streaming, juegos y navegación en varios dispositivos, con 1 puerto WAN y 4 LAN."
   },
   {
@@ -7124,26 +7124,28 @@
   {
     "id": 1784825579392,
     "nombre": "Cámara Solar QW8-WIFI",
+    "precioActual": 100,
+    "precioOriginal": 0,
+    "descuento": 0,
     "imagen": "https://tiendamax.org/imagenes/img_1784825577280.webp",
     "imagenes": [
       "https://tiendamax.org/imagenes/img_1784825577280.webp"
     ],
-    "precioActual": 100,
-    "precioOriginal": 0,
-    "descuento": 0,
-    "stock": 0,
-    "comision": 10,
-    "comisionMoneda": "USD",
     "categoria": "SEGURIDAD",
     "subcategoria": "CÁMARAS",
+    "stock": 2,
     "masVendido": false,
     "usado": false,
+    "slug": "camara-solar-qw8-wifi",
+    "fechaAgregado": "2026-07-23T16:52:59.395Z",
+    "comision": 10,
+    "comisionMoneda": "USD",
     "garantia": "",
     "devolucion": false,
+    "rev": 1797431115194,
     "specs": [
       "🎯 Uso: Vigilancia exterior residencial o comercial"
     ],
-    "fechaAgregado": "2026-07-23T16:52:59.395Z",
     "seoTitle": "Cámara Solar QW8-WIFI en Cuba | TiendaMax",
     "seoDescription": "Cámara de vigilancia exterior con sistema de doble lente que permite cubrir dos campos de visión diferentes al mismo tiempo. Funciona de manera…",
     "ficha": [
@@ -7189,8 +7191,6 @@
     "incluye": [
       "1x Cámara de Seguridad Solar Doble Lente QW8-WIFI"
     ],
-    "slug": "camara-solar-qw8-wifi",
-    "rev": 1797009775590,
     "descripcion": "Cámara de vigilancia exterior con sistema de doble lente que permite cubrir dos campos de visión diferentes al mismo tiempo. Funciona de manera completamente inalámbrica mediante conectividad Wi-Fi y se alimenta con energía solar a través de su panel integrado, evitando instalaciones eléctricas complejas."
   },
   {
@@ -9315,24 +9315,27 @@
   {
     "id": 1788625483027,
     "nombre": "TP-Link Archer BE230",
+    "precioActual": 200,
+    "precioOriginal": 0,
+    "descuento": 0,
     "imagen": "https://tiendamax.org/imagenes/img_1788625479728.webp",
     "imagenes": [
       "https://tiendamax.org/imagenes/img_1788625479728.webp",
       "https://tiendamax.org/imagenes/img_1788625481249.webp",
       "https://tiendamax.org/imagenes/img_1788625482230.webp"
     ],
-    "precioActual": 200,
-    "precioOriginal": 0,
-    "descuento": 0,
-    "stock": 0,
-    "comision": 10,
-    "comisionMoneda": "USD",
     "categoria": "WIFI",
     "subcategoria": "ROUTERS",
+    "stock": 6,
     "masVendido": false,
     "usado": false,
+    "slug": "tplink-archer-be230",
+    "fechaAgregado": "2026-09-05T16:24:43.028Z",
+    "comision": 10,
+    "comisionMoneda": "USD",
     "garantia": "",
     "devolucion": false,
+    "rev": 1797431115194,
     "specs": [
       "📶 Wi-Fi 7 BE3600",
       "📶 Hasta 2882Mbps en 5GHz",
@@ -9340,7 +9343,6 @@
       "🔌 1 puerto WAN 2.5Gbps",
       "🔌 1 puerto LAN 2.5Gbps"
     ],
-    "fechaAgregado": "2026-09-05T16:24:43.028Z",
     "ficha": [
       {
         "k": "Marca",
@@ -9433,8 +9435,6 @@
     ],
     "seoTitle": "TP-Link Archer BE230 en Cuba | TiendaMax",
     "seoDescription": "WiFi 7 para exprimir la fibra: TP-Link Archer BE230 BE3600 con puertos de 2.5 Gbps, para casas con mucho consumo a la vez.",
-    "slug": "tplink-archer-be230",
-    "rev": 1797009775590,
     "descripcion": "Router TP-Link Archer BE230 con WiFi 7 BE3600: hasta 2882 Mbps en 5 GHz y 688 Mbps en 2.4 GHz, con 1 puerto WAN de 2.5 Gbps. Para conexiones de fibra ultrarrápidas y varios dispositivos de alto consumo a la vez, sin retrasos."
   },
   {
@@ -10391,6 +10391,9 @@
   {
     "id": 1789569593128,
     "nombre": "MikroTik SXTsq 5 Lite",
+    "precioActual": 130,
+    "precioOriginal": 0,
+    "descuento": 0,
     "imagen": "https://tiendamax.org/imagenes/img_1789569588325.webp",
     "imagenes": [
       "https://tiendamax.org/imagenes/img_1789569588325.webp",
@@ -10398,24 +10401,23 @@
       "https://tiendamax.org/imagenes/img_1789569590746.webp",
       "https://tiendamax.org/imagenes/img_1789569591979.webp"
     ],
-    "precioActual": 130,
-    "precioOriginal": 0,
-    "descuento": 0,
-    "stock": 0,
-    "comision": 10,
-    "comisionMoneda": "USD",
     "categoria": "WIFI",
     "subcategoria": "ANTENAS Y CPE",
+    "stock": 6,
     "masVendido": false,
     "usado": false,
+    "slug": "mikrotik-sxtsq-5-lite",
+    "fechaAgregado": "2026-09-16T14:39:53.129Z",
+    "comision": 10,
+    "comisionMoneda": "USD",
     "garantia": "",
     "devolucion": false,
+    "rev": 1797431115194,
     "specs": [
       "📶 5 GHz (16 dBi)",
       "🔌 Consumo máx. 6W",
       "🎯 Alcance 5 a 8 km"
     ],
-    "fechaAgregado": "2026-09-16T14:39:53.129Z",
     "ficha": [
       {
         "k": "Marca",
@@ -10523,8 +10525,6 @@
     ],
     "seoTitle": "MikroTik SXTsq 5 Lite en Cuba | TiendaMax",
     "seoDescription": "Internet de cliente a 5 u 8 km gastando casi nada: MikroTik SXTsq Lite5 de 6W, con antena de 16 dBi en 5 GHz y alcance de 5 a 8 km.",
-    "rev": 1797009775590,
-    "slug": "mikrotik-sxtsq-5-lite",
     "descripcion": "MikroTik SXTsq Lite5 para exteriores, ultracompacto y ligero, como equipo cliente en redes WISP o para enlaces punto a punto en 5 GHz. Consume apenas 6W, así que va bien con sistemas solares, bancos de baterías o UPS sin gastar la reserva."
   },
   {
@@ -11011,30 +11011,32 @@
   {
     "id": 1790963254986,
     "nombre": "TP-Link RE705X / RE605X (Repetidor)",
+    "precioActual": 45,
+    "precioOriginal": 0,
+    "descuento": 0,
     "imagen": "https://tiendamax.org/imagenes/img_1790963250854.webp",
     "imagenes": [
       "https://tiendamax.org/imagenes/img_1790963250854.webp",
       "https://tiendamax.org/imagenes/img_1790963253034.webp",
       "https://tiendamax.org/imagenes/img_1790963254074.webp"
     ],
-    "precioActual": 45,
-    "precioOriginal": 0,
-    "descuento": 0,
-    "stock": 0,
-    "comision": 1500,
-    "comisionMoneda": "MN",
     "categoria": "WIFI",
     "subcategoria": "REPETIDORES",
+    "stock": 2,
     "masVendido": false,
     "usado": true,
+    "slug": "tplink-re705x-re605x",
+    "fechaAgregado": "2026-10-02T17:47:34.987Z",
+    "comision": 1500,
+    "comisionMoneda": "MN",
     "garantia": "",
     "devolucion": false,
+    "rev": 1797431115194,
     "specs": [
       "📶 Wi-Fi 6 AX (Doble Banda)",
       "🔌 Consumo máx. 10W – 12.6W",
       "🚀 1× Puerto Gigabit Ethernet (Modo Extensor / AP)"
     ],
-    "fechaAgregado": "2026-10-02T17:47:34.987Z",
     "ficha": [
       {
         "k": "Marca",
@@ -11130,8 +11132,6 @@
       "1× Repetidor / Extensor de rango Wi-Fi 6 TP-Link",
       "1× Guía de instalación rápida y configuración"
     ],
-    "slug": "tplink-re705x-re605x",
-    "rev": 1797009775590,
     "seoTitle": "TP-Link RE705X / RE605X (Repetidor) en Cuba | TiendaMax",
     "seoDescription": "WiFi 6 hasta el último cuarto: extensor TP-Link RE705X de pared con WiFi 6, puerto Gigabit y consumo de apenas 10W en uso.",
     "descripcion": "Extensor de rango TP-Link RE705X / RE605X con WiFi 6 de doble banda, que acaba con las zonas muertas de la casa o la oficina. Se enchufa a la pared, trae 1 puerto Gigabit Ethernet y gasta de 10W a 12.6W como máximo, para andar con inversores, baterías o UPS sin cargar la reserva."
