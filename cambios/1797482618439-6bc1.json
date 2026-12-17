@@ -1,0 +1,101 @@
+{
+  "v": 1,
+  "creado": "2026-12-17T04:43:38.439Z",
+  "productos": [
+    {
+      "id": 1797482313570,
+      "nombre": "Cámara Dahua Dual Light",
+      "descripcion": "Esta cámara de seguridad Dahua tipo Eyeball / Turret destaca por su diseño compacto de fácil montaje con base de liberación rápida (Quick Install con pestaña PUSH). Incorpora tecnología de iluminación Smart Dual Light que combina LEDs infrarrojos (IR) para visión nocturna discreta en blanco y negro con luz cálida visible para capturar video a todo color cuando detecta actividad",
+      "imagen": "https://tiendamax.org/imagenes/img_1797482310939.webp",
+      "imagenes": [
+        "https://tiendamax.org/imagenes/img_1797482310939.webp"
+      ],
+      "precioActual": 60,
+      "precioOriginal": 0,
+      "descuento": 0,
+      "stock": 3,
+      "comision": 2000,
+      "comisionMoneda": "MN",
+      "categoria": "SEGURIDAD",
+      "subcategoria": "CÁMARAS",
+      "masVendido": false,
+      "usado": false,
+      "garantia": "",
+      "devolucion": false,
+      "specs": [
+        "🔍 Formato: Eyeball / Turret",
+        "💡 Iluminación: Dual (IR + Luz Cálida)",
+        "🎙️ Audio: Micrófono Integrado (según versión)"
+      ],
+      "fechaAgregado": "2026-12-17T04:38:33.572Z",
+      "almacenId": "alm_1796605239010",
+      "slug": "camara-dahua-dual-light",
+      "ficha": [
+        {
+          "k": "• Marca",
+          "v": "Dahua Technology"
+        },
+        {
+          "k": "• Formato / Carcasa",
+          "v": "Domo Eyeball / Turret con base de liberación rápida",
+          "nota": "PUSH"
+        },
+        {
+          "k": "• Tecnología de Iluminación",
+          "v": "Dual Light",
+          "nota": "Infrarrojo IR + Luz Cálida LED"
+        },
+        {
+          "k": "• Orientación de Lente",
+          "v": "Cabezal esférico ajustable",
+          "nota": "indicación UP en cuerpo"
+        },
+        {
+          "k": "• Audio",
+          "v": "Orificio para micrófono integrado en el frontal del lente",
+          "nota": "según variante de la serie"
+        },
+        {
+          "k": "• Color",
+          "v": "Blanco con frontal óptico negro"
+        },
+        {
+          "k": "• Montaje",
+          "v": "Techo o pared"
+        },
+        {
+          "k": "(Nota",
+          "v": "la imagen no muestra la etiqueta ni el código exacto del modelo, por lo que resolución, alcance IR/luz cálida y tecnología IP o HDCVI deben confirmarse en la caja o etiqueta del equipo.)"
+        }
+      ],
+      "caracteristicas": [
+        {
+          "t": "• Iluminación Dual Inteligente",
+          "d": "combina discreción con LEDs infrarrojos y capacidad Full-Color mediante luz cálida frontal."
+        },
+        {
+          "t": "• Instalación Rápida (Quick Install)",
+          "d": "el botón PUSH en la base facilita el desmontaje y ajuste de ángulo durante la instalación o mantenimiento."
+        },
+        {
+          "t": "• Diseño Discreto y Ajustable",
+          "d": "su formato eyeball evita reflejos de luz sobre el lente y permite orientar el encuadre en múltiples direcciones."
+        },
+        {
+          "t": "• Captación de Audio Frontal",
+          "d": "incluye apertura frontal dedicada para micrófono integrado en las versiones equipadas con audio."
+        }
+      ],
+      "idealPara": [
+        "Videovigilancia de hogares, entradas, garajes, oficinas, tiendas y almacenes.",
+        "Proyectos que requieran monitoreo tanto de día como de noche con opción de iluminación a color."
+      ],
+      "incluye": [
+        "1× Cámara de seguridad Dahua Eyeball / Turret (la presentación exacta de accesorios y caja depende de la variante del fabricante)"
+      ],
+      "rev": 1797482618439
+    }
+  ],
+  "eliminados": [],
+  "posiciones": {}
+}
