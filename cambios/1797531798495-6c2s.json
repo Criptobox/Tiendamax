@@ -1,0 +1,674 @@
+{
+  "v": 1,
+  "creado": "2026-12-17T18:23:18.495Z",
+  "productos": [
+    {
+      "id": 1796525868453,
+      "nombre": "Aceite de Motor Fanfaro GSX 50 20W-50",
+      "precioActual": 25,
+      "precioOriginal": 0,
+      "descuento": 0,
+      "imagen": "https://tiendamax.org/imagenes/img_1797531144979.webp",
+      "imagenes": [
+        "https://tiendamax.org/imagenes/img_1797531144979.webp"
+      ],
+      "categoria": "LUBRICANTES",
+      "subcategoria": "ACEITE DE MOTOR",
+      "stock": 22,
+      "masVendido": false,
+      "usado": false,
+      "slug": "aceite-motor-gsx-50-20w50",
+      "fechaAgregado": "2026-12-06T02:57:48.455Z",
+      "comision": 1.25,
+      "comisionMoneda": "USD",
+      "almacenId": "alm_1796605239010",
+      "garantia": "",
+      "devolucion": false,
+      "rev": 1797531798495,
+      "specs": [
+        "🛢️ Viscosidad: SAE 20W-50",
+        "💧 Contenido: 5 L",
+        "🛡️ API SN / CH-4"
+      ],
+      "ficha": [
+        {
+          "k": "Marca",
+          "v": "FANFARO"
+        },
+        {
+          "k": "Modelo",
+          "v": "GSX 50"
+        },
+        {
+          "k": "Contenido",
+          "v": "5 L"
+        },
+        {
+          "k": "Viscosidad SAE",
+          "v": "20W-50"
+        },
+        {
+          "k": "Clasificación",
+          "v": "API SN / CH-4"
+        }
+      ],
+      "caracteristicas": [
+        {
+          "t": "Tecnología ESTER Antidesgaste",
+          "d": "mejora la adherencia de la película lubricante sobre cilindros"
+        },
+        {
+          "t": "Ideal para Motores con Alto",
+          "d": "su grado de viscosidad 20W-50 ayuda a mantener una presión de aceite"
+        },
+        {
+          "t": "Doble Compatibilidad Gasolina",
+          "d": "apto tanto para motores de encendido por chispa como para motores"
+        }
+      ],
+      "idealPara": [
+        "Automóviles de pasajeros, camionetas, furgonetas y utilitarios a gasolina o diésel."
+      ],
+      "incluye": [
+        "1× Garrafa de Aceite de Motor FANFARO GSX 50 20W-50 (5 L)"
+      ],
+      "seoTitle": "Aceite de Motor FANFARO GSX 50 20W-50 en Cuba | TiendaMax",
+      "seoDescription": "Fanfaro GSX 50 20W-50, 5 L, API SN / CH-4 en Cuba. Automóviles de pasajeros, camionetas, furgonetas y utilitarios a gasolina o diésel.",
+      "descripcion": "Para el cambio de aceite protegiendo el motor desde el arranque: Fanfaro GSX 50, 20W-50, 5 L. Cumple API SN / CH-4, base mineral altamente refinada; automóviles de pasajeros, camionetas, furgonetas y utilitarios a gasolina o diésel."
+    },
+    {
+      "id": 1797522000000,
+      "nombre": "Aceite de Motor Fanfaro 15W-40 (5 L)",
+      "precioActual": 25,
+      "precioOriginal": 0,
+      "descuento": 0,
+      "imagen": "https://tiendamax.org/imagenes/img_1797531175429.webp",
+      "imagenes": [
+        "https://tiendamax.org/imagenes/img_1797531175429.webp"
+      ],
+      "categoria": "LUBRICANTES",
+      "subcategoria": "ACEITE DE MOTOR",
+      "stock": 2,
+      "masVendido": false,
+      "usado": false,
+      "slug": "fanfaro-15w40-5l",
+      "fechaAgregado": "2026-12-17",
+      "comision": 1.25,
+      "comisionMoneda": "USD",
+      "almacenId": "alm_1796605239010",
+      "garantia": "",
+      "devolucion": false,
+      "rev": 1797531798495,
+      "specs": [
+        "💧 Contenido: 5 L (garrafa)",
+        "🛡️ Viscosidad: SAE 15W-40",
+        "🚗 Aceite de motor"
+      ],
+      "seoTitle": "Aceite de Motor Fanfaro 15W-40 (5 L) en Cuba | TiendaMax",
+      "seoDescription": "Aceite de motor Fanfaro 15W-40 de 5 litros en La Habana. Para motores que piden SAE 15W-40, pago al recibir.",
+      "ficha": [
+        {
+          "k": "Marca",
+          "v": "FANFARO"
+        },
+        {
+          "k": "Contenido",
+          "v": "5 L"
+        },
+        {
+          "k": "Viscosidad",
+          "v": "SAE 15W-40"
+        },
+        {
+          "k": "Aplicación",
+          "v": "Motores que piden 15W-40"
+        },
+        {
+          "k": "Estado",
+          "v": "Nuevo en envase original"
+        }
+      ],
+      "caracteristicas": [
+        {
+          "t": "Garrafa de 5 L",
+          "d": "Para el cambio completo de una vez"
+        },
+        {
+          "t": "15W-40",
+          "d": "Viscosidad muy pedida en diésel ligero"
+        },
+        {
+          "t": "Fanfaro",
+          "d": "Marca de SCT Germany"
+        }
+      ],
+      "idealPara": [
+        "Quien hace el cambio en casa y quiere una sola garrafa."
+      ],
+      "incluye": [
+        "1x Aceite de Motor Fanfaro 15W-40 (5 L)"
+      ],
+      "descripcion": "Aceite de motor 15W-40 en garrafa de 5 litros para el cambio completo sin comprar litros sueltos. Para motores que piden SAE 15W-40; revisa la norma de tu manual antes de pedir."
+    },
+    {
+      "id": 1797522004000,
+      "nombre": "Aceite de Motor Optimus 15W-40 (946 ml)",
+      "precioActual": 9,
+      "precioOriginal": 0,
+      "descuento": 0,
+      "imagen": "https://tiendamax.org/imagenes/img_1797531217248.webp",
+      "imagenes": [
+        "https://tiendamax.org/imagenes/img_1797531217248.webp"
+      ],
+      "categoria": "LUBRICANTES",
+      "subcategoria": "ACEITE DE MOTOR",
+      "stock": 12,
+      "masVendido": false,
+      "usado": false,
+      "slug": "optimus-15w40-946ml",
+      "fechaAgregado": "2026-12-17",
+      "comision": 0.45,
+      "comisionMoneda": "USD",
+      "almacenId": "alm_1796605239010",
+      "garantia": "",
+      "devolucion": false,
+      "rev": 1797531798495,
+      "specs": [
+        "💧 Contenido: 946 ml",
+        "🛡️ Viscosidad: SAE 15W-40",
+        "🚗 Motor diésel y gasolina"
+      ],
+      "seoTitle": "Aceite de Motor Optimus 15W-40 (946 ml) en Cuba | TiendaMax",
+      "seoDescription": "Aceite Optimus 15W-40 de 946 ml en La Habana. Para motor diésel y gasolina, pago al recibir.",
+      "ficha": [
+        {
+          "k": "Marca",
+          "v": "OPTIMUS (LIQESA, México)"
+        },
+        {
+          "k": "Contenido",
+          "v": "946 ml (envase de 1 L)"
+        },
+        {
+          "k": "Viscosidad",
+          "v": "SAE 15W-40"
+        },
+        {
+          "k": "Aplicación",
+          "v": "Motor diésel y gasolina"
+        },
+        {
+          "k": "Estado",
+          "v": "Nuevo en envase original"
+        }
+      ],
+      "caracteristicas": [
+        {
+          "t": "946 ml",
+          "d": "El litro comercial mexicano"
+        },
+        {
+          "t": "15W-40",
+          "d": "Para completar nivel entre cambios"
+        },
+        {
+          "t": "Optimus",
+          "d": "Marca de LIQESA, México"
+        }
+      ],
+      "idealPara": [
+        "Completar el nivel en motores que piden 15W-40."
+      ],
+      "incluye": [
+        "1x Aceite de Motor Optimus 15W-40 (946 ml)"
+      ],
+      "descripcion": "Aceite de motor 15W-40 de 946 ml para completar el nivel entre cambios en motores diésel y gasolina. Revisa que tu motor pida SAE 15W-40 y la norma de la etiqueta antes de pedir."
+    },
+    {
+      "id": 1797522005000,
+      "nombre": "Aceite de Transmisión Optimus 80W-90 GL-5 (946 ml)",
+      "precioActual": 9,
+      "precioOriginal": 0,
+      "descuento": 0,
+      "imagen": "https://tiendamax.org/imagenes/img_1797531242931.webp",
+      "imagenes": [
+        "https://tiendamax.org/imagenes/img_1797531242931.webp"
+      ],
+      "categoria": "LUBRICANTES",
+      "subcategoria": "ACEITE DE TRANSMISIÓN",
+      "stock": 16,
+      "masVendido": false,
+      "usado": false,
+      "slug": "optimus-80w90-gl5",
+      "fechaAgregado": "2026-12-17",
+      "comision": 0.45,
+      "comisionMoneda": "USD",
+      "almacenId": "alm_1796605239010",
+      "garantia": "",
+      "devolucion": false,
+      "rev": 1797531798495,
+      "specs": [
+        "💧 Contenido: 946 ml",
+        "⚙️ Norma: API GL-5",
+        "🚗 Diferencial y caja manual"
+      ],
+      "seoTitle": "Aceite de Transmisión Optimus 80W-90 GL-5 (946 ml) en Cuba | TiendaMax",
+      "seoDescription": "Aceite Optimus 80W-90 GL-5 de 946 ml en La Habana. Para diferencial y transmisión manual, pago al recibir.",
+      "ficha": [
+        {
+          "k": "Marca",
+          "v": "OPTIMUS (LIQESA, México)"
+        },
+        {
+          "k": "Contenido",
+          "v": "946 ml (envase de 1 L)"
+        },
+        {
+          "k": "Viscosidad",
+          "v": "SAE 80W-90"
+        },
+        {
+          "k": "Norma",
+          "v": "API GL-5"
+        },
+        {
+          "k": "Aplicación",
+          "v": "Engranes y diferenciales GL-5"
+        }
+      ],
+      "caracteristicas": [
+        {
+          "t": "API GL-5",
+          "d": "La norma de diferenciales y engranes"
+        },
+        {
+          "t": "80W-90",
+          "d": "Viscosidad clásica de transmisión"
+        },
+        {
+          "t": "946 ml",
+          "d": "Litro comercial mexicano"
+        }
+      ],
+      "idealPara": [
+        "Diferenciales y cajas manuales que piden GL-5."
+      ],
+      "incluye": [
+        "1x Aceite de Transmisión Optimus 80W-90 GL-5 (946 ml)"
+      ],
+      "descripcion": "Aceite de engranes 80W-90 API GL-5 de 946 ml para diferenciales y transmisiones manuales que piden GL-5. Para completar o cambiar sin comprar garrafa grande; confirma tu norma."
+    },
+    {
+      "id": 1797522006000,
+      "nombre": "Fluido ATF Optimus Dexron III (946 ml)",
+      "precioActual": 9,
+      "precioOriginal": 0,
+      "descuento": 0,
+      "imagen": "https://tiendamax.org/imagenes/img_1797530790223.webp",
+      "imagenes": [
+        "https://tiendamax.org/imagenes/img_1797530790223.webp"
+      ],
+      "categoria": "LUBRICANTES",
+      "subcategoria": "ACEITE DE TRANSMISIÓN",
+      "stock": 15,
+      "masVendido": false,
+      "usado": false,
+      "slug": "optimus-atf-dexron-iii",
+      "fechaAgregado": "2026-12-17",
+      "comision": 0.45,
+      "comisionMoneda": "USD",
+      "almacenId": "alm_1796605239010",
+      "garantia": "",
+      "devolucion": false,
+      "rev": 1797531798495,
+      "specs": [
+        "💧 Contenido: 946 ml",
+        "⚙️ Norma: Dexron III",
+        "🚗 Caja automática"
+      ],
+      "seoTitle": "Fluido ATF Optimus Dexron III (946 ml) en Cuba | TiendaMax",
+      "seoDescription": "Fluido Optimus ATF Dexron III de 946 ml en La Habana. Para caja automática, pago al recibir.",
+      "ficha": [
+        {
+          "k": "Marca",
+          "v": "OPTIMUS (LIQESA, México)"
+        },
+        {
+          "k": "Contenido",
+          "v": "946 ml (envase de 1 L)"
+        },
+        {
+          "k": "Norma",
+          "v": "Dexron III"
+        },
+        {
+          "k": "Aplicación",
+          "v": "Cajas automáticas Dexron III"
+        },
+        {
+          "k": "Estado",
+          "v": "Nuevo en envase original"
+        }
+      ],
+      "caracteristicas": [
+        {
+          "t": "Dexron III",
+          "d": "Norma clásica de caja automática"
+        },
+        {
+          "t": "946 ml",
+          "d": "Para completar nivel"
+        },
+        {
+          "t": "Optimus",
+          "d": "Marca de LIQESA, México"
+        }
+      ],
+      "idealPara": [
+        "Completar nivel en cajas automáticas Dexron III."
+      ],
+      "incluye": [
+        "1x Fluido ATF Optimus Dexron III (946 ml)"
+      ],
+      "descripcion": "Fluido para transmisión automática Dexron III de 946 ml, para completar el nivel en cajas que piden esta norma. Confirma en tu manual que tu caja pide Dexron III antes de pedir."
+    },
+    {
+      "id": 1797522011000,
+      "nombre": "Limpiador de Inyectores Mannol Injector Cleaner 9957 (250 ml)",
+      "precioActual": 8,
+      "precioOriginal": 0,
+      "descuento": 0,
+      "imagen": "https://tiendamax.org/imagenes/img_1797531615056.webp",
+      "imagenes": [
+        "https://tiendamax.org/imagenes/img_1797531615056.webp"
+      ],
+      "categoria": "LUBRICANTES",
+      "subcategoria": "ADITIVOS",
+      "stock": 29,
+      "masVendido": false,
+      "usado": false,
+      "slug": "mannol-injector-9957",
+      "fechaAgregado": "2026-12-17",
+      "comision": 0.4,
+      "comisionMoneda": "USD",
+      "almacenId": "alm_1796605239010",
+      "garantia": "",
+      "devolucion": false,
+      "rev": 1797531798495,
+      "specs": [
+        "💧 Contenido: 250 ml",
+        "⛽ Trata 50 L de gasolina",
+        "🚗 Gasolina MPI, GDI y carburador"
+      ],
+      "seoTitle": "Limpiador de Inyectores Mannol Injector Cleaner 9957 (250 ml) en Cuba | TiendaMax",
+      "seoDescription": "Limpiador de inyectores Mannol 9957 de 250 ml en La Habana. Trata 50 litros de gasolina, pago al recibir.",
+      "ficha": [
+        {
+          "k": "Marca",
+          "v": "MANNOL"
+        },
+        {
+          "k": "Modelo",
+          "v": "Injector Cleaner 9957"
+        },
+        {
+          "k": "Contenido",
+          "v": "250 ml"
+        },
+        {
+          "k": "Dosificación",
+          "v": "250 ml por 50 L de gasolina"
+        },
+        {
+          "k": "Aplicación",
+          "v": "Inyección gasolina y carburador"
+        }
+      ],
+      "caracteristicas": [
+        {
+          "t": "Limpia inyectores",
+          "d": "MPI, GDI y carburador"
+        },
+        {
+          "t": "250 ml / 50 L",
+          "d": "Dosificación oficial"
+        },
+        {
+          "t": "Con catalizador",
+          "d": "Apto según fabricante"
+        }
+      ],
+      "idealPara": [
+        "Gasolina con tirones o inyectores sucios."
+      ],
+      "incluye": [
+        "1x Limpiador de Inyectores Mannol Injector Cleaner 9957 (250 ml)"
+      ],
+      "descripcion": "Aditivo que limpia inyectores y sistema de combustible de gasolina, para fallos, tirones y consumo alto por suciedad. Un pomo de 250 ml trata 50 litros; se echa antes de repostar."
+    },
+    {
+      "id": 1797522013000,
+      "nombre": "Limpiador de Inyectores Diésel Mannol Diesel Jet Cleaner 9956 (250 ml)",
+      "precioActual": 8,
+      "precioOriginal": 0,
+      "descuento": 0,
+      "imagen": "https://tiendamax.org/imagenes/img_1797531578598.webp",
+      "imagenes": [
+        "https://tiendamax.org/imagenes/img_1797531578598.webp"
+      ],
+      "categoria": "LUBRICANTES",
+      "subcategoria": "ADITIVOS",
+      "stock": 11,
+      "masVendido": false,
+      "usado": false,
+      "slug": "mannol-diesel-jet-9956",
+      "fechaAgregado": "2026-12-17",
+      "comision": 0.4,
+      "comisionMoneda": "USD",
+      "almacenId": "alm_1796605239010",
+      "garantia": "",
+      "devolucion": false,
+      "rev": 1797531798495,
+      "specs": [
+        "💧 Contenido: 250 ml",
+        "⛽ Trata 50 L de diésel",
+        "🚗 Diésel turbo y atmosférico"
+      ],
+      "seoTitle": "Limpiador de Inyectores Diésel Mannol Diesel Jet Cleaner 9956 (250 ml) en Cuba | TiendaMax",
+      "seoDescription": "Limpiador diésel Mannol Diesel Jet Cleaner 9956 de 250 ml en La Habana. Trata 50 litros de diésel.",
+      "ficha": [
+        {
+          "k": "Marca",
+          "v": "MANNOL"
+        },
+        {
+          "k": "Modelo",
+          "v": "Diesel Jet Cleaner 9956"
+        },
+        {
+          "k": "Contenido",
+          "v": "250 ml"
+        },
+        {
+          "k": "Dosificación",
+          "v": "250 ml por 50 L de diésel"
+        },
+        {
+          "k": "Aplicación",
+          "v": "Inyectores diésel"
+        }
+      ],
+      "caracteristicas": [
+        {
+          "t": "Limpia toberas",
+          "d": "Inyección diésel sucia"
+        },
+        {
+          "t": "250 ml / 50 L",
+          "d": "Dosificación oficial"
+        },
+        {
+          "t": "Arranque difícil",
+          "d": "Recomendado por el fabricante"
+        }
+      ],
+      "idealPara": [
+        "Diésel con arranque difícil o marcha irregular."
+      ],
+      "incluye": [
+        "1x Limpiador de Inyectores Diésel Mannol Diesel Jet Cleaner 9956 (250 ml)"
+      ],
+      "descripcion": "Aditivo que limpia inyectores y toberas diésel, para arranques difíciles y marcha irregular por suciedad. Un pomo de 250 ml trata 50 litros de diésel; se echa antes de repostar."
+    },
+    {
+      "id": 1797522015000,
+      "nombre": "Limpiador Interno de Motor Motor Force Engine Flush",
+      "precioActual": 12,
+      "precioOriginal": 0,
+      "descuento": 0,
+      "imagen": "https://tiendamax.org/imagenes/img_1797522015000.webp",
+      "imagenes": [
+        "https://tiendamax.org/imagenes/img_1797522015000.webp"
+      ],
+      "categoria": "LUBRICANTES",
+      "subcategoria": "ADITIVOS",
+      "stock": 0,
+      "masVendido": false,
+      "usado": false,
+      "slug": "motor-force-engine-flush",
+      "fechaAgregado": "2026-12-17",
+      "comision": 0.6,
+      "comisionMoneda": "USD",
+      "almacenId": "alm_1796605239010",
+      "garantia": "",
+      "devolucion": false,
+      "rev": 1797531798495,
+      "specs": [
+        "🧽 Limpieza interna del motor",
+        "🛢️ Antes del cambio de aceite",
+        "📋 Dosis según etiqueta"
+      ],
+      "seoTitle": "Limpiador Interno de Motor Motor Force Engine Flush en Cuba | TiendaMax",
+      "seoDescription": "Limpiador interno Motor Force Engine Flush en La Habana. Para usar antes del cambio de aceite, pago al recibir.",
+      "ficha": [
+        {
+          "k": "Marca",
+          "v": "MOTOR FORCE"
+        },
+        {
+          "k": "Modelo",
+          "v": "Engine Flush"
+        },
+        {
+          "k": "Aplicación",
+          "v": "Limpieza interna previa al cambio"
+        },
+        {
+          "k": "Uso",
+          "v": "Según instrucciones de la etiqueta"
+        },
+        {
+          "k": "Estado",
+          "v": "Nuevo en envase original"
+        }
+      ],
+      "caracteristicas": [
+        {
+          "t": "Saca lodos",
+          "d": "Depósitos del motor usado"
+        },
+        {
+          "t": "Antes del cambio",
+          "d": "Con el aceite viejo puesto"
+        },
+        {
+          "t": "Según etiqueta",
+          "d": "Dosis y tiempo del fabricante"
+        }
+      ],
+      "idealPara": [
+        "Motor con lodos antes del cambio de aceite."
+      ],
+      "incluye": [
+        "1x Limpiador Interno de Motor Motor Force Engine Flush"
+      ],
+      "descripcion": "Limpiador interno de motor para usar antes del cambio de aceite y sacar lodos y depósitos acumulados. Sigue las instrucciones y la dosis de la etiqueta del pomo antes de usarlo."
+    },
+    {
+      "id": 1797522017000,
+      "nombre": "Desodorizante de Aire Acondicionado Mannol Air-Con Fresh 9978 (200 ml)",
+      "precioActual": 5,
+      "precioOriginal": 0,
+      "descuento": 0,
+      "imagen": "https://tiendamax.org/imagenes/img_1797530956399.webp",
+      "imagenes": [
+        "https://tiendamax.org/imagenes/img_1797530956399.webp"
+      ],
+      "categoria": "LUBRICANTES",
+      "subcategoria": "MANTENIMIENTO",
+      "stock": 8,
+      "masVendido": false,
+      "usado": false,
+      "slug": "mannol-air-con-fresh-9978",
+      "fechaAgregado": "2026-12-17",
+      "comision": 0.25,
+      "comisionMoneda": "USD",
+      "almacenId": "alm_1796605239010",
+      "garantia": "",
+      "devolucion": false,
+      "rev": 1797531798495,
+      "specs": [
+        "💧 Contenido: 200 ml",
+        "❄️ Aire acondicionado del carro",
+        "🧽 Sin quitar el filtro"
+      ],
+      "seoTitle": "Desodorizante de Aire Acondicionado Mannol Air-Con Fresh 9978 (200 ml) en Cuba | TiendaMax",
+      "seoDescription": "Mannol Air-Con Fresh 9978 de 200 ml en La Habana. Desodoriza el aire acondicionado del carro sin desarmar.",
+      "ficha": [
+        {
+          "k": "Marca",
+          "v": "MANNOL"
+        },
+        {
+          "k": "Modelo",
+          "v": "Air-Con Fresh 9978"
+        },
+        {
+          "k": "Contenido",
+          "v": "200 ml"
+        },
+        {
+          "k": "Aplicación",
+          "v": "Clima y conductos de ventilación"
+        },
+        {
+          "k": "Uso",
+          "v": "Con recirculación, según ficha"
+        }
+      ],
+      "caracteristicas": [
+        {
+          "t": "Quita el mal olor",
+          "d": "Del clima al encender"
+        },
+        {
+          "t": "Sin desarmar",
+          "d": "No hay que quitar el filtro"
+        },
+        {
+          "t": "200 ml",
+          "d": "Un tratamiento por pomo"
+        }
+      ],
+      "idealPara": [
+        "Carro con mal olor en el aire acondicionado."
+      ],
+      "incluye": [
+        "1x Desodorizante de Aire Acondicionado Mannol Air-Con Fresh 9978 (200 ml)"
+      ],
+      "descripcion": "Aerosol de 200 ml que desodoriza y desinfecta el aire acondicionado y los conductos sin quitar el filtro de habitáculo. Para el mal olor al encender el clima del carro."
+    }
+  ],
+  "eliminados": [],
+  "posiciones": {}
+}
