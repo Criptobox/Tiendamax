@@ -2663,7 +2663,10 @@ function _cargarSinonimos(){
 
     // PREGUNTA TÉCNICA: "qué router tiene X"
     const patronTecnico = /\b(qué|que|cu[aá]les|cuales|quienes|quien).*(tienen|tiene|con|con puerto|con luz|con wifi|con camara|con bateria|con panel|con sensor).+|(router|c[aá]mara|camaras|bater[ií]a|baterias|inversor|inversores|cerradura|alarma|antena|router|switch|panel).+(con|que tenga|que tengan|con puerto).+/i;
-    if(patronTecnico.test(m)){
+    if(patronTecnico.test(m) && !detectProductMentions(text).some(x => cleanForMatch(text).includes(cleanForMatch(x.nombre)))){
+      // «quiero la Cerradura Inteligente Biométrica Con Huella y Teclado» es
+      // el nombre entero de un producto en stock: sin esta guarda el patrón
+      // («cerradura … con …» + término técnico) lo mandaba al glosario.
       const techTerms = detectTechTerms(text);
       if(techTerms.length > 0) return 'tecnico';
     }
@@ -5240,7 +5243,11 @@ ${notasHTML}
         : `\nNo tengo nada parecido disponible ahora.`;
       return {
         response: body,
-        products: alt.length ? alt : [p],
+        // La tarjeta del pedido va PRIMERA (marcada agotada) y las
+        // alternativas detrás: si solo van las alternativas, quien pidió
+        // la M5 Loco ve una MikroTik como si fuera lo que pidió, y la
+        // guarda de dos preguntas descarta la pieza por no nombrarla.
+        products: [p, ...alt],
         quickReplies: alt.length > 0 ? ['🔔 Avísame cuando llegue','🆚 Comparar dos de estos','💬 WhatsApp'] : ['🔔 Avísame cuando llegue','❤️ Añadir a deseos','💬 WhatsApp']
       };
     }

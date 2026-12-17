@@ -1,0 +1,477 @@
+{
+ "actualizado": "2026-12-17T04:58:36Z",
+ "origen": "https://mannollubricantes21-lang.github.io/Mannol/",
+ "total": 47,
+ "productos": [
+  {
+   "id": "mannol:5f2c68e3-e99d-4772-8374-e8189e40894a",
+   "nombre": "DIMASOL 80W-90 1L",
+   "precio": 10,
+   "precioMoneda": "USD",
+   "stock": 18,
+   "categoria": "Aceites de Motor",
+   "foto": "https://raw.githubusercontent.com/mannollubricantes21-lang/Mannol/main/product-images/1796158950860-cxovsx-thumb.webp",
+   "descripcion": ""
+  },
+  {
+   "id": "mannol:20ffe699-80fd-4579-9028-0f52dffdd760",
+   "nombre": "DIMASOL 80W-90 5L",
+   "precio": 35,
+   "precioMoneda": "USD",
+   "stock": 6,
+   "categoria": "Aceites de Motor",
+   "foto": "https://raw.githubusercontent.com/mannollubricantes21-lang/Mannol/main/product-images/1796159011376-vk0u6k-thumb.webp",
+   "descripcion": ""
+  },
+  {
+   "id": "mannol:63f6ec6b-eb26-4604-acdf-3622cd5f6e08",
+   "nombre": "FANFARO 15W-40 5L",
+   "precio": 25,
+   "precioMoneda": "USD",
+   "stock": 2,
+   "categoria": "Aceites de Motor",
+   "foto": "https://raw.githubusercontent.com/mannollubricantes21-lang/Mannol/main/product-images/1796158354243-4ur3ro-thumb.webp",
+   "descripcion": ""
+  },
+  {
+   "id": "mannol:e964e163-b0bf-41fe-a47a-81ac0a4db8e2",
+   "nombre": "FANFARO 20W-50 5L",
+   "precio": 25,
+   "precioMoneda": "USD",
+   "stock": 15,
+   "categoria": "Aceites de Motor",
+   "foto": "https://raw.githubusercontent.com/mannollubricantes21-lang/Mannol/main/product-images/1796158081453-1fi5eb-thumb.webp",
+   "descripcion": ""
+  },
+  {
+   "id": "mannol:fd8e95f6-cdb5-4252-91bf-3a5de55cb3f3",
+   "nombre": "FANFARO 2T",
+   "precio": 8,
+   "precioMoneda": "USD",
+   "stock": 14,
+   "categoria": "Aceites de Motor",
+   "foto": "https://raw.githubusercontent.com/mannollubricantes21-lang/Mannol/main/product-images/1796157690237-gjo108-thumb.webp",
+   "descripcion": ""
+  },
+  {
+   "id": "mannol:a3430a18-eb37-4f17-a7d8-fb30f81cd9d1",
+   "nombre": "FANFARO 80W-90 1L",
+   "precio": 12,
+   "precioMoneda": "USD",
+   "stock": 5,
+   "categoria": "Aceites de Motor",
+   "foto": "https://raw.githubusercontent.com/mannollubricantes21-lang/Mannol/main/product-images/1796158203824-scjk0x-thumb.webp",
+   "descripcion": ""
+  },
+  {
+   "id": "mannol:b8b2c5ee-715d-484e-a04c-9be247fe8cbf",
+   "nombre": "FANFARO 80W-90 4L",
+   "precio": 30,
+   "precioMoneda": "USD",
+   "stock": 13,
+   "categoria": "Aceites de Motor",
+   "foto": "https://raw.githubusercontent.com/mannollubricantes21-lang/Mannol/main/product-images/1796157975952-qkky9a-thumb.webp",
+   "descripcion": ""
+  },
+  {
+   "id": "mannol:f132269d-a22c-4c7a-bc26-4c02c6f6b1bd",
+   "nombre": "FANFARO ATF III 4L",
+   "precio": 30,
+   "precioMoneda": "USD",
+   "stock": 3,
+   "categoria": "Aceites de Motor",
+   "foto": "https://raw.githubusercontent.com/mannollubricantes21-lang/Mannol/main/product-images/1796157183892-wvybdf-thumb.webp",
+   "descripcion": ""
+  },
+  {
+   "id": "mannol:36742156-2852-4de1-8887-b065e3bd2f7d",
+   "nombre": "FANFARO CVT 1L",
+   "precio": 15,
+   "precioMoneda": "USD",
+   "stock": 9,
+   "categoria": "Aceites de Motor",
+   "foto": "https://raw.githubusercontent.com/mannollubricantes21-lang/Mannol/main/product-images/1796157851883-3k4kvd-thumb.webp",
+   "descripcion": ""
+  },
+  {
+   "id": "mannol:84545a55-0d95-4bd9-9a27-ad9312c38fba",
+   "nombre": "FANFARO DOT-4 450 ml",
+   "precio": 5,
+   "precioMoneda": "USD",
+   "stock": 12,
+   "categoria": "Líquido de freno",
+   "foto": "https://raw.githubusercontent.com/mannollubricantes21-lang/Mannol/main/product-images/1796157527447-xlrpxc-thumb.webp",
+   "descripcion": ""
+  },
+  {
+   "id": "mannol:e577df4e-19e6-49bf-a331-b321690038b2",
+   "nombre": "MANNOL 15w40 TS-4 5L",
+   "precio": 30,
+   "precioMoneda": "USD",
+   "stock": 2,
+   "categoria": "Aceites de Motor",
+   "foto": "https://raw.githubusercontent.com/mannollubricantes21-lang/Mannol/main/product-images/1796065607848-ydbqm6-thumb.webp",
+   "descripcion": ""
+  },
+  {
+   "id": "mannol:6982d0fe-271b-45e2-a6a4-3d1ace8a651b",
+   "nombre": "MANNOL 20w50 5L",
+   "precio": 25,
+   "precioMoneda": "USD",
+   "stock": 54,
+   "categoria": "Aceites de Motor",
+   "foto": "https://raw.githubusercontent.com/mannollubricantes21-lang/Mannol/main/product-images/1796065642513-h4gebt-thumb.webp",
+   "descripcion": ""
+  },
+  {
+   "id": "mannol:4e094ff3-c33f-4d51-bf5a-daa0313fae40",
+   "nombre": "MANNOL 5w30 LF 5L",
+   "precio": 40,
+   "precioMoneda": "USD",
+   "stock": 2,
+   "categoria": "Aceites de Motor",
+   "foto": "https://raw.githubusercontent.com/mannollubricantes21-lang/Mannol/main/product-images/1796066495594-ocvfgg-thumb.webp",
+   "descripcion": ""
+  },
+  {
+   "id": "mannol:2c55f880-3f98-4972-ace7-17c7a3efef94",
+   "nombre": "MANNOL AIR-CON FRESH",
+   "precio": 5,
+   "precioMoneda": "USD",
+   "stock": 8,
+   "categoria": "Accesorios",
+   "foto": "https://raw.githubusercontent.com/mannollubricantes21-lang/Mannol/main/product-images/1796156952900-i3yx7k-thumb.webp",
+   "descripcion": ""
+  },
+  {
+   "id": "mannol:2abd7f20-2456-4c27-99b4-c8ccff527648",
+   "nombre": "MANNOL ATF-A 1L",
+   "precio": 10,
+   "precioMoneda": "USD",
+   "stock": 2,
+   "categoria": "Caja automática",
+   "foto": "https://raw.githubusercontent.com/mannollubricantes21-lang/Mannol/main/product-images/1796066758034-g5gt5g-thumb.webp",
+   "descripcion": ""
+  },
+  {
+   "id": "mannol:c56dcaf8-3bbc-4d13-be41-b4769bad934c",
+   "nombre": "MANNOL ATF-A 4L",
+   "precio": 30,
+   "precioMoneda": "USD",
+   "stock": 7,
+   "categoria": "Caja automática",
+   "foto": "https://raw.githubusercontent.com/mannollubricantes21-lang/Mannol/main/product-images/1796066187428-r67d5c-thumb.webp",
+   "descripcion": ""
+  },
+  {
+   "id": "mannol:1cd2d45f-37cc-4e80-8c6c-171125d84a82",
+   "nombre": "MANNOL BREAK PADS",
+   "precio": 15,
+   "precioMoneda": "USD",
+   "stock": 17,
+   "categoria": "Accesorios",
+   "foto": "https://raw.githubusercontent.com/mannollubricantes21-lang/Mannol/main/product-images/1796159841254-xylkkb-thumb.webp",
+   "descripcion": ""
+  },
+  {
+   "id": "mannol:abd1b81c-3378-4bd6-b31a-99e652fd87a0",
+   "nombre": "MANNOL CHAIN CLEANER",
+   "precio": 8,
+   "precioMoneda": "USD",
+   "stock": 6,
+   "categoria": "Aditivos",
+   "foto": "https://raw.githubusercontent.com/mannollubricantes21-lang/Mannol/main/product-images/1796155511029-reef2w-thumb.webp",
+   "descripcion": ""
+  },
+  {
+   "id": "mannol:03e30e0c-99fe-443c-9e3e-7bbafb2a0298",
+   "nombre": "MANNOL DEXRON VI 1L",
+   "precio": 15,
+   "precioMoneda": "USD",
+   "stock": 20,
+   "categoria": "Caja automática",
+   "foto": "https://raw.githubusercontent.com/mannollubricantes21-lang/Mannol/main/product-images/1796066849885-gufp07-thumb.webp",
+   "descripcion": ""
+  },
+  {
+   "id": "mannol:acefb45b-0b3b-4c44-b5f9-161a4e927e0c",
+   "nombre": "MANNOL DIESEL JET CLEANER 250ml",
+   "precio": 8,
+   "precioMoneda": "USD",
+   "stock": 11,
+   "categoria": "Aditivos",
+   "foto": "https://raw.githubusercontent.com/mannollubricantes21-lang/Mannol/main/product-images/1796067345622-zx4l8j-thumb.webp",
+   "descripcion": ""
+  },
+  {
+   "id": "mannol:27c48f45-f700-45e2-9d87-132678e7fa74",
+   "nombre": "MANNOL DOT-4 1L",
+   "precio": 10,
+   "precioMoneda": "USD",
+   "stock": 30,
+   "categoria": "Líquido de freno",
+   "foto": "https://raw.githubusercontent.com/mannollubricantes21-lang/Mannol/main/product-images/1796066242113-cpj1ko-thumb.webp",
+   "descripcion": ""
+  },
+  {
+   "id": "mannol:ec298e51-5fd4-4804-9916-eb51baa90dd9",
+   "nombre": "MANNOL DOT-4 450 ml",
+   "precio": 5,
+   "precioMoneda": "USD",
+   "stock": 16,
+   "categoria": "Líquido de freno",
+   "foto": "https://raw.githubusercontent.com/mannollubricantes21-lang/Mannol/main/product-images/1796155689901-o58qio-thumb.webp",
+   "descripcion": ""
+  },
+  {
+   "id": "mannol:009d625b-48e2-4e89-b28e-435f05c4c7ef",
+   "nombre": "MANNOL G11 5L",
+   "precio": 15,
+   "precioMoneda": "USD",
+   "stock": 9,
+   "categoria": "Refrigerante",
+   "foto": "https://raw.githubusercontent.com/mannollubricantes21-lang/Mannol/main/product-images/1796066157093-8es4bh-thumb.webp",
+   "descripcion": ""
+  },
+  {
+   "id": "mannol:4fb2ecf6-d869-49db-958a-37cd42eaf596",
+   "nombre": "MANNOL G13 5L",
+   "precio": 15,
+   "precioMoneda": "USD",
+   "stock": 19,
+   "categoria": "Refrigerante",
+   "foto": "https://raw.githubusercontent.com/mannollubricantes21-lang/Mannol/main/product-images/1796066105779-cni9uq-thumb.webp",
+   "descripcion": ""
+  },
+  {
+   "id": "mannol:790acee4-f231-4387-9649-bd976c576b3e",
+   "nombre": "MANNOL G13+ 5L",
+   "precio": 15,
+   "precioMoneda": "USD",
+   "stock": 4,
+   "categoria": "Refrigerante",
+   "foto": "https://raw.githubusercontent.com/mannollubricantes21-lang/Mannol/main/product-images/1796066676218-rap5ol-thumb.webp",
+   "descripcion": ""
+  },
+  {
+   "id": "mannol:fdf022f3-50cd-4c1c-800b-3fc36b60ec94",
+   "nombre": "MANNOL High Temperature",
+   "precio": 8,
+   "precioMoneda": "USD",
+   "stock": 35,
+   "categoria": "Grasas",
+   "foto": "https://raw.githubusercontent.com/mannollubricantes21-lang/Mannol/main/product-images/1796154690150-tjibfi-thumb.webp",
+   "descripcion": ""
+  },
+  {
+   "id": "mannol:345fdccc-3770-483e-a031-247eb945ec2e",
+   "nombre": "MANNOL INJECTOR CLEANER 250ml",
+   "precio": 8,
+   "precioMoneda": "USD",
+   "stock": 29,
+   "categoria": "Aditivos",
+   "foto": "https://raw.githubusercontent.com/mannollubricantes21-lang/Mannol/main/product-images/1796067300982-pgbu7e-thumb.webp",
+   "descripcion": ""
+  },
+  {
+   "id": "mannol:c83c67ac-915d-42fe-a077-46d40870ac96",
+   "nombre": "MANNOL OCTANAJE PLUS 450ml",
+   "precio": 8,
+   "precioMoneda": "USD",
+   "stock": 59,
+   "categoria": "Aditivos",
+   "foto": "https://raw.githubusercontent.com/mannollubricantes21-lang/Mannol/main/product-images/1796067323853-jm0x40-thumb.webp",
+   "descripcion": ""
+  },
+  {
+   "id": "mannol:acd9b657-9e14-4a09-909a-37de95aa3d68",
+   "nombre": "MANNOL OIL LEAK-STOP 250ml",
+   "precio": 8,
+   "precioMoneda": "USD",
+   "stock": 31,
+   "categoria": "Aditivos",
+   "foto": "https://raw.githubusercontent.com/mannollubricantes21-lang/Mannol/main/product-images/1796067429798-zhp6us-thumb.webp",
+   "descripcion": ""
+  },
+  {
+   "id": "mannol:1807b8b2-46fc-4e52-a02a-9e1384d428e5",
+   "nombre": "MANNOL RUST DISSOLVER",
+   "precio": 8,
+   "precioMoneda": "USD",
+   "stock": 5,
+   "categoria": "Aditivos",
+   "foto": "https://raw.githubusercontent.com/mannollubricantes21-lang/Mannol/main/product-images/1796155411518-3zit70-thumb.webp",
+   "descripcion": ""
+  },
+  {
+   "id": "mannol:8b538f9c-2fbb-4ad9-931b-032a7e832ac8",
+   "nombre": "MANNOL SH4035P",
+   "precio": 7,
+   "precioMoneda": "USD",
+   "stock": 42,
+   "categoria": "Filtros",
+   "foto": "https://raw.githubusercontent.com/mannollubricantes21-lang/Mannol/main/product-images/1796159448456-kemsuj-thumb.webp",
+   "descripcion": ""
+  },
+  {
+   "id": "mannol:8a56b782-2dd3-4935-853a-d3ab437e8773",
+   "nombre": "MANNOL SM142",
+   "precio": 7,
+   "precioMoneda": "USD",
+   "stock": 25,
+   "categoria": "Filtros",
+   "foto": "https://raw.githubusercontent.com/mannollubricantes21-lang/Mannol/main/product-images/1796159504484-4gxkz6-thumb.webp",
+   "descripcion": ""
+  },
+  {
+   "id": "mannol:5f2310fb-25b6-43f6-bdb1-681b29b3bde3",
+   "nombre": "MANNOL SM165",
+   "precio": 7,
+   "precioMoneda": "USD",
+   "stock": 4,
+   "categoria": "Filtros",
+   "foto": "https://raw.githubusercontent.com/mannollubricantes21-lang/Mannol/main/product-images/1796159614621-8ke9yz-thumb.webp",
+   "descripcion": ""
+  },
+  {
+   "id": "mannol:dd4ae1f0-cb49-4e5b-af1d-e5a40c19f2d6",
+   "nombre": "MANNOL ST307",
+   "precio": 12,
+   "precioMoneda": "USD",
+   "stock": 17,
+   "categoria": "Filtros",
+   "foto": "https://raw.githubusercontent.com/mannollubricantes21-lang/Mannol/main/product-images/1796159734147-1o3o80-thumb.webp",
+   "descripcion": ""
+  },
+  {
+   "id": "mannol:5d125600-c402-46a2-8aee-9e845fbcace3",
+   "nombre": "MANNOL SYNTHETIC CHAMOIS",
+   "precio": 5,
+   "precioMoneda": "USD",
+   "stock": 50,
+   "categoria": "Accesorios",
+   "foto": "https://raw.githubusercontent.com/mannollubricantes21-lang/Mannol/main/product-images/1796156093147-4qcqrh-thumb.webp",
+   "descripcion": ""
+  },
+  {
+   "id": "mannol:b27f5a08-7522-4384-b61d-edf4d40d6ec9",
+   "nombre": "MANNOL TEXTILE FOAM",
+   "precio": 8,
+   "precioMoneda": "USD",
+   "stock": 16,
+   "categoria": "Accesorios",
+   "foto": "https://raw.githubusercontent.com/mannollubricantes21-lang/Mannol/main/product-images/1796156331271-tx3rod-thumb.webp",
+   "descripcion": ""
+  },
+  {
+   "id": "mannol:5acd2e83-157f-4654-8c22-e6df67096baa",
+   "nombre": "MANNOL TIRE CLEANER",
+   "precio": 8,
+   "precioMoneda": "USD",
+   "stock": 5,
+   "categoria": "Accesorios",
+   "foto": "https://raw.githubusercontent.com/mannollubricantes21-lang/Mannol/main/product-images/1796156686238-wmzn0c-thumb.webp",
+   "descripcion": ""
+  },
+  {
+   "id": "mannol:589f6e2c-9c27-4485-9e19-4740e596f16c",
+   "nombre": "MANNOL UNIVERSAL MULTI-MoS2",
+   "precio": 8,
+   "precioMoneda": "USD",
+   "stock": 12,
+   "categoria": "Aditivos",
+   "foto": "https://raw.githubusercontent.com/mannollubricantes21-lang/Mannol/main/product-images/1796156828006-5zeb33-thumb.webp",
+   "descripcion": ""
+  },
+  {
+   "id": "mannol:703d27a8-ac71-4b5d-be81-e4aaef6a85c1",
+   "nombre": "MOTOR FORCE ENGINE FLUSH",
+   "precio": 12,
+   "precioMoneda": "USD",
+   "stock": 1,
+   "categoria": "Aditivos",
+   "foto": "https://raw.githubusercontent.com/mannollubricantes21-lang/Mannol/main/product-images/1796158865141-knde2k-thumb.webp",
+   "descripcion": ""
+  },
+  {
+   "id": "mannol:c749858e-7ffd-44d2-9609-f77987d8343f",
+   "nombre": "OPTIMUS 15W-40 1L",
+   "precio": 9,
+   "precioMoneda": "USD",
+   "stock": 12,
+   "categoria": "Aceites de Motor",
+   "foto": "https://raw.githubusercontent.com/mannollubricantes21-lang/Mannol/main/product-images/1796159256136-bbyz6z-thumb.webp",
+   "descripcion": ""
+  },
+  {
+   "id": "mannol:3e56b7ed-339f-469b-9778-6305b27925bf",
+   "nombre": "OPTIMUS 80W-90 1L",
+   "precio": 9,
+   "precioMoneda": "USD",
+   "stock": 16,
+   "categoria": "Aceites de Motor",
+   "foto": "https://raw.githubusercontent.com/mannollubricantes21-lang/Mannol/main/product-images/1796159328373-mqew1c-thumb.webp",
+   "descripcion": ""
+  },
+  {
+   "id": "mannol:c9a9ffe0-ed10-4c91-94e8-6ca1f98e1643",
+   "nombre": "OPTIMUS ATF III 1L",
+   "precio": 9,
+   "precioMoneda": "USD",
+   "stock": 15,
+   "categoria": "Aceites de Motor",
+   "foto": "https://raw.githubusercontent.com/mannollubricantes21-lang/Mannol/main/product-images/1796159174899-2faho3-thumb.webp",
+   "descripcion": ""
+  },
+  {
+   "id": "mannol:8da77568-c968-4033-a2d9-4f53ea5cf6b5",
+   "nombre": "ROYAL 10W-40 1L",
+   "precio": 10,
+   "precioMoneda": "USD",
+   "stock": 16,
+   "categoria": "Aceites de Motor",
+   "foto": "https://raw.githubusercontent.com/mannollubricantes21-lang/Mannol/main/product-images/1796158626109-iqsazh-thumb.webp",
+   "descripcion": ""
+  },
+  {
+   "id": "mannol:248ed902-223f-441a-9bef-aa5dc85d5dad",
+   "nombre": "ROYAL 20W-50 4T 1L",
+   "precio": 10,
+   "precioMoneda": "USD",
+   "stock": 15,
+   "categoria": "Aceites de Motor",
+   "foto": "https://raw.githubusercontent.com/mannollubricantes21-lang/Mannol/main/product-images/1796158438378-2ujiqo-thumb.webp",
+   "descripcion": ""
+  },
+  {
+   "id": "mannol:d6a51556-9d52-4c94-8256-23aafc677637",
+   "nombre": "ROYAL DOT-3 500 ml",
+   "precio": 5,
+   "precioMoneda": "USD",
+   "stock": 32,
+   "categoria": "Líquido de freno",
+   "foto": "https://raw.githubusercontent.com/mannollubricantes21-lang/Mannol/main/product-images/1796158550942-c6y4ph-thumb.webp",
+   "descripcion": ""
+  },
+  {
+   "id": "mannol:59a0e20c-0f09-4114-8eb8-232c718a8cf1",
+   "nombre": "TMP 20W-50 1L",
+   "precio": 10,
+   "precioMoneda": "USD",
+   "stock": 20,
+   "categoria": "Aceites de Motor",
+   "foto": "https://raw.githubusercontent.com/mannollubricantes21-lang/Mannol/main/product-images/1796159908300-tesql1-thumb.webp",
+   "descripcion": ""
+  },
+  {
+   "id": "mannol:424908ec-2ab7-4916-aadb-227dee239425",
+   "nombre": "VESLEE OCTANE BOOSTER",
+   "precio": 5,
+   "precioMoneda": "USD",
+   "stock": 55,
+   "categoria": "Aditivos",
+   "foto": "https://raw.githubusercontent.com/mannollubricantes21-lang/Mannol/main/product-images/1796158787913-qnwn0k-thumb.webp",
+   "descripcion": ""
+  }
+ ]
+}
