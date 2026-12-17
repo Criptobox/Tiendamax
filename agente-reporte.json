@@ -1,10 +1,10 @@
 {
-  "generado": "2026-12-16T19:13:49.564431+00:00",
-  "productos": 200,
+  "generado": "2026-12-17T15:31:01.457831+00:00",
+  "productos": 201,
   "urgentes": 36,
   "advertencias": 0,
-  "info": 15,
-  "resumen": "Anoche revisé tus 200 productos y encontré 36 urgente(s), 15 de info.",
+  "info": 16,
+  "resumen": "Anoche revisé tus 201 productos y encontré 36 urgente(s), 16 de info.",
   "detalle": [
     {
       "tipo": "nombre",
@@ -257,9 +257,14 @@
       "detalle": "quedan 3"
     },
     {
+      "tipo": "stock_bajo",
+      "nombre": "Cámara Dahua Dual Light",
+      "detalle": "quedan 3"
+    },
+    {
       "tipo": "agotados",
-      "nombre": "111 agotados",
-      "detalle": "Inversor Tataliken 4000W, Switch Gigabit de 8 Puertos, Báscula Digital de Alta Definición y 108 más"
+      "nombre": "108 agotados",
+      "detalle": "Switch Gigabit de 8 Puertos, Báscula Digital de Alta Definición, Antorcha de Soldadura TIG (KIT Profesional) y 105 más"
     }
   ]
 }
