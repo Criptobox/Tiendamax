@@ -1,0 +1,127 @@
+{
+  "v": 1,
+  "creado": "2026-12-17T04:41:46.772Z",
+  "productos": [
+    {
+      "id": 1797482313570,
+      "nombre": "Cámara Dahua Dual Light",
+      "descripcion": "Esta cámara de seguridad Dahua tipo Eyeball / Turret destaca por su diseño compacto de fácil montaje con base de liberación rápida (Quick Install con pestaña PUSH). Incorpora tecnología de iluminación Smart Dual Light que combina LEDs infrarrojos (IR) para visión nocturna discreta en blanco y negro con luz cálida visible para capturar video a todo color cuando detecta actividad",
+      "imagen": "https://tiendamax.org/imagenes/img_1797482310939.webp",
+      "imagenes": [
+        "https://tiendamax.org/imagenes/img_1797482310939.webp"
+      ],
+      "precioActual": 60,
+      "precioOriginal": 0,
+      "descuento": 0,
+      "stock": 3,
+      "comision": 2000,
+      "comisionMoneda": "MN",
+      "categoria": "SEGURIDAD",
+      "subcategoria": "CÁMARAS",
+      "masVendido": false,
+      "usado": false,
+      "garantia": "",
+      "devolucion": false,
+      "specs": [
+        "🔍 Formato: Eyeball / Turret",
+        "💡 Iluminación: Dual (IR + Luz Cálida)",
+        "🎙️ Audio: Micrófono Integrado (según versión)"
+      ],
+      "fechaAgregado": "2026-12-17T04:38:33.572Z",
+      "almacenId": "alm_1796605239010",
+      "slug": "camara-dahua-dual-light",
+      "rev": 1797482506772
+    },
+    {
+      "id": 1797482503752,
+      "nombre": "Cámara Dahua Bullet",
+      "descripcion": "Esta cámara de seguridad Dahua tipo Bullet (bala) está diseñada para ofrecer una vigilancia direccional fiable tanto en exteriores como en interiores. Su carcasa compacta con soporte articulado de montaje permite orientarla con precisión hacia entradas, pasillos, fachadas, portones o estacionamientos.",
+      "imagen": "https://tiendamax.org/imagenes/img_1797482500985.webp",
+      "imagenes": [
+        "https://tiendamax.org/imagenes/img_1797482500985.webp"
+      ],
+      "precioActual": 60,
+      "precioOriginal": 0,
+      "descuento": 0,
+      "stock": 4,
+      "comision": 2000,
+      "comisionMoneda": "MN",
+      "categoria": "SEGURIDAD",
+      "subcategoria": "CÁMARAS",
+      "masVendido": false,
+      "usado": false,
+      "garantia": "",
+      "devolucion": false,
+      "specs": [
+        "🔍 Formato: Bullet (Tipo Bala)",
+        "💡 Iluminación: Nocturna (LED Integrado)",
+        "🎙️ Audio: Micrófono Integrado (según versión)"
+      ],
+      "fechaAgregado": "2026-12-17T04:41:43.754Z",
+      "ficha": [
+        {
+          "k": "• Marca",
+          "v": "Dahua Technology"
+        },
+        {
+          "k": "• Formato / Carcasa",
+          "v": "Bullet (Tipo Bala) con soporte articulado integrado"
+        },
+        {
+          "k": "• Iluminación",
+          "v": "Módulo LED frontal para visión nocturna",
+          "nota": "IR o Smart Dual Light según variante"
+        },
+        {
+          "k": "• Audio",
+          "v": "Ranura frontal para micrófono integrado",
+          "nota": "según versión"
+        },
+        {
+          "k": "• Color",
+          "v": "Blanco con frontal óptico negro"
+        },
+        {
+          "k": "• Montaje",
+          "v": "Pared o techo"
+        },
+        {
+          "k": "(Nota",
+          "v": "la imagen no muestra la etiqueta ni el código exacto del modelo, por lo que resolución, alcance nocturno, grado de protección IP y tecnología IP o HDCVI deben confirmarse en la caja o etiqueta del equipo.)"
+        }
+      ],
+      "caracteristicas": [
+        {
+          "t": "• Diseño Direccional",
+          "d": "su formato bullet facilita apuntar y cubrir áreas específicas a mediana y larga distancia."
+        },
+        {
+          "t": "• Visión Nocturna Integrada",
+          "d": "cuenta con emisor frontal para mantener una imagen clara en condiciones de poca luz o oscuridad total."
+        },
+        {
+          "t": "• Soporte Ajustable",
+          "d": "base circular robusta con rótula orientable para instalación rápida en pared o techo."
+        },
+        {
+          "t": "• Estética Discreta",
+          "d": "acabado blanco con visera frontal negra para reducir reflejos de luz sobre el lente."
+        }
+      ],
+      "idealPara": [
+        "Videovigilancia de fachadas, portones, garajes, patios, pasillos y exteriores de casas o negocios.",
+        "Sistemas de seguridad CCTV o IP que requieran cobertura focalizada con montaje en pared o techo."
+      ],
+      "incluye": [
+        "1× Cámara de seguridad Dahua tipo Bullet (la presentación exacta de accesorios y caja depende de la variante del fabricante)"
+      ],
+      "almacenId": "alm_1796605239010",
+      "slug": "camara-dahua-bullet",
+      "rev": 1797482506772
+    }
+  ],
+  "eliminados": [],
+  "posiciones": {
+    "1797482503752": "1797482313570"
+  }
+}
