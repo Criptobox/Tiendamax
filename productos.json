@@ -10969,7 +10969,7 @@
     ],
     "categoria": "ENERGIA",
     "subcategoria": "ACCESORIOS",
-    "stock": 7,
+    "stock": 6,
     "masVendido": false,
     "usado": false,
     "slug": "base-paneles",
@@ -10979,11 +10979,14 @@
     "almacenId": "alm_1796605239010",
     "garantia": "",
     "devolucion": false,
-    "rev": 1797449019983,
+    "rev": 1797541133437,
     "specs": [
       "📐 Inclinación Ajustable (15° a 30°)",
       "🔩 Aluminio Anodizado Anticorrosión"
     ],
+    "descripcion": "Kit de soportes inclinables para paneles solares, de aluminio anodizado anticorrosión, que deja poner el módulo con la inclinación correcta según la estación y la latitud. De 15 a 30 grados, capta hasta 25% o 30% más de sol directo que un panel plano y escurre el agua y la suciedad.",
+    "seoTitle": "Base para Paneles en Cuba | TiendaMax",
+    "seoDescription": "Más sol en el panel y menos suciedad encima: soportes inclinables de aluminio anodizado para paneles solares, de 15 a 30 grados.",
     "ficha": [
       {
         "k": "Tipo de Producto",
@@ -11044,10 +11047,7 @@
       "2× Soportes articulados pivotantes delanteros",
       "4× Almohadillas de goma aislantes / selladoras",
       "1× Juego completo de tornillos autorroscantes para techo y pernos de fijación para el marco del panel"
-    ],
-    "seoTitle": "Base para Paneles en Cuba | TiendaMax",
-    "seoDescription": "Más sol en el panel y menos suciedad encima: soportes inclinables de aluminio anodizado para paneles solares, de 15 a 30 grados.",
-    "descripcion": "Kit de soportes inclinables para paneles solares, de aluminio anodizado anticorrosión, que deja poner el módulo con la inclinación correcta según la estación y la latitud. De 15 a 30 grados, capta hasta 25% o 30% más de sol directo que un panel plano y escurre el agua y la suciedad."
+    ]
   },
   {
     "id": 1790963254986,
