@@ -4936,7 +4936,7 @@
   {
     "id": 1782438922547,
     "nombre": "TP-Link Archer AX1450",
-    "precioActual": 80,
+    "precioActual": 90,
     "precioOriginal": 0,
     "descuento": 0,
     "imagen": "https://tiendamax.org/imagenes/img_1782438920638_220090.webp",
@@ -4954,7 +4954,7 @@
     "comisionMoneda": "USD",
     "garantia": "",
     "devolucion": false,
-    "rev": 1797431115194,
+    "rev": 1797523195813,
     "specs": [
       "⚡ Gigabit"
     ],
@@ -6570,7 +6570,7 @@
   {
     "id": 1784569265085,
     "nombre": "Wavlink AC1200",
-    "precioActual": 70,
+    "precioActual": 80,
     "precioOriginal": 0,
     "descuento": 0,
     "imagen": "https://tiendamax.org/imagenes/img_1784569263882.webp",
@@ -6588,7 +6588,7 @@
     "comisionMoneda": "USD",
     "garantia": "",
     "devolucion": false,
-    "rev": 1797431115194,
+    "rev": 1797523195813,
     "specs": [
       "📶 Velocidad Wi-Fi: AC1200 Doble Banda",
       "🔌 Puertos: 1× puerto WAN RJ45 + 4× puertos LAN RJ45"
