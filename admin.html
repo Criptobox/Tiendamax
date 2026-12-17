@@ -8383,19 +8383,62 @@ function cmpAvisoViejo(vj){
    hay un único candidato así: «DOT-4 450» no puede caer en el de 1L
    porque le falta el 450, y si dos míos cumplen (la misma viscosidad en
    dos marcas) no se empareja ninguno y decide la persona con «ya lo
-   tengo». Las palabras se comparan también pegadas («15w40» = «15W - 40»). */
-function cmpPalabras(s){
-  const base = cmpNorm(s).split(' ').filter(Boolean);
-  const set = new Set(base);
-  for(let i = 0; i + 1 < base.length; i++) set.add(base[i] + base[i + 1]);
+   tengo».
+
+   La primera versión dejaba 35 de 47 en «te faltan» aunque muchos ya
+   estaban: la tienda escribe «1 Litro» y Mannol «1L», la marca viene mal
+   escrita en Mannol («DIMASOL» por DIMASOIL), el refrigerante es «G13»
+   allí y «AG13» aquí, los filtros SCT no llevan «Mannol» en mi nombre y
+   el volumen a veces solo está en las specs («Fanfaro GSX 50 20W-50» es
+   la garrafa de 5 L). Por eso las palabras se canonizan antes de
+   comparar —viscosidad pegada (20w50 = 20W-50), volumen en una sola
+   forma (5L = 5 litros, 450ml = 450 ml), sinónimos conocidos— y del
+   producto propio se toman también los volúmenes de specs/ficha. La
+   marca solo se perdona si el resto trae un código de modelo
+   (SH4035P, SM142…): sin eso, «FANFARO 15W-40 5L» caería en el Mannol
+   TS-4 de la misma viscosidad, que es otro producto. Presentaciones y
+   viscosidades distintas nunca casan: son palabras distintas tras
+   canonizar, y el «+» se conserva (G13 no es G13+). */
+const CMP_MANNOL_SINONIMOS = {
+  dimasol: 'dimasoil', break: 'brake', octanaje: 'octane',
+  lf: 'longlife', ag11: 'g11', ag13: 'g13', ag13plus: 'g13plus',
+};
+function cmpMannolCanon(s){
+  let t = String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .replace(/([a-z0-9])\+/g, '$1plus')               // G13+ no es G13
+    .replace(/(\d+)\s*w\s*-?\s*(\d+)/g, '$1w$2')   // 20W-50 = 20w50
+    .replace(/(\d+(?:[.,]\d+)?)\s*(?:litros?|l)\b/g, '$1l')
+    .replace(/(\d+)\s*ml\b/g, '$1ml');
+  return t.replace(/[^a-z0-9]+/g, ' ').trim().split(' ').filter(Boolean)
+    .map(w => CMP_MANNOL_SINONIMOS[w] || w);
+}
+/* Los volúmenes que mi producto declara en specs/ficha, en forma canónica.
+   Solo volúmenes: meter las specs enteras haría casar palabras sueltas de
+   la descripción («cadena» en el aflojatodo) con productos que no son. */
+function cmpMannolVolumenes(m){
+  const textos = [].concat(m.specs || [],
+    (m.ficha || []).map(f => (f && f.v) || ''));
+  const set = new Set();
+  textos.forEach(t => cmpMannolCanon(t).forEach(w => {
+    if(/^\d+(?:[.,]\d+)?(?:l|ml)$/.test(w)) set.add(w);
+  }));
   return set;
 }
 function cmpEmparejarMannol(pri, mios){
-  const suyas = cmpNorm(pri.nombre).split(' ').filter(Boolean);
+  const suyas = cmpMannolCanon(pri.nombre);
   if(suyas.length < 2) return null;
+  /* Código de modelo: letras + 3 o más dígitos (SH4035P, SM142, ST307).
+     Es lo único que permite perdonar la marca: un código así no lo
+     comparten dos productos distintos. */
+  const conCodigo = suyas.some(w => /^[a-z]{1,3}\d{3,}[a-z]?$/.test(w));
   const candidatos = (mios || []).filter(m => {
-    const mias = cmpPalabras(m.nombre);
-    return suyas.every(w => mias.has(w));
+    const mias = new Set(cmpMannolCanon(m.nombre));
+    cmpMannolVolumenes(m).forEach(w => mias.add(w));
+    const faltan = suyas.filter(w => !mias.has(w));
+    if(!faltan.length) return true;
+    /* Solo se perdona la primera palabra (la marca) y solo con código. */
+    return conCodigo && faltan.length === 1 && faltan[0] === suyas[0];
   });
   return candidatos.length === 1 ? candidatos[0] : null;
 }
