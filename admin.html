@@ -7937,9 +7937,14 @@ window.radarNoEs=radarNoEs; window.radarDeshacer=radarDeshacer; window.radarTerm
 
 const CMP_CAT = 'principal-catalogo.json';
 const CMP_FICHAS = 'principal-fichas.json';
+// Segunda fuente: Mannol, solo lo disponible en el almacén Vedado. Lo deja
+// preparado scripts/comparar_mannol.py en el mismo flujo que la principal,
+// así «🔄 Actualizar» refresca las dos. Solo precio de venta y stock: el
+// costo de Mannol no sale de su app.
+const CMP_MANNOL_CAT = 'mannol-catalogo.json';
 // Bajo esto no merece la pena avisar: son redondeos, no cambios de precio.
 const CMP_EPS = 0.005;
-let CMP_DATOS = null, CMP_FICHAS_CACHE = null, CMP_ABIERTO = {}, CMP_PICKER = null;
+let CMP_DATOS = null, CMP_MANNOL_DATOS = null, CMP_FICHAS_CACHE = null, CMP_ABIERTO = {}, CMP_PICKER = null;
 
 /* Emparejamientos y descartes que hace el gestor a mano.
    Hacen falta porque el nombre NO se puede emparejar solo. La principal
@@ -8145,13 +8150,14 @@ function cmpGemelaYaMia(pri, datos, porId, porNombre){
    El orden es el del dinero — primero lo que se puede vender hoy, después lo
    que se está vendiendo y no se puede entregar, y al final lo que hay que
    corregir. */
-function cmpAnalizar(datos, mios){
+function cmpAnalizar(datos, mios, emparejadorExtra){
   const porId = {}, porNombre = {};
   (mios||[]).forEach(p => { porId[String(p.id)] = p; porNombre[cmpNorm(p.nombre)] = p; });
   const g = { repuestos:[], fantasma:[], faltan:[], precio:[], comision:[], dudosas:[] };
 
   (datos.productos||[]).forEach(pri => {
-    const mio = cmpEmparejar(pri, porId, porNombre);
+    const mio = cmpEmparejar(pri, porId, porNombre)
+      || (emparejadorExtra ? emparejadorExtra(pri, mios) : null);
 
     if(!mio){
       // Solo se ofrece subir lo que la principal puede servir hoy. Subir un
@@ -8361,6 +8367,85 @@ function cmpAvisoViejo(vj){
     + `Por eso los botones están apagados y no agoto nada solo. Pídele a la principal que vuelva a publicar su catálogo.`
     + `</div>`;
 }
+
+/* ── Mannol · Almacén Vedado ──────────────────────────────────────────
+   Misma comparación que con la principal, contra mannol-catalogo.json
+   (solo existencia en el Vedado). Se reusa cmpAnalizar tal cual: los ids
+   vienen con prefijo «mannol:» para no chocar con los de AXONTECH en las
+   marcas manuales, y sin comisión en el fichero el grupo de comisiones
+   simplemente no aparece. Como todo lo de Mannol tiene stock, tampoco
+   hay «fantasma» que agotar solo. */
+
+/* En Mannol el nombre es corto («FANFARO DOT-4 450 ml») y en esta tienda
+   largo («Líquido de Frenos Fanfaro 3002 DOT-4 (450 ml)»), así que el
+   nombre exacto no casa casi nunca y todo saldría «te faltan». Se empareja
+   solo cuando TODAS las palabras del nombre de Mannol están en el mío y
+   hay un único candidato así: «DOT-4 450» no puede caer en el de 1L
+   porque le falta el 450, y si dos míos cumplen (la misma viscosidad en
+   dos marcas) no se empareja ninguno y decide la persona con «ya lo
+   tengo». Las palabras se comparan también pegadas («15w40» = «15W - 40»). */
+function cmpPalabras(s){
+  const base = cmpNorm(s).split(' ').filter(Boolean);
+  const set = new Set(base);
+  for(let i = 0; i + 1 < base.length; i++) set.add(base[i] + base[i + 1]);
+  return set;
+}
+function cmpEmparejarMannol(pri, mios){
+  const suyas = cmpNorm(pri.nombre).split(' ').filter(Boolean);
+  if(suyas.length < 2) return null;
+  const candidatos = (mios || []).filter(m => {
+    const mias = cmpPalabras(m.nombre);
+    return suyas.every(w => mias.has(w));
+  });
+  return candidatos.length === 1 ? candidatos[0] : null;
+}
+function cmpMannolHTML(){
+  if(!CMP_MANNOL_DATOS || !Array.isArray(CMP_MANNOL_DATOS.productos)) return '';
+  const g = cmpAnalizar(CMP_MANNOL_DATOS, PRODUCTOS, cmpEmparejarMannol);
+  const t = CMP_MANNOL_DATOS.actualizado
+    ? new Date(CMP_MANNOL_DATOS.actualizado).getTime() : 0;
+  const hace = t ? Math.round((Date.now() - t) / 3600000) : null;
+  const sub = CMP_MANNOL_DATOS.total + ' productos con existencia · leído '
+    + (hace === null ? '—' : hace < 1 ? 'hace menos de 1 h' : 'hace ' + hace + ' h')
+    + ' · solo Vedado';
+  const bloques = [];
+  bloques.push(cmpBloque('manfal', '➕', 'Te faltan por subir',
+    'Están en el Vedado con existencias y no aparecen en tu web. Si alguno ya lo tienes con otro nombre, '
+    + 'dilo con «ya lo tengo» y desde entonces se le comparan precio y stock.',
+    g.faltan.map(r => cmpFila('manfal',
+      '<b>' + esc(r.pri.nombre) + '</b><small>' + cmpDinero(r.pri.precio, r.pri.precioMoneda)
+        + ' · ' + r.pri.stock + ' disponibles'
+        + (r.pri.categoria ? ' · ' + esc(r.pri.categoria) : '') + '</small>'
+        + `<div class="cmp-acc">`
+        + `<button type="button" onclick="cmpAbrirPicker('${cmpIdAttr(r.pri)}')">✓ ya lo tengo</button>`
+        + `<button type="button" onclick="cmpOcultar('${cmpIdAttr(r.pri)}')">✕ no me interesa</button>`
+        + `</div>`
+        + (CMP_PICKER === String(r.pri.id) ? cmpPickerHTML(r.pri) : ''),
+      `<button type="button" class="cmp-b cmp-b-ok" onclick="cmpRellenar('${cmpIdAttr(r.pri)}')">Rellenar</button>`,
+      r.pri.foto)),
+    false));
+  bloques.push(cmpBloque('manrep', '🔄', 'Repuso en el Vedado y tú los tienes agotados',
+    'Son ventas que puedes hacer hoy: tu web dice agotado y en el Vedado sí hay.',
+    g.repuestos.map(r => cmpFila('manrep',
+      cmpNombreFila(r) + '<small>' + cmpDinero(r.pri.precio, r.pri.precioMoneda)
+        + ' · en el Vedado hay ' + r.pri.stock + '</small>',
+      `<button type="button" class="cmp-b cmp-b-ok" onclick="cmpPonerStock('${cmpIdAttr(r.mio)}',${r.pri.stock})">Poner ${r.pri.stock}</button>`,
+      r.mio.imagen)), true));
+  const _pre = cmpPartir(g.precio, r => cmpFila('manpre',
+      cmpNombreFila(r) + '<small>tú ' + cmpDinero(r.de, r.moneda) + ' → Mannol '
+        + cmpDinero(r.a, r.moneda) + '</small>',
+      `<button type="button" class="cmp-b cmp-b-ok" onclick="cmpPonerPrecio('${cmpIdAttr(r.mio)}',${r.a})">Poner ${cmpDinero(r.a, r.moneda)}</button>`,
+      r.mio.imagen, r.dormido));
+  bloques.push(cmpBloque('manpre', '💲', 'Precios que difieren',
+    'El precio de Mannol en el Vedado no es el de tu web.',
+    _pre.hoy, false, '', _pre.dormidas));
+  const cuerpo = bloques.join('')
+    || '<div class="empty" style="padding:18px"><div class="ico">✅</div>'
+       + 'Tu catálogo coincide con Mannol en el Vedado.</div>';
+  return '<div class="section cmp-bloque" style="margin-top:18px">'
+    + '<div class="cmp-cab" style="cursor:default"><span class="cmp-tit">🛢️ Mannol · Almacén Vedado</span></div>'
+    + '<p class="cmp-porque">' + esc(sub) + '</p></div>' + cuerpo;
+}
 function cmpRender(){
   const caja = $('#cmp-cuerpo'), sub = $('#cmp-sub');
   if(!caja) return;
@@ -8399,7 +8484,7 @@ function cmpRender(){
     caja.innerHTML = (vj.viejo ? cmpAvisoViejo(vj) : '') + '<div class="empty" style="padding:26px"><div class="ico">' + (vj.viejo ? '🕰️' : '✅') + '</div>'
       + (vj.viejo ? 'Con los datos que tengo (de hace ' + vj.dias + ' días) no hay diferencias, pero no me fío de ellos.'
                   : 'Tu catálogo coincide con la principal: mismos precios, mismas comisiones y nada por subir.')
-      + '</div>';
+      + '</div>' + cmpMannolHTML();
     return;
   }
 
@@ -8472,7 +8557,7 @@ function cmpRender(){
     + '1500 MN y $1,80 son casi lo mismo, y cambiar uno por otro te cuesta dinero de verdad.',
     _dud.hoy, false, '', _dud.dormidas));
 
-  caja.innerHTML = (vj.viejo ? cmpAvisoViejo(vj) : '') + (bloques.join('') || '');
+  caja.innerHTML = (vj.viejo ? cmpAvisoViejo(vj) : '') + (bloques.join('') || '') + cmpMannolHTML();
 }
 
 /* ── Los botones ────────────────────────────────────────────────────
@@ -8514,7 +8599,9 @@ function cmpAbrirEnProductos(id){
    el formulario escrito y la foto abierta en otra pestaña, y el gestor
    revisa, elige la foto y guarda él. */
 async function cmpRellenar(idPri){
-  const pri = (CMP_DATOS.productos||[]).find(p => String(p.id) === String(idPri));
+  const pri = (CMP_DATOS.productos||[]).find(p => String(p.id) === String(idPri))
+    || ((CMP_MANNOL_DATOS && CMP_MANNOL_DATOS.productos) || [])
+        .find(p => String(p.id) === String(idPri));
   if(!pri) return;
   if(!CMP_FICHAS_CACHE){
     try{
@@ -8526,7 +8613,7 @@ async function cmpRellenar(idPri){
   go('agregar');
   const set = (sel, v) => { const el = $(sel); if(el && v != null && v !== '') el.value = v; };
   set('#productName', pri.nombre);
-  set('#productDescription', ficha.descripcion || '');
+  set('#productDescription', ficha.descripcion || pri.descripcion || '');
   set('#productPriceActual', pri.precio || '');
   set('#productStock', pri.stock || 0);
   set('#productGarantia', ficha.garantia || '');
@@ -8595,7 +8682,9 @@ function cmpCandidatos(pri, filtro){
     .filter(p => !q || cmpNorm(p.nombre).includes(q))
     .map(p => {
       const otro = yaCon[String(p.id)];
-      const fichaOtro = otro && (CMP_DATOS.productos || []).find(x => String(x.id) === otro);
+      const fichaOtro = otro && ((CMP_DATOS.productos || [])
+        .concat((CMP_MANNOL_DATOS && CMP_MANNOL_DATOS.productos) || []))
+        .find(x => String(x.id) === otro);
       return {p, n: q ? 1 : cmpParecido(pri.nombre, p.nombre),
               ya: fichaOtro ? fichaOtro.nombre : (otro ? 'otra ficha' : '')};
     })
@@ -8734,6 +8823,16 @@ async function cmpCargar(forzar){
       const masViejo = CMP_DATOS && CMP_DATOS.actualizado && d && d.actualizado
                        && d.actualizado < CMP_DATOS.actualizado;
       if(d && Array.isArray(d.productos) && !masViejo) CMP_DATOS = d;
+    }
+  }catch(e){}
+  try{
+    const rm = await fetch(CMP_MANNOL_CAT + (forzar ? '?_=' + Date.now() : ''),
+                           forzar ? {cache:'no-store'} : {});
+    if(rm.ok){
+      const dm = await rm.json();
+      const masViejoM = CMP_MANNOL_DATOS && CMP_MANNOL_DATOS.actualizado
+        && dm && dm.actualizado && dm.actualizado < CMP_MANNOL_DATOS.actualizado;
+      if(dm && Array.isArray(dm.productos) && !masViejoM) CMP_MANNOL_DATOS = dm;
     }
   }catch(e){}
   cmpRender();
