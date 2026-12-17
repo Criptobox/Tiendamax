@@ -55,6 +55,14 @@ jobs:
           AVISO_TELEGRAM: ${{ runner.temp }}/aviso-principal.txt
         run: python scripts/comparar_principal.py
 
+      # Segunda fuente de 🔀 Comparar: Mannol, solo lo disponible en el
+      # almacén Vedado. Si falla, no tumba la lectura de AXONTECH ni borra
+      # mannol-catalogo.json: el script sale con 0 y el fichero anterior
+      # sigue valiendo.
+      - name: Leer Mannol (almacén Vedado)
+        continue-on-error: true
+        run: python scripts/comparar_mannol.py
+
       - name: Commit y push
         id: commit
         env:
@@ -66,7 +74,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           # productos.json/-lite.json solo cambian si el script agotó algo que
           # la principal ya no puede servir (ver agotar_mios).
-          FICHEROS="principal-catalogo.json principal-fichas.json productos.json productos-lite.json"
+          FICHEROS="principal-catalogo.json principal-fichas.json mannol-catalogo.json productos.json productos-lite.json"
           preparar() {
             git add $FICHEROS
             if git diff --cached --quiet; then return 1; fi
@@ -97,6 +105,7 @@ jobs:
             git fetch origin main
             git reset --hard origin/main
             python scripts/comparar_principal.py
+            python scripts/comparar_mannol.py || true
             if ! preparar; then
               echo "Otra corrida ya lo dejó al día."
               exit 0
