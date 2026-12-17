@@ -1,7 +1,7 @@
 {
- "actualizado": "2026-12-16T20:13:57Z",
+ "actualizado": "2026-12-17T04:36:06Z",
  "origen": "https://axontech92.github.io/AXONTECH/",
- "total": 119,
+ "total": 122,
  "productos": [
   {
    "id": "1790612424343",
@@ -74,7 +74,7 @@
    "nombre": "Base para paneles",
    "precio": 45.0,
    "precioMoneda": "USD",
-   "stock": 16,
+   "stock": 8,
    "categoria": "Energia",
    "comision": 5.0,
    "comisionMoneda": "USD",
@@ -452,6 +452,16 @@
    "foto": "https://axontech92.github.io/AXONTECH/photos/p-1781377297283-cc909b2a.webp"
   },
   {
+   "id": "1797481181343",
+   "nombre": "Cámara DAHUA DH-HAC-HDW1500TQ-IL-T",
+   "precio": 0.0,
+   "precioMoneda": "USD",
+   "stock": 3,
+   "categoria": "Seguridad",
+   "comision": 2000.0,
+   "comisionMoneda": "MN"
+  },
+  {
    "id": "1792811595295",
    "nombre": "Cámara de reversa",
    "precio": 30.0,
@@ -461,6 +471,16 @@
    "comision": 1500.0,
    "comisionMoneda": "MN",
    "foto": "https://axontech92.github.io/AXONTECH/photos/p-1792811595295-add27c26.webp"
+  },
+  {
+   "id": "1797481363830",
+   "nombre": "Cámara de Seguridad Smart Dual Light 2 MP - Dahua",
+   "precio": 0.0,
+   "precioMoneda": "USD",
+   "stock": 4,
+   "categoria": "Seguridad",
+   "comision": 2000.0,
+   "comisionMoneda": "MN"
   },
   {
    "id": "1778384078432",
@@ -1328,8 +1348,18 @@
    "comision": 10.0,
    "comisionMoneda": "USD",
    "foto": "https://axontech92.github.io/AXONTECH/photos/p-1788560867958-06577344.webp"
+  },
+  {
+   "id": "1797480687208",
+   "nombre": "🛵 BICIMOTO GRILLO JMD – 3000W",
+   "precio": 1500.0,
+   "precioMoneda": "USD",
+   "stock": 5,
+   "categoria": "Motos",
+   "comision": 50.0,
+   "comisionMoneda": "USD"
   }
  ],
  "reservasDesconocidas": true,
- "origenActualizado": "2026-12-16T17:19:42.092Z"
+ "origenActualizado": "2026-12-17T04:24:27.058Z"
 }

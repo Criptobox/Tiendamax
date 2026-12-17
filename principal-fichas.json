@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-10-30T20:32:56Z",
+ "actualizado": "2026-12-17T04:36:06Z",
  "fichas": {
   "1790612424343": {
    "descripcion": "5 ac loco version US"
@@ -65,6 +65,12 @@
   "1787089756274": {
    "descripcion": "Tipo: Controlador solar MPPT de alta eficiencia.\nPotencia máxima: 1200 W.\nVoltaje de batería seleccionable: 48 V, 60 V o 72 V mediante interruptor.\nVoltaje de entrada solar indicado: 12–60 V DC.\nVoltajes de carga: compatibles con sistemas de 48 V, 60 V y 72 V.\nTecnología MPPT: aprovecha mejor la energía disponible de los paneles solares.\nPantalla LCD: muestra voltaje, corriente de carga, potencia y voltaje de carga.\nCorriente de carga: se ajusta automáticamente según la energía solar disponible y el sistema.\nIndicadores de estado: muestra información de carga, batería y funcionamiento del MPPT.\nAplicación: diseñado para sistemas solares de 48/60/72 V, especialmente bancos de baterías de mayor voltaje.",
    "garantia": "Probar el equipo al momento de la compra"
+  },
+  "1797481181343": {
+   "descripcion": "1. Permite hablar desde el móvil hacia la cámara, mediante la aplicación compatible.\n2. En la ficha técnica de la variante oficial equivalente se especifica comunicación de hasta 8 metros. \n3. Calidad de imagen\nResolución Full HD 1920 × 1080.\n30 imágenes por segundo en NTSC.\nLente de 2,8 mm.\nÁngulo horizontal aproximado de 111°.\nReducción digital de ruido 3DNR.\nDWDR para mejorar imágenes con contrastes de iluminación. \n4. Resistencia y alimentación\nIP67: protección contra polvo y agua.\nAlimentación de 12 V DC.\nInstalación en interiores y exteriores.\nMontaje en pared o techo."
+  },
+  "1797481363830": {
+   "descripcion": "1. Resolución real de 5 MP: ofrece imágenes de alta definición y mayor nivel de detalle.\n2. Formato panorámico 16:9:\nproporciona una imagen con proporciones panorámicas.\n3. Tecnología HDCVI: permite transmitir video mediante sistemas de videovigilancia compatibles con HDCVI.\n4. Smart Dual Light: combina iluminación infrarroja y luz LED blanca para mejorar la vigilancia nocturna.\n5. Iluminación de doble núcleo (Dual-Core Light): integra dos tecnologías de iluminación para diferentes condiciones de vigilancia.\n6. Múltiples modos de iluminación: permite diferentes modalidades de iluminación según la configuración.\n7. Audio digital HDCVI: admite transmisión de audio digital a través del sistema HDCVI compatible.\n8. Protección IP67: resistente al polvo y protegida frente a la inmersión temporal en agua.\n9.Visión nocturna infrarroja (IR): permite captar imágenes en condiciones de poca o ninguna iluminación.\n10. Diseño tipo bala (Bullet): formato práctico para instalaciones en exteriores y vigilancia de perímetros."
   },
   "1777924248270": {
    "descripcion": "[ROUTERS]\nEnrutador WiFi WAVLINK AC1200 de doble banda 5 GHz + 2.4 GHz, enrutador inalámbrico para hogar y juegos con puertos Ethernet Gigabit WAN/LAN, 4 antenas de alta ganancia de 5 dBi, compatible con modo enrutador/AP/WISP"
@@ -208,6 +214,9 @@
   },
   "1786509303890": {
    "descripcion": "Ubiquiti UniFi AC Mesh (UAP-AC-M): \n\n- Wi-Fi 5 (802.11ac)\n- Doble banda: 2.4 GHz + 5 GHz\n- 2×2 MIMO\n- Hasta aproximadamente 1.1 Gbps agregados entre ambas bandas.\n- 1 puerto Gigabit Ethernet\n- Alimentación PoE / PoE pasivo 24 V\n- Uso interior y exterior\nAntenas omnidireccionales para cobertura de 360°\n- Tiene 2 conectores RP-SMA, por lo que también puedes utilizar antenas externas.\n- Se administra mediante UniFi Network."
+  },
+  "1797480687208": {
+   "descripcion": "🔋 Batería de litio 48V / 50Ah.\n⚡ Motor de 3000W.\n🛣️ Autonomía: 100–120 km.\n🎛️ Controladora VOTOL EM-50 programable.\n🏁 3 velocidades, marcha atrás y Parking.\n🛑 Frenos de disco delanteros y traseros.\n💡 Iluminación Full LED.\n🔊 MP3, Bluetooth, USB y Micro SD.\n🔐 Alarma con 2 juegos de llaves.\n🛞 Gomas 90/90-14.\n🔧 Suspensión trasera de gas.\n\nColores disponibles: \n❤️ Rojo\n💙 Azul\n💜 Morado\n⚫ Negro"
   }
  }
 }
