@@ -14408,7 +14408,7 @@
     "precioOriginal": 0,
     "descuento": 0,
     "stock": 13,
-    "comision": 0.5,
+    "comision": 0.4,
     "comisionMoneda": "USD",
     "categoria": "LUBRICANTES",
     "subcategoria": "GRASAS",
@@ -17198,7 +17198,7 @@
     "id": 1797522000000,
     "nombre": "Aceite de Motor Fanfaro 15W-40 (5 L)",
     "precioActual": 25,
-    "imagen": "https://tiendamax.org/imagenes/img_1797522000000.webp",
+    "imagen": "https://tiendamax.org/imagenes/img_1797522000000_v2.webp",
     "categoria": "LUBRICANTES",
     "subcategoria": "ACEITE DE MOTOR",
     "stock": 2,
@@ -17219,7 +17219,7 @@
       "🚗 Aceite de motor"
     ],
     "imagenes": [
-      "https://tiendamax.org/imagenes/img_1797522000000.webp"
+      "https://tiendamax.org/imagenes/img_1797522000000_v2.webp"
     ],
     "ficha": [
       {
@@ -17272,7 +17272,7 @@
     "id": 1797522001000,
     "nombre": "Fluido ATF Mannol ATF-A 8203 (1 L)",
     "precioActual": 10,
-    "imagen": "https://tiendamax.org/imagenes/img_1797522001000.webp",
+    "imagen": "https://tiendamax.org/imagenes/img_1797522001000_v2.webp",
     "categoria": "LUBRICANTES",
     "subcategoria": "ACEITE DE TRANSMISIÓN",
     "stock": 2,
@@ -17293,7 +17293,7 @@
       "🚗 Caja automática y dirección"
     ],
     "imagenes": [
-      "https://tiendamax.org/imagenes/img_1797522001000.webp"
+      "https://tiendamax.org/imagenes/img_1797522001000_v2.webp"
     ],
     "ficha": [
       {
@@ -17346,7 +17346,7 @@
     "id": 1797522002000,
     "nombre": "Fluido ATF Mannol ATF-A 8203 (4 L)",
     "precioActual": 30,
-    "imagen": "https://tiendamax.org/imagenes/img_1797522002000.webp",
+    "imagen": "https://tiendamax.org/imagenes/img_1797522002000_v2.webp",
     "categoria": "LUBRICANTES",
     "subcategoria": "ACEITE DE TRANSMISIÓN",
     "stock": 7,
@@ -17367,7 +17367,7 @@
       "🚗 Caja automática y dirección"
     ],
     "imagenes": [
-      "https://tiendamax.org/imagenes/img_1797522002000.webp"
+      "https://tiendamax.org/imagenes/img_1797522002000_v2.webp"
     ],
     "ficha": [
       {
@@ -17420,7 +17420,7 @@
     "id": 1797522003000,
     "nombre": "Fluido ATF Mannol Dexron VI 8207 (1 L)",
     "precioActual": 15,
-    "imagen": "https://tiendamax.org/imagenes/img_1797522003000.webp",
+    "imagen": "https://tiendamax.org/imagenes/img_1797522003000_v2.webp",
     "categoria": "LUBRICANTES",
     "subcategoria": "ACEITE DE TRANSMISIÓN",
     "stock": 20,
@@ -17441,7 +17441,7 @@
       "🚗 Caja automática"
     ],
     "imagenes": [
-      "https://tiendamax.org/imagenes/img_1797522003000.webp"
+      "https://tiendamax.org/imagenes/img_1797522003000_v2.webp"
     ],
     "ficha": [
       {
@@ -17494,7 +17494,7 @@
     "id": 1797522004000,
     "nombre": "Aceite de Motor Optimus 15W-40 (946 ml)",
     "precioActual": 9,
-    "imagen": "https://tiendamax.org/imagenes/img_1797522004000.webp",
+    "imagen": "https://tiendamax.org/imagenes/img_1797522004000_v2.webp",
     "categoria": "LUBRICANTES",
     "subcategoria": "ACEITE DE MOTOR",
     "stock": 12,
@@ -17515,7 +17515,7 @@
       "🚗 Motor diésel y gasolina"
     ],
     "imagenes": [
-      "https://tiendamax.org/imagenes/img_1797522004000.webp"
+      "https://tiendamax.org/imagenes/img_1797522004000_v2.webp"
     ],
     "ficha": [
       {
@@ -17568,7 +17568,7 @@
     "id": 1797522005000,
     "nombre": "Aceite de Transmisión Optimus 80W-90 GL-5 (946 ml)",
     "precioActual": 9,
-    "imagen": "https://tiendamax.org/imagenes/img_1797522005000.webp",
+    "imagen": "https://tiendamax.org/imagenes/img_1797522005000_v2.webp",
     "categoria": "LUBRICANTES",
     "subcategoria": "ACEITE DE TRANSMISIÓN",
     "stock": 16,
@@ -17589,7 +17589,7 @@
       "🚗 Diferencial y caja manual"
     ],
     "imagenes": [
-      "https://tiendamax.org/imagenes/img_1797522005000.webp"
+      "https://tiendamax.org/imagenes/img_1797522005000_v2.webp"
     ],
     "ficha": [
       {
@@ -17642,7 +17642,7 @@
     "id": 1797522006000,
     "nombre": "Fluido ATF Optimus Dexron III (946 ml)",
     "precioActual": 9,
-    "imagen": "https://tiendamax.org/imagenes/img_1797522006000.webp",
+    "imagen": "https://tiendamax.org/imagenes/img_1797522006000_v2.webp",
     "categoria": "LUBRICANTES",
     "subcategoria": "ACEITE DE TRANSMISIÓN",
     "stock": 15,
@@ -17663,7 +17663,7 @@
       "🚗 Caja automática"
     ],
     "imagenes": [
-      "https://tiendamax.org/imagenes/img_1797522006000.webp"
+      "https://tiendamax.org/imagenes/img_1797522006000_v2.webp"
     ],
     "ficha": [
       {
@@ -17716,7 +17716,7 @@
     "id": 1797522007000,
     "nombre": "Aceite de Motor ROYAL Super 10W-40 (1 L)",
     "precioActual": 10,
-    "imagen": "https://tiendamax.org/imagenes/img_1797522007000.webp",
+    "imagen": "https://tiendamax.org/imagenes/img_1797522007000_v2.webp",
     "categoria": "LUBRICANTES",
     "subcategoria": "ACEITE DE MOTOR",
     "stock": 16,
@@ -17737,7 +17737,7 @@
       "🚗 Motor de gasolina"
     ],
     "imagenes": [
-      "https://tiendamax.org/imagenes/img_1797522007000.webp"
+      "https://tiendamax.org/imagenes/img_1797522007000_v2.webp"
     ],
     "ficha": [
       {
@@ -17790,7 +17790,7 @@
     "id": 1797522008000,
     "nombre": "Aceite para Moto 4T ROYAL Super 20W-50 (1 L)",
     "precioActual": 10,
-    "imagen": "https://tiendamax.org/imagenes/img_1797522008000.webp",
+    "imagen": "https://tiendamax.org/imagenes/img_1797522008000_v2.webp",
     "categoria": "LUBRICANTES",
     "subcategoria": "ACEITE PARA MOTOS",
     "stock": 15,
@@ -17811,7 +17811,7 @@
       "🛡️ Viscosidad: SAE 20W-50"
     ],
     "imagenes": [
-      "https://tiendamax.org/imagenes/img_1797522008000.webp"
+      "https://tiendamax.org/imagenes/img_1797522008000_v2.webp"
     ],
     "ficha": [
       {
@@ -17938,7 +17938,7 @@
     "id": 1797522010000,
     "nombre": "Grasa Mannol High Temperature LC2 Ester 8029",
     "precioActual": 8,
-    "imagen": "https://tiendamax.org/imagenes/img_1797522010000.webp",
+    "imagen": "https://tiendamax.org/imagenes/img_1797522010000_v2.webp",
     "categoria": "LUBRICANTES",
     "subcategoria": "GRASAS",
     "stock": 35,
@@ -17959,7 +17959,7 @@
       "🔩 Rodamientos y cardanes"
     ],
     "imagenes": [
-      "https://tiendamax.org/imagenes/img_1797522010000.webp"
+      "https://tiendamax.org/imagenes/img_1797522010000_v2.webp"
     ],
     "ficha": [
       {
@@ -18012,7 +18012,7 @@
     "id": 1797522011000,
     "nombre": "Limpiador de Inyectores Mannol Injector Cleaner 9957 (250 ml)",
     "precioActual": 8,
-    "imagen": "https://tiendamax.org/imagenes/img_1797522011000.webp",
+    "imagen": "https://tiendamax.org/imagenes/img_1797522011000_v2.webp",
     "categoria": "LUBRICANTES",
     "subcategoria": "ADITIVOS",
     "stock": 29,
@@ -18033,7 +18033,7 @@
       "🚗 Gasolina MPI, GDI y carburador"
     ],
     "imagenes": [
-      "https://tiendamax.org/imagenes/img_1797522011000.webp"
+      "https://tiendamax.org/imagenes/img_1797522011000_v2.webp"
     ],
     "ficha": [
       {
@@ -18086,7 +18086,7 @@
     "id": 1797522012000,
     "nombre": "Sellador de Fugas de Aceite Mannol Oil Leak-Stop 9423 (250 ml)",
     "precioActual": 8,
-    "imagen": "https://tiendamax.org/imagenes/img_1797522012000.webp",
+    "imagen": "https://tiendamax.org/imagenes/img_1797522012000_v2.webp",
     "categoria": "LUBRICANTES",
     "subcategoria": "ADITIVOS",
     "stock": 31,
@@ -18107,7 +18107,7 @@
       "🚗 Todo tipo de motor"
     ],
     "imagenes": [
-      "https://tiendamax.org/imagenes/img_1797522012000.webp"
+      "https://tiendamax.org/imagenes/img_1797522012000_v2.webp"
     ],
     "ficha": [
       {
@@ -18160,7 +18160,7 @@
     "id": 1797522013000,
     "nombre": "Limpiador de Inyectores Diésel Mannol Diesel Jet Cleaner 9956 (250 ml)",
     "precioActual": 8,
-    "imagen": "https://tiendamax.org/imagenes/img_1797522013000.webp",
+    "imagen": "https://tiendamax.org/imagenes/img_1797522013000_v2.webp",
     "categoria": "LUBRICANTES",
     "subcategoria": "ADITIVOS",
     "stock": 11,
@@ -18181,7 +18181,7 @@
       "🚗 Diésel turbo y atmosférico"
     ],
     "imagenes": [
-      "https://tiendamax.org/imagenes/img_1797522013000.webp"
+      "https://tiendamax.org/imagenes/img_1797522013000_v2.webp"
     ],
     "ficha": [
       {
@@ -18234,7 +18234,7 @@
     "id": 1797522014000,
     "nombre": "Limpiador de Cadenas Mannol Chain Cleaner 7904 (400 ml)",
     "precioActual": 8,
-    "imagen": "https://tiendamax.org/imagenes/img_1797522014000.webp",
+    "imagen": "https://tiendamax.org/imagenes/img_1797522014000_v2.webp",
     "categoria": "LUBRICANTES",
     "subcategoria": "MANTENIMIENTO",
     "stock": 6,
@@ -18255,7 +18255,7 @@
       "🧽 Limpia antes de engrasar"
     ],
     "imagenes": [
-      "https://tiendamax.org/imagenes/img_1797522014000.webp"
+      "https://tiendamax.org/imagenes/img_1797522014000_v2.webp"
     ],
     "ficha": [
       {
@@ -18456,7 +18456,7 @@
     "id": 1797522017000,
     "nombre": "Desodorizante de Aire Acondicionado Mannol Air-Con Fresh 9978 (200 ml)",
     "precioActual": 5,
-    "imagen": "https://tiendamax.org/imagenes/img_1797522017000.webp",
+    "imagen": "https://tiendamax.org/imagenes/img_1797522017000_v2.webp",
     "categoria": "LUBRICANTES",
     "subcategoria": "MANTENIMIENTO",
     "stock": 8,
@@ -18477,7 +18477,7 @@
       "🧽 Sin quitar el filtro"
     ],
     "imagenes": [
-      "https://tiendamax.org/imagenes/img_1797522017000.webp"
+      "https://tiendamax.org/imagenes/img_1797522017000_v2.webp"
     ],
     "ficha": [
       {
@@ -18530,7 +18530,7 @@
     "id": 1797522018000,
     "nombre": "Espuma Limpiadora de Tapicería Mannol Textile Foam 9931 (650 ml)",
     "precioActual": 8,
-    "imagen": "https://tiendamax.org/imagenes/img_1797522018000.webp",
+    "imagen": "https://tiendamax.org/imagenes/img_1797522018000_v2.webp",
     "categoria": "LUBRICANTES",
     "subcategoria": "MANTENIMIENTO",
     "stock": 16,
@@ -18551,7 +18551,7 @@
       "🧽 Espuma activa"
     ],
     "imagenes": [
-      "https://tiendamax.org/imagenes/img_1797522018000.webp"
+      "https://tiendamax.org/imagenes/img_1797522018000_v2.webp"
     ],
     "ficha": [
       {
@@ -18604,7 +18604,7 @@
     "id": 1797522019000,
     "nombre": "Limpiador de Neumáticos Mannol Tire Cleaner 9673 (650 ml)",
     "precioActual": 8,
-    "imagen": "https://tiendamax.org/imagenes/img_1797522019000.webp",
+    "imagen": "https://tiendamax.org/imagenes/img_1797522019000_v2.webp",
     "categoria": "LUBRICANTES",
     "subcategoria": "MANTENIMIENTO",
     "stock": 5,
@@ -18625,7 +18625,7 @@
       "🧽 Recupera el negro"
     ],
     "imagenes": [
-      "https://tiendamax.org/imagenes/img_1797522019000.webp"
+      "https://tiendamax.org/imagenes/img_1797522019000_v2.webp"
     ],
     "ficha": [
       {
