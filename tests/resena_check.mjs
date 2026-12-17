@@ -47,7 +47,7 @@ const cumpleRegla = r => r && ['autor','texto','estrellas','fecha','ts'].every(k
     && (typeof r.ts === 'number' || (r.ts && r.ts['.sv'] === 'timestamp'));
 ok(/estrellas/.test(REGLA) && /texto/.test(REGLA), 'no encontré la regla de /resenas');
 
-const PID = '1777924118004';   // Inversor Tataliken 4000W: tiene su p/producto-<id>.html
+const PID = '1783179800783';   // Inversor Tataliken 4000W (24V): tiene su p/producto-<id>.html
 const navegador = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium' });
 const erroresJs = [];
 const PUTS = [];
@@ -74,8 +74,8 @@ const nuevoCtx = async (vp) => {
     const t = await p.evaluate(() => ({ h1: document.getElementById('titulo').textContent, autor: document.getElementById('autor').value,
         img: !document.getElementById('img').classList.contains('vacia'), foto: document.getElementById('img').getAttribute('src') || '', fila: getComputedStyle(document.getElementById('autor').parentNode).display, tipo: document.getElementById('autor').type, btn: document.getElementById('enviar').disabled,
         paso2: document.getElementById('paso2').classList.contains('ver') }));
-    ok(/^Hola Mario, ¿qué tal tu Inversor Tataliken 4000W\?$/.test(t.h1), `el título nombra al cliente y al producto, sin emoji: «${t.h1}»`);
-    ok(t.autor === 'Mario', 'el nombre viene puesto'); ok(t.foto.indexOf('/imagenes/img_1777924118004.webp') !== -1, 'la foto es la real del producto, no la tarjeta og: ' + t.foto); ok(t.fila === 'none' && t.tipo === 'hidden', 'con ?n= la fila "Tu nombre" no se duplica (oculta, valor en input oculto)');
+    ok(/^Hola Mario, ¿qué tal tu Inversor Tataliken 4000W \(24V\)\?$/.test(t.h1), `el título nombra al cliente y al producto, sin emoji: «${t.h1}»`);
+    ok(t.autor === 'Mario', 'el nombre viene puesto'); ok(t.foto.indexOf('/imagenes/img_1785946325577.webp') !== -1, 'la foto es la real del producto, no la tarjeta og: ' + t.foto); ok(t.fila === 'none' && t.tipo === 'hidden', 'con ?n= la fila "Tu nombre" no se duplica (oculta, valor en input oculto)');
     ok(t.img, 'la imagen del producto se ve');
     ok(t.btn && !t.paso2, 'sin estrellas no se puede publicar y el resto aún no se ve');
     ok(!pedidos.some(u => /tm-bundle|productos(-lite)?\.json|bundle\.css/.test(u)), 'no baja el bundle ni el catálogo: ' + pedidos.filter(u => /bundle|productos/.test(u)).join(' '));
@@ -105,7 +105,7 @@ const nuevoCtx = async (vp) => {
         ok(cumpleRegla(put.body), 'lo publicado no pasa la regla de Firebase: ' + JSON.stringify(put.body));
         ok(put.body.estrellas === 5 && put.body.texto === sugs2[1] && put.body.autor === 'Mario', 'contenido: ' + JSON.stringify(put.body));
         ok(put.body.comprador === true, 'desde el enlace del seguimiento sale marcada como compra');
-        ok(put.body.productoNombre === 'Inversor Tataliken 4000W', 'productoNombre: ' + put.body.productoNombre);
+        ok(put.body.productoNombre === 'Inversor Tataliken 4000W (24V)', 'productoNombre: ' + put.body.productoNombre);
         ok(put.body.ts && put.body.ts['.sv'] === 'timestamp', 'la hora la pone el servidor (un móvil con la hora mal no ve su reseña rechazada)');
     }
     ok(await p.evaluate(() => /Gracias, Mario/.test(document.getElementById('gTitulo').textContent)), 'tras publicar, da las gracias por el nombre');
@@ -143,7 +143,7 @@ const nuevoCtx = async (vp) => {
     const r = await p.evaluate(() => ({ malo: getComputedStyle(document.getElementById('malo')).display !== 'none',
         wa: document.getElementById('waMalo').href, chips: [...document.querySelectorAll('#chips .sug')].map(c => c.textContent),
         h1: document.getElementById('titulo').textContent, ancho: document.documentElement.scrollWidth, fila: getComputedStyle(document.getElementById('autor').parentNode).display }));
-    ok(r.malo && /wa\.me\/5354320170/.test(r.wa) && decodeURIComponent(r.wa).includes('Inversor Tataliken 4000W'), 'con 2 ★ ofrece WhatsApp nombrando el producto: ' + r.wa);
+    ok(r.malo && /wa\.me\/5354320170/.test(r.wa) && decodeURIComponent(r.wa).includes('Inversor Tataliken 4000W (24V)'), 'con 2 ★ ofrece WhatsApp nombrando el producto: ' + r.wa);
     const MALAS = ['Tardó mucho en llegar y tuve que estar insistiendo.', 'No funciona como esperaba.', 'No era lo que esperaba por lo que vi en las fotos.', 'Tuve un problema con el producto y todavía espero solución.', 'La atención fue lenta y me quedé con dudas.'];
     ok(r.chips.length === 3 && r.chips.every(t => MALAS.includes(t)), 'con 2 ★ las frases son de queja: ' + r.chips.join(', '));
     ok(/^¿Qué tal tu Inversor/.test(r.h1), 'sin nombre en el enlace el título empieza en mayúscula: ' + r.h1);
@@ -155,10 +155,10 @@ const nuevoCtx = async (vp) => {
 {
     const AHORA = Date.now(), ID = AHORA - 4 * 86400000;
     const VENTAS = [{ id: ID, fecha: 'x', cliente: 'Lucía Gómez', telefono: '5355557777',
-        items: [{ producto: 'Inversor Tataliken 4000W', productoId: PID, cantidad: 1, precio: 170 }], total: 170 },
+        items: [{ producto: 'Inversor Tataliken 4000W (24V)', productoId: PID, cantidad: 1, precio: 170 }], total: 170 },
       // Compró hace 4 días y NO se le ha escrito aún: está en «Por contactar», no en «Pedir reseña».
       { id: ID - 1000, fecha: 'x', cliente: 'Pedro Ruiz', telefono: '5355558888',
-        items: [{ producto: 'Inversor Tataliken 4000W', productoId: PID, cantidad: 1, precio: 170 }], total: 170 }];
+        items: [{ producto: 'Inversor Tataliken 4000W (24V)', productoId: PID, cantidad: 1, precio: 170 }], total: 170 }];
     const ctx = await nuevoCtx({ width: 412, height: 915 });
     await ctx.addInitScript(([v, id]) => {
         if (sessionStorage.getItem('_ini')) return; sessionStorage.setItem('_ini', '1');
