@@ -561,8 +561,13 @@ class ElFicheroPublicadoTest(unittest.TestCase):
         v = [p for p in self.datos["productos"] if "VEVOR" in p["nombre"] and "35A" in p["nombre"]]
         if not v:
             self.skipTest("ese producto ya no está en la principal")
-        self.assertEqual(125.0, v[0]["precio"],
-                         "su página enseña $125; $145 es el número viejo del import")
+        # Su página enseña hoy $115 (precio) y el import viejo trae $145
+        # (precioActual). No se fija el $115: el precio puede cambiar; lo
+        # que no puede volver es leer el número viejo del import.
+        self.assertNotEqual(145.0, v[0]["precio"],
+                            "se está leyendo precioActual, el número viejo del import")
+        if v[0].get("precioOtro") is not None:
+            self.assertEqual(145.0, v[0]["precioOtro"])
 
     def test_pesa_poco_porque_lo_abre_un_movil_en_cuba(self):
         kb = (RAIZ / "principal-catalogo.json").stat().st_size / 1024

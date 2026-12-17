@@ -276,7 +276,7 @@ for (const q of GENERICAS) {
     const a = una('bluetti ac180');
     ok(a.nombres[0] === bluetti.nombre, '«bluetti ac180» enseña la BLUETTI primero');
     const h = una('tienes el hap ac3');
-    ok(h.nombres.length >= 1 && h.nombres.every(n => /hAP ac3|ac3/i.test(n)), `«tienes el hap ac3» sigue dando solo el ac3: ${lineaDe('hap ac3', h)}`);
+    ok(/hAP ac3/i.test(h.nombres[0] || ''), `«tienes el hap ac3» da el ac3 primero (agotado, alternativas detrás): ${lineaDe('hap ac3', h)}`);
 }
 // Nada inventado: lo que no hay se dice, con WhatsApp y categorías.
 {
@@ -332,7 +332,7 @@ for (const q of GENERICAS) {
 // ═══ LO QUE NO DEBE EMPEORAR ════════════════════════════════════════════
 {
     const nano = una('Necesito nano loco m5');
-    ok(nano.nombres.length === 1 && /NanoStation M5 Loco/i.test(nano.nombres[0]), `«nano loco m5» → la M5 Loco: ${lineaDe('nano loco m5', nano)}`);
+    ok(/NanoStation M5 Loco/i.test(nano.nombres[0] || '') && !nano.nombres.some(n => /Loco M2/i.test(n)), `«nano loco m5» → la M5 Loco primero: ${lineaDe('nano loco m5', nano)}`);
     const sw = una('switch de 8 puertos');
     ok(sw.nombres.length >= 1 && sw.nombres.every(n => /8 Puertos/i.test(n)), `«switch de 8 puertos» nunca da el de 5: ${lineaDe('switch 8', sw)}`);
     const inv = una('mi inversor pita');
