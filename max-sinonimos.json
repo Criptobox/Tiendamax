@@ -24,13 +24,17 @@
       "inbersor",
       "convertidor de corriente",
       "inversor para el apagón",
-      "inversor para la batería"
+      "inversor para la batería",
+      "tataliken",
+      "inversor tataliken",
+      "tataliken 4000"
     ],
     "1783179800783": [
       "inbersor",
       "convertidor de corriente",
       "inversor para banco de baterías",
-      "inversor para el apagón"
+      "inversor para el apagón",
+      "tataliken"
     ],
     "1788626436047": [
       "inbersor",
@@ -59,7 +63,9 @@
     "1778104512761": [
       "regulador solar",
       "regulador de carga solar",
-      "controlador de paneles solares"
+      "controlador de paneles solares",
+      "mppt powmr 100",
+      "regulador powmr 100"
     ],
     "1778104850733": [
       "regulador de paneles",
@@ -74,7 +80,9 @@
     "1779562612951": [
       "controlador de paneles solares",
       "regulador de paneles",
-      "controlador de carga"
+      "controlador de carga",
+      "mppt powmr 80",
+      "regulador powmr 80"
     ],
     "1784569498967": [
       "regulador para panel solar",
@@ -266,7 +274,8 @@
     "1782438922547": [
       "router para streaming",
       "router para juegos",
-      "router para muchos dispositivos"
+      "router para muchos dispositivos",
+      "router wifi 6"
     ],
     "1783453597496": [
       "router para la casa",
@@ -286,7 +295,10 @@
     "1784569265085": [
       "router wifi",
       "router doble banda",
-      "router económico"
+      "router económico",
+      "wablink",
+      "wavlink",
+      "router wavlink"
     ],
     "1784732614444": [
       "router para muchos dispositivos",
@@ -301,7 +313,9 @@
     "1788625483027": [
       "router wifi siete",
       "router último modelo",
-      "wifi siete"
+      "wifi siete",
+      "wifi 7",
+      "router wifi 7"
     ],
     "1783474747296": [
       "router cableado",
@@ -342,7 +356,10 @@
       "repetidor de wifi",
       "extensor de wifi",
       "amplificador de wifi",
-      "para que llegue el wifi al cuarto"
+      "para que llegue el wifi al cuarto",
+      "repetidor ax",
+      "repetidor wifi 6",
+      "extensor ax"
     ],
     "1784403677390": [
       "antena para internet",
@@ -387,7 +404,12 @@
     "1789569593128": [
       "antena para internet",
       "antena wifi exterior",
-      "antena para enlace"
+      "antena para enlace",
+      "microtik",
+      "mikrotik",
+      "antena mikrotik",
+      "sxt lite",
+      "antena sxt"
     ],
     "1787933033934": [
       "cpe exterior",
@@ -442,7 +464,10 @@
       "cerradura digital",
       "cerradura con clave",
       "cerradura con teclado",
-      "chapa inteligente"
+      "chapa inteligente",
+      "cerradura huella digital",
+      "cerradura de huella",
+      "chapa con huella"
     ],
     "1778384314795": [
       "sistema de cámaras",
@@ -481,7 +506,8 @@
       "cámara sin cable",
       "cámara para el portal",
       "cámara de vigilancia exterior",
-      "cámara wifi"
+      "cámara wifi",
+      "camara solar wifi"
     ],
     "1778384840618": [
       "timbre con cámara",

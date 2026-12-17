@@ -2667,8 +2667,16 @@ function _cargarSinonimos(){
       // «quiero la Cerradura Inteligente Biométrica Con Huella y Teclado» es
       // el nombre entero de un producto en stock: sin esta guarda el patrón
       // («cerradura … con …» + término técnico) lo mandaba al glosario.
+      // Lo mismo con el sinónimo entero: «cámara con panel solar» y
+      // «cerradura con huella digital» nombran un producto concreto (QW8,
+      // la cerradura), no piden la definición de «energía solar»/«biométrico».
+      const _qSin = cleanForMatch(text);
+      const _nombradoPorSinonimo = PRODUCTOS.some(p => {
+        const i = _sinInfo(p, _qSin);
+        return i && i.n >= 2 && i.cob >= _SIN_COB;
+      });
       const techTerms = detectTechTerms(text);
-      if(techTerms.length > 0) return 'tecnico';
+      if(techTerms.length > 0 && !_nombradoPorSinonimo) return 'tecnico';
     }
 
     // Recomendación por necesidad o muestra de categoría — TIENE PRIORIDAD sobre ofertas
@@ -2697,6 +2705,24 @@ function _cargarSinonimos(){
        subcategoría con algo a la venta y lo de detrás no trae cifras ni nombra
        un producto concreto. */
     { const _td = _tipoDeX(text); if(_td) return 'tipoDe'; }
+
+    /* EL TIPO A SECAS («routers», «tienen routers», «router barato»): pide la
+       lista de disponibles de ese tipo, no la ficha del primero que puntúe.
+       Con WIFI activa, «routers» daba la ficha del Archer C50 AGOTADO (su
+       nombre trae «Router») con los disponibles detrás como alternativas. */
+    {
+      const _subTipo = _detectarSubcategoria(text);
+      if(_subTipo){
+        const _palSub = new Set(cleanForMatch(_subTipo).split(' '));
+        const _toks = cleanForMatch(text).split(' ').filter(w => w && !_RELLENO_TIPO.has(w));
+        const _esTipo = w => _palSub.has(w) || _palSub.has(w + 's') || _palSub.has(w + 'es')
+          || [..._palSub].some(s => s === w + 's' || s === w + 'es' || w === s.replace(/es$/, '') || w === s.replace(/s$/, ''));
+        // Con verbo de necesidad («quiero un router») manda recomendación, como siempre.
+        if(_toks.length && !/\b(quiero|necesito|busco|recomiend\w*)\b/.test(cleanForMatch(text))
+           && _toks.every(w => _esTipo(w) || /^(barat\w*|econom\w*|disponibles?|hay|tienen|tienes)$/.test(w)))
+          return 'busqueda';
+      }
+    }
 
     // ─── DETALLE: si el usuario menciona un producto específico por nombre,
     //priorizar DETALLE sobre recomendación (ej: "quiero el router Tenda", "dame el cargador Ntrc")
@@ -2730,7 +2756,9 @@ function _cargarSinonimos(){
     // Ofertas (solo si NO hay verbo de necesidad)
     // Con \b al final, "descuentos" y "rebajas" en plural no casaban.
     if(/\b(oferta|ofertas|descuento|rebaja|promoci[oó]n|rebajad)\w*/.test(m)) return 'ofertas';
-    if(/\bbarato\b/.test(m) && !verbosNecesidad.test(m) && !_pideSuperlativo) return 'ofertas';
+    // «router barato» pide routers baratos, no las ofertas de toda la tienda.
+    if(/\bbarato\b/.test(m) && !verbosNecesidad.test(m) && !_pideSuperlativo
+       && !_detectarSubcategoria(text)) return 'ofertas';
 
     // Stock — pero "¿está agotado el inversor Must?" pregunta por UN producto,
     // no por el inventario entero: la ficha ya dice si queda o no. Contestaba
@@ -6053,9 +6081,23 @@ ${notasHTML}
         };
       }
       if(lista.length){
+        /* Con apellido («router wifi 7», «router gigabit») manda lo que casa
+           con el apellido, no el precio: el BE230, único WiFi 7, salía
+           ÚLTIMO detrás de tres routers que no lo son. Sin apellido, precio. */
+        const _palSub = new Set(cleanForMatch(sub).split(' '));
+        const _extra = cleanForMatch(text).split(' ')
+          .filter(w => w && !_palSub.has(w) && !_RELLENO_TIPO.has(w)
+                    && !/^(barat\w*|econom\w*|disponibles?|precio|cuesta|cuanto|vale)$/.test(w));
+        const _conApellido = _extra.length > 0;
+        if(_conApellido){
+          const _qSub = _expandirConsulta(cleanForMatch(text));
+          lista = lista.slice().sort((a, b) =>
+            (scoreProduct(b, _qSub) - scoreProduct(a, _qSub)) || (a.precio - b.precio));
+        }
         let body = `📂 <strong>${escapeHtml(sub)}</strong> — tengo <em>${lista.length} disponible${lista.length>1?'s':''}</em>`;
         if(_context.presupuesto) body += ` dentro de tu presupuesto de ${fmtUSD(_context.presupuesto)}`;
-        body += `, de más barato a más caro:\n\n`;
+        body += _conApellido ? `, primero el que mejor casa con lo que pediste:\n\n`
+                             : `, de más barato a más caro:\n\n`;
         lista.slice(0, 10).forEach((p, i) => {
           body += `<strong>${i+1}.</strong> ${escapeHtml(p.nombre)} — ${fmtP(p)} · <em>${stockText(p)}</em>\n`;
         });
