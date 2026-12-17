@@ -94,7 +94,7 @@ if(conStock(/Defender 10W/i)){
         const a = ask(q);
         ok(a.nombres.some(n => /Defender 10W/i.test(n)), `«${q}» debe mostrar el Mannol Defender 10W-40, dio: ${a.nombres}`);
         ok(!a.nombres.some(n => /Fanfaro 2T/i.test(n)), `«${q}» no debe ofrecer el aceite 2T de moto`);
-        ok(a.nombres.length === 1 && !/no lo tengo/i.test(a.texto), `«${q}»: debe dar SOLO el 10W-40 (10w40 = «10W - 40»), dio: ${a.nombres}`);
+        ok(a.nombres.length >= 1 && a.nombres.every(n => /10W\s*-?\s*40/i.test(n)) && !/no lo tengo/i.test(a.texto), `«${q}»: solo debe dar aceites 10W-40 (Defender y ROYAL), dio: ${a.nombres}`);
     }
 }
 if(conStock(/5W-?30/i)){
