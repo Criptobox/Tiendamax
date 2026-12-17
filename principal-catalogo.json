@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-17T04:36:06Z",
+ "actualizado": "2026-12-17T21:23:00Z",
  "origen": "https://axontech92.github.io/AXONTECH/",
  "total": 122,
  "productos": [
@@ -74,7 +74,7 @@
    "nombre": "Base para paneles",
    "precio": 45.0,
    "precioMoneda": "USD",
-   "stock": 8,
+   "stock": 7,
    "categoria": "Energia",
    "comision": 5.0,
    "comisionMoneda": "USD",
@@ -454,12 +454,13 @@
   {
    "id": "1797481181343",
    "nombre": "Cámara DAHUA DH-HAC-HDW1500TQ-IL-T",
-   "precio": 0.0,
+   "precio": 60.0,
    "precioMoneda": "USD",
    "stock": 3,
    "categoria": "Seguridad",
    "comision": 2000.0,
-   "comisionMoneda": "MN"
+   "comisionMoneda": "MN",
+   "foto": "https://axontech92.github.io/AXONTECH/photos/p-1797481181343-b9455802.webp"
   },
   {
    "id": "1792811595295",
@@ -475,12 +476,13 @@
   {
    "id": "1797481363830",
    "nombre": "Cámara de Seguridad Smart Dual Light 2 MP - Dahua",
-   "precio": 0.0,
+   "precio": 60.0,
    "precioMoneda": "USD",
    "stock": 4,
    "categoria": "Seguridad",
    "comision": 2000.0,
-   "comisionMoneda": "MN"
+   "comisionMoneda": "MN",
+   "foto": "https://axontech92.github.io/AXONTECH/photos/p-1797481363830-3baccd90.webp"
   },
   {
    "id": "1778384078432",
@@ -1093,12 +1095,13 @@
   {
    "id": "1785077980600",
    "nombre": "Router Wavlink AC1200 pequeño",
-   "precio": 70.0,
+   "precio": 80.0,
    "precioMoneda": "USD",
    "stock": 8,
    "categoria": "Wifi",
    "comision": 10.0,
    "comisionMoneda": "USD",
+   "precioOtro": 70.0,
    "foto": "https://axontech92.github.io/AXONTECH/photos/img_1785077980600.webp"
   },
   {
@@ -1239,12 +1242,13 @@
   {
    "id": "1786207539390",
    "nombre": "Tplink Archer AX1450 Doble Banda",
-   "precio": 80.0,
+   "precio": 90.0,
    "precioMoneda": "USD",
    "stock": 5,
    "categoria": "Wifi",
    "comision": 10.0,
    "comisionMoneda": "USD",
+   "precioOtro": 80.0,
    "foto": "https://axontech92.github.io/AXONTECH/photos/img_1786207539390.webp"
   },
   {
@@ -1357,9 +1361,10 @@
    "stock": 5,
    "categoria": "Motos",
    "comision": 50.0,
-   "comisionMoneda": "USD"
+   "comisionMoneda": "USD",
+   "foto": "https://axontech92.github.io/AXONTECH/photos/p-1797480687208-cb39efed.webp"
   }
  ],
  "reservasDesconocidas": true,
- "origenActualizado": "2026-12-17T04:24:27.058Z"
+ "origenActualizado": "2026-12-17T20:53:58.386Z"
 }
