@@ -41,7 +41,7 @@
   aspect-ratio:1/1; background:#ffffff; display:block;
 }
 .producto-card.pcard-v2 .pv2-photo img{
-  position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block;
+  position:absolute; inset:0; width:100%; height:100%; object-fit:contain; object-position:center; display:block;
   transition:transform .5s ease, opacity .3s ease;
 }
 .producto-card.pcard-v2:hover .pv2-photo img{ transform:scale(1.04); }
