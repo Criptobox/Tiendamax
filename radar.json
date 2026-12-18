@@ -1,6 +1,6 @@
 {
-  "actualizado": "2026-12-17T17:05:41.460648+00:00",
-  "fecha": "2026-12-17",
+  "actualizado": "2026-12-18T16:38:16.911766+00:00",
+  "fecha": "2026-12-18",
   "fuentes": [
     "revolico",
     "porlalivre",
@@ -10,7 +10,7 @@
   "resumen": {
     "vigilados": 8,
     "encimaMercado": 0,
-    "bajadasComp": 0,
+    "bajadasComp": 1,
     "sinDatos": 0
   },
   "productos": [
@@ -24,18 +24,12 @@
         "mediana": 630.0,
         "n": 8
       },
-      "deltaAyerMediana": 10.0,
+      "deltaAyerMediana": 0.0,
       "estado": "competitivo",
       "sugerencia": {
         "texto": "Precio competitivo respecto al mercado"
       },
       "historial": [
-        {
-          "fecha": "2026-12-02",
-          "mediana": 700.0,
-          "min": 600.0,
-          "tu": 620.0
-        },
         {
           "fecha": "2026-12-03",
           "mediana": 700.0,
@@ -110,6 +104,12 @@
         },
         {
           "fecha": "2026-12-17",
+          "mediana": 630.0,
+          "min": 565.0,
+          "tu": 565.0
+        },
+        {
+          "fecha": "2026-12-18",
           "mediana": 630.0,
           "min": 565.0,
           "tu": 565.0
@@ -210,12 +210,6 @@
       },
       "historial": [
         {
-          "fecha": "2026-12-02",
-          "mediana": 115.0,
-          "min": 115.0,
-          "tu": 115.0
-        },
-        {
           "fecha": "2026-12-03",
           "mediana": 115.0,
           "min": 115.0,
@@ -292,6 +286,12 @@
           "mediana": 115.0,
           "min": 115.0,
           "tu": 115.0
+        },
+        {
+          "fecha": "2026-12-18",
+          "mediana": 115.0,
+          "min": 115.0,
+          "tu": 115.0
         }
       ],
       "muestras": [
@@ -325,21 +325,15 @@
       "convertidos": 0,
       "mercado": {
         "min": 51.0,
-        "mediana": 100.0,
+        "mediana": 97.5,
         "n": 18
       },
-      "deltaAyerMediana": 0.0,
+      "deltaAyerMediana": -2.5,
       "estado": "competitivo",
       "sugerencia": {
         "texto": "Precio competitivo respecto al mercado"
       },
       "historial": [
-        {
-          "fecha": "2026-12-02",
-          "mediana": 112.5,
-          "min": 51.0,
-          "tu": 75.0
-        },
         {
           "fecha": "2026-12-03",
           "mediana": 112.5,
@@ -417,6 +411,12 @@
           "mediana": 100.0,
           "min": 51.0,
           "tu": 75.0
+        },
+        {
+          "fecha": "2026-12-18",
+          "mediana": 97.5,
+          "min": 51.0,
+          "tu": 75.0
         }
       ],
       "muestras": [
@@ -476,6 +476,15 @@
         },
         {
           "fuente": "revolico",
+          "titulo": "85 USD 🚫🚫 ULTIMAS UNIDADE Controlador solar Mppt 1200w Boost trabaja en 48,60 y 72v.",
+          "precio": 85.0,
+          "url": "https://www.revolico.com/item/ultimas-unidade-controlador-solar-mppt-1200w-boost-trabaja-en-4860-y-72v-56615518",
+          "dias": null,
+          "moneda": "USD",
+          "orig": 85.0
+        },
+        {
+          "fuente": "revolico",
           "titulo": "90 USD ⚡ CONTROLADOR SOLAR BOOST MPPT 1200W ⚡  ¿Buscas el controlador perfecto para tu tri",
           "precio": 90.0,
           "url": "https://www.revolico.com/item/controlador-solar-boost-mppt-1200w-buscas-el-controlador-perfecto-para-tu-triciclo-llego-lo-que-necesitas-59203893",
@@ -491,15 +500,6 @@
           "dias": null,
           "moneda": "USD",
           "orig": 95.0
-        },
-        {
-          "fuente": "revolico",
-          "titulo": "100 USD 🚫🚫 ULTIMAS UNIDADE Controlador solar Mppt 1200w Boost trabaja en 48,60 y 72v.",
-          "precio": 100.0,
-          "url": "https://www.revolico.com/item/ultimas-unidade-controlador-solar-mppt-1200w-boost-trabaja-en-4860-y-72v-56615518",
-          "dias": null,
-          "moneda": "USD",
-          "orig": 100.0
         },
         {
           "fuente": "revolico",
@@ -597,18 +597,12 @@
         "mediana": 115.0,
         "n": 13
       },
-      "deltaAyerMediana": 5.0,
+      "deltaAyerMediana": 0.0,
       "estado": "competitivo",
       "sugerencia": {
         "texto": "Precio competitivo respecto al mercado"
       },
       "historial": [
-        {
-          "fecha": "2026-12-02",
-          "mediana": 115.0,
-          "min": 85.0,
-          "tu": 105.0
-        },
         {
           "fecha": "2026-12-03",
           "mediana": 115.0,
@@ -683,6 +677,12 @@
         },
         {
           "fecha": "2026-12-17",
+          "mediana": 115.0,
+          "min": 78.0,
+          "tu": 105.0
+        },
+        {
+          "fecha": "2026-12-18",
           "mediana": 115.0,
           "min": 78.0,
           "tu": 105.0
@@ -828,12 +828,6 @@
       },
       "historial": [
         {
-          "fecha": "2026-12-02",
-          "mediana": 60.0,
-          "min": 60.0,
-          "tu": 45.0
-        },
-        {
           "fecha": "2026-12-03",
           "mediana": 60.0,
           "min": 60.0,
@@ -907,6 +901,12 @@
         },
         {
           "fecha": "2026-12-17",
+          "mediana": 60.0,
+          "min": 60.0,
+          "tu": 45.0
+        },
+        {
+          "fecha": "2026-12-18",
           "mediana": 60.0,
           "min": 60.0,
           "tu": 45.0
@@ -944,12 +944,6 @@
       },
       "historial": [
         {
-          "fecha": "2026-12-02",
-          "mediana": 65.0,
-          "min": 45.0,
-          "tu": 65.0
-        },
-        {
           "fecha": "2026-12-03",
           "mediana": 65.0,
           "min": 45.0,
@@ -1023,6 +1017,12 @@
         },
         {
           "fecha": "2026-12-17",
+          "mediana": 67.0,
+          "min": 45.0,
+          "tu": 65.0
+        },
+        {
+          "fecha": "2026-12-18",
           "mediana": 67.0,
           "min": 45.0,
           "tu": 65.0
@@ -1122,7 +1122,7 @@
       ],
       "busqueda": "interruptor transferencia automática ats lsp",
       "firma": "981c7ce4dc",
-      "descartados": 4
+      "descartados": 5
     },
     {
       "id": 1793733652655,
@@ -1140,12 +1140,6 @@
         "texto": "Precio competitivo respecto al mercado"
       },
       "historial": [
-        {
-          "fecha": "2026-12-02",
-          "mediana": 101.0,
-          "min": 96.96,
-          "tu": 110.0
-        },
         {
           "fecha": "2026-12-03",
           "mediana": 101.0,
@@ -1220,6 +1214,12 @@
         },
         {
           "fecha": "2026-12-17",
+          "mediana": 110.0,
+          "min": 96.96,
+          "tu": 110.0
+        },
+        {
+          "fecha": "2026-12-18",
           "mediana": 110.0,
           "min": 96.96,
           "tu": 110.0
@@ -1346,7 +1346,7 @@
       ],
       "busqueda": "smartphone itel a100c 64gb rom",
       "firma": "981c7ce4dc",
-      "descartados": 8
+      "descartados": 7
     },
     {
       "id": 1793733803341,
@@ -1356,7 +1356,7 @@
       "mercado": {
         "min": 115.0,
         "mediana": 145.0,
-        "n": 12
+        "n": 11
       },
       "deltaAyerMediana": 0.0,
       "estado": "competitivo",
@@ -1364,12 +1364,6 @@
         "texto": "Precio competitivo respecto al mercado"
       },
       "historial": [
-        {
-          "fecha": "2026-12-02",
-          "mediana": 120.0,
-          "min": 115.0,
-          "tu": 120.0
-        },
         {
           "fecha": "2026-12-03",
           "mediana": 120.0,
@@ -1444,6 +1438,12 @@
         },
         {
           "fecha": "2026-12-17",
+          "mediana": 145.0,
+          "min": 115.0,
+          "tu": 120.0
+        },
+        {
+          "fecha": "2026-12-18",
           "mediana": 145.0,
           "min": 115.0,
           "tu": 120.0
@@ -1536,15 +1536,6 @@
           "titulo": "145 USD Celular Itel A100C S 8GB RAM 128GB Negro",
           "precio": 145.0,
           "url": "https://www.revolico.com/item/celular-itel-a100c-s-8gb-ram-128gb-negro-59488158",
-          "dias": null,
-          "moneda": "USD",
-          "orig": 145.0
-        },
-        {
-          "fuente": "revolico",
-          "titulo": "145 USD Table Itel A100C S 8GB RAM 128GB Negro",
-          "precio": 145.0,
-          "url": "https://www.revolico.com/item/table-itel-a100c-s-8gb-ram-128gb-negro-59434539",
           "dias": null,
           "moneda": "USD",
           "orig": 145.0
