@@ -1,10 +1,10 @@
 {
-  "generado": "2026-12-17T15:31:01.457831+00:00",
-  "productos": 201,
-  "urgentes": 36,
+  "generado": "2026-12-18T15:30:40.353597+00:00",
+  "productos": 221,
+  "urgentes": 43,
   "advertencias": 0,
-  "info": 16,
-  "resumen": "Anoche revisé tus 201 productos y encontré 36 urgente(s), 16 de info.",
+  "info": 18,
+  "resumen": "Anoche revisé tus 221 productos y encontré 43 urgente(s), 18 de info.",
   "detalle": [
     {
       "tipo": "nombre",
@@ -187,6 +187,41 @@
       "detalle": "→ Par de Extensores de Amortiguador Trasero Para Moto Cromado"
     },
     {
+      "tipo": "nombre",
+      "nombre": "Aceite de Motor Fanfaro 15W-40 (5 L)",
+      "detalle": "→ Aceite de Motor Fanfaro 15W-40 (5 l)"
+    },
+    {
+      "tipo": "nombre",
+      "nombre": "Fluido ATF Mannol ATF-A 8203 (1 L)",
+      "detalle": "→ Fluido ATF Mannol ATF-A 8203 (1 l)"
+    },
+    {
+      "tipo": "nombre",
+      "nombre": "Fluido ATF Mannol ATF-A 8203 (4 L)",
+      "detalle": "→ Fluido ATF Mannol ATF-A 8203 (4 l)"
+    },
+    {
+      "tipo": "nombre",
+      "nombre": "Fluido ATF Mannol Dexron VI 8207 (1 L)",
+      "detalle": "→ Fluido ATF Mannol Dexron VI 8207 (1 l)"
+    },
+    {
+      "tipo": "nombre",
+      "nombre": "Aceite de Motor ROYAL Super 10W-40 (1 L)",
+      "detalle": "→ Aceite de Motor ROYAL Super 10W-40 (1 l)"
+    },
+    {
+      "tipo": "nombre",
+      "nombre": "Aceite para Moto 4T ROYAL Super 20W-50 (1 L)",
+      "detalle": "→ Aceite Para Moto 4T ROYAL Super 20W-50 (1 l)"
+    },
+    {
+      "tipo": "nombre",
+      "nombre": "Aceite de Motor Mineral TMP 20W-50 (1 L)",
+      "detalle": "→ Aceite de Motor Mineral TMP 20W-50 (1 l)"
+    },
+    {
       "tipo": "stock_bajo",
       "nombre": "Controlador MPPT 100A POWMR",
       "detalle": "quedan 2"
@@ -262,9 +297,14 @@
       "detalle": "quedan 3"
     },
     {
-      "tipo": "agotados",
-      "nombre": "108 agotados",
-      "detalle": "Switch Gigabit de 8 Puertos, Báscula Digital de Alta Definición, Antorcha de Soldadura TIG (KIT Profesional) y 105 más"
+      "tipo": "stock_bajo",
+      "nombre": "Aceite de Motor Fanfaro 15W-40 (5 L)",
+      "detalle": "quedan 2"
+    },
+    {
+      "tipo": "stock_bajo",
+      "nombre": "Fluido ATF Mannol ATF-A 8203 (1 L)",
+      "detalle": "quedan 2"
     }
   ]
 }
