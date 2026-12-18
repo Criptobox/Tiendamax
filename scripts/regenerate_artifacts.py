@@ -325,6 +325,17 @@ def descripcion_vista_previa(p: dict, desc: str) -> str:
     return desc_short(f"{cabeza}. {desc}" if desc else cabeza, 200)
 
 
+def og_url_versionada(page_url: str, huella: str | None) -> str:
+    """og:url con la huella de la tarjeta: Facebook cachea el objeto por
+    og:url, no por og:image. Con la og:url limpia de siempre, una tarjeta
+    nueva (precio, foto o diseño v3 del 2026-12-18) seguía saliendo vieja
+    en Facebook aunque og:image ya llevara ?v=<huella> nuevo, y ni
+    compartir con ?v=2 servía porque la página declaraba la og:url
+    cacheada. Versionar la og:url crea un objeto nuevo que Facebook lee
+    entero. El canonical y el JSON-LD quedan limpios para Google."""
+    return f"{page_url}?v={huella[:8]}" if huella else page_url
+
+
 REDIRECCION_TEMPLATE = """<!DOCTYPE html>
 <html lang="es">
 <head>
@@ -341,7 +352,7 @@ REDIRECCION_TEMPLATE = """<!DOCTYPE html>
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:type" content="{og_image_type}">
-<meta property="og:url" content="{url}">
+<meta property="og:url" content="{og_url}">
 <meta property="og:site_name" content="TiendaMax">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{og_title}">
@@ -520,7 +531,7 @@ PAGE_TEMPLATE = """<!DOCTYPE html>
 <meta property="og:image:height" content="630">
 <meta property="og:image:type" content="{og_image_type}">
 <meta property="og:image:alt" content="{og_alt}">
-<meta property="og:url" content="{page_url}">
+<meta property="og:url" content="{og_url}">
 <meta property="og:site_name" content="TiendaMax">
 <meta property="product:price:amount" content="{price}">
 <meta property="product:price:currency" content="{moneda_iso}">
@@ -1195,6 +1206,7 @@ def regenerate_pages(products: list[dict], wa_num: str = "5354320170",
         # sobre sus medidas, y WhatsApp, Telegram y Facebook maquetan la vista
         # previa con lo DECLARADO, así que salían recortadas o con franjas.
         img = p.get("imagen") or f"{SITE}/og-image.jpg"
+        huella_og = None
         if (ROOT / "og" / f"producto-{pid}.jpg").exists():
             og_img = f"{SITE}/og/producto-{pid}.jpg"
             huella_og = og_manifest.get(str(pid))
@@ -1236,6 +1248,7 @@ def regenerate_pages(products: list[dict], wa_num: str = "5354320170",
         )
 
         page_url = url_producto(p)
+        og_url = escape(og_url_versionada(page_url, huella_og), quote=True)
         app_url  = f"{SITE}/?producto={pid}#producto-{pid}"
         title    = escape(titulo_seo(p) or f"{name} — {precio_texto(p)} | TiendaMax")
 
@@ -1391,6 +1404,7 @@ def regenerate_pages(products: list[dict], wa_num: str = "5354320170",
             og_image_type=og_image_type,
             keywords=keywords,
             page_url=page_url,
+            og_url=og_url,
             app_url=app_url,
             price=price,
             precio_txt=precio_grande(p),
@@ -1438,6 +1452,7 @@ def regenerate_pages(products: list[dict], wa_num: str = "5354320170",
             stub = REDIRECCION_TEMPLATE.format( foto_real=image,
                 og_title=og_title, og_desc=og_desc, og_image=og_image,
                 og_image_type=og_image_type, url=escape(page_url, quote=True),
+                og_url=og_url,
                 url_json=_js_seguro(page_url))
             for nombre in [f"producto-{pid}"] + viejos.get(str(pid), []):
                 fv = P_DIR / f"{nombre}.html"
