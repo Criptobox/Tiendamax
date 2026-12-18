@@ -74,8 +74,8 @@
         "ts": 1797431092777
       },
       "TARJETAS": {
-        "off": false,
-        "ts": 1797607451755
+        "off": true,
+        "ts": 1797608166250
       }
     },
     "subcategorias": {
