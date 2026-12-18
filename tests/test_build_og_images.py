@@ -9,6 +9,7 @@ anunciando 1200x630 con fotos de 480x480.
 
 Corre sin red: dibuja sobre ficheros temporales, nunca sobre og/ real.
 """
+import hashlib
 import json
 import re
 import sys
@@ -200,6 +201,29 @@ class EstadoDelRepoTest(unittest.TestCase):
                   if p.get("id") and not (ROOT / "og" / f"producto-{p['id']}.jpg").exists()]
         self.assertEqual([], faltan[:10],
                          "faltan tarjetas OG; ejecuta python3 scripts/build_og_images.py")
+
+
+class OgUrlVersionadaTest(unittest.TestCase):
+    """Facebook cachea por og:url: sin versionarla, la tarjeta nueva no sale
+    (2026-12-18, ni compartiendo con ?v=2)."""
+
+    def test_og_url_lleva_la_huella_y_el_canonical_queda_limpio(self):
+        import regenerate_artifacts as ra
+        url = "https://tiendamax.org/p/mannol-ag13-plus-4014-5l"
+        self.assertEqual(url + "?v=b0d0f30d",
+                         ra.og_url_versionada(url, "b0d0f30dba676659"))
+        self.assertEqual(url, ra.og_url_versionada(url, None))
+        for plantilla in (ra.PAGE_TEMPLATE, ra.REDIRECCION_TEMPLATE):
+            self.assertIn('<meta property="og:url" content="{og_url}">', plantilla)
+        self.assertIn('<link rel="canonical" href="{page_url}">', ra.PAGE_TEMPLATE)
+
+    def test_og_image_principal_versionada_con_el_hash_del_fichero(self):
+        huella = hashlib.sha256((ROOT / "og-image.jpg").read_bytes()).hexdigest()[:8]
+        html = (ROOT / "index.html").read_text(encoding="utf-8")
+        for prop in ('property="og:image"', 'property="og:image:secure_url"',
+                     'name="twitter:image"'):
+            self.assertIn(f'{prop} content="https://tiendamax.org/og-image.jpg?v={huella}"',
+                          html, f"{prop} sin versión o con hash viejo")
 
 
 if __name__ == "__main__":
