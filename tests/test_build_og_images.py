@@ -203,6 +203,57 @@ class EstadoDelRepoTest(unittest.TestCase):
                          "faltan tarjetas OG; ejecuta python3 scripts/build_og_images.py")
 
 
+@unittest.skipIf(Image is None, "Pillow no está instalado en este entorno")
+class VarianteATest(unittest.TestCase):
+    """Variante A aprobada por Yan (2026-12-18): foto enorme + precio grande,
+    sin nombre ni categoría — Facebook pone el nombre al lado de la
+    miniatura y a 180 px el texto dentro de la tarjeta no se leía."""
+
+    def _producto(self, **extra):
+        base = {"id": "123", "nombre": "Producto de prueba", "categoria": "WIFI",
+                "precioActual": 80, "precioOriginal": 0, "stock": 5}
+        base.update(extra)
+        return base
+
+    def test_sin_nombre_ni_categoria_en_la_tarjeta(self):
+        a = og.dibujar_tarjeta(self._producto(), None)
+        b = og.dibujar_tarjeta(
+            self._producto(nombre="Otro nombre larguísimo distinto",
+                           categoria="LUBRICANTES"), None)
+        self.assertEqual(list(a.getdata()), list(b.getdata()),
+                         "la tarjeta cambió al cambiar nombre/categoría: "
+                         "la variante A no los pinta")
+
+    def test_la_foto_manda_en_el_cuadrado_seguro(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            f = Path(tmp) / "f.png"
+            Image.new("RGB", (700, 700), (255, 0, 0)).save(f)
+            im = og.dibujar_tarjeta(self._producto(), f)
+        cuadrado = im.crop((285, 0, 915, 630))
+        rojos = sum(1 for px in cuadrado.getdata() if px[0] > 200 and px[1] < 80)
+        # Foto de 472x472 en un cuadrado de 630x630: más de la mitad.
+        self.assertGreater(rojos, 630 * 630 // 2)
+
+    def test_precio_grande_en_la_parte_baja_del_cuadrado(self):
+        im = og.dibujar_tarjeta(self._producto(precioActual=15), None)
+        banda = im.crop((285, 492, 915, 630))
+        coral = sum(1 for px in banda.getdata()
+                    if px[0] > 200 and 60 < px[1] < 160 and px[2] < 90)
+        self.assertGreater(coral, 3000, "el precio no se ve grande abajo")
+
+    def test_margenes_blancos_de_la_foto_se_recortan(self):
+        # Foto con mucho aire blanco: sin recortarlo el producto saldría
+        # pequeño otra vez, que es justo lo que la variante A arregla.
+        with tempfile.TemporaryDirectory() as tmp:
+            f = Path(tmp) / "f.png"
+            base = Image.new("RGB", (700, 700), (255, 255, 255))
+            base.paste(Image.new("RGB", (200, 200), (255, 0, 0)), (250, 250))
+            base.save(f)
+            im = og._foto_redondeada(f, 472)
+        self.assertGreater(im.width, 400)
+        self.assertGreater(im.height, 400)
+
+
 class OgUrlVersionadaTest(unittest.TestCase):
     """Facebook cachea por og:url: sin versionarla, la tarjeta nueva no sale
     (2026-12-18, ni compartiendo con ?v=2)."""
