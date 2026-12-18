@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-17T21:23:00Z",
+ "actualizado": "2026-12-18T00:49:38Z",
  "origen": "https://axontech92.github.io/AXONTECH/",
  "total": 122,
  "productos": [
@@ -86,7 +86,7 @@
    "nombre": "Bateria LUBRIM de 60A",
    "precio": 70.0,
    "precioMoneda": "USD",
-   "stock": 2,
+   "stock": 1,
    "categoria": "Energia",
    "comision": 5.0,
    "comisionMoneda": "USD",
@@ -1212,8 +1212,9 @@
    "stock": 0,
    "categoria": "Hogar",
    "comision": 3.0,
-   "comisionMoneda": "USD",
+   "comisionMoneda": "MN",
    "precioOtro": 40.0,
+   "comisionDudosa": "la principal la escribe «$3 USD» pero su campo de moneda dice MN",
    "foto": "https://axontech92.github.io/AXONTECH/photos/p-1787962342861-7ae820ed.webp"
   },
   {
@@ -1366,5 +1367,5 @@
   }
  ],
  "reservasDesconocidas": true,
- "origenActualizado": "2026-12-17T20:53:58.386Z"
+ "origenActualizado": "2026-12-18T00:48:39.226Z"
 }
