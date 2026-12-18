@@ -112,8 +112,8 @@ def huella(producto: dict, foto: Path | None) -> str:
         "stock": int(_num(producto.get("stock"))),
         # Súbelo al cambiar el diseño: si no, una tarjeta ya generada se queda
         # con el aspecto viejo para siempre porque sus datos no cambiaron.
-        # v2: la foto va sola con las esquinas redondeadas, sin panel detrás.
-        "version": 2,
+        # v3: todo dentro del cuadrado central que recortan WhatsApp/Facebook.
+        "version": 3,  # v3: columna centrada en el cuadrado seguro
     }
     if producto.get("digital"):
         # Un digital enseña su «desde» en USDT, que sale de los importes. Solo
@@ -189,134 +189,107 @@ def _foto_redondeada(foto: Path, lado: int) -> Image.Image | None:
 
 
 def dibujar_tarjeta(producto: dict, foto: Path | None) -> Image.Image:
+    """v3: todo lo importante dentro del cuadrado central seguro (630x630).
+
+    WhatsApp y Facebook enseñan la miniatura recortando un cuadrado del
+    centro de la tarjeta 1200x630. Con la foto a la izquierda y el texto a
+    la derecha (v2) ese recorte partía la foto y el nombre: en el chat se
+    veía media tarjeta, cortada y borrosa. Ahora la composición es una
+    columna centrada —foto completa arriba, nombre y precio debajo— que
+    cabe entera en el cuadrado; las alas laterales solo llevan decoración
+    y marca, nada que se pierda al recortar."""
     lienzo = Image.new("RGB", (W, H), FONDO)
 
-    # Resplandor cálido detrás de la foto: rompe el negro plano sin robar
-    # protagonismo al producto.
+    # Resplandor cálido centrado, detrás de la foto.
     brillo = Image.new("RGB", (W, H), FONDO)
-    ImageDraw.Draw(brillo).ellipse([-160, 40, 640, 760], fill=(46, 22, 8))
+    ImageDraw.Draw(brillo).ellipse([W // 2 - 340, -160, W // 2 + 340, 520],
+                                   fill=(46, 22, 8))
     lienzo = Image.blend(lienzo, brillo.filter(ImageFilter.GaussianBlur(90)), 0.9)
 
     d = ImageDraw.Draw(lienzo)
+    cx = W // 2
+    # Cuadrado seguro: de 285 a 915. Todo el contenido vive entre 320 y 880.
+    ancho_util = 560
 
-    # ── Foto ────────────────────────────────────────────────────────────
-    lado = 462
-    px, py = 54, (H - lado) // 2
+    # ── Foto completa y centrada ────────────────────────────────────────
+    lado = 316
+    py = 26
     puesta = _foto_redondeada(foto, lado) if foto else None
     if puesta is not None:
-        # Centrada dentro del hueco reservado: las fotos no son todas cuadradas
-        # (hay 360x480, 270x480…) y anclarlas arriba a la izquierda dejaba unas
-        # descolgadas respecto de otras.
-        lienzo.paste(puesta,
-                     (px + (lado - puesta.width) // 2, py + (lado - puesta.height) // 2),
+        lienzo.paste(puesta, (cx - puesta.width // 2, py + (lado - puesta.height) // 2),
                      puesta)
     else:
-        d.rounded_rectangle([px, py, px + lado, py + lado], radius=26,
-                            fill=(24, 24, 24), outline=LINEA, width=2)
-        f = _fuente(True, 30)
-        d.text((px + lado // 2, py + lado // 2), "TiendaMax", font=f,
+        d.rounded_rectangle([cx - lado // 2, py, cx + lado // 2, py + lado],
+                            radius=26, fill=(24, 24, 24), outline=LINEA, width=2)
+        d.text((cx, py + lado // 2), "TiendaMax", font=_fuente(True, 30),
                fill=TINTA_TENUE, anchor="mm")
 
-    # ── Columna de texto ────────────────────────────────────────────────
-    x = px + lado + 52
-    ancho = W - x - 54
-    y = 92
-
-    categoria = limpiar_nombre(producto.get("categoria") or "").upper()
-    if categoria:
-        f = _fuente(True, 21)
-        d.text((x, y), categoria[:28], font=f, fill=ORO)
-        y += 42
-
+    # ── Nombre (máx. 2 líneas, centrado) ────────────────────────────────
+    y = py + lado + 18
     nombre = limpiar_nombre(producto.get("nombre") or "Producto")
-    f_nom = _fuente(True, 44)
-    lineas = _cortar_lineas(d, nombre, f_nom, ancho, 3)
+    # Nombre entero si cabe: se baja la fuente antes que cortar con «…»
+    # (perder el «(4 L)» en la miniatura es perder el dato que distingue).
+    for tam in (37, 34, 31, 28):
+        f_nom = _fuente(True, tam)
+        lineas = _cortar_lineas(d, nombre, f_nom, ancho_util, 2)
+        if not lineas[-1].endswith("…"):
+            break
     for ln in lineas:
-        d.text((x, y), ln, font=f_nom, fill=TINTA)
-        y += 56
-    y += 18
+        d.text((cx, y), ln, font=f_nom, fill=TINTA, anchor="ma")
+        y += 45
 
+    # ── Precio centrado ─────────────────────────────────────────────────
     actual = _num(producto.get("precioActual"))
     original = _num(producto.get("precioOriginal"))
     hay_descuento = original > actual > 0
-
-    # Toda la fila del precio se ancla a UNA línea base (anchor "ls"). Colocando
-    # cada trozo por su coordenada superior, el "USD" y el precio tachado
-    # acababan pisándose: tamaños distintos, alturas distintas.
-    base = y + 62
-    f_precio = _fuente(True, 78)
-    f_usd = _fuente(True, 27)
-    # Tarjeta regalo o recarga: se cobra en USDT, y su precio es «desde» el
-    # importe más barato (ver scripts/precios_digitales.py). Nunca en USD a
-    # secas ni en MN, que no es como se cobra.
+    f_precio = _fuente(True, 68)
+    f_usd = _fuente(True, 25)
     usdts = [_num(i.get("usdt")) for i in (producto.get("importes") or [])
              if isinstance(i, dict) and i.get("on") is not False and _num(i.get("usdt")) > 0]
     if producto.get("digital") and usdts:
         hay_descuento = False
-        d.text((x, base), "desde", font=f_usd, fill=CORAL_HONDO, anchor="ls")
-        x0 = x + d.textlength("desde", font=f_usd) + 12
-        txt_precio = f"{min(usdts):,.0f}".replace(",", " ")
-        d.text((x0, base), txt_precio, font=f_precio, fill=CORAL, anchor="ls")
-        cursor = x0 + d.textlength(txt_precio, font=f_precio) + 12
-        d.text((cursor, base), "USDT", font=f_usd, fill=CORAL_HONDO, anchor="ls")
-        cursor += d.textlength("USDT", font=f_usd) + 26
+        partes = [("desde ", f_usd, CORAL_HONDO),
+                  (f"{min(usdts):,.0f}".replace(",", " "), f_precio, CORAL),
+                  (" USDT", f_usd, CORAL_HONDO)]
     else:
-        txt_precio = f"${actual:,.0f}".replace(",", " ")
-        d.text((x, base), txt_precio, font=f_precio, fill=CORAL, anchor="ls")
-        cursor = x + d.textlength(txt_precio, font=f_precio) + 12
-        d.text((cursor, base), "USD", font=f_usd, fill=CORAL_HONDO, anchor="ls")
-        cursor += d.textlength("USD", font=f_usd) + 26
-
+        partes = [(f"${actual:,.0f}".replace(",", " "), f_precio, CORAL),
+                  (" USD", f_usd, CORAL_HONDO)]
     if hay_descuento:
-        f_antes = _fuente(False, 27)
-        txt_antes = f"${original:,.0f}".replace(",", " ")
-        d.text((cursor, base), txt_antes, font=f_antes, fill=TINTA_TENUE, anchor="ls")
-        an = d.textlength(txt_antes, font=f_antes)
-        d.line([cursor, base - 9, cursor + an, base - 9], fill=TINTA_TENUE, width=2)
-        cursor += an + 18
-
+        partes.append((f"  ${original:,.0f}".replace(",", " "),
+                       _fuente(False, 26), TINTA_TENUE))
         pct = round((original - actual) / original * 100)
-        f_pct = _fuente(True, 25)
-        etiqueta = f"-{pct}%"
-        ew = d.textlength(etiqueta, font=f_pct)
-        if pct >= 1 and cursor + ew + 26 <= W - 54:
-            d.rounded_rectangle([cursor, base - 30, cursor + ew + 26, base + 8],
-                                radius=19, fill=CORAL)
-            d.text((cursor + ew / 2 + 13, base - 11), etiqueta, font=f_pct,
-                   fill=(255, 255, 255), anchor="mm")
-
-    # ── Llamada a la acción ─────────────────────────────────────────────
-    # Va aquí, no en el pie: en el pie no cabe junto a la marca y el dominio
-    # (DejaVu es ancha), y además entre el precio y el pie quedaba un hueco
-    # muerto de 200 px. Perfilada en vez de rellena para no competir con el
-    # precio, que es lo que tiene que mirarse primero.
+        if pct >= 1:
+            partes.append((f"  -{pct}%", _fuente(True, 26), ORO))
     agotado = int(_num(producto.get("stock"))) <= 0
-    cta = "Te aviso cuando entre" if agotado else "Pídelo por WhatsApp"
-    color_cta = TINTA_TENUE if agotado else CORAL
-    f_cta = _fuente(True, 26)
-    cw = d.textlength(cta, font=f_cta)
-    cy = base + 46
-    d.rounded_rectangle([x, cy, x + cw + 52, cy + 58], radius=29,
-                        fill=(22, 18, 16), outline=color_cta, width=2)
-    d.text((x + 26 + cw / 2, cy + 29), cta, font=f_cta, fill=color_cta, anchor="mm")
-
-    # ── Pie ─────────────────────────────────────────────────────────────
-    d.line([x, H - 104, W - 54, H - 104], fill=LINEA, width=2)
-    pie = H - 62
-    f_marca = _fuente(True, 30)
-    d.text((x, pie), "TiendaMax", font=f_marca, fill=TINTA, anchor="ls")
-    cursor = x + d.textlength("TiendaMax", font=f_marca) + 14
-    f_dom = _fuente(False, 23)
-    d.text((cursor, pie), "tiendamax.org", font=f_dom, fill=TINTA_TENUE, anchor="ls")
-    cursor += d.textlength("tiendamax.org", font=f_dom)
-
-    # A la derecha solo si de verdad cabe: forzarlo es como acabó la primera
-    # versión — texto encima de texto.
     if agotado:
-        f_est = _fuente(True, 22)
-        ew = d.textlength("Agotado", font=f_est)
-        if W - 54 - ew > cursor + 28:
-            d.text((W - 54, pie), "Agotado", font=f_est, fill=TINTA_TENUE, anchor="rs")
+        partes.append(("  · Agotado", _fuente(True, 24), TINTA_TENUE))
+
+    base = y + 58
+    total = sum(d.textlength(t, font=f) for t, f, _ in partes)
+    cursor = cx - total / 2
+    for texto, fuente, color in partes:
+        d.text((cursor, base), texto, font=fuente, fill=color, anchor="ls")
+        # Tachado del precio original (la parte que empieza por dos espacios y $)
+        if hay_descuento and texto.strip().startswith("$") and fuente.size == 26:
+            an = d.textlength(texto, font=fuente)
+            d.line([cursor + 14, base - 9, cursor + an, base - 9],
+                   fill=TINTA_TENUE, width=2)
+        cursor += d.textlength(texto, font=fuente)
+
+    # ── Pie dentro del cuadrado ─────────────────────────────────────────
+    pie = H - 34
+    d.text((cx, pie), "TiendaMax · tiendamax.org", font=_fuente(True, 24),
+           fill=TINTA_TENUE, anchor="ms")
+
+    # ── Alas (solo apaisado; al recortar cuadrado no se pierde nada) ────
+    categoria = limpiar_nombre(producto.get("categoria") or "").upper()
+    if categoria:
+        d.text((54, 54), categoria[:24], font=_fuente(True, 21), fill=ORO)
+    # CTA en el ala izquierda, entero fuera del cuadrado (antes asomaba
+    # un «Pí…» en el borde del recorte).
+    cta = "Te aviso\ncuando entre" if agotado else "Pídelo por\nWhatsApp"
+    d.multiline_text((54, H - 118), cta, font=_fuente(True, 22),
+                     fill=TINTA_TENUE if agotado else CORAL, spacing=6)
 
     return lienzo
 
