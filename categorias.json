@@ -84,6 +84,20 @@
           "off": true,
           "ts": 1793983906722
         }
+      },
+      "TARJETAS": {
+        "APPS Y COMPRAS": {
+          "off": true,
+          "ts": 1797607466216
+        },
+        "STREAMING": {
+          "off": true,
+          "ts": 1797607466848
+        },
+        "JUEGOS": {
+          "off": true,
+          "ts": 1797607467511
+        }
       }
     }
   },
