@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-18T00:49:38Z",
+ "actualizado": "2026-12-18T06:26:46Z",
  "origen": "https://axontech92.github.io/AXONTECH/",
  "total": 122,
  "productos": [
@@ -1212,9 +1212,8 @@
    "stock": 0,
    "categoria": "Hogar",
    "comision": 3.0,
-   "comisionMoneda": "MN",
+   "comisionMoneda": "USD",
    "precioOtro": 40.0,
-   "comisionDudosa": "la principal la escribe «$3 USD» pero su campo de moneda dice MN",
    "foto": "https://axontech92.github.io/AXONTECH/photos/p-1787962342861-7ae820ed.webp"
   },
   {
@@ -1367,5 +1366,5 @@
   }
  ],
  "reservasDesconocidas": true,
- "origenActualizado": "2026-12-18T00:48:39.226Z"
+ "origenActualizado": "2026-12-18T00:54:11.167Z"
 }
