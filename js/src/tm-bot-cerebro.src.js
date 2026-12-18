@@ -3534,6 +3534,8 @@ function _cargarSinonimos(){
     [/\b(kamara\w*|camra\w*|camara\w*)\b/, 'camara'],
     [/\b(lubricante\w*)\b/, 'aceite'],
     [/\b(inbersor\w*|invasor\w*|inversor\w*)\b/, 'inversor'],
+    [/\bdextron\b/, 'dexron'],
+    [/\bmanol\b/, 'mannol'],
   ];
   /* Añade a la consulta las palabras que el catálogo sí usa. No quita nada:
      solo da más por dónde encontrar. */
@@ -3567,8 +3569,12 @@ function _cargarSinonimos(){
       re: /\b(aceites?|lubricantes?)\b|\b\d{1,2}w\d{2,3}\b/,
       no: /transmisi|caja|cvt|atf|diferencial|hidraul|freno|\b2t\b|dos tiempos|compresor|comestible|vegetal|oliva|girasol|cocina|masaje|esencial|filtro|\bmotos?\b|motocicleta|scooter/,
       sub: /^(aceites?( (de|para) motor)?|aceites? y lubricantes|lubricantes?)$/ },
+    { id: 'aceite-moto', icono: '🏍️', titulo: 'Aceites para moto', pide: '',
+      re: /\baceites?\b[^.?]{0,20}\b(motos?|motocicleta|scooter|4t)\b|\b4t\b/,
+      no: /^$/,
+      sub: /aceites? para motos?/ },
     { id: 'transmision', icono: '⚙️', titulo: 'Aceites de transmisión', pide: '',
-      re: /\b(aceites?|lubricantes?)\b[^.?]{0,25}\b(transmisi\w*|caja|cvt|atf|diferencial)\b|\b(transmisi\w*|caja)\b[^.?]{0,25}\b(aceites?|lubricantes?)\b/,
+      re: /\b(aceites?|lubricantes?)\b[^.?]{0,25}\b(transmisi\w*|caja|cvt|atf|diferencial)\b|\b(transmisi\w*|caja)\b[^.?]{0,25}\b(aceites?|lubricantes?)\b|\b(70|75|80|85)w(80|90|110|140)\b/,
       no: /^$/,
       sub: /transmision|^caja\b/ },
     { id: 'anticongelante', icono: '🧊', titulo: 'Anticongelante / refrigerante', pide: '',
@@ -3579,7 +3585,7 @@ function _cargarSinonimos(){
   const _FAMILIA_GENERICA = new Set(['aceite','aceites','motor','mineral','sintetico','semisintetico','transmision','automatica','manual','litro','litros','garrafa','liquido','frenos','lubricante','lubricantes','antifreeze','anticongelante','refrigerante','coolant','mecanica','caja','carro','carros','moto','motos']);
   function _familiaDe(text){
     const m = cleanForMatch(text);
-    const f = _FAMILIAS.slice().sort((a, b) => (b.id === 'transmision') - (a.id === 'transmision'))
+    const f = _FAMILIAS.slice().sort((a, b) => ((b.id === 'transmision' || b.id === 'aceite-moto') ? 1 : 0) - ((a.id === 'transmision' || a.id === 'aceite-moto') ? 1 : 0))
       .find(x => x.re.test(m) && !x.no.test(m));
     if(!f) return null;
     const palabras = new Set(m.split(' '));
