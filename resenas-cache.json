@@ -1,6 +1,6 @@
 {
-  "actualizado": "2026-12-18T17:38:27.072673+00:00",
-  "total": 14,
+  "actualizado": "2026-12-18T21:50:30.505469+00:00",
+  "total": 15,
   "por_producto": {
     "1777924173211": [
       {
@@ -178,6 +178,19 @@
         "productoId": "1795330662692",
         "productoNombre": "Batería Recargable de Litio LiFePO4 POERUNI 12.8V 100Ah (1280Wh) | Batería de Ciclo Profundo con BMS Integrado",
         "comprador": false
+      }
+    ],
+    "1796526305144": [
+      {
+        "id": 1797624309733,
+        "ts": 1797624311027,
+        "autor": "Alvaro",
+        "texto": "",
+        "estrellas": 5,
+        "fecha": "18 dic 2026",
+        "productoId": "1796526305144",
+        "productoNombre": "Líquido de Frenos Fanfaro 3002 DOT-4 (450 ml)",
+        "comprador": true
       }
     ]
   }
