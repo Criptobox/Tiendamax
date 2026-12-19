@@ -1,5 +1,5 @@
-/* Max dice el almacén de cada producto (Yan 2026-12-18) y el envío
- * se coordina por WhatsApp, sin precio inventado. */
+/* Yan 2026-12-19: la tienda NO dice dónde está cada producto; eso se
+ * coordina con el cliente por WhatsApp, como el envío. */
 import { readFileSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
@@ -33,11 +33,14 @@ const limpio = s => String(s || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' '
 const una = q => { const r = nuevoBot().responder(q); return limpio(r.response); };
 
 const vedado = una('cuánto cuesta el BLUETTI AC180');
-ok(/Vedado/.test(vedado), 'BLUETTI dice Vedado: ' + vedado.slice(0, 200));
+ok(!/🏬|Vedado|Piezas de Moto/.test(vedado), 'BLUETTI no dice almacén: ' + vedado.slice(0, 200));
 const moto = una('precio del juego de manillas hidráulicas de freno y embrague azul');
-ok(/Piezas de Moto/.test(moto), 'Manillas dice Piezas de Moto: ' + moto.slice(0, 200));
+ok(!/🏬|Vedado|Piezas de Moto/.test(moto), 'Manillas no dice almacén: ' + moto.slice(0, 200));
 const sin = una('cuánto cuesta el timbre inteligente');
-ok(!/🏬/.test(sin), 'sin almacén asignado no inventa: ' + sin.slice(0, 200));
+ok(!/🏬/.test(sin), 'timbre no dice almacén: ' + sin.slice(0, 200));
+const recogida = una('puedo pasar a recogerlo');
+ok(/WhatsApp/.test(recogida) && !/Vedado|Piezas de Moto|🏬/.test(recogida),
+   'recogida se coordina por WhatsApp sin nombrar almacén: ' + recogida.slice(0, 200));
 const envio = una('cuánto cuesta el envío a Playa');
 ok(/WhatsApp/.test(envio), 'envío manda a WhatsApp: ' + envio.slice(0, 200));
 const envio2 = una('hacen mensajería');

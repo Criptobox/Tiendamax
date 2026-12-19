@@ -1156,21 +1156,13 @@
     const c = CATEGORIAS.find(x => x.nombre === cat);
     return c ? c.icono : '📦';
   }
-  // Almacén de cada producto (Yan 2026-12-18): Max lo dice en la ficha.
-  // Solo los dos almacenes conocidos; sin asignar o desconocido, no se inventa.
-  const _ALMACENES = {'alm_1796605239010':'Vedado', 'alm_1796605376213':'Piezas de Moto'};
-  function almacenText(p){
-    const id = (p && (p.almacenId || (p._orig && p._orig.almacenId))) || '';
-    return _ALMACENES[id] || '';
-  }
   function stockText(p){
-    // Un producto digital no tiene almacén: el código se compra al pedirlo.
+    // Yan 2026-12-19: la tienda no dice dónde está cada producto; eso se
+    // coordina con el cliente por WhatsApp, como el envío.
     if(p._orig && p._orig.digital) return '<em>Código por WhatsApp</em>';
-    const alm = almacenText(p);
-    const donde = alm ? ` · 🏬 ${alm}` : '';
-    if(p.stock === 0) return `<em style="color:#ff8888">Agotado</em>${donde}`;
-    if(p.stock <= 3) return `<em style="color:#ffb347">Solo ${p.stock} u</em>${donde}`;
-    return `<em>${p.stock} en stock</em>${donde}`;
+    if(p.stock === 0) return `<em style="color:#ff8888">Agotado</em>`;
+    if(p.stock <= 3) return `<em style="color:#ffb347">Solo ${p.stock} u</em>`;
+    return `<em>${p.stock} en stock</em>`;
   }
   // La ficha publicada: /p/<nombre-corto> (tmUrlProducto, en el bundle).
   // Sin el bundle, producto-<id>.html, que existe siempre como salto.
@@ -3714,7 +3706,7 @@ function _cargarSinonimos(){
   R.ubicacion = () => ({
     response: `📍 TiendaMax es una tienda <strong>100% online</strong>: no tenemos local abierto al público, así que no hay a dónde ir a verlo.\n\n`
       + `Lo que sí puedes hacer es <strong>escribirnos por WhatsApp</strong> (<code>+${WHATSAPP}</code>): te mandamos fotos o video del equipo, te decimos qué queda y coordinamos la entrega en tu casa. 🚚\n\n`
-      + `Si lo que quieres es <strong>recogerlo tú</strong>, sí se puede: hay varios puntos y cuál toca depende del producto, así que pregúntanos por ese en concreto.\n\n`
+      + `Si lo que quieres es <strong>recogerlo tú</strong>, sí se puede: eso lo coordinamos contigo por WhatsApp según el producto.\n\n`
       + `<em>Y lo pruebas al recibirlo, antes de pagar.</em>`,
     quickReplies: ['💬 Escribir por WhatsApp','📦 Ver productos','🚚 Envíos']
   });
@@ -3725,8 +3717,8 @@ function _cargarSinonimos(){
      se puede, y depende) y se manda a preguntar con el producto delante, que
      es la única forma de saberlo. */
   R.recogida = () => ({
-    response: `📦 <strong>Sí puedes recogerlo</strong>, pero el punto depende del producto: no tenemos uno solo, son varios.\n\n`
-      + `Escríbenos por WhatsApp (<code>+${WHATSAPP}</code>) <strong>diciendo cuál quieres</strong> y te decimos dónde se recoge ese. Si prefieres, también te lo llevamos a tu casa.\n\n`
+    response: `📦 <strong>Sí puedes recogerlo</strong>: eso lo coordinamos contigo por WhatsApp.\n\n`
+      + `Escríbenos (<code>+${WHATSAPP}</code>) <strong>diciendo cuál quieres</strong> y acordamos la recogida. Si prefieres, también te lo llevamos a tu casa.\n\n`
       + `<em>En los dos casos lo pruebas antes de pagar.</em>`,
     quickReplies: ['💬 Escribir por WhatsApp','🚚 Envío a domicilio','📦 Ver productos']
   });

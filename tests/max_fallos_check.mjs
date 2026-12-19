@@ -120,12 +120,12 @@ for (const [q, re] of [['smart tv milexus 43', /Smart TV Milexus/],
   ok(a.nombres.length && a.stocks.every(x => x > 0)
      && a.nombres.every(n => /BLUETTI|Generador/.test(n)),
      'BLUETTI agotada → generador disponible, no batería de carro: ' + a.nombres.join(' | ')); } }
-// Almacén (#316, ya en main) sigue vivo tras juntar este paquete.
+// Yan 2026-12-19: la ficha NO dice dónde está el producto.
 { const p = buscar(/BLUETTI AC180/);
   if (p && p.stock > 0 && p.almacenId) {
     const a = una('bluetti ac180');
-    ok(/Vedado|Piezas de Moto/.test(a.texto),
-       'la ficha sigue diciendo el almacén: ' + a.texto.slice(0, 160)); } }
+    ok(!/🏬|Vedado|Piezas de Moto/.test(a.texto),
+       'la ficha no dice el almacén: ' + a.texto.slice(0, 160)); } }
 
 // ── Inversor para nevera: advertencia siempre ────────────────────────
 for (const q of ['quiero un inversor para nevera', 'inversor para nevera', 'este inversor sirve para mi nevera']) {

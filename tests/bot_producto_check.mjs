@@ -142,15 +142,15 @@ for(const q of ['tienen tienda fisica','puedo ir a verlo','donde estan ubicados'
    «¿Se puede pasar a recogerlo?» contestaba con la tabla de cobertura de
    mensajería (el corredor Matanzas–Pinar del Río), que no responde la
    pregunta. Y el bot NO puede decir dónde se recoge: hay varios puntos y
-   cuál toca depende del producto, así que la única respuesta verdadera es
-   mandar a preguntar por ese producto en concreto. Inventar una dirección
+   Yan 2026-12-19: no se dice dónde está cada producto; la recogida se
+   coordina con el cliente por WhatsApp. Inventar una dirección
    aquí manda a alguien a cruzar La Habana para nada. */
 for(const q of ['se puede pasar a recogerlo','lo busco yo','puedo recogerlo yo mismo','donde lo recojo']){
     const r = await preguntar(q);
     ok(!/Cobertura de Mensajer[ií]a|corredor/i.test(r),
        `«${q}» no se contesta con la tabla de envíos: no es la pregunta. «${r.slice(0,110)}»`);
-    ok(/depende del producto|no tenemos uno solo|son varios/i.test(r),
-       `«${q}»: el punto depende del producto y eso hay que decirlo. «${r.slice(0,110)}»`);
+    ok(/coordinamos contigo/i.test(r) && !/🏬|Vedado|Piezas de Moto/i.test(r),
+       `«${q}»: se coordina con el cliente sin nombrar almacén. «${r.slice(0,110)}»`);
     ok(/WhatsApp/i.test(r),
        `«${q}»: si el bot no puede saber el punto, tiene que mandar a preguntarlo. «${r.slice(0,110)}»`);
     ok(!/\b(calle|avenida|esquina|reparto|municipio de)\b/i.test(r),
