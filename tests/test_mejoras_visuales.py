@@ -107,3 +107,29 @@ class NieveTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class CorreccionesYanTest(unittest.TestCase):
+    """2026-12-19: Yan vio la rama en su teléfono y empeoraba."""
+
+    def test_cabecera_sin_etiquetas_que_se_salen(self):
+        # Botones cuadrados fijos de 40px: «Favoritos» no cabe.
+        self.assertNotIn("tm-hlabel", leer("index.html"))
+        self.assertIn(".tm-hlabel { display: none", leer("css/mejoras-visuales.css"))
+
+    def test_nieve_de_tarjeta_blanca_no_roja(self):
+        # Gorra al 50% sobre la tarjeta roja de oferta se veía roja.
+        css = leer("css/tema-estacional.css")
+        self.assertNotIn("opacity: .5 !important", css)
+        self.assertIn("opacity: 1 !important", css)
+
+    def test_modal_pedir_pegado_y_foto_entera(self):
+        css = leer("css/mejoras-visuales.css")
+        # El padding en el scroller despegaba la barra sticky (cinta en
+        # medio) y encogía la foto; la reserva va en .detail-body.
+        self.assertIn(".detail-modal-content { padding-bottom: 0", css)
+        self.assertIn(".detail-body { padding-bottom: calc(112px", css)
+        self.assertIn(".detail-sticky-cta {\n    position: sticky", css)
+        self.assertIn("bottom: 0 !important", css)
+        self.assertIn(".detail-img-frame {\n    flex: none", css)
+        self.assertIn("object-fit: contain !important", css)
