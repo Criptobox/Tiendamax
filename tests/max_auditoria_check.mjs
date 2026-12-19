@@ -119,9 +119,11 @@ for(const [q, debe] of [['mi batería se infló', /BATER[IÍ]AS|bater[ií]a/i],
         const r = await preguntarVisible('¿Cuántos puertos tiene el TP-Link Archer C50 y de qué velocidad?');
         ok(r.t.includes(String(puertos.v).slice(0, 30)),
            `los puertos salen de la ficha, tal cual: «${r.t.slice(0,300)}»`);
-        // El C50 está agotado hoy: su tarjeta va primera y detrás pueden ir
-        // alternativas en stock, pero ninguna tarjeta ajena por delante.
-        ok(r.tarjetas[0] === c50.nombre && r.tarjetas.slice(1).every(n => { const x = nombre(new RegExp('^' + n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '$')); return x && Number(x.stock) > 0; }),
+        // El C50 está agotado hoy. Desde 2026-12-18 (alternativas del mismo
+        // tipo, Yan vio un calentador como alternativa a un TV) el agotado
+        // ya NO va como tarjeta: su ficha va en el texto y las tarjetas son
+        // solo alternativas disponibles del mismo tipo.
+        ok(!r.tarjetas.includes(c50.nombre) && r.tarjetas.every(n => { const x = nombre(new RegExp('^' + n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '$')); return x && Number(x.stock) > 0; }),
            `la segunda mitad («y de qué velocidad») sigue siendo del mismo producto, no una búsqueda que pega tarjetas ajenas: ${r.tarjetas.join(' | ')}`);
         const g = await preguntarVisible('¿El Archer C50 tiene puertos Gigabit?');
         const dice10100 = /10\/100/.test(puertos.v + ' ' + (puertos.nota || ''));

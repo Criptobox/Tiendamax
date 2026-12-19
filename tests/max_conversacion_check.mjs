@@ -208,7 +208,7 @@ if (!USAR_REAL) {
     }
     // No cambia la regla del modelo: m5 no es m2 aunque M2 tenga un sinónimo.
     const nano = una('Necesito nano loco m5');
-    ok(/NanoStation M5 Loco/i.test(nano.nombres.join('|')) && !nano.nombres.some(n => /Loco M2/i.test(n)),
+    ok(/NanoStation M5 Loco/i.test(nano.texto) && !nano.nombres.some(n => /M5 Loco|Loco M2/i.test(n)),
        `«nano loco m5» sigue dando la M5 y no la M2 con sinónimos cargados: ${lineaDe('nano loco m5', nano)}`);
     // Los sinónimos de categoría sesgan, con menos peso: «apagón» sin más pregunta por tipos.
     const ap = una('tengo problemas de corriente');
@@ -276,7 +276,7 @@ for (const q of GENERICAS) {
     const a = una('bluetti ac180');
     ok(a.nombres[0] === bluetti.nombre, '«bluetti ac180» enseña la BLUETTI primero');
     const h = una('tienes el hap ac3');
-    ok(/hAP ac3/i.test(h.nombres[0] || ''), `«tienes el hap ac3» da el ac3 primero (agotado, alternativas detrás): ${lineaDe('hap ac3', h)}`);
+    ok(/hAP ac3/i.test(h.texto) && /agotado/i.test(h.texto) && !h.nombres.some(n => /hAP ac3/i.test(n)), `«tienes el hap ac3» da su ficha agotada en el texto y tarjetas de alternativas disponibles (2026-12-18): ${lineaDe('hap ac3', h)}`);
 }
 // Nada inventado: lo que no hay se dice, con WhatsApp y categorías.
 {
@@ -332,7 +332,7 @@ for (const q of GENERICAS) {
 // ═══ LO QUE NO DEBE EMPEORAR ════════════════════════════════════════════
 {
     const nano = una('Necesito nano loco m5');
-    ok(/NanoStation M5 Loco/i.test(nano.nombres[0] || '') && !nano.nombres.some(n => /Loco M2/i.test(n)), `«nano loco m5» → la M5 Loco primero: ${lineaDe('nano loco m5', nano)}`);
+    ok(/NanoStation M5 Loco/i.test(nano.texto) && !nano.nombres.some(n => /M5 Loco|Loco M2/i.test(n)), `«nano loco m5» → ficha agotada de la M5 en el texto, tarjetas de alternativas (2026-12-18): ${lineaDe('nano loco m5', nano)}`);
     const sw = una('switch de 8 puertos');
     ok(sw.nombres.length >= 1 && sw.nombres.every(n => /8 Puertos/i.test(n)), `«switch de 8 puertos» nunca da el de 5: ${lineaDe('switch 8', sw)}`);
     const inv = una('mi inversor pita');

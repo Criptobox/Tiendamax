@@ -405,7 +405,7 @@ for (const [q, esperado] of ENCAMINADAS) {
     // Y los Ah que escribe el cliente mandan.
     const r2 = B.responder('cuanto dura una bateria de 200ah con la nevera');
     ok(/200ah/i.test(r2.response), 'si el cliente dice 200Ah, se usan 200Ah');
-    ok(/16\.0 horas|16 horas/i.test(r2.response), `200Ah×12V÷150W = 16h, dio: ${r2.response.slice(0, 200)}`);
+    ok(/12\.8 horas/i.test(r2.response), `200Ah×12V÷150W×0,8 pérdidas = 12,8h estimadas (2026-12-18: sin pérdidas prometía 16h que no se cumplen), dio: ${r2.response.slice(0, 200)}`);
 }
 
 // Seguridad: la batería hinchada es la única entrada urgente de la tabla, y

@@ -42,5 +42,14 @@ const envio = una('cuánto cuesta el envío a Playa');
 ok(/WhatsApp/.test(envio), 'envío manda a WhatsApp: ' + envio.slice(0, 200));
 const envio2 = una('hacen mensajería');
 ok(/WhatsApp/.test(envio2), 'mensajería manda a WhatsApp: ' + envio2.slice(0, 200));
+/* Ninguno disponible del mismo tipo: ofrece «Avísame» y NO pega la tarjeta
+ * ajena (2026-12-18: al TV agotado le salía un
+ * calentador como alternativa; el agotado ya no va como tarjeta). */
+{ const r = nuevoBot().responder('cuánto cuesta el Smart TV Milexus 43');
+  const t = limpio(r.response), nombres = (r.products || []).map(x => x.nombre);
+  ok(/agotado/i.test(t) && /Avísame/i.test(t + ' ' + (r.quickReplies || []).join(' ')),
+     'TV agotado sin parecido ofrece aviso: ' + t.slice(0, 200));
+  ok(!nombres.some(n => /Calentador/i.test(n)) && nombres.length <= 1,
+     'ninguna tarjeta ajena; como mucho la suya para el Avísame: ' + nombres.join(' | ')); }
 if (fallos.length) { console.error(fallos.join('\n')); process.exit(1); }
 console.log('max_almacen OK');
