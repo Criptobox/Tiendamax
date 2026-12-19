@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-19T15:48:05Z",
+ "actualizado": "2026-12-19T22:33:22Z",
  "origen": "https://axontech92.github.io/AXONTECH/",
  "total": 122,
  "productos": [
@@ -308,7 +308,7 @@
    "nombre": "CASA DE CAMPAÑA LIGERA",
    "precio": 100.0,
    "precioMoneda": "USD",
-   "stock": 4,
+   "stock": 3,
    "categoria": "Utiles",
    "comision": 5.0,
    "comisionMoneda": "USD",
@@ -409,7 +409,7 @@
    "nombre": "Controlador solar mppt de 48/60/72 V y 1200 W",
    "precio": 75.0,
    "precioMoneda": "USD",
-   "stock": 26,
+   "stock": 25,
    "categoria": "Energia",
    "comision": 5.0,
    "comisionMoneda": "USD",
@@ -822,7 +822,7 @@
    "nombre": "Mikrotik SXTsq 5 lite",
    "precio": 130.0,
    "precioMoneda": "USD",
-   "stock": 11,
+   "stock": 8,
    "categoria": "Wifi",
    "comision": 10.0,
    "comisionMoneda": "USD",
@@ -1366,6 +1366,5 @@
   }
  ],
  "reservasDesconocidas": true,
- "origenActualizado": "2026-12-18T00:54:11.167Z",
- "origenViejo": true
+ "origenActualizado": "2026-12-19T20:05:48.396Z"
 }
