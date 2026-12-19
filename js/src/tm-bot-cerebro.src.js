@@ -920,7 +920,7 @@
       ],
     },
     'solar completo': {
-      nombre: 'Sistema solar completo (casa completa, aire acondicionado incluido)',
+      nombre: 'Sistema solar completo (casa completa)',
       presupuesto: '$1500-3000 USD',
       componentes: [
         {rol: 'Paneles solares (mínimo 1000W total)', subcat: 'PANELES SOLARES', min: 4},
@@ -2311,6 +2311,251 @@ function _cargarSinonimos(){
     return { sub, resto, prods };
   }
 
+  /* ════════════════════════════════════════════════════════════
+     CORRECCIONES 2026-12-18 (análisis completo, sección Max)
+     Seguimiento, agotado primero habiendo stock, inversor para
+     nevera sin advertencia, contaminación por apellido (72V,
+     WiFi 7, gigabit, onda pura), cantidad con total y genéricos.
+     Todo se lee del catálogo en vivo: si mañana entra un inversor
+     12V de onda pura o una alarma de verdad, estas reglas se
+     callan solas porque miran lo que hay, no una lista fija.
+     ════════════════════════════════════════════════════════════ */
+  // Texto buscable de un producto: nombre + specs + ficha (+ descripción
+  // solo cuando se pide: en la descripción se nombran cosas de pasada).
+  function _txtProd(p, conDesc){
+    const ficha = (p && p._orig && Array.isArray(p._orig.ficha)) ? p._orig.ficha : [];
+    return cleanForMatch([p && p.nombre].concat((p && p.specs) || [])
+      .concat(ficha.map(x => (x && x.k) + ' ' + (x && x.v) + ' ' + ((x && x.nota) || '')))
+      .concat(conDesc ? [(p && p.descripcion) || ''] : []).join(' '));
+  }
+  function _ondaDe(p){
+    const t = _txtProd(p, true);
+    if(/onda (senoidal |sinusoidal )?pura|pure sine/.test(t)) return 'pura';
+    if(/onda (senoidal |sinusoidal )?modificada|modified sine/.test(t)) return 'modificada';
+    return '';
+  }
+  // Voltaje de banco que pide un inversor (24V, 12V…), leído de su ficha.
+  function _voltajeBanco(p){
+    const t = _txtProd(p, false);
+    const m = t.match(/\b(12|24|36|48)\s*v\b/);
+    return m ? parseInt(m[1], 10) : 0;
+  }
+  function _esInversor(p){ return !!p && String(p.subcategoria || '').toUpperCase() === 'INVERSORES'; }
+  function _esEstacion(p){
+    return !!p && /estacion|generador solar portatil|power station/.test(cleanForMatch(p.nombre))
+      || !!(_estacionDatosSeguro(p));
+  }
+  // _estacionDatos vive más abajo; aquí solo se usa ya cargado el archivo.
+  function _estacionDatosSeguro(p){
+    try { return (typeof _estacionDatos === 'function') ? _estacionDatos(p) : null; } catch(e){ return null; }
+  }
+  /* La advertencia que faltaba: recomendar el único inversor disponible
+     (24V, onda modificada) para una nevera sin decir que pide banco de
+     24V y que la onda modificada no es la recomendada para un compresor
+     es vender un problema. Se arma con los datos del inversor real. */
+  function _avisoNevera(text, lista){
+    if(!/\b(nevera|refrigerador|refri|congelador|freezer)\b/.test(cleanForMatch(text || ''))) return '';
+    const invs = (lista || []).filter(p => p && p.stock > 0 && _esInversor(p));
+    if(!invs.length) return '';
+    const malos = invs.filter(p => _ondaDe(p) === 'modificada' || _voltajeBanco(p) >= 24);
+    if(!malos.length) return '';
+    const p = malos[0], v = _voltajeBanco(p), onda = _ondaDe(p);
+    let s = `\n\n⚠️ <strong>Ojo antes de decidir:</strong> el inversor disponible (<strong>${escapeHtml(String(p.nombre).split('|')[0].trim())}</strong>)`;
+    if(v >= 24) s += ` trabaja con <strong>banco de ${v}V</strong>: una sola batería de 12V no lo alimenta, hacen falta dos en serie (o un banco de ${v}V)`;
+    if(onda === 'modificada') s += `${v >= 24 ? '; y' : ''} es de <strong>onda modificada</strong>, no de onda pura: para una nevera se recomienda onda pura, porque con la modificada el compresor puede no arrancar, zumbar o acortar su vida`;
+    s += `. No te lo doy como solución segura para la nevera sin que lo confirmemos por WhatsApp con tu banco y tu nevera delante.`;
+    const est = PRODUCTOS.filter(x => x.stock > 0 && _esEstacion(x) && _ondaDe(x) === 'pura')
+      .sort((a, b) => a.precio - b.precio)[0];
+    if(est) s += `\n\n✅ La vía segura que sí tengo hoy es una <strong>estación de onda pura</strong>: <strong>${escapeHtml(String(est.nombre).split('|')[0].trim())}</strong> — ${fmtP(est)} (batería e inversor en un solo equipo, sin banco aparte).`;
+    return s;
+  }
+
+  /* El apellido que pidió el cliente manda: «cargador 72V» no puede
+     listar el de 48V ni un mantenedor de carro como si fueran lo mismo,
+     «router wifi 7» no puede rellenar con WiFi 5 sin marcarlo, y
+     «inversor onda pura» no puede colar el de onda modificada.
+     Devuelve {lista, apellido, nota}; si el apellido deja la lista
+     vacía, quien llama dice la verdad con _sinApellido(). */
+  function _genWifi(p){
+    const t = _txtProd(p, true);
+    if(/wi ?fi 7|802 11be|\bbe(3600|1800|6500)\b/.test(t)) return 7;
+    if(/wi ?fi 6|802 11ax|\bax\d{3,4}\b/.test(t)) return 6;
+    if(/wi ?fi 5|802 11ac|\bac\d{3,4}\b/.test(t)) return 5;
+    return 0;
+  }
+  function _apellidoPedido(text){
+    const t = cleanForMatch(text);
+    const out = [];
+    const mg = t.match(/\bwi ?fi\s*([567])\b/);
+    if(mg) out.push({ tipo: 'wifi', valor: parseInt(mg[1], 10), etiqueta: 'WiFi ' + mg[1] });
+    if(/\bgigabit\b/.test(t)) out.push({ tipo: 'gigabit', etiqueta: 'puertos Gigabit' });
+    if(/\bonda (senoidal |sinusoidal )?pura\b/.test(t)) out.push({ tipo: 'ondaPura', etiqueta: 'onda pura' });
+    const mv = t.match(/\b(12|24|36|48|60|72)\s*v\b/);
+    if(mv && /\b(cargador|inversor|bateria)\b/.test(t))
+      out.push({ tipo: 'voltaje', valor: parseInt(mv[1], 10), etiqueta: mv[1] + 'V' });
+    return out;
+  }
+  function _cumpleApellido(p, ap){
+    const t = _txtProd(p, true), ts = _txtProd(p, false);
+    if(ap.tipo === 'wifi') return _genWifi(p) >= ap.valor;
+    if(ap.tipo === 'gigabit') return /\bgigabit\b|2\.5\s*gbps|2500\s*mbps|10\/100\/1000/.test(ts);
+    if(ap.tipo === 'ondaPura') return _ondaDe(p) === 'pura';
+    if(ap.tipo === 'voltaje'){
+      const v = ap.valor;
+      // Nominal o su salida de carga (72V→84V, 48V→54.6V, 12V→12.8V/14.4V).
+      const ok = new RegExp('\\b' + v + '(\\.\\d+)?\\s*v\\b').test(ts)
+        || (v === 72 && /\b84\s*v\b/.test(ts)) || (v === 48 && /\b54\.6\s*v\b/.test(ts));
+      if(!ok) return false;
+      // Si el nombre anuncia OTRO voltaje nominal, no es este aunque la
+      // ficha mencione el pedido de pasada.
+      const enNombre = cleanForMatch(p.nombre).match(/\b(12|24|36|48|60|72)\s*v\b/g) || [];
+      return !enNombre.length || enNombre.some(x => parseInt(x, 10) === v);
+    }
+    return true;
+  }
+  function _filtrarApellido(text, lista){
+    const aps = _apellidoPedido(text);
+    if(!aps.length || !lista || !lista.length) return { lista: lista || [], aps: aps, nota: '' };
+    let out = lista.slice();
+    for(const ap of aps) out = out.filter(p => _cumpleApellido(p, ap));
+    let nota = '';
+    const apWifi = aps.find(a => a.tipo === 'wifi');
+    if(apWifi && out.length){
+      const mayor = out.filter(p => _genWifi(p) > apWifi.valor);
+      if(mayor.length) nota = `\n\n<em>Ojo: ${mayor.map(p => '<strong>' + escapeHtml(String(p.nombre).split('|')[0].trim()) + '</strong> es WiFi ' + _genWifi(p)).join(', ')}, una generación por encima de la que pediste; también trabaja con tus equipos WiFi ${apWifi.valor}.</em>`;
+    }
+    return { lista: out, aps: aps, nota: nota };
+  }
+  /* Pidió un apellido que hoy no hay disponible: se dice, se nombra el
+     agotado que sí lo cumple si existe, y lo disponible se enseña
+     marcado como lo que es (no cumple), nunca como si cumpliera. */
+  function _sinApellido(text, aps, disponibles, sub){
+    const etiqueta = aps.map(a => a.etiqueta).join(' + ');
+    const agot = PRODUCTOS.filter(p => !(p.stock > 0) && (!sub || String(p.subcategoria || '') === sub)
+      && aps.every(a => _cumpleApellido(p, a))).sort((a, b) => a.precio - b.precio).slice(0, 2);
+    let body = `📂 Con <strong>${escapeHtml(etiqueta)}</strong> ahora mismo <strong>no tengo ninguno disponible</strong>`;
+    if(agot.length) body += ` (el ${agot.map(p => '<strong>' + escapeHtml(String(p.nombre).split('|')[0].trim()) + '</strong>').join(' y el ')} ${agot.length > 1 ? 'están agotados' : 'está agotado'})`;
+    body += `.`;
+    const otros = (disponibles || []).slice(0, 4);
+    if(otros.length){
+      body += `\n\nLo que sí tengo disponible <strong>no cumple eso</strong>, te lo enseño marcado para que no te confundas:\n\n`;
+      otros.forEach((p, i) => { body += `<strong>${i + 1}.</strong> ${escapeHtml(p.nombre)} — ${fmtP(p)} · <em>${stockText(p)}</em> · ⚠️ no es ${escapeHtml(etiqueta)}\n`; });
+    }
+    body += `\nSi te sirve esperar, escríbeme por WhatsApp y te aviso en cuanto entre uno con ${escapeHtml(etiqueta)}.`;
+    return { response: body + _avisoNevera(text, otros), products: otros,
+             quickReplies: ['💬 WhatsApp', '📦 Categorías'] };
+  }
+
+  /* ¿Nombró ESE producto o solo el tipo? «Cámara de seguridad»,
+     «batería para apagón» y «router gigabit» son el tipo con apellido:
+     encabezar con el agotado que mejor puntúa habiendo disponibles es
+     el fallo. «Engine flush», «V380» o «hap ac3» nombran el producto:
+     su ficha agotada va primera, como siempre. */
+  const _TIPO_GENERICO = new Set(['camara','camaras','seguridad','bateria','baterias','router','routers',
+    'inversor','inversores','cargador','cargadores','panel','paneles','solar','solares','alarma','alarmas',
+    'cerradura','cerraduras','antena','antenas','switch','switches','repetidor','repetidores','controlador',
+    'controladores','ventilador','ventiladores','nevera','apagon','apagones','gigabit','wifi','onda','pura',
+    'modificada','casa','hogar','exterior','interior','para','con','de','del','la','el','los','las','un','una',
+    'quiero','necesito','busco','tienen','tiene','tienes','hay','mejor','barato','barata','disponible','disponibles']);
+  function _esConsultaDeTipo(text, p){
+    const toks = cleanForMatch(text).split(' ').filter(w => w && !_VACIAS.has(w));
+    if(!toks.length) return false;
+    // Alguna palabra del mensaje que solo sale en 1-2 nombres y está en
+    // el de este producto = lo nombró (marca, modelo, nombre propio).
+    const nombre = cleanForMatch(p.nombre);
+    const nombrado = toks.some(w => {
+      if(w.length < 3 || _TIPO_GENERICO.has(w) || /^\d+v$/.test(w)) return false;
+      if(!_casaPalabra(nombre, w)) return false;
+      const n = PRODUCTOS.filter(x => _casaPalabra(cleanForMatch(x.nombre), w)).length;
+      return n >= 1 && n <= 2;
+    });
+    if(nombrado) return false;
+    // Solo si el tipo nombrado ES la subcategoría del agotado («cámara»,
+    // «batería», «router»): «nevera» a secas es ese producto, y enseñar
+    // ventiladores de su misma subcategoría sería contaminación.
+    const sub = _detectarSubcategoria(text);
+    return !!sub && String(sub).toUpperCase() === String(p.subcategoria || '').toUpperCase();
+  }
+  /* Ficha o lista: si el que encabeza está agotado, la consulta era del
+     tipo y hay disponibles del mismo tipo, mandan los disponibles y el
+     agotado se menciona como agotado. Si no, la ficha de siempre. */
+  function _detalleOLista(p, text){
+    if(!p || p.stock > 0 || !_esConsultaDeTipo(text, p)) return buildDetalle(p, text);
+    let disp = PRODUCTOS.filter(x => x.stock > 0 && x.id !== p.id
+      && String(x.subcategoria || '') === String(p.subcategoria || ''));
+    // Una batería de arranque no resuelve un apagón ni un sistema solar.
+    if(/\b(apagon|apagones|solar|inversor|respaldo)\b/.test(cleanForMatch(text)))
+      disp = disp.filter(x => !_esBateriaArranqueSeguro(x));
+    const f = _filtrarApellido(text, disp);
+    if(f.aps.length && !f.lista.length) return _sinApellido(text, f.aps, disp, p.subcategoria);
+    disp = f.lista.slice().sort((a, b) => a.precio - b.precio);
+    if(!disp.length) return buildDetalle(p, text);
+    const ver = disp.slice(0, 4);
+    let body = `📂 De ese tipo sí tengo <strong>disponibles</strong> ahora. El <strong>${escapeHtml(String(p.nombre).split('|')[0].trim())}</strong> está <em>agotado</em>, así que no te lo pongo primero:\n\n`;
+    ver.forEach((x, i) => { body += `<strong>${i + 1}.</strong> ${escapeHtml(x.nombre)} — ${fmtP(x)} · <em>${stockText(x)}</em>\n`; });
+    body += f.nota;
+    body += `\nToca cualquiera para ver la ficha completa.`;
+    return { response: body + _avisoNevera(text, ver), products: ver,
+             verMas: disp.length > ver.length ? { lista: disp.slice(ver.length) } : null,
+             quickReplies: (disp.length > ver.length ? [_VER_MAS] : []).concat(['🆚 Comparar dos de estos', '💬 WhatsApp']).slice(0, 4) };
+  }
+  function _esBateriaArranqueSeguro(p){
+    try { return (typeof _esBateriaArranque === 'function') ? _esBateriaArranque(p) : /automotriz|arranque/.test(cleanForMatch(p && p.nombre)); }
+    catch(e){ return false; }
+  }
+
+  function _resumenSistema(armado){
+    const falta = armado.grupos.filter(g => !g.opcional && !g.prods.length);
+    const total = armado.grupos.filter(g => !g.opcional && g.prods.length)
+      .reduce((sum, g) => sum + g.cantidad * Math.min(...g.prods.map(p => Number(p.precio) || 0)), 0);
+    return { falta: falta, total: total };
+  }
+  function _lineaTotalSistema(armado){
+    const r = _resumenSistema(armado);
+    return r.falta.length
+      ? `💰 <strong>Sin total cerrado:</strong> falta ${r.falta.map(g => '<strong>' + escapeHtml(g.rol) + '</strong>').join(', ')} disponible, así que no te invento un rango. Lo que sí hay suma desde <strong>${fmtUSD(r.total)}</strong> con lo más barato de cada pieza.\n\n`
+      : `💰 <strong>Desde ${fmtUSD(r.total)}</strong> con lo más barato disponible de cada pieza (precios de hoy, sin instalación).\n\n`;
+  }
+
+  /* Cantidad pedida: «quiero 5 routers», «si compro 10, ¿descuento?»,
+     «cuánto salen dos baterías». Sin verbo de compra ni «unidades» no
+     cuenta: «router de 5 puertos» y «batería de 100Ah» son specs. */
+  const _NUM_PALABRA = { dos:2, tres:3, cuatro:4, cinco:5, seis:6, siete:7, ocho:8, nueve:9,
+    diez:10, once:11, doce:12, quince:15, veinte:20, treinta:30, cincuenta:50 };
+  function _cantidadPedida(text){
+    const t = cleanForMatch(text);
+    if(/\b(puertos|ah|mp|gb|litros|pies|pulgadas|btus?)\b/.test(t) && !/\bunidades\b/.test(t)) {
+      // «quiero 5 routers de 8 puertos» sí trae cantidad; la guarda de
+      // abajo exige el número pegado al verbo o a «unidades».
+      if(!/\b(quiero|necesito|dame|llevo|compro|comprar)\s+\d+\b/.test(t)) return 0;
+    }
+    let m = t.match(/\b(?:si\s+)?(?:compro|comprando|llevo|llevando|quiero|necesito|dame|pido|pedir|comprar)\s+(\d{1,3}|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|once|doce|quince|veinte|treinta|cincuenta)\b/);
+    if(!m) m = t.match(/\bcuanto\s+(?:salen|cuestan|serian|seria|es)\s+(?:por\s+)?(\d{1,3}|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|once|doce|quince|veinte)\b/);
+    if(!m) m = t.match(/\b(\d{1,3}|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|once|doce|quince|veinte)\s+unidades\b/);
+    if(!m) return 0;
+    const n = /^\d+$/.test(m[1]) ? parseInt(m[1], 10) : (_NUM_PALABRA[m[1]] || 0);
+    return (n >= 2 && n <= 500) ? n : 0;
+  }
+  // Precio unitario real para N unidades: el tramo publicado si existe.
+  function _precioPorCantidad(p, n){
+    const tramos = (p && p._orig && Array.isArray(p._orig.preciosCantidad)) ? p._orig.preciosCantidad : [];
+    for(const tr of tramos){
+      const desde = Number(tr && tr.desde) || 1;
+      const hasta = (tr && tr.hasta !== '' && tr.hasta != null) ? Number(tr.hasta) : Infinity;
+      if(n >= desde && n <= hasta && Number(tr.precio) > 0) return { unitario: Number(tr.precio), tramo: tr };
+    }
+    return { unitario: Number(p && p.precio) || 0, tramo: null };
+  }
+  function _totalTxt(p, n){
+    const r = _precioPorCantidad(p, n);
+    const total = r.unitario * n;
+    let s = `${n} × ${fmtP(p, r.unitario)} = <strong>${fmtP(p, total)}</strong>`;
+    if(!_esMN(p) && TASA_MN > 0) s += ` · <em>${fmtMN(total)}</em>`;
+    if(r.tramo && r.unitario !== Number(p.precio))
+      s += ` <em>(precio por cantidad publicado: desde ${r.tramo.desde} u a ${fmtP(p, r.unitario)}; el normal es ${fmtP(p)})</em>`;
+    return s;
+  }
+
   function detectIntent(text){
     let t = normalize(text).trim();
     let m = text.toLowerCase().trim();
@@ -2320,7 +2565,7 @@ function _cargarSinonimos(){
     // Las formas de dos palabras van PRIMERO en la alternancia: la regex es
     // perezosa y con "buenas" delante partía "buenas tardes" en "buenas" +
     // "tardes", y el saludo entero se buscaba como producto (daba fallback).
-    const saludoMatch = m.match(/^(hola max|buenos d[ií]as|buenas tardes|buenas noches|buen d[ií]a|que tal|hola|buenas|saludos|hey|holi)[,\s]+(.+)/i);
+    const saludoMatch = m.match(/^(hola max|buenos d[ií]as|buenas tardes|buenas noches|buen d[ií]a|que tal|hola|buenas|saludos|hey|holi|asere|compay|socio|oye)[,\s]+(.+)/i);
     // Y si lo que queda tras el saludo es otro trozo de saludo, no hay
     // contenido que procesar: sigue siendo un saludo a secas.
     const _restoSaludo = saludoMatch && /^(tardes|noches|d[ií]as|dia|max|tal|amigo|amiga|como estas|c[oó]mo est[aá]s|que tal)[\s!?.¿¡]*$/i.test(saludoMatch[2].trim());
@@ -2339,6 +2584,7 @@ function _cargarSinonimos(){
     /* Charla (saludos, gracias, «no sé», «ver más», groserías): va ANTES de
        todo lo que busca productos y solo cuando el mensaje ENTERO es charla.
        Si trae una consulta, no entra aquí y gana la consulta. */
+    if(/^(que|qué)\s+(tienes|tienen|venden|ofrecen|hay disponible|productos tienes|cosas tienes)[\s?!.¿¡]*$/i.test(m)) return 'categorias';
     const _ch = _charlaIntent(m);
     if(_ch) return _ch;
 
@@ -2371,6 +2617,67 @@ function _cargarSinonimos(){
     // que hay que empezar de cero preguntando cuáles.
     const hilo = _hiloDe(text);
     if(hilo) return hilo;
+
+    /* ── Correcciones 2026-12-18: seguimiento y genéricos seguros ──
+       Van después del hilo puro y antes que tarjeta/pago/tasa, que se
+       llevaban estas frases por una palabra suelta («tarjeta» → métodos
+       de pago, «100 dólares en MN» → productos 100A, «cuál para una
+       nevera» → la nevera agotada). Todas estrechas y ancladas. */
+    { const tc = cleanForMatch(m);
+      // Tarjeta que no llegó / caduca / cuesta / se usa: no es «pago».
+      if(/\btarjeta\b/.test(tc) && !/\b(sim|memoria|microsd|credito|debito|prepago|visa|mastercard|playstation|psn|xbox|google play|de regalo digital)\b/.test(tc)
+         && (/\b(no me llego|no llego|no me la dieron|no me dieron|no la recibi|no recibi|no aparece|no me aparece|donde esta mi tarjeta|perdi|extravi|caduca|vence|vencimiento|cuanto cuesta|es gratis|cuesta algo|como la uso|como se usa|como la recibo|como me llega|cuando me llega|como la activo|activarla|saldo|cuanto descuento tengo|descuento disponible)\b/.test(tc)
+             || /\bcompre\b[^.?]{0,40}\btarjeta\b/.test(tc)))
+        return 'tarjetaAyuda';
+      // Conversión con cantidad: «cuánto es 100 dólares en MN» es una
+      // cuenta, no una búsqueda de productos 100A.
+      if(/\b\d[\d.,]*\s*(dolares|usd|\$)\b[^.?]{0,25}\b(mn|pesos|cup|moneda nacional)\b/.test(tc)
+         || /\b\d[\d.,]*\s*(mn|pesos|cup)\b[^.?]{0,25}\b(dolares|usd)\b/.test(tc)
+         || /\b(convierte|convertir|conversion de)\b[^.?]{0,30}\b\d/.test(tc))
+        return 'conversion';
+      const _hayHilo = !!(_context.lastProduct || (_lastProductsShown || []).length);
+      // «¿Cuánto en MN?» / «¿y en pesos?» sobre lo último enseñado.
+      if(_hayHilo && /^(y\s+)?(cuanto|cuantos|que precio|a como)?\s*(es|sale|cuesta|vale|seria|serian)?\s*(en\s+)?(mn|pesos|cup|moneda nacional)\s*$/.test(tc)
+         && !detectProductMentions(text).length)
+        return 'hiloMN';
+      // «¿Cuánto sería en total?» tras pedir una cantidad.
+      if(_hayHilo && /^(y\s+)?cuanto\s+(seria|es|sale|cuesta|daria)\s+(en\s+)?total$/.test(tc))
+        return 'hiloTotal';
+      // «¿Cuál para una nevera?» / «¿ese sirve para la nevera?»: pregunta
+      // por lo enseñado (o, sin hilo, hay que aclarar qué busca), no por
+      // comprar la nevera agotada.
+      if(/^(y\s+)?(cual|cuales|que|ese|esa|este|esta)\b[^.?]{0,30}\bpara\s+(una?\s+|la\s+|el\s+|mi\s+)?(nevera|refrigerador|refri|congelador)\b/.test(tc)
+         && !/\b(comprar|quiero una nevera|venden neveras|tienen neveras)\b/.test(tc)
+         && !detectProductMentions(text).some(p => /nevera|refrigerador/i.test(p.nombre)))
+        return 'hiloUso';
+      // Cantidad con total/descuento/stock: «quiero 5 routers»,
+      // «si compro 10, ¿descuento?». Antes: recomendación sin cuentas
+      // u ofertas de toda la tienda.
+      if(_cantidadPedida(text) >= 2
+         || (/\b(descuento|rebaja)\b/.test(tc) && /\b(compro|comprando|llevo|llevando|cantidad|unidades|por mayor)\b/.test(tc)))
+        return 'cantidad';
+      // Lo que no hay, dicho claro (catálogo manda: si entra, se calla).
+      if(/\b(gomas?|neumaticos?|llantas?)\b[^.?]{0,20}\b(moto|motocicleta|scooter|carro|auto|bicicleta|bici)\b|\b(moto|carro)\b[^.?]{0,20}\b(gomas?|neumaticos?)\b/.test(tc)
+         && !PRODUCTOS.some(p => p.stock > 0 && /\b(goma|neumatico|llanta)\b/.test(cleanForMatch(p.nombre)) && !/limpiador|cleaner/.test(cleanForMatch(p.nombre))))
+        return 'noHayGomas';
+      if(/\b(ventilador|abanico)\w*\b[^.?]{0,25}\b(recargable|de bateria|con bateria|usb|inalambrico)\b|\b(recargable|de bateria)\b[^.?]{0,25}\b(ventilador|abanico)\b/.test(tc)
+         && !PRODUCTOS.some(p => p.stock > 0 && /ventilador|abanico/.test(cleanForMatch(p.nombre)) && /recargable|bateria/.test(_txtProd(p, false))))
+        return 'noHayVentilador';
+      if(/\bbateria\b[^.?]{0,25}\b(moto|motocicleta|scooter|patineta|triciclo)\b|\b(moto electrica|scooter)\b[^.?]{0,25}\bbateria\b/.test(tc)
+         && !/\b(cargador|aceite|como|cambiar|reparar|dura|autonomia)\b/.test(tc)
+         && !PRODUCTOS.some(p => p.stock > 0 && /bateria/.test(cleanForMatch(p.nombre)) && /\bmoto\b/.test(cleanForMatch(p.nombre))))
+        return 'noHayBateriaMoto';
+      if(/^(?:(?:quiero|necesito|busco|tienen|tiene|hay|venden|una?|la|el|de)\s+)*(alarma|alarmas|sirena)\b[^.?]{0,30}$/.test(tc)
+         && !/\b(sistema|kit|inversor|pita|suena)\b/.test(tc)
+         && !PRODUCTOS.some(p => p.stock > 0 && /\balarma\b/.test(cleanForMatch(p.nombre))))
+        return 'alarmaHonesta';
+      // «Tienes paneles» a secas: son los solares, no la base ni el
+      // panel decorativo. Con «solar» ya iba bien; sin él, desambiguaba mal.
+      if(/\bpanel(es)?\b/.test(tc) && !/\b(solar|solares|fotovoltaic\w*|decorativo|hojas|led|pared|control|techo|base|soporte|estructura|riel)\b/.test(tc)
+         && PRODUCTOS.some(p => p.stock > 0 && _esPanelSolar(p))
+         && tc.split(' ').filter(w => w && !_RELLENO_TIPO.has(w)).length <= 3)
+        return 'paneles';
+    }
 
     // La Tarjeta TiendaMax y los referidos. Estrecho a propósito: «pagar con
     // tarjeta» es pago y «tarjeta de PlayStation» es un producto digital.
@@ -4313,6 +4620,14 @@ function _cargarSinonimos(){
    *  capacidad, y confundirlos exagera la autonomía casi un tercio. */
   function _capacidadBateria(p){
     if(!p) return null;
+    const _ficha = (p._orig && Array.isArray(p._orig.ficha)) ? p._orig.ficha : [];
+    const _txtWh = [p.nombre || ''].concat(p.specs || [])
+      .concat(_ficha.map(x => (x && x.k) + ' ' + (x && x.v))).join(' ');
+    const _mWh = _txtWh.match(/(\d[\d.,]*)\s*wh\b/i);
+    if(_mWh){
+      const wh = _num(_mWh[1]);
+      if(wh > 0) return { ah: null, v: null, wh: Math.round(wh) };
+    }
     const texto = [p.nombre || ''].concat(p.specs || []).join(' ');
     const mAh = texto.match(/(\d+(?:[.,]\d+)?)\s*ah\b/i);
     const mV  = texto.match(/(\d+(?:[.,]\d+)?)\s*v\b/i);
@@ -4653,14 +4968,21 @@ ${notasHTML}
       const est = _estacionSolar(tamano === 'solar mediano' ? 1000 : 0);
       if(est) return _solarConEstacion(sis, est, text);
     }
-    let body = `☀️ <strong>${sis.nombre}</strong>\n`;
-    body += `💰 <strong>Presupuesto estimado:</strong> ${sis.presupuesto}\n\n`;
-    // Antes decía «(todos disponibles en TiendaMax)» con piezas agotadas o
-    // que ni vendemos debajo.
-    body += `📋 <strong>Componentes necesarios:</strong>\n\n`;
-
     const armado = _armarSistema(sis);
+    armado.presupuesto = null;   // el rango fijo era inventado; manda el total real
+    let body = `☀️ <strong>${sis.nombre}</strong>\n`;
+    if(tamano === 'solar completo' && !/aire|split|casa completa/.test(m))
+      body += `Ojo: «completo» depende de lo que quieras encender; no te asumo un aire acondicionado sin que me lo digas. Dime tus equipos y watts y te lo armo a tu medida.\n`;
+    body += _lineaTotalSistema(armado);
+    body += `📋 <strong>Componentes necesarios:</strong>\n\n`;
     body += _sistemaCuerpo(armado, true);
+    { const gInv = armado.grupos.find(g => g.subcat === 'INVERSORES');
+      const inv = gInv && gInv.prods[0];
+      if(inv && /onda pura/.test(gInv.rol) && _ondaDe(inv) === 'modificada')
+        body += `⚠️ <strong>Ojo:</strong> el inversor disponible que te enseño es de <strong>onda modificada</strong> y este sistema pide onda pura: no cumple ese rol tal cual, confírmalo por WhatsApp antes de comprarlo para una nevera.\n\n`;
+      if(inv && tamano === 'solar completo' && _voltajeBanco(inv) && _voltajeBanco(inv) < 48)
+        body += `⚠️ <strong>Ojo:</strong> ese inversor es de banco ${_voltajeBanco(inv)}V y el banco de este sistema es de 48V: no casan entre sí.\n\n`; }
+    body += `🔌 <strong>Compatibilidad:</strong> el panel tiene que casar en voltaje con el controlador, y el inversor con el voltaje de tu banco (12V, 24V o 48V) y con onda pura si va una nevera. La instalación confírmala por WhatsApp: aquí no te la prometo sin saber tu caso.\n\n`;
 
     let tip;
     if(tamano === 'solar basico'){
@@ -4696,11 +5018,11 @@ ${notasHTML}
   R.sistemaSeguridad = (text) => {
     const m = text.toLowerCase();
     const sis = SISTEMAS['seguridad casa'];
-    let body = `🔒 <strong>${sis.nombre}</strong>\n`;
-    body += `💰 <strong>Presupuesto estimado:</strong> ${sis.presupuesto}\n\n`;
-    body += `📋 <strong>Componentes recomendados</strong> (todos disponibles):\n\n`;
-
     const armado = _armarSistema(sis);
+    armado.presupuesto = null;
+    let body = `🔒 <strong>${sis.nombre}</strong>\n`;
+    body += _lineaTotalSistema(armado);
+    body += `📋 <strong>Componentes recomendados</strong>:\n\n`;
     body += _sistemaCuerpo(armado, false);
 
     let tip;
@@ -4728,11 +5050,11 @@ ${notasHTML}
     const m = text.toLowerCase();
     const esFinca = /\bfinca|casa de campo|zona rural|campo|monte|lejos\b/.test(m);
     const sis = esFinca ? SISTEMAS['internet finca'] : SISTEMAS['internet casa'];
-    let body = `📶 <strong>${sis.nombre}</strong>\n`;
-    body += `💰 <strong>Presupuesto estimado:</strong> ${sis.presupuesto}\n\n`;
-    body += `📋 <strong>Componentes recomendados</strong> (todos disponibles):\n\n`;
-
     const armado = _armarSistema(sis);
+    armado.presupuesto = null;
+    let body = `📶 <strong>${sis.nombre}</strong>\n`;
+    body += _lineaTotalSistema(armado);
+    body += `📋 <strong>Componentes recomendados</strong>:\n\n`;
     body += _sistemaCuerpo(armado, false);
 
     let tip;
@@ -4786,12 +5108,18 @@ ${notasHTML}
     // Si no detecta equipos, sugerir escenarios
     if(equiposDetectados.length === 0){
       return {
-        response: `⏱️ <strong>Cálculo de autonomía de batería</strong>\n\nDime qué equipos vas a conectar y te calculo cuántas horas duran con cada batería. Por ejemplo:\n• <em>"cuánto dura una batería de 100Ah con mi nevera"</em>\n• <em>"cuánto aguanta una batería de 12V con TV y 3 bombillas"</em>\n\nConsumo típico (W):\n• <code>Bombilla LED: 10W</code>\n• <code>Celular (cargando): 10W</code>\n• <code>Ventilador: 50W</code>\n• <code>TV LED: 80W</code>\n• <code>Nevera: 150W (con picos de 600W al arrancar)</code>\n• <code>Aire acondicionado: 1000W</code>\n\nFórmula: <code>Horas = (Ah × V) ÷ W</code>`,
+        response: `⏱️ <strong>Cálculo de autonomía de batería</strong>\n\nDime qué equipos vas a conectar y te calculo cuántas horas duran con cada batería. Por ejemplo:\n• <em>"cuánto dura una batería de 100Ah con mi nevera"</em>\n• <em>"cuánto aguanta una batería de 12V con TV y 3 bombillas"</em>\n\nConsumo típico (W):\n• <code>Bombilla LED: 10W</code>\n• <code>Celular (cargando): 10W</code>\n• <code>Ventilador: 50W</code>\n• <code>TV LED: 80W</code>\n• <code>Nevera: 150W (con picos de 600W al arrancar)</code>\n• <code>Aire acondicionado: 1000W</code>\n\nFórmula: <code>Horas = (Ah × V × 0,8) ÷ W</code> (el 0,8 descuenta pérdidas)`,
         quickReplies: ['⏱️ Nevera con batería 100Ah','⏱️ TV + 3 bombillas','📦 Ver baterías']
       };
     }
     // Buscar batería mencionada
-    const bat = detectProductMentions(text).find(p => (p.subcategoria||'').toUpperCase() === 'BATERÍAS');
+    let bat = detectProductMentions(text).find(p => (p.subcategoria||'').toUpperCase() === 'BATERÍAS');
+    if(!bat){
+      const toks = cleanForMatch(text).split(' ').filter(w => w.length >= 4 && !_VACIAS.has(w));
+      bat = PRODUCTOS.filter(p => p.stock > 0 && (p.subcategoria||'').toUpperCase() === 'BATERÍAS')
+        .find(p => toks.some(w => _casaPalabra(cleanForMatch(p.nombre), w)
+          && PRODUCTOS.filter(x => _casaPalabra(cleanForMatch(x.nombre), w)).length <= 2)) || null;
+    }
     /* De dónde sale la capacidad, en este orden:
        1. Los Ah/V que escribe el cliente — si los dice, mandan.
        2. Los que declara el producto, leídos con _capacidadBateria(), que es
@@ -4815,7 +5143,9 @@ ${notasHTML}
     let capWh = cap ? cap.wh : 1200;
     let batInfo = '';
     if(cap && bat && !_delTexto){
-      batInfo = `<strong>${escapeHtml(bat.nombre)}</strong> (${cap.ah}Ah × ${cap.v}V = ${capWh.toLocaleString()}Wh)\n\n`;
+      batInfo = cap.ah
+        ? `<strong>${escapeHtml(bat.nombre)}</strong> (${cap.ah}Ah × ${cap.v}V = ${capWh.toLocaleString()}Wh)\n\n`
+        : `<strong>${escapeHtml(bat.nombre)}</strong> (${capWh.toLocaleString()}Wh según su ficha)\n\n`;
     } else if(cap && _delTexto){
       batInfo = `<strong>Batería de ${cap.ah}Ah a ${cap.v}V</strong> (= ${capWh.toLocaleString()}Wh)${bat ? `, como me dices` : ''}\n\n`;
     } else if(bat){
@@ -4826,7 +5156,7 @@ ${notasHTML}
       batInfo = `<strong>Batería típica de 100Ah a 12V</strong> (= 1.200Wh)\n\n`;
     }
     const totalW = equiposDetectados.reduce((s, e) => s + e.w, 0);
-    const _util = equiposDetectados.some(e => e.explicito) ? 0.8 : 1;
+    const _util = 0.8;   // descarga útil + pérdidas del inversor, siempre
     const horas = capWh * _util / totalW;
     const horasStr = horas < 1 ? `${Math.round(horas*60)} minutos` : `${horas.toFixed(1)} horas`;
     let body = `⏱️ <strong>Cálculo de autonomía</strong>\n\n`;
@@ -4837,9 +5167,10 @@ ${notasHTML}
     });
     body += `\n<strong>Consumo total:</strong> ${totalW}W\n`;
     body += `<strong>Autonomía estimada:</strong> <em style="color:#2ECC71;font-weight:700">${horasStr}</em>\n`;
-    if(_util < 1) body += `<em>Cálculo: Ah × V × 0,8 ÷ W = ${cap ? cap.ah : 100} × ${cap ? cap.v : 12} × 0,8 ÷ ${totalW}. Es un estimado: el 0,8 descuenta la descarga útil de la batería y las pérdidas del inversor; el resultado real varía con el estado de la batería.</em>\n`;
+    body += `<em>Estimado con pérdidas: ${capWh.toLocaleString()}Wh × 0,8 ÷ ${totalW}W. El 0,8 descuenta la descarga útil de la batería y las pérdidas del inversor; el resultado real varía con el estado de la batería y con cuánto arranca el compresor.</em>\n`;
     body += `\n`;
-    body += `⚠️ <em>Ojo:</em> Las neveras y aires tienen pico de arranque (3-4x su consumo). El inversor debe soportar ese pico. Para nevera necesitas inversor onda pura de mínimo 1000W continuo (2000W pico).\n\n`;
+    body += `⚠️ <em>Ojo:</em> Las neveras y aires tienen pico de arranque (3-4x su consumo). El inversor debe soportar ese pico. Para nevera necesitas inversor onda pura de mínimo 1000W continuo (2000W pico).\n`;
+    body += _avisoNevera(text, PRODUCTOS.filter(p => p.stock > 0 && _esInversor(p))) + `\n\n`;
     if(bat){
       body += `¿Quieres ver <em>inversores compatibles</em> o que te <em>compare baterías</em>?`;
     } else {
@@ -4847,7 +5178,8 @@ ${notasHTML}
     }
     return {
       response: body,
-      products: bat ? [bat] : PRODUCTOS.filter(p => (p.subcategoria||'').toUpperCase() === 'BATERÍAS' && p.stock > 0).slice(0,4),
+      products: bat ? [bat] : PRODUCTOS.filter(p => (p.subcategoria||'').toUpperCase() === 'BATERÍAS' && p.stock > 0 && !_esBateriaArranque(p))
+        .sort((a, b) => a.precio - b.precio).slice(0,4),
       quickReplies: bat ? ['🆚 Comparar baterías','📦 Ver inversores','💬 WhatsApp'] : ['🆚 Comparar baterías','📦 Ver inversores']
     };
   };
@@ -4910,16 +5242,23 @@ ${notasHTML}
           return w >= picoMax;
         });
 
-        body += `<strong>Inversores disponibles que soportan tu carga:</strong>\n`;
-        if(inversoresQueSirven.length > 0){
-          inversoresQueSirven.forEach(p => {
+        const _motor = /nevera|refrigerador|aire|lavadora|bomba|congelador/.test(m);
+        const _pura = inversoresQueSirven.filter(p => _ondaDe(p) === 'pura');
+        const _modif = inversoresQueSirven.filter(p => _ondaDe(p) !== 'pura');
+        body += `<strong>Inversores disponibles que soportan tu carga${_motor ? ' con onda pura' : ''}:</strong>\n`;
+        if((_motor ? _pura : inversoresQueSirven).length > 0){
+          (_motor ? _pura : inversoresQueSirven).forEach(p => {
             body += `• <strong>${escapeHtml(p.nombre)}</strong> — ${fmtP(p)}\n`;
           });
+        } else if(_motor && _modif.length) {
+          body += `⚠️ Ninguno de onda pura disponible hoy. El que hay aguanta la potencia, pero es de <strong>onda modificada</strong> y para un motor no es la recomendada:\n`;
+          _modif.forEach(p => { body += `• <strong>${escapeHtml(p.nombre)}</strong> — ${fmtP(p)} · ⚠️ onda modificada${_voltajeBanco(p) >= 24 ? ' · banco ' + _voltajeBanco(p) + 'V' : ''}\n`; });
         } else {
           body += `⚠️ Ninguno de los inversores disponibles aguanta el pico de ${picoMax}W. Coordinemos por WhatsApp para conseguirte uno más potente.\n`;
         }
 
         body += `\n💡 <strong>Tip de experto:</strong> El inversor siempre debe soportar el <em>pico de arranque</em> (no solo el consumo continuo). Las neveras y aires triplican su consumo por 1-2 segundos al arrancar. Si tu inversor no aguanta el pico, se apaga o se quema.`;
+        body += _avisoNevera(text, invs);
       } else {
         // Mostrar tabla completa de potencias
         body += `Aquí tienes la <strong>tabla de potencias por inversor</strong>:\n\n`;
@@ -5098,7 +5437,11 @@ ${notasHTML}
     } else if(mentions.length >= 2){
       // Si hay múltiples menciones (ej: "háblame del router Tenda" → varios modelos Tenda),
       // listarlos y preguntar cuál quiere ver
-      const disponibles = mentions.filter(x => x.stock > 0);
+      let disponibles = mentions.filter(x => x.stock > 0);
+      { const _f = _filtrarApellido(text, disponibles);
+        if(_f.aps.length && disponibles.length && !_f.lista.length)
+          return _sinApellido(text, _f.aps, disponibles, null);
+        if(_f.aps.length) disponibles = _f.lista; }
       const lista = disponibles.length > 0 ? disponibles : mentions;
       // Uno solo con stock entre los que casan: es ese, no «1 producto que coinciden».
       if(disponibles.length === 1) return buildDetalle(disponibles[0], text);
@@ -5133,7 +5476,7 @@ ${notasHTML}
       p = findProduct(text, {includeAgotados:true});
       if(!p) return R.fallback(text);
     }
-    return buildDetalle(p, text);
+    return _detalleOLista(p, text);
   };
 
   /* Tarjeta regalo o recarga (categoría TARJETAS, ver tm-digital.src.js):
@@ -5274,24 +5617,27 @@ ${notasHTML}
       });
     }
 
+    body += _avisoNevera(originalQuery || '', [p]);
     if(agotado){
       // Las opiniones también van aquí: hoy los tres productos reseñados
       // están agotados, y esa prueba social es justo lo que convence de
       // esperar a que vuelva en vez de irse.
       body += bloqueResenas(p);
-      // Sin alternativas no se promete una lista que no llega, y la tarjeta
-      // que se enseña es la SUYA (marcada agotada): preguntó por este.
+      // Las tarjetas son SOLO las alternativas disponibles. Antes la del
+      // agotado iba primera y se leía como una alternativa más (Yan,
+      // 2026-12-18: al TV agotado le salían él mismo y un calentador).
+      // Sin alternativa parecida no se rellena con otra cosa: se dice y
+      // se ofrece avísame/WhatsApp, con su tarjeta agotada como única.
       const alt = findAlternativas(p, 3);
       body += alt.length
-        ? `\nMientras, tengo estas alternativas parecidas disponibles:`
-        : `\nNo tengo nada parecido disponible ahora.`;
+        ? `\nMientras, del mismo tipo sí tengo disponible:`
+        : `\nNo tengo otro parecido disponible ahora mismo. Toca «Avísame cuando llegue» y te escribimos en cuanto entre, o pregúntanos por WhatsApp.`;
       return {
         response: body,
-        // La tarjeta del pedido va PRIMERA (marcada agotada) y las
-        // alternativas detrás: si solo van las alternativas, quien pidió
-        // la M5 Loco ve una MikroTik como si fuera lo que pidió, y la
-        // guarda de dos preguntas descarta la pieza por no nombrarla.
-        products: [p, ...alt],
+        products: alt.length ? alt : [p],
+        // El foco sigue siendo el agotado (para «Avísame» y el hilo),
+        // aunque las tarjetas enseñadas sean las alternativas.
+        foco: p,
         quickReplies: alt.length > 0 ? ['🔔 Avísame cuando llegue','🆚 Comparar dos de estos','💬 WhatsApp'] : ['🔔 Avísame cuando llegue','❤️ Añadir a deseos','💬 WhatsApp']
       };
     }
@@ -5347,7 +5693,18 @@ ${notasHTML}
   const _ALT_FACTOR = 4;
   const _ALT_STOP = new Set(['para','con','sin','este','esta','desde','hasta','tipo',
     'marca','nuevo','nueva','pack','unidad','modelo','color','negro','blanco',
-    'original','calidad']);
+    'original','calidad','juego','par','kit','smart','electrico','electrica',
+    'digital','inteligente','portatil','solar','automatico','automatica',
+    'recargable','inalambrico','inalambrica','multifuncional','sintetico',
+    'sintetica','mineral','semisintetico','vertical','horizontal',
+    // Marcas: compartir marca no es ser la misma cosa (TV Milexus ≠
+    // batidora Milexus; gamuza Mannol ≠ limpiador Mannol).
+    'mannol','fanfaro','milexus','optimus','royal','dimasoil','veslee',
+    'powmr','must','tataliken','archer','tenda','mikrotik','ubiquiti',
+    'dahua','zosi','bien','lvyuan','vevor','corebox','ntrc','sct','germany',
+    'xiaomi','anker','nubwo','luckycare','hearthy','dorado','bielmeier',
+    'yeswelder','gcl','lubrim','poeruni','tomzn','teddyele','geya','shenao',
+    'yoazaki','gianso','itel','gamesir','wavlink','asus','kuwfi','hecloud']);
   function _altCabeza(nombre){
     const limpio = String(nombre || '').normalize('NFD').replace(/[\u0300-\u036f]/g,'')
       .toLowerCase().replace(/[^a-z0-9 ]+/g,' ');
@@ -5370,12 +5727,97 @@ ${notasHTML}
     if(/\b(dual|doble) ?band/.test(txt)) { b.add('5'); b.add('2.4'); }
     return b;
   }
+  /* Tipo real de la cosa, leído del nombre. La subcategoría sola mete en
+     la misma bolsa cosas que no se sustituyen: ELECTRODOMÉSTICOS trae el
+     TV y el calentador, BATERÍAS la estación BLUETTI y la batería de
+     carro, CONTROLADORES el MPPT y la transferencia. Sin tipo conocido
+     manda la subcategoría solo si es homogénea (ROUTERS, CÁMARAS…); en
+     las mezcladas (ACCESORIOS, MANTENIMIENTO, ELECTRODOMÉSTICOS…) hace
+     falta además la misma cabeza: la misma cosa, no solo parecido precio. */
+  const _ALT_TIPOS = [
+    ['tv', /\b(smart ?tv|televisor|tv)\b/],
+    ['lampara-ventilador', /lampara.*ventilador|ventilador.*bombillo/],
+    ['calentador', /\bcalentador\b/], ['ventilador', /\bventilador\b/],
+    ['batidora', /\bbatidora\b/], ['lavadora', /\blavadora\b/],
+    ['split', /\bsplit\b/], ['nevera', /\b(nevera|refrigerador)\b/],
+    ['exhibidor', /\bexhibidor\b/], ['lampara', /\blampara\b/],
+    ['bascula', /\bbascula\b/], ['toldo', /\btoldo\b/],
+    ['raqueta', /\braqueta\b/], ['linterna', /\blinterna\b/],
+    ['panel-decorativo', /panel decorativo/],
+    ['panel-solar', /panel solar/], ['base-panel', /base para panel/],
+    ['generador', /\b(generador|bluetti|estacion de energia)\b/],
+    ['transferencia', /transferencia/],
+    ['controlador', /\b(controlador|mppt|pwm)\b/],
+    ['protector', /\bprotector\b/], ['disyuntor', /\b(disyuntor|breaker)\b/],
+    ['conector', /\b(conector|conectores|mc4)\b/],
+    ['probador', /\bprobador\b/], ['cargador', /\bcargador/],
+    ['inversor', /\binversor\b/], ['bateria', /\bbateria\b/],
+    ['timbre', /\btimbre\b/], ['cerradura', /\bcerradura\b/],
+    ['camara-kit', /\b(kit|sistema)\b.*camara|zosi/],
+    ['camara', /\bcamara/], ['repetidor', /\brepetidor\b/],
+    ['switch', /\bswitch\b/], ['adaptador-poe', /adaptador poe/],
+    ['cable-red', /cable de red|patch cord/],
+    ['espejo', /\bespejo/], ['posapie', /posapie|estribera/],
+    ['extensor-amortiguador', /extensor.*amortiguador/],
+    ['manilla', /\bmanilla/], ['luces-moto', /luces led/],
+    ['moto', /moto electrica/], ['smartphone', /\b(smartphone|celular)\b/],
+    ['portacelular', /portacelular/], ['funda-asiento', /funda/],
+    ['camara-reversa', /camara de reversa/], ['inflador', /\binflador\b/],
+    ['compresor', /\bcompresor\b/], ['llanta', /\bllanta/],
+    ['aceite-moto-2t', /\b2t\b/], ['aceite-moto-4t', /\b4t\b/],
+    ['filtro-combustible', /filtro de combustible|filtro.*diesel/],
+    ['filtro-aceite', /filtro de aceite|filtro.*cartucho/],
+    ['limpiador-inyectores', /limpiador de inyectores|injector cleaner|diesel jet/],
+    ['limpiador-motor', /engine flush|limpiador interno de motor/],
+    ['limpiador-cadenas', /limpiador de cadenas|chain cleaner/],
+    ['limpiador-tapiceria', /tapiceria|textile foam/],
+    ['limpiador-neumaticos', /limpiador de neumaticos|tire cleaner/],
+    ['sellador', /\bsellador\b|oil leak/], ['aditivo', /\baditivo\b|octane/],
+    ['aflojatodo', /aflojatodo|rust dissolver/], ['gamuza', /\bgamuza\b|chamois/],
+    ['pastillas-freno', /pastillas de freno|brake pads/],
+    ['desodorizante', /desodorizante|air-con fresh/],
+    ['creatina', /\bcreatina\b/], ['proteina', /\bproteina\b|whey/],
+    ['tienda-campana', /tienda de campana/], ['gorro', /\bgorro\b|capucha/],
+    ['binocular', /\bbinocular/], ['soldadora', /soldad/],
+    ['hamaca', /\bhamaca\b/], ['pistola-masaje', /\bpistola\b|fascia/],
+    ['audifonos', /\baudifono/], ['bocina', /soundcore|sound outdoor|\bbocina\b/],
+    ['short', /\bshort\b/], ['downy', /\bdowny\b/],
+  ];
+  function _altTipo(x){
+    const nom = cleanForMatch(x.nombre);
+    for(const [tipo, re] of _ALT_TIPOS) if(re.test(nom)) return tipo;
+    return '';
+  }
+  const _ALT_SUBCAT_HOMOGENEA = new Set(['ROUTERS','REPETIDORES','ANTENAS Y CPE',
+    'SWITCHES','CÁMARAS','CERRADURAS','ALARMAS','INVERSORES','BATERÍAS',
+    'CONTROLADORES SOLARES','CARGADORES','ACEITE DE MOTOR',
+    'ACEITE DE TRANSMISIÓN','ACEITE PARA MOTOS','FILTROS','GRASAS',
+    'LÍQUIDO DE FRENOS','REFRIGERANTES','LLANTAS','MANDOS','ILUMINACIÓN']);
+  /* Voltaje del nombre: un cargador 48V no sustituye uno 72V ni un
+     inversor 12V a uno 24V. Si los dos lo dicen y no comparten ninguno,
+     no es alternativa; si uno no lo dice, no se inventa el choque. */
+  function _voltajes(x){
+    const v = new Set();
+    for(const m of cleanForMatch(x.nombre).matchAll(/(\d+(?:\.\d+)?)\s?v\b/g)) v.add(m[1]);
+    return v;
+  }
+  function _esAlternativa(p, x){
+    const tp = _altTipo(p), tx = _altTipo(x);
+    if(tp && tx) return tp === tx;
+    if(_ALT_SUBCAT_HOMOGENEA.has((p.subcategoria || '').toUpperCase())) return true;
+    const cabeza = _altCabeza(p.nombre);
+    return !!cabeza && cabeza === _altCabeza(x.nombre);
+  }
   function findAlternativas(p, n=3){
     const base = Number(p.precio) || 0;
     const cabeza = _altCabeza(p.nombre);
     const bandasP = _bandas(p);
+    const volP = _voltajes(p);
     return PRODUCTOS
       .filter(x => x.categoria === p.categoria && (x.subcategoria||'') === (p.subcategoria||'') && x.id !== p.id && x.stock > 0)
+      .filter(x => _esAlternativa(p, x))
+      .filter(x => { if(!volP.size) return true;
+        const vx = _voltajes(x); return !vx.size || [...vx].some(v => volP.has(v)); })
       .filter(x => { if(!bandasP.size) return true;
         const bx = _bandas(x); return !bx.size || [...bx].some(v => bandasP.has(v)); })
       .filter(x => {
@@ -5410,7 +5852,7 @@ ${notasHTML}
         // Buscar alternativas de la misma subcategoría para sugerir comparación
         const subcat = mentions[0].subcategoria;
         if(subcat){
-          const sim = PRODUCTOS.filter(p => (p.subcategoria||'') === subcat && p.id !== mentions[0].id && p.stock > 0).slice(0,3);
+          const sim = findAlternativas(mentions[0], 3);
           if(sim.length >= 1){
             // Ya sabemos el primero: solo falta que toque el segundo.
             return { elegirRival: mentions[0] };
@@ -5468,8 +5910,8 @@ ${notasHTML}
 
       const sub1 = (p1.subcategoria||'').toUpperCase();
       const sub2 = (p2.subcategoria||'').toUpperCase();
-      const alt1 = sub1 ? PRODUCTOS.filter(x => (x.subcategoria||'').toUpperCase() === sub1 && x.id !== p1.id && x.stock > 0).slice(0,2) : [];
-      const alt2 = sub2 ? PRODUCTOS.filter(x => (x.subcategoria||'').toUpperCase() === sub2 && x.id !== p2.id && x.stock > 0).slice(0,2) : [];
+      const alt1 = findAlternativas(p1, 2);
+      const alt2 = findAlternativas(p2, 2);
 
       if(alt1.length > 0){
         body += `<strong>Si te interesa ${sub1}:</strong>\n`;
@@ -6009,6 +6451,10 @@ ${notasHTML}
       }
       prods = _dentro;
     }
+    { const _f = _filtrarApellido(text, prods);
+      if(_f.aps.length && prods.length && !_f.lista.length)
+        return _sinApellido(text, _f.aps, prods, _subPedida || null);
+      if(_f.aps.length) prods = _f.lista; }
     prods = prods.sort((a,b) => _caro ? b.precio - a.precio : a.precio - b.precio);
     if(!prods.length){
       return {
@@ -6039,6 +6485,7 @@ ${notasHTML}
     const _n = Math.min(_tope, prods.length);
     body += `Te muestro <em>${_n}</em> ${_n === 1 ? 'opción disponible' : 'opciones disponibles'}, ordenada${_n === 1 ? '' : 's'} por precio (de ${_caro ? 'mayor a menor' : 'menor a mayor'}). ¿Cuál te llama la atención?\n\n`;
     body += `<strong>Tip:</strong> Si quieres, me dices <em>"compara el A vs el B"</em> y te armo la tabla lado a lado.`;
+    body += _avisoNevera(text, prods);
     const _resto = prods.slice(_tope);
     return {
       response: body,
@@ -6105,10 +6552,14 @@ ${notasHTML}
           .filter(w => w && !_palSub.has(w) && !_RELLENO_TIPO.has(w)
                     && !/^(barat\w*|econom\w*|disponibles?|precio|cuesta|cuanto|vale)$/.test(w));
         const _conApellido = _extra.length > 0;
+        let _notaApellido = '';
         if(_conApellido){
           const _qSub = _expandirConsulta(cleanForMatch(text));
           lista = lista.slice().sort((a, b) =>
             (scoreProduct(b, _qSub) - scoreProduct(a, _qSub)) || (a.precio - b.precio));
+          const _f = _filtrarApellido(text, lista);
+          if(_f.aps.length && !_f.lista.length) return _sinApellido(text, _f.aps, lista, sub);
+          if(_f.aps.length){ lista = _f.lista; _notaApellido = _f.nota; }
         }
         let body = `📂 <strong>${escapeHtml(sub)}</strong> — tengo <em>${lista.length} disponible${lista.length>1?'s':''}</em>`;
         if(_context.presupuesto) body += ` dentro de tu presupuesto de ${fmtUSD(_context.presupuesto)}`;
@@ -6117,7 +6568,11 @@ ${notasHTML}
         lista.slice(0, 10).forEach((p, i) => {
           body += `<strong>${i+1}.</strong> ${escapeHtml(p.nombre)} — ${fmtP(p)} · <em>${stockText(p)}</em>\n`;
         });
+        if(String(sub).toUpperCase() === 'ALARMAS' && !lista.some(p => /\balarma\b/.test(cleanForMatch(p.nombre))))
+          body += `\n⚠️ Ojo: alarma como tal (sirena con sensores) no tengo; esto es lo que hay en esa sección, marcado como lo que es.\n`;
+        body += _notaApellido;
         body += `\nToca cualquiera para ver la ficha completa.`;
+        body += _avisoNevera(text, lista);
         return {
           response: body,
           products: lista.slice(0, TM_MAX_TARJETAS_CAT),
@@ -6129,10 +6584,14 @@ ${notasHTML}
     }
     const mentions = detectProductMentions(text);
     if(mentions.length === 1){
-      return buildDetalle(mentions[0], text);
+      return _detalleOLista(mentions[0], text);
     }
     if(mentions.length >= 2){
-      const disponibles = mentions.filter(m => m.stock > 0);
+      let disponibles = mentions.filter(m => m.stock > 0);
+      { const _f = _filtrarApellido(text, disponibles);
+        if(_f.aps.length && disponibles.length && !_f.lista.length)
+          return _sinApellido(text, _f.aps, disponibles, null);
+        if(_f.aps.length) disponibles = _f.lista; }
       const lista = disponibles.length > 0 ? disponibles : mentions;
       // Uno solo con stock entre los que nombró: es ese, no «varios».
       if(disponibles.length === 1 && lista.length === 1 && mentions.length > 1) return buildDetalle(disponibles[0], text);
@@ -6154,7 +6613,7 @@ ${notasHTML}
       // está agotado", y el vendedor quedaba desmentido por WhatsApp.
       const _qa = _expandirConsulta(cleanForMatch(text));
       const agotadoReal = agotados.find(p => _matchFuerte(p, _qa) && !_soloPalabraDeUso(_qa, p));
-      if(agotadoReal) return buildDetalle(agotadoReal, text);
+      if(agotadoReal) return _detalleOLista(agotadoReal, text);
       return R.fallback(text);
     }
     // Nada disponible casa por nombre, subcategoría o ficha: «lo más
@@ -6162,7 +6621,7 @@ ${notasHTML}
     // descripción. Se dice que no, con salida.
     if(!prods.some(p => _matchFuerte(p, _expandirConsulta(cleanForMatch(text))))){
       const _ag = findProducts(text, 3, {includeAgotados:true}).find(p => _matchFuerte(p, _expandirConsulta(cleanForMatch(text))) && !_soloPalabraDeUso(_expandirConsulta(cleanForMatch(text)), p));
-      if(_ag) return buildDetalle(_ag, text);
+      if(_ag) return _detalleOLista(_ag, text);
       return R.fallback(text);
     }
     // Si NINGUNO casa por nombre, subcategoría o ficha, esto no es "lo que
@@ -6179,7 +6638,7 @@ ${notasHTML}
     if(!_fuerte){
       const agotadoReal = findProducts(text, 3, {includeAgotados:true})
         .find(p => !(p.stock > 0) && _matchFuerte(p, _q) && !_soloPalabraDeUso(_q, p));
-      if(agotadoReal) return buildDetalle(agotadoReal, text);
+      if(agotadoReal) return _detalleOLista(agotadoReal, text);
     }
     /* Uno solo, y casa por nombre: eso es una ficha, no una lista de uno.
        «¿Tienes el hap ac3?» devolvía «esto es lo que tengo relacionado con
@@ -6211,7 +6670,15 @@ ${notasHTML}
     // puede ser lo primero que ve.
     const orden = (a, b) => (pideMoto ? (b.categoria === 'MOTOS') - (a.categoria === 'MOTOS')
                                       : (a.categoria === 'MOTOS') - (b.categoria === 'MOTOS')) || a.precio - b.precio;
-    const disp = pool.filter(p => p.stock > 0).sort(orden);
+    let disp = pool.filter(p => p.stock > 0).sort(orden);
+    if(f.id === 'aceite-moto' && /\b2t\b/.test(m)) disp = disp.filter(p => /\b2t\b/.test(cleanForMatch(p.nombre)));
+    if(f.id === 'aceite-moto' && /\b4t\b/.test(m)) disp = disp.filter(p => /\b4t\b/.test(cleanForMatch(p.nombre)));
+    const _marcaPedida = m.replace(/\bmanol\b/g, 'mannol').split(' ')
+      .filter(w => w.length >= 4 && !_FAMILIA_GENERICA.has(w) && !/^\d/.test(w));
+    const _porMarca = l => l.slice().sort((a, b) =>
+      (_marcaPedida.some(w => _casaPalabra(cleanForMatch(b.nombre), w)) ? 1 : 0)
+      - (_marcaPedida.some(w => _casaPalabra(cleanForMatch(a.nombre), w)) ? 1 : 0)
+      || orden(a, b));
     const tieneVisc = p => cleanForMatch(p.nombre).split(' ').includes(visc);
     const lineas = l => l.map((p, i) => `<strong>${i+1}.</strong> ${escapeHtml(p.nombre)} — ${fmtP(p)} · <em>${stockText(p)}</em>`).join('\n');
     const botones = l => l.length >= 2 ? ['🆚 Comparar dos de estos','💬 WhatsApp','📦 Categorías'] : ['💬 WhatsApp','📦 Categorías'];
@@ -6220,7 +6687,7 @@ ${notasHTML}
                quickReplies: ['💬 WhatsApp','📦 Categorías','🔥 Ofertas'] };
     }
     if(visc){
-      const justo = disp.filter(tieneVisc);
+      const justo = _porMarca(disp.filter(tieneVisc));
       const label = visc.toUpperCase().replace(/^(\d+W)(\d+)$/, '$1-$2');
       if(justo.length){
         return { response: `${f.icono} <strong>Aceite ${label}</strong> — tengo <em>${justo.length} disponible${justo.length>1?'s':''}</em>:\n\n${lineas(justo)}\n\nToca cualquiera para ver la ficha completa.`,
@@ -6231,8 +6698,15 @@ ${notasHTML}
       return { response: `${f.icono} <strong>${label}</strong> ahora mismo no lo tengo${agot ? ` (el ${escapeHtml(agot.nombre)} está agotado)` : ''}. Esto es lo que sí tengo disponible en aceites:\n\n${lineas(otros)}\n\nSi tu motor pide justo ${label}, escríbeme por WhatsApp y te aviso cuando entre.`,
                products: otros, quickReplies: ['💬 WhatsApp','📦 Categorías','🔥 Ofertas'] };
     }
-    const lista = disp.slice(0, 6);
+    const lista = _porMarca(disp).slice(0, 6);
     let body = `${f.icono} <strong>${f.titulo}</strong> — tengo <em>${disp.length} disponible${disp.length>1?'s':''}</em>:\n\n${lineas(lista)}\n\n`;
+    if(f.id === 'aceite-moto' && !/\b(2t|4t)\b/.test(m)
+       && disp.some(p => /\b2t\b/.test(cleanForMatch(p.nombre)))
+       && disp.some(p => /\b4t\b/.test(cleanForMatch(p.nombre)))){
+      body += `🏍️ <strong>¿Tu moto es 2T o 4T?</strong> No son intercambiables: el 2T se mezcla con la gasolina y el 4T va en el cárter. Dime cuál es la tuya y te dejo solo ese.`;
+      return { response: body, products: lista,
+               quickReplies: ['🏍️ Aceite para moto 2T', '🏍️ Aceite para moto 4T', '💬 WhatsApp'] };
+    }
     body += f.pide ? `Dime ${f.pide} y te enseño solo ese.` : `Toca cualquiera para ver la ficha completa.`;
     return { response: body, products: lista, quickReplies: botones(lista) };
   };
@@ -6402,7 +6876,7 @@ ${notasHTML}
        ni siquiera en esta lista. En producción no llegan aquí porque la tienda
        ya filtra `productos` en memoria; la exclusión es para el catálogo
        entero (tests, primera visita), donde las TARJETAS sí tienen stock. */
-    const _CERRADAS = new Set(['WIFI','TARJETAS','ROPA','JUEGOS','PC Y LAPTOPS']);
+    const _CERRADAS = new Set(['TARJETAS','ROPA','JUEGOS','PC Y LAPTOPS']);
     const cats = [...new Set(PRODUCTOS.filter(p => p.stock > 0 && p.categoria && !_CERRADAS.has(String(p.categoria).toUpperCase())).map(p => p.categoria))]
       .map(c => _CAT_ETIQUETA[String(c).toUpperCase()] || String(c).toLowerCase());
     if(!cats.length) return '';
@@ -6534,9 +7008,10 @@ ${notasHTML}
       const alt = findAlternativas(uno, 3);
       return {
         response: `❌ <strong>${escapeHtml(uno.nombre)}</strong> está <em>agotado</em> ahora mismo.` +
-          (alt.length ? ' Esto sí lo tengo y es del mismo tipo:' : ' Toca "Avisarme cuando vuelva" en su ficha y te aviso en cuanto entre.'),
+          (alt.length ? ' Esto sí lo tengo y es del mismo tipo:' : ' No tengo otro parecido disponible: toca «Avísame cuando llegue» y te escribimos en cuanto entre, o pregúntanos por WhatsApp.'),
         products: alt,
-        quickReplies: alt.length ? ['🆚 Comparar dos de estos','💬 WhatsApp'] : ['💬 WhatsApp']
+        foco: uno,
+        quickReplies: alt.length ? ['🔔 Avísame cuando llegue','🆚 Comparar dos de estos','💬 WhatsApp'] : ['🔔 Avísame cuando llegue','💬 WhatsApp']
       };
     }
     if(lista.length > 1){
@@ -6570,9 +7045,10 @@ ${notasHTML}
         const alt = findAlternativas(uno, 3);
         return {
           response: `😕 <strong>${escapeHtml(uno.nombre)}</strong> está agotado, no te lo puedo vender ahora mismo.` +
-            (alt.length ? ' Del mismo tipo sí tengo esto:' : ' Puedes pedir que te avise cuando entre.'),
+            (alt.length ? ' Del mismo tipo sí tengo esto:' : ' No tengo otro parecido disponible: toca «Avísame cuando llegue» y te escribimos en cuanto entre, o pregúntanos por WhatsApp.'),
           products: alt,
-          quickReplies: alt.length ? ['💬 WhatsApp'] : ['💬 WhatsApp']
+          foco: uno,
+          quickReplies: alt.length ? ['🔔 Avísame cuando llegue','💬 WhatsApp'] : ['🔔 Avísame cuando llegue','💬 WhatsApp']
         };
       }
       return {
@@ -6588,6 +7064,222 @@ ${notasHTML}
       return { response: body, products: lista.filter(p => p.stock > 0).slice(0,4), quickReplies: ['💬 WhatsApp'] };
     }
     return R.comprar();
+  };
+
+  /* ── Correcciones 2026-12-18: respuestas de seguimiento ── */
+  R.tarjetaAyuda = (text) => {
+    const t = cleanForMatch(text);
+    const ver = ['💳 Ver mi tarjeta', '💬 WhatsApp'];
+    if(/\b(caduca|vence|vencimiento)\b/.test(t)) return {
+      response: `💳 Tu <strong>Tarjeta TiendaMax</strong> vale <strong>${_TARJETA.DIAS} días</strong> desde que te llega, y el descuento se usa en tus próximas ${_TARJETA.USOS} compras en Vedado (desde $${_TARJETA.TRAMOS[_TARJETA.TRAMOS.length-1][0]}). La fecha exacta sale en tu tarjeta: toca «Ver mi tarjeta» y mírala ahí.`,
+      quickReplies: ver };
+    if(/\b(cuanto cuesta|es gratis|cuesta algo)\b/.test(t)) return {
+      response: `💳 La <strong>Tarjeta TiendaMax es gratis</strong>: no se compra ni hay que registrarse. Te llega por WhatsApp con tu primera compra en Vedado (o al instalar TiendaMax y activar las notificaciones), con su código y su QR.`,
+      quickReplies: ver };
+    if(/\b(como la uso|como se usa|activarla|como la activo|saldo|descuento disponible|cuanto descuento tengo)\b/.test(t)) return {
+      response: `💳 Al pagar en <strong>Vedado</strong> dinos tu código (TM + 6 caracteres) o enseña el QR y se descuenta solo: ${_mnFijo(_TARJETA.TRAMOS[_TARJETA.TRAMOS.length-1][1])} en compras desde $${_TARJETA.TRAMOS[_TARJETA.TRAMOS.length-1][0]} y ${_mnFijo(_TARJETA.TRAMOS[0][1])} desde $${_TARJETA.TRAMOS[0][0]}, en tus próximas ${_TARJETA.USOS} compras. No es saldo para gastar en otra cosa: es descuento al pagar. Tu código y cuánto te queda salen en «Ver mi tarjeta».`,
+      quickReplies: ver };
+    // No llegó / no se la dieron / la perdió: pasos reales, sin inventar
+    // un reenvío automático que Max no puede hacer.
+    return {
+      response: `💳 Si compraste en <strong>Vedado</strong> y no te llegó la tarjeta, revisa primero el WhatsApp con el que hiciste el pedido: llega ahí, con su código (TM + 6 caracteres) y su QR. Ojo: solo nace con compras en Vedado (o al instalar TiendaMax y activar las notificaciones); una compra de otro almacén no la crea.\n\nSi no está, escríbenos por WhatsApp con el número del pedido y la fecha y te la reenviamos o te decimos qué pasó. Yo desde aquí no puedo ver tu tarjeta ni reenviarla, y prefiero decírtelo claro.`,
+      quickReplies: ver };
+  };
+
+  R.conversion = (text) => {
+    const t = cleanForMatch(text).replace(/\./g, '');
+    if(!(TASA_MN > 0)) return R._tasaGeneral();
+    const mMN = t.match(/\b(\d+(?:,\d+)?)\s*(mn|pesos|cup)\b[^.?]{0,25}\b(dolares|usd)\b/);
+    if(mMN){
+      const mn = parseFloat(mMN[1].replace(',', '.'));
+      return { response: `💱 <strong>${_mnTxt(mn)}</strong> a la tasa de hoy (${_composicionTasa()}) son <strong>$${(mn / TASA_MN).toFixed(2)} USD</strong>.\n\n<em>En la tienda pagas al recibir, en USD o en MN; el precio en MN del catálogo ya lleva la tasa dentro.</em>`,
+               quickReplies: ['💳 Métodos de pago', '📦 Ver productos', '💬 WhatsApp'] };
+    }
+    const mUSD = t.match(/\b(\d+(?:,\d+)?)\s*(dolares|usd)\b/) || t.match(/\$\s*(\d+(?:,\d+)?)\b/);
+    if(mUSD){
+      const usd = parseFloat(mUSD[1].replace(',', '.'));
+      return { response: `💱 <strong>$${usd.toFixed(2)} USD</strong> a la tasa de hoy (${_composicionTasa()}) son <strong>${_mnTxt(usd * TASA_MN)}</strong>.\n\n<em>En la tienda pagas al recibir, en USD o en MN; el precio en MN del catálogo ya lleva la tasa dentro.</em>`,
+               quickReplies: ['💳 Métodos de pago', '📦 Ver productos', '💬 WhatsApp'] };
+    }
+    return R._tasaGeneral();
+  };
+
+  R.hiloMN = (text) => {
+    const { uno, lista } = _hiloFoco();
+    const prods = uno ? [uno] : lista;
+    if(!prods.length) return R.tasa(text);
+    if(!(TASA_MN > 0)) return R._tasaGeneral();
+    let body = prods.length === 1
+      ? `💱 <strong>${escapeHtml(prods[0].nombre)}</strong> en MN es <strong>${_esMN(prods[0]) ? fmtP(prods[0]) + ' (precio fijo en pesos)' : fmtMN(prods[0].precio)}</strong> (${fmtP(prods[0])} a ${_composicionTasa()}).`
+      : `💱 Lo que te enseñé, en MN (a ${_composicionTasa()}):\n\n` + prods.map(p =>
+          `• <strong>${escapeHtml(p.nombre)}</strong> — ${fmtP(p)} = <strong>${_esMN(p) ? fmtP(p) : fmtMN(p.precio)}</strong>${p.stock === 0 ? ' · <em>agotado</em>' : ''}`).join('\n');
+    body += `\n\nPagas al recibir, en USD o en MN.`;
+    return { response: body, products: prods.slice(0, 4), quickReplies: ['🛒 Pedir por WhatsApp', '💬 WhatsApp'] };
+  };
+
+  R.hiloTotal = (text) => {
+    const { uno, lista } = _hiloFoco();
+    const prods = (uno ? [uno] : lista).filter(p => p.stock > 0);
+    const n = _context.cantidadPedida || 0;
+    if(!prods.length) return R.fallback(text);
+    if(n >= 2) return R.cantidad(text, n, prods);
+    let body = `🧮 ¿De cuántas unidades? Dime la cantidad (por ejemplo «quiero 5») y te doy el total exacto con el stock que queda. Mientras, el precio por unidad de lo que te enseñé:\n\n`;
+    body += prods.slice(0, 4).map(p => `• <strong>${escapeHtml(p.nombre)}</strong> — ${_precioLinea(p)} · <em>${stockText(p)}</em>`).join('\n');
+    return { response: body, products: prods.slice(0, 4), quickReplies: ['💬 WhatsApp'] };
+  };
+
+  /* «¿Cuál para una nevera?» con un inversor delante: se contesta sobre
+     eso, con la advertencia de banco y onda. Sin hilo, se aclara. */
+  R.hiloUso = (text) => {
+    const { uno, lista } = _hiloFoco();
+    const prods = (uno ? [uno] : lista).filter(Boolean);
+    let energia = prods.filter(p => _esInversor(p) || _esEstacion(p)
+      || /bater/i.test(p.subcategoria || ''));
+    // «Este inversor sirve para mi nevera» sin hilo: habla del inversor
+    // disponible, no de comprar una nevera.
+    if(!energia.length && /\b(inversor|estacion|bateria)\b/.test(cleanForMatch(text)))
+      energia = PRODUCTOS.filter(p => p.stock > 0 && _esInversor(p));
+    if(!energia.length){
+      return { response: `🧊 Para no contestarte otra cosa: ¿buscas <strong>una nevera</strong>, o algo para <strong>mantener tu nevera encendida en el apagón</strong> (inversor, batería o estación)?\n\nSi es para el apagón, dime también si ya tienes batería y de cuántos voltios es tu banco (12V o 24V): de eso depende el inversor que te sirve.`,
+               quickReplies: ['⚡ Ver inversores', '📦 Categorías', '💬 WhatsApp'] };
+    }
+    const disp = energia.filter(p => p.stock > 0);
+    const estPura = PRODUCTOS.filter(x => x.stock > 0 && _esEstacion(x) && _ondaDe(x) === 'pura')
+      .sort((a, b) => a.precio - b.precio)[0];
+    let body = `🧊 Para una nevera lo que manda es la <strong>onda pura</strong> y aguantar el pico de arranque del compresor (3-4 veces su consumo por un segundo).\n\n`;
+    if(disp.length){
+      body += `De lo que te enseñé:\n\n`;
+      disp.forEach(p => {
+        const onda = _ondaDe(p), v = _voltajeBanco(p);
+        body += `• <strong>${escapeHtml(String(p.nombre).split('|')[0].trim())}</strong> — ${fmtP(p)}`
+          + (onda ? ` · onda ${onda}` : '') + (v ? ` · banco ${v}V` : '')
+          + (onda === 'modificada' ? ` · ⚠️ no es la recomendada para nevera` : '')
+          + (v >= 24 ? ` · ⚠️ pide banco de ${v}V` : '') + `\n`;
+      });
+    } else {
+      body += `Lo que te enseñé está agotado ahora mismo.\n`;
+    }
+    const aviso = _avisoNevera(text, disp);
+    if(aviso) body += aviso;
+    else if(estPura && !disp.includes(estPura))
+      body += `\n\n✅ La vía segura que sí tengo hoy es una <strong>estación de onda pura</strong>: <strong>${escapeHtml(String(estPura.nombre).split('|')[0].trim())}</strong> — ${fmtP(estPura)}.`;
+    body += `\n\n¿Ya tienes batería? Dime de cuántos voltios es tu banco (12V o 24V) y los watts de la etiqueta de tu nevera, y te digo exacto qué te sirve y cuántas horas te dura.`;
+    const mostrar = disp.slice();
+    if(estPura && !mostrar.includes(estPura)) mostrar.push(estPura);
+    return { response: body, products: mostrar.slice(0, 4),
+             quickReplies: ['⏱️ Calcular autonomía', '💬 WhatsApp'] };
+  };
+
+  /* Cantidad: total exacto, stock que alcanza o no, y descuento solo
+     si está publicado (preciosCantidad). Nada de inventar un % . */
+  R.cantidad = (text, nForzado, prodsForzados) => {
+    const n = nForzado || _cantidadPedida(text) || _context.cantidadPedida || 0;
+    if(n >= 2) _context.cantidadPedida = n;
+    let prods = prodsForzados || null;
+    if(!prods){
+      const mentions = detectProductMentions(text).filter(p => p.stock > 0);
+      if(mentions.length) prods = mentions;
+    }
+    if(!prods || !prods.length){
+      const sub = _detectarSubcategoria(text);
+      if(sub) prods = PRODUCTOS.filter(p => p.subcategoria === sub && p.stock > 0)
+        .sort((a, b) => a.precio - b.precio);
+      if(prods && prods.length){
+        const f = _filtrarApellido(text, prods);
+        if(f.aps.length && !f.lista.length) return _sinApellido(text, f.aps, prods, sub);
+        prods = f.lista;
+      }
+    }
+    if(!prods || !prods.length){
+      const { uno, lista } = _hiloFoco();
+      prods = (uno ? [uno] : lista).filter(p => p.stock > 0);
+    }
+    if(!prods.length || n < 2){
+      const conTramo = PRODUCTOS.filter(p => p.stock > 0 && p._orig
+        && Array.isArray(p._orig.preciosCantidad) && p._orig.preciosCantidad.length > 1)
+        .slice(0, 4);
+      let body = `🧮 El descuento por cantidad <strong>depende del producto</strong>: no hay un porcentaje fijo para toda la tienda, y no te voy a inventar uno.\n\n`;
+      if(conTramo.length){
+        body += `Los que sí tienen precio por cantidad publicado hoy:\n\n`;
+        conTramo.forEach(p => {
+          body += `• <strong>${escapeHtml(String(p.nombre).split('|')[0].trim())}</strong> — ` +
+            p._orig.preciosCantidad.map(tr => `desde ${tr.desde} u: ${fmtP(p, Number(tr.precio))}`).join(' · ') + `\n`;
+        });
+        body += `\n`;
+      }
+      body += `Dime <strong>qué producto y cuántos</strong> quieres (por ejemplo «quiero 5 routers») y te doy el total exacto, si el stock alcanza y si ese tiene precio por cantidad.`;
+      return { response: body, products: conTramo, quickReplies: ['📦 Categorías', '💬 WhatsApp'] };
+    }
+    const ver = prods.slice(0, 4);
+    let body = `🧮 Para <strong>${n} unidades</strong>, con los precios de hoy:\n\n`;
+    ver.forEach(p => {
+      body += `• <strong>${escapeHtml(String(p.nombre).split('|')[0].trim())}</strong>: ${_totalTxt(p, n)}`;
+      if(p.stock < n) body += `\n  ⚠️ <strong>Ojo:</strong> solo quedan <strong>${p.stock}</strong>, no alcanza para ${n} ahora mismo.`;
+      else body += ` · <em>${stockText(p)}</em>`;
+      body += `\n`;
+    });
+    const sinTramo = ver.filter(p => !_precioPorCantidad(p, n).tramo
+      || _precioPorCantidad(p, n).unitario === Number(p.precio));
+    if(sinTramo.length)
+      body += `\n<em>Sin descuento por cantidad publicado para ${sinTramo.length === ver.length ? 'estos' : 'algunos de estos'}: el total va a precio normal. Si llevas muchos, consúltalo por WhatsApp y te confirman si se puede mejorar; yo no te prometo un descuento que no está publicado.</em>`;
+    body += `\n\nPagas al recibir, en USD o en MN.`;
+    return { response: body + _avisoNevera(text, ver), products: ver,
+             quickReplies: ['🛒 Pedir por WhatsApp', '💬 WhatsApp'] };
+  };
+
+  R.noHayGomas = () => {
+    const limpia = PRODUCTOS.filter(p => p.stock > 0 && /limpiador de neumaticos|tire cleaner/i.test(cleanForMatch(p.nombre)));
+    let body = `🛞 <strong>Gomas (neumáticos) no vendo</strong>, ni de moto ni de carro: prefiero decírtelo claro antes que enseñarte otra cosa como si fuera eso.`;
+    if(limpia.length) body += `\n\nLo que sí tengo es para cuidarlas: <strong>${escapeHtml(String(limpia[0].nombre).split('|')[0].trim())}</strong> — ${fmtP(limpia[0])}. Y aceites y piezas de moto sí manejo.`;
+    body += `\n\nSi la necesitas igual, escríbeme por WhatsApp y te digo si puedo conseguírtela.`;
+    return { response: body, products: limpia.slice(0, 2), quickReplies: ['🛵 MOTOS', '💬 WhatsApp'] };
+  };
+
+  R.noHayVentilador = () => {
+    const disp = PRODUCTOS.filter(p => p.stock > 0 && /ventilador/.test(cleanForMatch(p.nombre)))
+      .sort((a, b) => a.precio - b.precio).slice(0, 3);
+    let body = `🌀 <strong>Ventilador recargable (de batería) no tengo ahora mismo.</strong> Los que hay son de corriente (AC), te los enseño marcados como lo que son, no como recargables:\n\n`;
+    disp.forEach((p, i) => { body += `<strong>${i + 1}.</strong> ${escapeHtml(p.nombre)} — ${fmtP(p)} · <em>${stockText(p)}</em> · ⚠️ de corriente, no recargable\n`; });
+    body += `\nPara el apagón, un ventilador de corriente se puede alimentar con una estación de energía; si quieres te enseño las que hay. O escríbeme por WhatsApp y te aviso si entra uno recargable.`;
+    return { response: body, products: disp, quickReplies: ['⚡ Ver inversores', '💬 WhatsApp'] };
+  };
+
+  R.noHayBateriaMoto = (text) => {
+    const mv = cleanForMatch(text).match(/\b(48|60|72)\s*v\b/);
+    let carg = PRODUCTOS.filter(p => p.stock > 0 && String(p.subcategoria || '').toUpperCase() === 'CARGADORES'
+      && /\b(48|72)\s*v\b/.test(cleanForMatch(p.nombre)));
+    if(mv) carg = carg.filter(p => _cumpleApellido(p, { tipo: 'voltaje', valor: parseInt(mv[1], 10) }));
+    carg = carg.sort((a, b) => a.precio - b.precio).slice(0, 3);
+    let body = `🔋 <strong>Batería suelta de moto eléctrica no vendo.</strong> La moto completa sí la manejo y trae su batería integrada, pero no es una batería suelta y no te la enseño como si lo fuera.`;
+    if(carg.length){
+      body += `\n\nLo que sí tengo para tu moto son los <strong>cargadores</strong> (ojo: cargan la batería, no la sustituyen):\n\n`;
+      carg.forEach((p, i) => { body += `<strong>${i + 1}.</strong> ${escapeHtml(p.nombre)} — ${fmtP(p)} · <em>${stockText(p)}</em>\n`; });
+      body += `\nDime de cuántos voltios es tu batería (48V, 60V, 72V…) y te digo cuál cargador es el tuyo; con otro voltaje no sirve.`;
+    }
+    body += `\n\nSi necesitas la batería sí o sí, escríbeme por WhatsApp y te digo si puedo conseguírtela.`;
+    return { response: body, products: carg, quickReplies: ['💬 WhatsApp', '📦 Categorías'] };
+  };
+
+  R.alarmaHonesta = () => {
+    const cerca = PRODUCTOS.filter(p => p.stock > 0
+      && (/timbre/.test(cleanForMatch(p.nombre)) || String(p.subcategoria || '').toUpperCase() === 'CÁMARAS'
+          || String(p.subcategoria || '').toUpperCase() === 'CERRADURAS'))
+      .sort((a, b) => a.precio - b.precio).slice(0, 4);
+    let body = `🚨 <strong>Alarma como tal (sirena con sensores) no tengo ahora mismo.</strong> No te enseño un timbre como si fuera una alarma.\n\nLo más cercano que sí hay para vigilar la casa:\n\n`;
+    cerca.forEach((p, i) => { body += `<strong>${i + 1}.</strong> ${escapeHtml(p.nombre)} — ${fmtP(p)} · <em>${stockText(p)}</em>${/timbre/.test(cleanForMatch(p.nombre)) ? ' · <em>es un timbre con cámara, no una alarma</em>' : ''}\n`; });
+    body += `\nSi necesitas la alarma sí o sí, escríbeme por WhatsApp y te digo si puedo conseguírtela.`;
+    return { response: body, products: cerca, quickReplies: ['🔒 Ver cámaras', '💬 WhatsApp'] };
+  };
+
+  R.paneles = () => {
+    const paneles = PRODUCTOS.filter(p => p.stock > 0 && _esPanelSolar(p)).sort((a, b) => a.precio - b.precio);
+    const base = PRODUCTOS.filter(p => p.stock > 0 && /base para panel/.test(cleanForMatch(p.nombre)));
+    let body = `☀️ <strong>Paneles solares</strong> — tengo <em>${paneles.length} disponible${paneles.length === 1 ? '' : 's'}</em>:\n\n`;
+    paneles.forEach((p, i) => { body += `<strong>${i + 1}.</strong> ${escapeHtml(p.nombre)} — ${fmtP(p)} · <em>${stockText(p)}</em>\n`; });
+    if(base.length) body += `\nAparte, como accesorio (no es un panel): <strong>${escapeHtml(base[0].nombre)}</strong> — ${fmtP(base[0])}.\n`;
+    body += `\nOjo: el panel solo no da corriente en el apagón; hace falta controlador, batería e inversor (o una estación). Dime qué quieres mantener encendido y te armo el sistema sin venderte piezas que no casan.`;
+    return { response: body, products: paneles.concat(base).slice(0, 4),
+             quickReplies: ['☀️ Sistema solar', '💬 WhatsApp'] };
   };
 
   // ════════════════════════════════════════════════════════════
@@ -6915,7 +7607,7 @@ ${notasHTML}
        «y» es la carga del sistema, no otra pregunta. Contestarlo aparte
        pegaba la ficha de una lámpara-ventilador debajo del sistema, como si
        Max la recomendara para él. */
-    if(/^(sistema|solarEntrada|subBoton|verMas)/.test(intent)) return data;
+    if(/^(sistema|solarEntrada|subBoton|verMas|tarjetaAyuda|conversion|hiloMN|hiloTotal|hiloUso|cantidad|noHay|alarmaHonesta|paneles)/.test(intent)) return data;
     const trozos = _trozosConIntencion(text);
     // El hueco de la principal: el trozo que pidió lo mismo que ella.
     const iPrincipal = trozos.findIndex(t => t.intent === intent);
@@ -7039,6 +7731,9 @@ ${notasHTML}
       _lastProductsShown = data.products;
       if(data.products.length === 1) _context.lastProduct = data.products[0];
     }
+    // Ficha agotada con alternativas: el hilo y «Avísame» son del agotado,
+    // no de la única alternativa que se enseñó.
+    if(data.foco) _context.lastProduct = data.foco;
     return data;
   }
 
@@ -7691,12 +8386,17 @@ ${notasHTML}
       }
     }
     if(/alternativas/.test(r)){
-      if(_lastProductsShown[0]){
-        const subcat = _lastProductsShown[0].subcategoria;
-        const alt = PRODUCTOS.filter(p => (p.subcategoria||'') === subcat && p.id !== _lastProductsShown[0].id && p.stock > 0).slice(0,4);
-        addMessageTyped(`📦 Alternativas disponibles del mismo tipo (${subcat}):`, 'bot');
-        addProducts(alt);
-        renderQuickReplies(['🆚 Comparar dos de estos','💬 WhatsApp']);
+      const base = _context.lastProduct || _lastProductsShown[0];
+      if(base){
+        const alt = findAlternativas(base, 4);
+        if(alt.length){
+          addMessageTyped(`📦 Alternativas disponibles del mismo tipo que <strong>${escapeHtml(base.nombre)}</strong>:`, 'bot');
+          addProducts(alt);
+          renderQuickReplies(['🆚 Comparar dos de estos','💬 WhatsApp']);
+        } else {
+          addMessageTyped(`No tengo otro parecido a <strong>${escapeHtml(base.nombre)}</strong> disponible ahora mismo. Pregúntanos por WhatsApp y te decimos si entra pronto.`, 'bot');
+          renderQuickReplies(['💬 WhatsApp']);
+        }
       }
       return;
     }
