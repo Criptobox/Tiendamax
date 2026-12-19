@@ -69,8 +69,15 @@ primero('camara solar', /Cámara Solar QW8/);
 primero('cerradura de huella', /Cerradura Inteligente/);
 
 // Hermanos: el pedido primero, nunca el hermano como si fuera él
-primero('precio del archer c50', /Archer C50/);
-primero('archer a6 cuanto cuesta', /Archer A6/);
+// C50 y A6 están agotados: desde 2026-12-18 su ficha va en el texto y las
+// tarjetas son solo alternativas disponibles del mismo tipo; el agotado ya
+// no va como tarjeta (antes «da primero» era su tarjeta agotada).
+{ const a = una('precio del archer c50');
+  ok(/Archer C50/.test(a.texto) && /agotado/i.test(a.texto) && !a.nombres.some(n => /Archer C50/.test(n)),
+     `«precio del archer c50» ficha agotada en texto, tarjetas alternativas: ${a.nombres.join(' | ')}`); }
+{ const a = una('archer a6 cuanto cuesta');
+  ok(/Archer A6/.test(a.texto) && /agotado/i.test(a.texto) && !a.nombres.some(n => /Archer A6/.test(n)),
+     `«archer a6 cuanto cuesta» ficha agotada en texto, tarjetas alternativas: ${a.nombres.join(' | ')}`); }
 
 // El glosario no roba lo que nombra un producto; la definición sí explica
 {

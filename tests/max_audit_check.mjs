@@ -235,7 +235,7 @@ if(conStock(/Inflador/i)){
     const hayPanel = PRODS.some(p => /panel(es)?\s+solar(es)?|fotovoltaic/i.test(String(p.nombre)) && !/base|soporte|estructura/i.test(String(p.nombre)) && Number(p.stock) > 0);
     ok(hayPanel ? ask('paneles solares').intent !== 'noVendemos' : ask('paneles solares').intent === 'noVendemos',
        '«paneles solares»: ' + (hayPanel ? 'hay uno en el catálogo y no se niega' : 'sigue diciendo que no se vende'));
-    if(hay(/NanoStation M5 Loco/i)){ const a = ask('nano loco m5'); ok(/M5 Loco/i.test(a.nombres[0] || '') && !a.nombres.some(n => /Loco M2/i.test(n)), '«nano loco m5» da la M5 Loco primero (agotada, alternativas detrás)'); }
+    if(hay(/NanoStation M5 Loco/i)){ const a = ask('nano loco m5'); ok(/M5 Loco/i.test(a.texto) && /agotado/i.test(a.texto) && !a.nombres.some(n => /M5 Loco|Loco M2/i.test(n)), '«nano loco m5» da la ficha agotada de la M5 Loco en el texto y tarjetas solo de alternativas disponibles (2026-12-18: el agotado ya no va como tarjeta)'); }
     if(hay(/Switch Gigabit de 8/i)){ const a = ask('switch de 8 puertos'); ok(a.nombres.length === 1 && /8 Puertos/i.test(a.nombres[0]), '«switch de 8 puertos» da el de 8'); }
     ok(ask('mi inversor pita').intent === 'diagnostico', '«mi inversor pita» sigue siendo diagnóstico');
 }
