@@ -88,6 +88,7 @@
       specs: Array.isArray(p.specs) ? p.specs : [],
       descripcion: p.descripcion || _descCache[p.id] || '',
       slug: p.slug || '',
+      almacenId: p.almacenId || '',
       _orig: p,
     };
   }
@@ -112,7 +113,7 @@
     for(let i = 0; i < fuente.length; i++){
       const p = fuente[i] || {};
       firma += p.id + '~' + p.stock + '~' + p.precioActual + '~' + p.precioOriginal + '~' + p.nombre + '~' +
-               p.categoria + '~' + p.subcategoria + '~' + p.moneda + '|';
+               p.categoria + '~' + p.subcategoria + '~' + p.moneda + '~' + (p.almacenId||'') + '|';
     }
     if (!force && firma === _catFirma && PRODUCTOS.length) return PRODUCTOS;
     _catFirma = firma;
@@ -1155,12 +1156,21 @@
     const c = CATEGORIAS.find(x => x.nombre === cat);
     return c ? c.icono : '📦';
   }
+  // Almacén de cada producto (Yan 2026-12-18): Max lo dice en la ficha.
+  // Solo los dos almacenes conocidos; sin asignar o desconocido, no se inventa.
+  const _ALMACENES = {'alm_1796605239010':'Vedado', 'alm_1796605376213':'Piezas de Moto'};
+  function almacenText(p){
+    const id = (p && (p.almacenId || (p._orig && p._orig.almacenId))) || '';
+    return _ALMACENES[id] || '';
+  }
   function stockText(p){
     // Un producto digital no tiene almacén: el código se compra al pedirlo.
     if(p._orig && p._orig.digital) return '<em>Código por WhatsApp</em>';
-    if(p.stock === 0) return '<em style="color:#ff8888">Agotado</em>';
-    if(p.stock <= 3) return `<em style="color:#ffb347">Solo ${p.stock} u</em>`;
-    return `<em>${p.stock} en stock</em>`;
+    const alm = almacenText(p);
+    const donde = alm ? ` · 🏬 ${alm}` : '';
+    if(p.stock === 0) return `<em style="color:#ff8888">Agotado</em>${donde}`;
+    if(p.stock <= 3) return `<em style="color:#ffb347">Solo ${p.stock} u</em>${donde}`;
+    return `<em>${p.stock} en stock</em>${donde}`;
   }
   // La ficha publicada: /p/<nombre-corto> (tmUrlProducto, en el bundle).
   // Sin el bundle, producto-<id>.html, que existe siempre como salto.
