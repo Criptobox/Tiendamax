@@ -2584,7 +2584,7 @@ function _cargarSinonimos(){
     /* Charla (saludos, gracias, «no sé», «ver más», groserías): va ANTES de
        todo lo que busca productos y solo cuando el mensaje ENTERO es charla.
        Si trae una consulta, no entra aquí y gana la consulta. */
-    if(/^(que|qué)\s+(tienes|tienen|venden|ofrecen|hay disponible|productos tienes|cosas tienes)[\s?!.¿¡]*$/i.test(m)) return 'categorias';
+    if(/^(que|qué)\s+(tienes|tienen|venden|ofrecen|productos tienes|cosas tienes)[\s?!.¿¡]*$/i.test(m)) return 'categorias';
     const _ch = _charlaIntent(m);
     if(_ch) return _ch;
 
@@ -2625,7 +2625,7 @@ function _cargarSinonimos(){
        nevera» → la nevera agotada). Todas estrechas y ancladas. */
     { const tc = cleanForMatch(m);
       // Tarjeta que no llegó / caduca / cuesta / se usa: no es «pago».
-      if(/\btarjeta\b/.test(tc) && !/\b(sim|memoria|microsd|credito|debito|prepago|visa|mastercard|playstation|psn|xbox|google play|de regalo digital)\b/.test(tc)
+      if(/\btarjeta\b/.test(tc) && !/\b(sim|memoria|microsd|credito|debito|prepago|visa|mastercard|playstation|psn|xbox|google play|roblox|netflix|amazon|spotify|steam|nintendo|apple|itunes|disney|hbo|youtube|fortnite|free fire|pubg|de regalo digital)\b/.test(tc)
          && (/\b(no me llego|no llego|no me la dieron|no me dieron|no la recibi|no recibi|no aparece|no me aparece|donde esta mi tarjeta|perdi|extravi|caduca|vence|vencimiento|cuanto cuesta|es gratis|cuesta algo|como la uso|como se usa|como la recibo|como me llega|cuando me llega|como la activo|activarla|saldo|cuanto descuento tengo|descuento disponible)\b/.test(tc)
              || /\bcompre\b[^.?]{0,40}\btarjeta\b/.test(tc)))
         return 'tarjetaAyuda';
@@ -2637,7 +2637,7 @@ function _cargarSinonimos(){
         return 'conversion';
       const _hayHilo = !!(_context.lastProduct || (_lastProductsShown || []).length);
       // «¿Cuánto en MN?» / «¿y en pesos?» sobre lo último enseñado.
-      if(_hayHilo && /^(y\s+)?(cuanto|cuantos|que precio|a como)?\s*(es|sale|cuesta|vale|seria|serian)?\s*(en\s+)?(mn|pesos|cup|moneda nacional)\s*$/.test(tc)
+      if(_hayHilo && /^(y\s+)?(cuanto|cuantos|que precio|a como)?\s*(es|sale|cuesta|vale|seria|serian)?\s*(en\s+)?(mn|pesos|cup)\s*$/.test(tc)
          && !detectProductMentions(text).length)
         return 'hiloMN';
       // «¿Cuánto sería en total?» tras pedir una cantidad.
@@ -7098,7 +7098,7 @@ ${notasHTML}
     const mUSD = t.match(/\b(\d+(?:,\d+)?)\s*(dolares|usd)\b/) || t.match(/\$\s*(\d+(?:,\d+)?)\b/);
     if(mUSD){
       const usd = parseFloat(mUSD[1].replace(',', '.'));
-      return { response: `💱 <strong>$${usd.toFixed(2)} USD</strong> a la tasa de hoy (${_composicionTasa()}) son <strong>${_mnTxt(usd * TASA_MN)}</strong>.\n\n<em>En la tienda pagas al recibir, en USD o en MN; el precio en MN del catálogo ya lleva la tasa dentro.</em>`,
+      return { response: `💱 <strong>$${usd.toFixed(2)} USD</strong> a la tasa de hoy (${_composicionTasa()}) son <strong>${fmtMN(usd)}</strong>.\n\n<em>En la tienda pagas al recibir, en USD o en MN; el precio en MN del catálogo ya lleva la tasa dentro.</em>`,
                quickReplies: ['💳 Métodos de pago', '📦 Ver productos', '💬 WhatsApp'] };
     }
     return R._tasaGeneral();
@@ -7643,7 +7643,8 @@ ${notasHTML}
        nombre («cuesta» no está en «tp link archer a6») y se comía la
        segunda pregunta de las dobles del Archer A6. */
     if(t.intent === 'detalle' && d2.products && d2.products.length
-      && !detectProductMentions(t.trozo).some(x => String(x.id) === String(d2.products[0].id))) return;
+      && !detectProductMentions(t.trozo).some(x => String(x.id) === String(d2.products[0].id)
+           || (d2.foco && String(x.id) === String(d2.foco.id)))) return;
       yaHay.add(t.intent);
       piezas.push({ i, data: d2 });
     });
