@@ -13,8 +13,7 @@
 (function(){
   function temporada(d){
     d = d || new Date(); var m = d.getMonth() + 1, x = d.getDate(), y = d.getFullYear();
-    if (m === 12) return 'navidad-' + y;
-    if (m === 1 && x <= 6) return 'navidad-' + (y - 1);
+    if (m === 12 && x <= 26) return 'navidad-' + y;
     if ((m === 10 && x >= 24) || (m === 11 && x <= 1)) return 'halloween-' + y;
     return '';
   }
@@ -2537,7 +2536,7 @@ details.fdet>summary{cursor:pointer;font-size:12.5px;color:var(--muted);font-wei
      agregarProductoForm, sincronizarTodoConGitHub, registrarVenta, etc. -->
 <!-- Bundle único (mismo orden: config→data→state→admin→product→catalog→init→ui→toast→iife→patches),
      generado por scripts/build_js_bundle.py a partir de js/src/*.src.js -->
-<script src="js/tm-bundle.js?v=8e04c7a6"></script>
+<script src="js/tm-bundle.js?v=c53b832a"></script>
 <script>
 // Las pestañas se escriben con emoji para que el HTML se lea, pero se pintan
 // con el ícono de línea de tm-iconos, que es el mismo dibujo que usa la
