@@ -46,7 +46,8 @@ function nuevoBot() {
 const limpio = s => String(s || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
 const una = q => { const B = nuevoBot(); const r = B.responder(q);
     return { texto: limpio(r.response), nombres: (r.products || []).map(p => p.nombre),
-             intent: B.context.lastIntent }; };
+             stocks: (r.products || []).map(p => p.stock),
+             quick: (r.quickReplies || []).join(' '), intent: B.context.lastIntent }; };
 const primero = (q, re) => { const a = una(q);
     ok(a.nombres.length && re.test(a.nombres[0]), `«${q}» da primero ${re}: ${a.nombres.join(' | ')} → ${a.texto.slice(0, 90)}`); };
 
@@ -82,10 +83,22 @@ for (const q of ['aceite','lubricante','que aceites tienes']) {
 for (const [q, precio] of [['ax1450','$90'],['wavlink','$80'],['8028','$8']]) {
   const a = una(q); ok(a.texto.includes(precio), `«${q}» cita ${precio}: ${a.texto.slice(0,120)}`);
 }
-// Agotado (Motor Force, stock 0 hoy): si sigue agotado, pedido primero + alternativas
+// Agotado (Motor Force, stock 0 hoy): ficha agotada en el texto y tarjetas
+// solo de alternativas disponibles del mismo tipo (2026-12-18: el agotado ya
+// no va como tarjeta de alternativa). Hoy no hay otro limpiador interno
+// disponible: lo dice, ofrece «Avísame» y la única tarjeta es la suya.
 { const mf = buscar(/Motor Force/); if (mf && mf.stock === 0) {
-  const a = una('engine flush'); ok(/Motor Force/.test(a.nombres[0] || '') && a.nombres.length > 1,
-    '«engine flush» agotado primero + alternativas: ' + a.nombres.join(' | ')); } }
+  const a = una('engine flush');
+  ok(/Motor Force/.test(a.texto) && /agotado/i.test(a.texto),
+    '«engine flush» da su ficha agotada en el texto: ' + a.texto.slice(0, 140));
+  const soloSuya = a.nombres.length === 1 && /Motor Force/.test(a.nombres[0]);
+  ok(soloSuya
+       ? /No tengo otro parecido disponible/.test(a.texto) && /Avísame/.test(a.texto + ' ' + a.quick)
+       : a.nombres.length > 0 && a.stocks.every(x => x > 0)
+         && !a.nombres.some(n => /Motor Force/.test(n))
+         && a.nombres.every(n => /Flush|Limpiador Interno/i.test(n)),
+    '«engine flush» tarjetas solo alternativas disponibles del mismo tipo, o solo la suya con aviso: '
+      + a.nombres.join(' | ')); } }
 
 primero('aceite para moto 20w50', /ROYAL Super 20W-50/);
 primero('limpiador de gomas', /Tire Cleaner 9673/);
