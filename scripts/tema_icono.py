@@ -34,10 +34,8 @@ CADUCA_MS = 45 * 864e5
 
 def temporada(d: date) -> str:
     m, x, y = d.month, d.day, d.year
-    if m == 12:
+    if m == 12 and x <= 26:
         return f"navidad-{y}"
-    if m == 1 and x <= 6:
-        return f"navidad-{y - 1}"
     if (m == 10 and x >= 24) or (m == 11 and x <= 1):
         return f"halloween-{y}"
     return ""

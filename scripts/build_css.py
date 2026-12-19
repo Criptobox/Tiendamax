@@ -34,6 +34,7 @@ ORDEN = [
     "escala-tipografica.css",  # los tamaños de letra, en una capa @layer (gana a los !important sueltos)
     "digital.css",         # tarjetas regalo/recargas: precio en USDT y su ficha — clases tm-dig-*, no pisa nada
     "barra-inferior.css",  # barra inferior del móvil (Inicio/Categorías/Carrito/Más) — clases tm-barra*, solo ≤768px
+    "mejoras-visuales.css",  # tanda 2026-12-18: ruido/aire (capturas de Yan) — casi al final
     "botones-unificados.css",  # forma de TODOS los botones (token único) — va el último a propósito
 ]
 
