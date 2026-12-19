@@ -1,0 +1,201 @@
+/* ============================================================
+   mejoras-visuales.css — tanda 2026-12-18 (capturas de Yan)
+   Ruido y aire: nada se quita, todo se comprime o se aclara.
+   Va casi al final de la cascada (antes de botones-unificados).
+   ============================================================ */
+
+/* ── Barra inferior / flotante: que no tapen el final ────────
+   La barra ya reservaba padding en body; faltaba el salto por
+   ancla y el final de cada vista/modal bajo la píldora. */
+html { scroll-padding-bottom: 118px; }
+@media (max-width: 768px) {
+  html body.tm-con-barra { padding-bottom: calc(var(--tm-barra-h) + var(--tm-barra-sep) + env(safe-area-inset-bottom, 0px) + 44px) !important; }
+  html body .footer-premium { padding-bottom: 18px !important; }
+  /* Ficha: la barra fija de precio/Pedir tapaba la última fila */
+  html body #productDetailModal .detail-modal-content { padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)) !important; }
+  html body #productDetailModal .detail-sticky-cta { padding-bottom: calc(10px + env(safe-area-inset-bottom, 0px)) !important; }
+}
+
+/* ── Portada: contador neutro, tasa rotulada, confianza legible ── */
+html body #vistaInicio .op-chip,
+html body #vistaInicio .op-chip-txt { color: #FFD9C4 !important; }
+html body.light-mode #vistaInicio .op-chip,
+html body.light-mode #vistaInicio .op-chip-txt { color: #8A3B12 !important; }
+html body #vistaInicio .op-pulse { animation: none !important; box-shadow: none !important; }
+html body #vistaInicio .currency-bar .tasa-info-prefix {
+  display: inline-flex !important; align-items: center;
+  font-size: 11px !important; font-weight: 700; color: #B9B9C9 !important;
+  white-space: nowrap; margin-right: 2px;
+}
+html body.light-mode #vistaInicio .currency-bar .tasa-info-prefix { color: #5A5A6E !important; }
+html body #vistaInicio .nd-hero-stats .nd-stat span { color: #C9C9D6 !important; }
+html body.light-mode #vistaInicio .nd-hero-stats .nd-stat span { color: #4A4A5C !important; }
+/* Iconos de cabecera con etiqueta mínima (favoritos/tema/avisos) */
+html body .header .tm-hlabel {
+  display: block; font-size: 8.5px; font-weight: 700; line-height: 1;
+  letter-spacing: .02em; color: inherit; opacity: .85; margin-top: 1px;
+}
+html body .header .heart-icon-btn,
+html body .header .notif-icon-btn,
+html body .header .header-theme-btn {
+  display: inline-flex !important; flex-direction: column; align-items: center; justify-content: center;
+}
+html body .header .notif-dot { width: 7px !important; height: 7px !important; }
+
+/* ── Destacados: flechas que no se comen la tarjeta ────────── */
+html body #mas-vendidos .mv-nav {
+  width: 34px !important; height: 34px !important; opacity: .88;
+  background: rgba(16,14,22,.72) !important; backdrop-filter: blur(6px);
+}
+html body #mas-vendidos .mv-prev { left: 2px !important; }
+html body #mas-vendidos .mv-next { right: 2px !important; }
+html body.light-mode #mas-vendidos .mv-nav { background: rgba(255,255,255,.85) !important; }
+/* Chip de categoría repetido: fuera en destacados y en su categoría */
+html body #mas-vendidos .pv2-cat,
+html body #vistaCategoria .pv2-cat { display: none !important; }
+/* «Pago al recibir · Garantía» sin cortar */
+html body .pcard-v2 .pv2-trust { white-space: normal !important; font-size: 11px !important; line-height: 1.35; }
+/* Nombre de tarjeta: dos líneas completas, letra algo menor */
+html body .producto-card.pcard-v2 h3.pv2-title,
+html body #productosGrid .producto-card h3.pv2-title,
+html body #masVendidosGrid .producto-card h3.pv2-title,
+html body #recientesGrid .producto-card h3.pv2-title,
+html body #meGustaGrid .producto-card h3.pv2-title {
+  height: 40px !important; max-height: 40px !important; min-height: 40px !important;
+  line-height: 20px !important; font-size: 14.5px !important;
+}
+html body .pcard-v2 .pv2-title-btn { font-size: 14.5px !important; line-height: 20px !important; }
+/* Tramo por cantidad bajo el precio, no insignia sobre la foto */
+html body .pcard-v2 .pv2-tramo {
+  display: block; margin-top: 2px; font-size: 11.5px; font-weight: 700; color: #FFB585;
+}
+html body.light-mode .pcard-v2 .pv2-tramo { color: #B23A0E; }
+/* Vistas discretas: la estrella vende, el ojo solo acompaña */
+html body .pcard-v2 .pv2-views { opacity: .62; font-size: 11px !important; }
+
+/* ── Chips de categoría/subcategoría: pista de que sigue ───── */
+html body .categoria-filtro,
+html body .subcategoria-tabs {
+  -webkit-mask-image: linear-gradient(90deg, #000 88%, transparent 100%);
+          mask-image: linear-gradient(90deg, #000 88%, transparent 100%);
+  scroll-padding-inline: 12px; padding-right: 26px !important;
+  scrollbar-width: none;
+}
+html body .nav-cat-row { align-items: center; gap: 8px; }
+html body .nav-cat-row .btn-volver { flex: none; }
+html body .nav-cat-row .categoria-filtro { flex: 1 1 auto; min-width: 0; }
+
+/* ── Categoría: mandos compactos, primer producto antes ────── */
+html body #vistaCategoria .categoria-header { margin-bottom: 6px !important; }
+html body #vistaCategoria .subcategoria-tabs { margin: 4px 0 8px !important; padding-top: 2px !important; padding-bottom: 6px !important; }
+html body #vistaCategoria .tmplus-bar {
+  display: flex !important; flex-wrap: nowrap !important; align-items: center;
+  gap: 10px !important; margin: 0 0 10px !important; padding: 8px 12px !important;
+}
+html body #vistaCategoria .tmplus-orden { flex: 1 1 auto; min-width: 0; display: flex; align-items: center; gap: 8px; }
+html body #vistaCategoria .tmplus-select { flex: 1 1 auto; min-width: 0; padding: 8px 10px !important; }
+html body #vistaCategoria .tmplus-check { flex: none; white-space: nowrap; font-size: 13px !important; }
+@media (max-width: 768px) {
+  html body #vistaCategoria .categoria-header h2 { font-size: 30px !important; margin: 2px 0 !important; }
+  html body #vistaCategoria .categoria-stats { font-size: 12.5px !important; }
+}
+
+/* ── Patrocinado: mismo banner, menos pantalla ─────────────── */
+@media (max-width: 768px) {
+  html body .banners-patrocinados-section .hero-image { margin: 0 16px 14px !important; }
+  html body .banners-patrocinados-section .hero-banner-slider,
+  html body .banners-patrocinados-section .hero-banner-track { max-height: 218px !important; }
+  html body .banners-patrocinados-section .hero-banner-track img { height: 218px !important; object-fit: cover !important; }
+  html body #heroTaglineBadge { bottom: 10px !important; padding: 8px 14px !important; font-size: 12px !important; }
+  html body .hero-banner-prev, html body .hero-banner-next {
+    width: 32px !important; height: 32px !important; opacity: .85;
+  }
+}
+
+/* ── Cómo comprar: una tarjeta, tres filas ─────────────────── */
+html body .tm-steps-section { padding-top: 30px !important; padding-bottom: 30px !important; }
+html body .tm-steps-title { font-size: clamp(26px, 6vw, 40px) !important; margin-bottom: 16px !important; }
+@media (max-width: 768px) {
+  html body .tm-steps { display: grid !important; gap: 10px !important; }
+  html body .tm-step {
+    display: grid !important; grid-template-columns: 42px 1fr; column-gap: 13px;
+    align-items: start; text-align: left !important; padding: 15px 16px !important;
+  }
+  html body .tm-step-num {
+    grid-row: 1 / span 2; width: 42px !important; height: 42px !important;
+    font-size: 19px !important; margin: 0 !important;
+  }
+  html body .tm-step h3 { font-size: 17px !important; margin: 2px 0 4px !important; }
+  html body .tm-step p { font-size: 13.5px !important; line-height: 1.45 !important; margin: 0 !important; }
+  html body .tm-steps-foot { margin-top: 14px !important; font-size: 12.5px !important; }
+}
+
+/* ── Reseñas: titular menor, reseñas primero, botón al final ── */
+html body #testimonios { padding-top: 30px !important; padding-bottom: 30px !important; }
+html body #testimonios .container { display: flex; flex-direction: column; }
+html body #testimonios h2 { font-size: clamp(26px, 6vw, 40px) !important; margin-bottom: 6px !important; }
+html body #testimonios .section-subtitle { color: #C9C9D6 !important; margin-bottom: 14px !important; }
+html body.light-mode #testimonios .section-subtitle { color: #4A4A5C !important; }
+html body #testimonios #testimoniosGrid { order: 4; }
+html body #testimonios #testimoniosCTA { order: 5; margin-top: 18px !important; }
+html body #testimonios .tm-resena-nota { color: #C9C9D6 !important; font-size: 13px !important; }
+html body.light-mode #testimonios .tm-resena-nota { color: #4A4A5C !important; }
+html body #testimonios .resena-prod span { white-space: normal !important; line-height: 1.3; }
+
+/* ── Canales y pie: compactos, iconos con nombre, contraste ── */
+html body .cta-final { padding-top: 32px !important; padding-bottom: 32px !important; }
+html body .tm-channels-title { font-size: clamp(26px, 6vw, 40px) !important; margin-bottom: 8px !important; }
+html body .cta-final p { color: #C9C9D6 !important; margin-bottom: 16px !important; }
+html body.light-mode .cta-final p { color: #4A4A5C !important; }
+@media (max-width: 768px) {
+  html body .tm-channels-btns { display: grid !important; gap: 10px !important; }
+  html body .tm-channels-btns .btn-large { padding: 14px 18px !important; font-size: 15px !important; }
+}
+html body .footer-premium { padding-top: 30px !important; }
+html body .footer-mobile-brand h3 { font-size: 30px !important; margin-bottom: 4px !important; }
+html body .footer-mobile-brand p { color: #C9C9D6 !important; }
+html body .footer-social a { flex-direction: column !important; gap: 2px; width: auto !important; height: auto !important; border-radius: 14px !important; padding: 8px 10px !important; }
+html body .footer-social .tm-social-label { font-size: 10px; font-weight: 700; line-height: 1; }
+html body .footer-mobile-links a { color: #D8D8E4 !important; padding: 10px 6px !important; }
+html body .footer-bottom p { color: #B9B9C9 !important; }
+html body .footer-acordeon-lista a { color: #C9C9D6 !important; }
+html body.light-mode .footer-mobile-brand p,
+html body.light-mode .footer-mobile-links a,
+html body.light-mode .footer-bottom p,
+html body.light-mode .footer-acordeon-lista a { color: #4A4A5C !important; }
+
+/* ── Ficha: sin repeticiones, almacén junto al stock ───────── */
+html body #productDetailModal .detail-stock .tm-almacen { font-weight: 700; color: #FFB585; }
+html body.light-mode #productDetailModal .detail-stock .tm-almacen { color: #B23A0E; }
+/* La barra de stock solo cuando quedan pocas (la pone/oculta el JS) */
+html body #productDetailModal .stock-bar.tm-stock-oculta { display: none !important; }
+html body #productDetailModal .contador-personas { opacity: .72; font-size: 12px !important; }
+html body #productDetailModal .detail-trust-card small { color: #C9C9D6 !important; }
+html body.light-mode #productDetailModal .detail-trust-card small { color: #4A4A5C !important; }
+@media (max-width: 768px) {
+  html body #productDetailModal #detailProductName { font-size: 21px !important; line-height: 1.22 !important; }
+  html body #productDetailModal .detail-share-pills { margin-top: 10px !important; }
+}
+
+/* ── Precios alineados haya o no tachado ni «desde» ──────────
+   Yan en la previa: con precio tachado el precio principal bajaba
+   y quedaba disparejo contra la tarjeta vecina. Las tres filas del
+   bloque de precio (tachado, precio, tramo) miden siempre lo mismo:
+   la que no aplica va fantasma (visibility, reserva su alto). */
+html body .pcard-v2 .pv2-oldrow,
+html body .pcard-v2 .pv2-price > .pv2-old {
+  height: 15px !important; min-height: 15px !important;
+  line-height: 15px !important; margin-bottom: 1px !important;
+}
+html body .pcard-v2 .precio-actual {
+  line-height: 1.08 !important; min-height: 1.08em !important;
+}
+html body .pcard-v2 .pv2-tramo {
+  height: 16px !important; min-height: 16px !important;
+  line-height: 16px !important;
+}
+html body .pcard-v2 .pv2-tramo-ghost,
+html body .pcard-v2 .pv2-trust-ghost {
+  visibility: hidden !important; pointer-events: none !important;
+}
+html body .pcard-v2 .pv2-trust { min-height: 15px !important; }
