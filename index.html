@@ -79,7 +79,7 @@
   };
 })();
 </script>
-<meta name="tm-tema-css" content="css/tema-estacional.css?v=d67cbaa3">
+<meta name="tm-tema-css" content="css/tema-estacional.css?v=6f588d9e">
 <script>
 /* Se viste de temporada antes de pintar, con lo último que dijo config.json.
    ?tema=navidad|halloween|no es la vista previa del panel: no se guarda.
@@ -362,7 +362,7 @@ window.tmTemaCSS = function(){
     <noscript><link rel="stylesheet" href="css/fonts.css?v=8b616cbe"></noscript>
 
     <!-- Preload del bundle JS del núcleo (generado por scripts/build_js_bundle.py) -->
-    <link rel="preload" href="js/tm-bundle.js?v=c53b832a" as="script">
+    <link rel="preload" href="js/tm-bundle.js?v=db121525" as="script">
 
     <!-- Preload del catálogo: la foto hero (fetchpriority=high) no puede pedirse
          hasta que este JSON responda y arme el <img>; sin este preload, el
@@ -373,7 +373,7 @@ window.tmTemaCSS = function(){
     <!-- CSS unido + minificado (generado por scripts/build_css.py vía GitHub Action).
          Para editar estilos, edita los CSS fuente en /css y la Action regenera este bundle. -->
 
-    <link rel="stylesheet" href="css/bundle.css?v=851fb517">
+    <link rel="stylesheet" href="css/bundle.css?v=c469ed23">
     <script>if (document.documentElement.getAttribute('data-tema')) tmTemaCSS();</script>
 
     <!-- Styles moved to bundle.css -->
@@ -796,16 +796,16 @@ window.tmTemaCSS = function(){
                 </button>
                 <button onclick="mostrarVistaMeGusta()" type="button" class="heart-icon-btn" id="heartHeaderBtn" aria-label="Mis Me Gusta" title="Mis Me Gusta">
                     <svg id="heartHeaderIcon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
-                    <span class="heart-count" id="heartCount" style="display:none;">0</span><span class="tm-hlabel" aria-hidden="true">Favoritos</span>
+                    <span class="heart-count" id="heartCount" style="display:none;">0</span>
                 </button>
                 <button onclick="abrirModalNotificaciones()" type="button" class="notif-icon-btn" id="notifHeaderBtn" aria-label="Notificaciones" title="Notificaciones">
                     <svg id="notifHeaderIcon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
                         <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
                     </svg>
-                    <span class="notif-dot" id="notifHeaderDot"></span><span class="tm-hlabel" aria-hidden="true">Avisos</span>
+                    <span class="notif-dot" id="notifHeaderDot"></span>
                 </button>
-                <button data-action="toggleDarkMode" aria-label="Cambiar tema" type="button" class="header-theme-btn theme-toggle" title="Cambiar tema">☀️<span class="tm-hlabel" aria-hidden="true">Tema</span></button>
+                <button data-action="toggleDarkMode" aria-label="Cambiar tema" type="button" class="header-theme-btn theme-toggle" title="Cambiar tema">☀️</button>
                 <button data-action="abrirMenuMovil" type="button" class="hamburger-btn" id="hamburgerBtn" aria-label="Abrir menú">
                     <span></span><span></span><span></span>
                 </button>
@@ -1908,7 +1908,7 @@ window.tmTemaCSS = function(){
         </button>
     </nav>
 
-    <script src="js/tm-bundle.js?v=c53b832a" defer></script>
+    <script src="js/tm-bundle.js?v=db121525" defer></script>
 
     <!-- Agente de chat: separado del bundle (62 KB min) porque no hace falta
          para el primer render del catálogo. Carga con su propio <script defer>
