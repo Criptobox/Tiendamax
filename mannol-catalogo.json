@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-19T15:48:07Z",
+ "actualizado": "2026-12-19T19:43:11Z",
  "origen": "https://mannollubricantes21-lang.github.io/Mannol/",
  "total": 47,
  "productos": [
@@ -8,7 +8,7 @@
    "nombre": "DIMASOL 80W-90 1L",
    "precio": 10,
    "precioMoneda": "USD",
-   "stock": 18,
+   "stock": 17,
    "categoria": "Aceites de Motor",
    "foto": "https://raw.githubusercontent.com/mannollubricantes21-lang/Mannol/main/product-images/1796158950860-cxovsx-thumb.webp",
    "descripcion": ""
@@ -48,7 +48,7 @@
    "nombre": "FANFARO 2T",
    "precio": 8,
    "precioMoneda": "USD",
-   "stock": 14,
+   "stock": 13,
    "categoria": "Aceites de Motor",
    "foto": "https://raw.githubusercontent.com/mannollubricantes21-lang/Mannol/main/product-images/1796157690237-gjo108-thumb.webp",
    "descripcion": ""
@@ -158,7 +158,7 @@
    "nombre": "MANNOL ATF-A 4L",
    "precio": 30,
    "precioMoneda": "USD",
-   "stock": 7,
+   "stock": 6,
    "categoria": "Caja automática",
    "foto": "https://raw.githubusercontent.com/mannollubricantes21-lang/Mannol/main/product-images/1796066187428-r67d5c-thumb.webp",
    "descripcion": ""
@@ -238,7 +238,7 @@
    "nombre": "MANNOL G13 5L",
    "precio": 15,
    "precioMoneda": "USD",
-   "stock": 19,
+   "stock": 18,
    "categoria": "Refrigerante",
    "foto": "https://raw.githubusercontent.com/mannollubricantes21-lang/Mannol/main/product-images/1796066105779-cni9uq-thumb.webp",
    "descripcion": ""
@@ -448,7 +448,7 @@
    "nombre": "ROYAL DOT-3 500 ml",
    "precio": 5,
    "precioMoneda": "USD",
-   "stock": 32,
+   "stock": 31,
    "categoria": "Líquido de freno",
    "foto": "https://raw.githubusercontent.com/mannollubricantes21-lang/Mannol/main/product-images/1796158550942-c6y4ph-thumb.webp",
    "descripcion": ""
