@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-18T06:26:46Z",
+ "actualizado": "2026-12-19T15:48:05Z",
  "origen": "https://axontech92.github.io/AXONTECH/",
  "total": 122,
  "productos": [
@@ -1366,5 +1366,6 @@
   }
  ],
  "reservasDesconocidas": true,
- "origenActualizado": "2026-12-18T00:54:11.167Z"
+ "origenActualizado": "2026-12-18T00:54:11.167Z",
+ "origenViejo": true
 }
