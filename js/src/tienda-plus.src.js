@@ -166,8 +166,17 @@
             try { _heroOrden = MAPA_ORDEN[this.value] || ''; } catch (e) {}
             if (typeof renderizarProductos === 'function') renderizarProductos();
         });
+        // Recordar la elección del cliente (no se activa solo: los agotados
+        // se quedan visibles para el «avísame cuando llegue»)
+        try {
+            if (localStorage.getItem('tm_solo_disponibles') === '1') {
+                $('tmSoloStock').checked = true; soloEnStock = true;
+                try { _heroSoloConStock = true; } catch (e) {}
+            }
+        } catch (e) {}
         $('tmSoloStock').addEventListener('change', function() {
             soloEnStock = this.checked;
+            try { localStorage.setItem('tm_solo_disponibles', this.checked ? '1' : '0'); } catch (e) {}
             try { _heroSoloConStock = this.checked; } catch (e) {}
             if (typeof renderizarProductos === 'function') renderizarProductos();
         });

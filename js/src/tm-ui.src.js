@@ -1623,8 +1623,19 @@ renderizarProductos = function() {
         // tm-digital.src.js.
         const _dig = typeof tmEsDigital === 'function' && tmEsDigital(producto);
        const _tramosCard = Array.isArray(producto.preciosCantidad) ? producto.preciosCantidad : [];
-       const _minTramoCard = _tramosCard.length ? Math.min.apply(null, _tramosCard.map(function(t){ return parseFloat(t && t.precio) || 0; })) : 0;
-       const _tramosFoto = (!_dig && _tramosCard.length) ? '<span style="position:absolute;top:' + (_tag ? '48' : '10') + 'px;left:10px;z-index:3;background:#FF6B35;color:#fff;padding:4px 9px;border-radius:20px;font-weight:700;font-size:11px">Desde $' + _minTramoCard.toFixed(2) + '</span>' : '';
+       // Tramo por cantidad bajo el precio («$120 desde 36»), no insignia
+       // «Desde $120» sobre la foto: el cliente no sabía si pagaba 120 o 125.
+       const _tramoCard = (!_dig && _tramosCard.length)
+           ? _tramosCard.filter(function(t){ return (parseFloat(t && t.desde) || 0) > 1 && (parseFloat(t && t.precio) || 0) > 0; })
+               .sort(function(a,b){ return parseFloat(a.precio) - parseFloat(b.precio); })[0]
+           : null;
+       const _tramosFoto = '';
+       const _tramoLinea = _tramoCard
+           ? '<span class="pv2-tramo">$' + Number(_tramoCard.precio).toFixed(0) + ' desde ' + Number(_tramoCard.desde) + '</span>'
+           // Sin tramo va la fila fantasma (como la del precio tachado): si no,
+           // la tarjeta con «desde» salía más alta y los precios de la fila
+           // quedaban disparejos (Yan, previa 2026-12-18).
+           : '<span class="pv2-tramo pv2-tramo-ghost" aria-hidden="true">&nbsp;</span>';
         // Botón Pedir / Avísame (ancho completo). Agotado: texto corto + color distinto.
         const _btn = _dig
             ? '<button class="btn-pedir-card pv2-pedir" type="button" onclick="event.stopPropagation();abrirDetalleProducto(' + _id + ')">' + tmIcoUI('⚡') + ' Pedir</button>'
@@ -1672,8 +1683,9 @@ renderizarProductos = function() {
                         (typeof tmEsMN === 'function' && tmEsMN(producto)
                             ? '<span class="precio-actual" data-mn="1">' + tmPrecioTexto(producto) + '</span>'
                             : '<span class="precio-actual" data-usd="' + safeNum(producto.precioActual) + '">$' + Number(producto.precioActual).toFixed(2) + ' USD</span>') +
+                        _tramoLinea +
 '</div>') +
-                    (esAgotado || _dig ? '' : '<div class="pv2-trust">' + tmIcoUI('🔒') + ' Pago al recibir' + (_tieneGarantia ? ' · ' + tmIcoUI('🛡') + ' Garantía' : '') + '</div>') +
+                    (_dig ? '' : esAgotado ? '<div class="pv2-trust pv2-trust-ghost" aria-hidden="true">&nbsp;</div>' : '<div class="pv2-trust">' + tmIcoUI('🔒') + ' Pago al recibir' + (_tieneGarantia ? ' · ' + tmIcoUI('🛡') + ' Garantía' : '') + '</div>') +
                     _btn +
                 '</div>' +
                 '<span class="stock-count">' + (esAgotado ? 0 : _stk) + '</span>' +

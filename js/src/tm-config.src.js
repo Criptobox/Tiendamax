@@ -1206,7 +1206,9 @@ let _tmAllResenas = [];
    lleva foto y enlace: la ficha ofrece «Avísame». */
 function tmResenaProductoChip(r) {
     if (!r || !r.productoNombre) return '';
-    const nombre = String(r.productoNombre).substring(0, 30);
+    const nombre = (typeof _tmTruncar2Lineas === 'function')
+        ? _tmTruncar2Lineas(String(r.productoNombre), 44)
+        : String(r.productoNombre).substring(0, 44);
     const norm = x => String(x || '').trim().toLowerCase();
     const p = (typeof productos !== 'undefined' && Array.isArray(productos))
         ? (productos.find(x => String(x.id) === String(r.productoId)) || productos.find(x => norm(x.nombre) === norm(r.productoNombre)))

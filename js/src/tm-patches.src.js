@@ -1203,7 +1203,7 @@ function actualizarBurbujaTasa() {
     const tasaLabel = document.getElementById('tasaLabel');
     // Solo actualizar el botón del toggle; el tasaLabel está oculto
     if (tasa > 0) {
-        if (curMNBtn) curMNBtn.textContent = tasa + ' MN';
+        if (curMNBtn) { curMNBtn.textContent = 'MN ' + tasa; curMNBtn.setAttribute('aria-label', 'Ver precios en MN (1 USD = ' + tasa + ' MN)'); curMNBtn.title = '1 USD = ' + tasa + ' MN'; }
     } else {
         if (curMNBtn) curMNBtn.textContent = '-- MN';
     }

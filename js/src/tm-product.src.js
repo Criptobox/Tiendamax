@@ -14,14 +14,43 @@
 function _tmTruncar2Lineas(texto, maxChars) {
     if (!texto) return '';
     var t = String(texto).trim();
-    // Límite responsive según ancho de viewport
-    var vw = window.innerWidth || 390;
-    var max = maxChars || (vw < 480 ? 26 : (vw < 768 ? 30 : 44));
+    var vw = (typeof window !== 'undefined' && window.innerWidth) || 390;
+    var max = maxChars || (vw < 480 ? 44 : (vw < 768 ? 46 : 56));
     if (t.length <= max) return t;
-    // Cortar en el último espacio antes del límite para no partir palabras
-    var corte = t.lastIndexOf(' ', max);
-    if (corte < max * 0.6) corte = max; // si no hay espacio cerca, cortar exacto
-    return t.substring(0, corte).trim() + '…';
+    /* Nombre corto de tarjeta (2026-12-18): el corte a secas escondía justo
+       lo que distingue dos productos («AG13+ (-…» contra AG13). Se quita lo
+       que no decide —la cola tras «|», el paréntesis, palabras de relleno,
+       palabras repetidas— y se rescatan modelo/contenido (4014, 5L, 620W)
+       para que quepan en las dos líneas. El nombre completo va en la ficha. */
+    var base = t.split('|')[0].trim();
+    var rescatados = [];
+    base = base.replace(/\(([^)]*)\)/g, function (_, dentro) {
+        String(dentro).split(/[\s/]+/).forEach(function (tok) {
+            if (/^\d+(?:[.,]\d+)?(W|V|A|Ah|Wh|L|ml|g|kg|\u2033|")$/i.test(tok)) rescatados.push(tok);
+        });
+        return ' ';
+    });
+    var relleno = /^(advanced|hightec|premium|profesional|professional|original|nuevo|nueva|fotovoltaico|fotovoltaica)$/i;
+    var vistos = {}, palabras = [];
+    base.split(/\s+/).forEach(function (w) {
+        var limpia = w.replace(/[.,;]+$/, '');
+        var clave = limpia.toLowerCase();
+        if (!limpia || relleno.test(limpia) || vistos[clave]) return;
+        // Código de modelo largo con la potencia pegada (GCL-NT12/66GD-620W):
+        // en la tarjeta decide la potencia, no el código de fábrica.
+        var pot = limpia.match(/(\d+(?:[.,]\d+)?W)$/i);
+        if (pot && limpia.length > 12) limpia = pot[1];
+        vistos[clave] = 1; palabras.push(limpia);
+    });
+    var corto = palabras.join(' ');
+    rescatados.forEach(function (tok) {
+        if (corto.toLowerCase().indexOf(tok.toLowerCase()) === -1 &&
+            (corto + ' ' + tok).length <= max) corto += ' ' + tok;
+    });
+    if (corto.length <= max) return corto;
+    var corte = corto.lastIndexOf(' ', max);
+    if (corte < max * 0.6) corte = max;
+    return corto.substring(0, corte).trim() + '…';
 }
 
 
@@ -176,8 +205,15 @@ function renderizarProductos(isLoadMore = false) {
             ? '<button class="btn-pedir-card pv2-aviso" type="button" onclick="event.stopPropagation();abrirDetalleProducto(' + _id + ')">' + tmIcoUI('🔔') + ' Avísame</button>'
             : '<button class="btn-pedir-card pv2-pedir" onclick="event.stopPropagation();tmComprar(event,' + _id + ',this.dataset.nombre)" data-nombre="' + _nombre + '" type="button"><span class="btn-pedir-wa-icon-sm"><svg viewBox="0 0 24 24" width="14" height="14" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></span> Pedir</button>';
        const _tramosCard = Array.isArray(producto.preciosCantidad) ? producto.preciosCantidad : [];
-       const _minTramoCard = _tramosCard.length ? Math.min.apply(null, _tramosCard.map(t => parseFloat(t && t.precio) || 0)) : 0;
-       const _tramosFoto = _tramosCard.length ? '<span style="position:absolute;top:' + ((_tieneDesc || _tmVendidosCount(_id) >= 3 || producto.masVendido) ? '48' : '10') + 'px;left:10px;z-index:3;background:#FF6B35;color:#fff;padding:4px 9px;border-radius:20px;font-weight:700;font-size:11px">Desde $' + _minTramoCard.toFixed(2) + '</span>' : '';
+       const _tramoCard = _tramosCard.filter(t => (parseFloat(t && t.desde) || 0) > 1 && (parseFloat(t && t.precio) || 0) > 0)
+           .sort((a, b) => parseFloat(a.precio) - parseFloat(b.precio))[0];
+       const _tramosFoto = '';
+       const _tramoLinea = _tramoCard
+           ? '<span class="pv2-tramo">$' + Number(_tramoCard.precio).toFixed(0) + ' desde ' + Number(_tramoCard.desde) + '</span>'
+           // Sin tramo va la fila fantasma (como la del precio tachado): si no,
+           // la tarjeta con «desde» salía más alta y los precios de la fila
+           // quedaban disparejos (Yan, previa 2026-12-18).
+           : '<span class="pv2-tramo pv2-tramo-ghost" aria-hidden="true">&nbsp;</span>';
         card.innerHTML = `
             <div class="pv2-photo">
             ${_tramosFoto}
@@ -201,6 +237,7 @@ function renderizarProductos(isLoadMore = false) {
                             ? `<span class="pv2-old"${tmPrecioAntesAttrs(producto)}>${tmPrecioAntesTexto(producto)}</span>`
                             : `<span class="pv2-old pv2-oldrow-ghost" aria-hidden="true">&nbsp;</span>`}
                         <span class="precio-actual" data-usd="${safeNum(producto.precioActual)}">${_precioNum}${_precioCur}</span>
+                        ${_tramoLinea}
                         <span class="pv2-tax">Impuestos incluidos</span>
                </div>
                     ${_pedirBtn}
@@ -689,19 +726,27 @@ if (_detailPrecioMNEl) {
     // línea del precio — mostrarlo también acá era repetir el mismo número 3
     // veces. El elemento queda oculto en el HTML por si se reutiliza.
 
-    // Stock
+    // Stock + almacén (el que recoge necesita saber dónde antes de pedir;
+    // sin almacén asignado no se inventa, igual que Max)
     const stockEl = document.getElementById('detailProductStock');
     const _stockN = safeNum(p.stock);
+    const _ALM_FICHA = { 'alm_1796605239010': 'Vedado', 'alm_1796605376213': 'Piezas de Moto' };
+    const _almFicha = _ALM_FICHA[String(p.almacenId || '')] || '';
+    const _almHTML = _almFicha ? ' · <span class="tm-almacen">🏬 ' + _almFicha + '</span>' : '';
     if (_stockN === 0) {
-        stockEl.innerHTML = '<span style="color:#e74c3c;font-weight:700;">❌ Sin stock</span>';
+        stockEl.innerHTML = '<span style="color:#e74c3c;font-weight:700;">❌ Sin stock</span>' + _almHTML;
     } else if (_stockN <= 3) {
-        stockEl.innerHTML = `<span style="color:#e67e22;font-weight:700;">⚠️ ¡Últimas ${_stockN} unidades!</span>`;
+        stockEl.innerHTML = `<span style="color:#e67e22;font-weight:700;">⚠️ ¡Últimas ${_stockN} unidades!</span>` + _almHTML;
     } else {
-        stockEl.innerHTML = `<span>${tmIcoUI('📦')} ${_stockN} unidades disponibles</span>`;
+        stockEl.innerHTML = `<span>${tmIcoUI('📦')} ${_stockN} unidades disponibles</span>` + _almHTML;
     }
     stockEl.classList.toggle('stock-bajo', _stockN > 0 && _stockN <= 3);
+    // La barra solo significa algo cuando quedan pocas; con 21 llena no
+    // decía nada (¿llena respecto a qué?) y ocupaba una fila.
+    const _stockBar = document.querySelector('#productDetailModal .stock-bar');
+    if (_stockBar) _stockBar.classList.toggle('tm-stock-oculta', !(_stockN > 0 && _stockN <= 5));
     document.getElementById('detailStockBarFill').style.width =
-        _stockN === 0 ? '0%' : `${Math.min(100, Math.max(8, (_stockN / 20) * 100))}%`;
+        _stockN === 0 ? '0%' : `${Math.min(100, Math.max(12, (_stockN / 5) * 100))}%`;
 
     // Selector de cantidad — reset a 1, tope = stock, oculto si agotado
     _detalleMaxStock = Math.max(1, _stockN);
@@ -829,8 +874,32 @@ if (_detailPrecioMNEl) {
     // Repintable: el lite ya no trae ficha/características/ideal/incluye,
     // así que los bloques se pintan con lo que haya y otra vez cuando
     // llegue detalle/<slug>.json (ver la carga de la descripción, abajo).
+    /* Sin repeticiones: los chips de specs ya dicen lo que decide
+       (contenido, temperatura, listo); la ficha técnica solo aporta lo
+       que no está ahí. Marca si ya va en el nombre y subcategoría (ya va
+       en la línea de categoría) tampoco se repiten. */
+    const _normTxt = x => String(x || '').toLowerCase().normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
+    const _specsTxt = _normTxt((Array.isArray(p.specs) ? p.specs : []).join(' '));
+    const _yaDicho = txt => {
+        const n = _normTxt(txt);
+        return !!n && n.length >= 3 && _specsTxt.indexOf(n) !== -1;
+    };
+    const _fichaSinRepetir = (Array.isArray(p.ficha) ? p.ficha : []).filter(function (f) {
+        if (!f || !f.k || !f.v) return false;
+        const k = _normTxt(f.k);
+        if (k === 'subcategoria') return false;
+        if (k === 'marca' && _normTxt(p.nombre).indexOf(_normTxt(f.v)) !== -1) return false;
+        if (_yaDicho(f.v)) return false;
+        if ((k === 'temperatura' || k === 'contenido') && _yaDicho(f.k)) return false;
+        return true;
+    });
+    const _carsSinRepetir = (Array.isArray(p.caracteristicas) ? p.caracteristicas : []).filter(function (c) {
+        const t = (typeof c === 'string') ? c : (c && c.t);
+        return !_yaDicho(t);
+    });
     const _tmRepintarBloques = () => {
-    _tmPintarBloque('detailFicha', p.ficha, 'Ficha técnica', function (filas) {
+    _tmPintarBloque('detailFicha', _fichaSinRepetir, 'Ficha técnica', function (filas) {
         return '<div class="tmf-tabla">' + filas.map(function (f) {
             const k = _tmIcoDe(f && f.k);
             const v = String((f && f.v) || '').trim();
@@ -846,7 +915,7 @@ if (_detailPrecioMNEl) {
     // Una característica puede venir como {t, d} o solo como texto: el catálogo
     // que arma el dueño las escribe como frases sueltas, sin título. Sin este
     // caso, esas frases no se dibujaban y el bloque salía vacío.
-    _tmPintarBloque('detailCaracteristicas', p.caracteristicas, 'Características', function (filas) {
+    _tmPintarBloque('detailCaracteristicas', _carsSinRepetir, 'Características', function (filas) {
         return '<div class="tmf-cars">' + filas.map(function (c) {
             const esTexto = (typeof c === 'string');
             const t = _tmIcoDe(esTexto ? '' : (c && c.t));
@@ -1092,7 +1161,7 @@ if (_detailPrecioMNEl) {
         const local = obtenerVistasProd(prodId) || 0;
         if (local > 0) {
             vDiv.style.display = 'flex';
-            vDiv.innerHTML = '<span class="pv-inner">👁️ <strong>' + local.toLocaleString() + '</strong> personas vieron este producto</span>';
+            vDiv.innerHTML = '<span class="pv-inner">👁️ ' + local.toLocaleString() + ' vistas</span>';
         }
         (async () => {
             try {
@@ -1106,7 +1175,7 @@ if (_detailPrecioMNEl) {
                 const el = document.getElementById('detailPersonasViendo');
                 if (el) {
                     el.style.display = 'flex';
-                    el.innerHTML = '<span class="pv-inner">👁️ <strong>' + cnt.toLocaleString() + '</strong> personas vieron este producto</span>';
+                    el.innerHTML = '<span class="pv-inner">👁️ ' + cnt.toLocaleString() + ' vistas</span>';
                 }
             } catch(e) {}
         })();

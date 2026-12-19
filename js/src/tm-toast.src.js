@@ -80,11 +80,11 @@
 // ===== PLACEHOLDER ANIMADO EN BÚSQUEDA =====
 (function initPlaceholder() {
     const frases = [
-        'Buscar productos...',
-        'WiFi, inversores...',
-        'Celulares, cargadores...',
-        'Tecnología premium...',
-        'Energía solar...'
+        'Aceite 10W40, panel, router…',
+        'Buscar: inversor, batería…',
+        'Aceite de moto 20W50…',
+        'Panel solar 620W…',
+        'Router WiFi, cámara…'
     ];
     let idx = 0;
 
