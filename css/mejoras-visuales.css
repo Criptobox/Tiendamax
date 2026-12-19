@@ -11,9 +11,29 @@ html { scroll-padding-bottom: 118px; }
 @media (max-width: 768px) {
   html body.tm-con-barra { padding-bottom: calc(var(--tm-barra-h) + var(--tm-barra-sep) + env(safe-area-inset-bottom, 0px) + 44px) !important; }
   html body .footer-premium { padding-bottom: 18px !important; }
-  /* Ficha: la barra fija de precio/Pedir tapaba la última fila */
-  html body #productDetailModal .detail-modal-content { padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)) !important; }
-  html body #productDetailModal .detail-sticky-cta { padding-bottom: calc(10px + env(safe-area-inset-bottom, 0px)) !important; }
+  /* Ficha (corrección 2026-12-19, capturas de Yan): NUNCA padding-bottom
+     en .detail-modal-content — es el scroller y ese padding despegaba la
+     barra sticky de Pedir del borde (quedaba flotando como cinta en medio
+     de la pantalla) y encogía el marco de la foto (pomo hundido/recortado).
+     La altura de la barra la reserva .detail-body, como en main. */
+  html body #productDetailModal .detail-modal-content { padding-bottom: 0 !important; }
+  html body #productDetailModal .detail-modal-content .detail-body { padding-bottom: calc(112px + env(safe-area-inset-bottom, 0px)) !important; }
+  html body #productDetailModal .detail-sticky-cta {
+    position: sticky !important; bottom: 0 !important; left: 0; right: 0;
+    margin: 0 !important; flex: none !important;
+    padding-bottom: calc(14px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+  /* Foto de la ficha completa: marco cuadrado que no se encoge con el
+     flex del modal y pomo entero (contain centrado, sin hundir). */
+  html body #productDetailModal .detail-image-wrap { flex: none !important; }
+  html body #productDetailModal .detail-img-frame {
+    flex: none !important; aspect-ratio: 1 / 1 !important;
+    height: auto !important; max-height: none !important;
+  }
+  html body #productDetailModal .detail-img-frame .detail-img {
+    object-fit: contain !important; object-position: center !important;
+  }
+  html body #productDetailModal .detail-img-frame .detail-img:not(.zoomed) { transform: none !important; }
 }
 
 /* ── Portada: contador neutro, tasa rotulada, confianza legible ── */
@@ -30,16 +50,10 @@ html body #vistaInicio .currency-bar .tasa-info-prefix {
 html body.light-mode #vistaInicio .currency-bar .tasa-info-prefix { color: #5A5A6E !important; }
 html body #vistaInicio .nd-hero-stats .nd-stat span { color: #C9C9D6 !important; }
 html body.light-mode #vistaInicio .nd-hero-stats .nd-stat span { color: #4A4A5C !important; }
-/* Iconos de cabecera con etiqueta mínima (favoritos/tema/avisos) */
-html body .header .tm-hlabel {
-  display: block; font-size: 8.5px; font-weight: 700; line-height: 1;
-  letter-spacing: .02em; color: inherit; opacity: .85; margin-top: 1px;
-}
-html body .header .heart-icon-btn,
-html body .header .notif-icon-btn,
-html body .header .header-theme-btn {
-  display: inline-flex !important; flex-direction: column; align-items: center; justify-content: center;
-}
+/* Iconos de cabecera SIN etiqueta (corrección 2026-12-19): los botones
+   son cuadrados fijos de 40px y «Favoritos»/«Avisos» se salían de la caja
+   en el teléfono de Yan. Se revierte esa parte; aria-label/title quedan. */
+html body .header .tm-hlabel { display: none !important; }
 html body .header .notif-dot { width: 7px !important; height: 7px !important; }
 
 /* ── Destacados: flechas que no se comen la tarjeta ────────── */
@@ -199,3 +213,15 @@ html body .pcard-v2 .pv2-trust-ghost {
   visibility: hidden !important; pointer-events: none !important;
 }
 html body .pcard-v2 .pv2-trust { min-height: 15px !important; }
+
+/* ── Correcciones 2026-12-19 (Yan en la rama, no subir así) ──
+   Pie social y tasa: que ninguna etiqueta se salga en pantallas
+   estrechas; si no cabe, envuelve o encoge, nunca desborda. */
+html body .footer-social { flex-wrap: wrap !important; }
+html body .footer-social a { max-width: 84px; overflow: hidden; }
+html body .footer-social .tm-social-label { white-space: nowrap; }
+@media (max-width: 400px) {
+  html body #vistaInicio .currency-bar { gap: 6px !important; }
+  html body #vistaInicio .currency-bar .tasa-info-prefix { font-size: 10px !important; }
+  html body #vistaInicio .op-chip { padding-left: 10px !important; padding-right: 10px !important; }
+}
