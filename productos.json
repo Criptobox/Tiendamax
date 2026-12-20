@@ -18678,6 +18678,28 @@
     "id": 1797796504566,
     "nombre": "Cargador de Batería de Litio BIEN 72V 3A",
     "precioActual": 35,
+    "preciosCantidad": [
+      {
+        "desde": 1,
+        "hasta": 9,
+        "precio": 35
+      },
+      {
+        "desde": 10,
+        "hasta": 29,
+        "precio": 30
+      },
+      {
+        "desde": 30,
+        "hasta": 99,
+        "precio": 27
+      },
+      {
+        "desde": 100,
+        "hasta": "",
+        "precio": 25
+      }
+    ],
     "precioOriginal": 0,
     "descuento": 0,
     "imagen": "https://tiendamax.org/imagenes/img_1797796504566.webp",
@@ -18735,6 +18757,23 @@
     "id": 1797796505566,
     "nombre": "Cargador de Batería de Litio BIEN 72V 10A",
     "precioActual": 90,
+    "preciosCantidad": [
+      {
+        "desde": 1,
+        "hasta": 9,
+        "precio": 90
+      },
+      {
+        "desde": 10,
+        "hasta": 49,
+        "precio": 80
+      },
+      {
+        "desde": 50,
+        "hasta": "",
+        "precio": 70
+      }
+    ],
     "precioOriginal": 0,
     "descuento": 0,
     "imagen": "https://tiendamax.org/imagenes/img_1797796505566.webp",
@@ -18792,6 +18831,18 @@
     "id": 1797796506566,
     "nombre": "Cargador BIEN 60V 10A para Batería de Gel",
     "precioActual": 90,
+    "preciosCantidad": [
+      {
+        "desde": 1,
+        "hasta": 9,
+        "precio": 90
+      },
+      {
+        "desde": 10,
+        "hasta": "",
+        "precio": 80
+      }
+    ],
     "precioOriginal": 0,
     "descuento": 0,
     "imagen": "https://tiendamax.org/imagenes/img_1797796506566.webp",
@@ -18849,6 +18900,28 @@
     "id": 1797796507566,
     "nombre": "Cargador de Batería de Litio BIEN 48V 3A",
     "precioActual": 35,
+    "preciosCantidad": [
+      {
+        "desde": 1,
+        "hasta": 9,
+        "precio": 35
+      },
+      {
+        "desde": 10,
+        "hasta": 29,
+        "precio": 30
+      },
+      {
+        "desde": 30,
+        "hasta": 99,
+        "precio": 27
+      },
+      {
+        "desde": 100,
+        "hasta": "",
+        "precio": 25
+      }
+    ],
     "precioOriginal": 0,
     "descuento": 0,
     "imagen": "https://tiendamax.org/imagenes/img_1797796507566.webp",
