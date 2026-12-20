@@ -1,6 +1,6 @@
 {
-  "actualizado": "2026-12-19T15:41:55.261804+00:00",
-  "fecha": "2026-12-19",
+  "actualizado": "2026-12-20T15:57:56.233553+00:00",
+  "fecha": "2026-12-20",
   "fuentes": [
     "revolico",
     "porlalivre",
@@ -30,12 +30,6 @@
         "texto": "Precio competitivo respecto al mercado"
       },
       "historial": [
-        {
-          "fecha": "2026-12-04",
-          "mediana": 700.0,
-          "min": 600.0,
-          "tu": 620.0
-        },
         {
           "fecha": "2026-12-05",
           "mediana": 682.5,
@@ -110,6 +104,12 @@
         },
         {
           "fecha": "2026-12-19",
+          "mediana": 630.0,
+          "min": 565.0,
+          "tu": 565.0
+        },
+        {
+          "fecha": "2026-12-20",
           "mediana": 630.0,
           "min": 565.0,
           "tu": 565.0
@@ -210,12 +210,6 @@
       },
       "historial": [
         {
-          "fecha": "2026-12-04",
-          "mediana": 115.0,
-          "min": 115.0,
-          "tu": 115.0
-        },
-        {
           "fecha": "2026-12-05",
           "mediana": 115.0,
           "min": 115.0,
@@ -292,6 +286,12 @@
           "mediana": 115.0,
           "min": 115.0,
           "tu": 115.0
+        },
+        {
+          "fecha": "2026-12-20",
+          "mediana": 115.0,
+          "min": 115.0,
+          "tu": 115.0
         }
       ],
       "muestras": [
@@ -328,18 +328,12 @@
         "mediana": 100.0,
         "n": 19
       },
-      "deltaAyerMediana": 2.5,
+      "deltaAyerMediana": 0.0,
       "estado": "competitivo",
       "sugerencia": {
         "texto": "Precio competitivo respecto al mercado"
       },
       "historial": [
-        {
-          "fecha": "2026-12-04",
-          "mediana": 112.5,
-          "min": 51.0,
-          "tu": 75.0
-        },
         {
           "fecha": "2026-12-05",
           "mediana": 100.0,
@@ -414,6 +408,12 @@
         },
         {
           "fecha": "2026-12-19",
+          "mediana": 100.0,
+          "min": 51.0,
+          "tu": 75.0
+        },
+        {
+          "fecha": "2026-12-20",
           "mediana": 100.0,
           "min": 51.0,
           "tu": 75.0
@@ -613,12 +613,6 @@
       },
       "historial": [
         {
-          "fecha": "2026-12-04",
-          "mediana": 115.0,
-          "min": 105.0,
-          "tu": 105.0
-        },
-        {
           "fecha": "2026-12-05",
           "mediana": 115.0,
           "min": 105.0,
@@ -692,6 +686,12 @@
         },
         {
           "fecha": "2026-12-19",
+          "mediana": 115.0,
+          "min": 78.0,
+          "tu": 105.0
+        },
+        {
+          "fecha": "2026-12-20",
           "mediana": 115.0,
           "min": 78.0,
           "tu": 105.0
@@ -837,12 +837,6 @@
       },
       "historial": [
         {
-          "fecha": "2026-12-04",
-          "mediana": 60.0,
-          "min": 60.0,
-          "tu": 45.0
-        },
-        {
           "fecha": "2026-12-05",
           "mediana": 60.0,
           "min": 60.0,
@@ -916,6 +910,12 @@
         },
         {
           "fecha": "2026-12-19",
+          "mediana": 60.0,
+          "min": 60.0,
+          "tu": 45.0
+        },
+        {
+          "fecha": "2026-12-20",
           "mediana": 60.0,
           "min": 60.0,
           "tu": 45.0
@@ -953,12 +953,6 @@
       },
       "historial": [
         {
-          "fecha": "2026-12-04",
-          "mediana": 65.0,
-          "min": 45.0,
-          "tu": 65.0
-        },
-        {
           "fecha": "2026-12-05",
           "mediana": 65.0,
           "min": 45.0,
@@ -1032,6 +1026,12 @@
         },
         {
           "fecha": "2026-12-19",
+          "mediana": 67.0,
+          "min": 45.0,
+          "tu": 65.0
+        },
+        {
+          "fecha": "2026-12-20",
           "mediana": 67.0,
           "min": 45.0,
           "tu": 65.0
@@ -1141,7 +1141,7 @@
       "mercado": {
         "min": 96.96,
         "mediana": 110.0,
-        "n": 13
+        "n": 14
       },
       "deltaAyerMediana": 0.0,
       "estado": "competitivo",
@@ -1149,12 +1149,6 @@
         "texto": "Precio competitivo respecto al mercado"
       },
       "historial": [
-        {
-          "fecha": "2026-12-04",
-          "mediana": 101.0,
-          "min": 96.96,
-          "tu": 110.0
-        },
         {
           "fecha": "2026-12-05",
           "mediana": 110.0,
@@ -1229,6 +1223,12 @@
         },
         {
           "fecha": "2026-12-19",
+          "mediana": 110.0,
+          "min": 96.96,
+          "tu": 110.0
+        },
+        {
+          "fecha": "2026-12-20",
           "mediana": 110.0,
           "min": 96.96,
           "tu": 110.0
@@ -1345,6 +1345,15 @@
         },
         {
           "fuente": "revolico",
+          "titulo": "120 USD CELULAR ITEL A100C",
+          "precio": 120.0,
+          "url": "https://www.revolico.com/item/celular-itel-a100c-59692295",
+          "dias": null,
+          "moneda": "USD",
+          "orig": 120.0
+        },
+        {
+          "fuente": "revolico",
           "titulo": "140 USD Itel A100C | 8GB RAM | 64GB | Dual SIM | Nuevo Sellado | $140 USD",
           "precio": 140.0,
           "url": "https://www.revolico.com/item/itel-a100c-8gb-ram-64gb-dual-sim-nuevo-sellado-140-usd-59166485",
@@ -1355,7 +1364,7 @@
       ],
       "busqueda": "smartphone itel a100c 64gb rom",
       "firma": "981c7ce4dc",
-      "descartados": 7
+      "descartados": 5
     },
     {
       "id": 1793733803341,
@@ -1365,7 +1374,7 @@
       "mercado": {
         "min": 115.0,
         "mediana": 145.0,
-        "n": 11
+        "n": 9
       },
       "deltaAyerMediana": 0.0,
       "estado": "competitivo",
@@ -1373,12 +1382,6 @@
         "texto": "Precio competitivo respecto al mercado"
       },
       "historial": [
-        {
-          "fecha": "2026-12-04",
-          "mediana": 120.0,
-          "min": 115.0,
-          "tu": 120.0
-        },
         {
           "fecha": "2026-12-05",
           "mediana": 120.0,
@@ -1456,6 +1459,12 @@
           "mediana": 145.0,
           "min": 115.0,
           "tu": 120.0
+        },
+        {
+          "fecha": "2026-12-20",
+          "mediana": 145.0,
+          "min": 115.0,
+          "tu": 120.0
         }
       ],
       "muestras": [
@@ -1518,24 +1527,6 @@
           "titulo": "145 USD Itel A100C S 8GB RAM 128GB Negro",
           "precio": 145.0,
           "url": "https://www.revolico.com/item/itel-a100c-s-8gb-ram-128gb-negro-59373631",
-          "dias": null,
-          "moneda": "USD",
-          "orig": 145.0
-        },
-        {
-          "fuente": "revolico",
-          "titulo": "145 USD Itel A100C S 8GB RAM 128GB Negro",
-          "precio": 145.0,
-          "url": "https://www.revolico.com/item/itel-a100c-s-8gb-ram-128gb-negro-59365902",
-          "dias": null,
-          "moneda": "USD",
-          "orig": 145.0
-        },
-        {
-          "fuente": "revolico",
-          "titulo": "145 USD Itel A100C S 8GB RAM 128GB Negro",
-          "precio": 145.0,
-          "url": "https://www.revolico.com/item/itel-a100c-s-8gb-ram-128gb-negro-59357785",
           "dias": null,
           "moneda": "USD",
           "orig": 145.0
