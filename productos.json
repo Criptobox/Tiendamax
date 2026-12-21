@@ -17379,7 +17379,7 @@
     ],
     "categoria": "LUBRICANTES",
     "subcategoria": "ACEITE DE TRANSMISIÓN",
-    "stock": 16,
+    "stock": 15,
     "masVendido": false,
     "usado": false,
     "slug": "optimus-80w90-gl5",
@@ -17389,7 +17389,7 @@
     "almacenId": "alm_1796605239010",
     "garantia": "",
     "devolucion": false,
-    "rev": 1797531798495,
+    "rev": 1797863329136,
     "specs": [
       "💧 Contenido: 946 ml",
       "⚙️ Norma: API GL-5",
