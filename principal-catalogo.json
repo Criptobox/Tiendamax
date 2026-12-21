@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-21T09:15:28Z",
+ "actualizado": "2026-12-21T20:09:51Z",
  "origen": "https://axontech92.github.io/AXONTECH/",
  "total": 122,
  "productos": [
@@ -131,7 +131,7 @@
    "nombre": "Binoculares Vision Nocturna",
    "precio": 55.0,
    "precioMoneda": "USD",
-   "stock": 3,
+   "stock": 2,
    "categoria": "Hogar",
    "comision": 5.0,
    "comisionMoneda": "USD",
@@ -319,7 +319,7 @@
    "nombre": "Cerradura inteligente",
    "precio": 60.0,
    "precioMoneda": "USD",
-   "stock": 4,
+   "stock": 3,
    "categoria": "Seguridad",
    "comision": 5.0,
    "comisionMoneda": "USD",
@@ -822,7 +822,7 @@
    "nombre": "Mikrotik SXTsq 5 lite",
    "precio": 130.0,
    "precioMoneda": "USD",
-   "stock": 8,
+   "stock": 4,
    "categoria": "Wifi",
    "comision": 10.0,
    "comisionMoneda": "USD",
@@ -1244,7 +1244,7 @@
    "nombre": "Tplink Archer AX1450 Doble Banda",
    "precio": 90.0,
    "precioMoneda": "USD",
-   "stock": 5,
+   "stock": 3,
    "categoria": "Wifi",
    "comision": 10.0,
    "comisionMoneda": "USD",
@@ -1366,6 +1366,5 @@
   }
  ],
  "reservasDesconocidas": true,
- "origenActualizado": "2026-12-19T20:05:48.396Z",
- "origenViejo": true
+ "origenActualizado": "2026-12-21T14:31:23.232Z"
 }
