@@ -19061,5 +19061,837 @@
     "descripcion": "Par de espejos retrovisores tipo alerón, tornasol morado-azul. Incluye tornillería para instalación. Para moto eléctrica y de gasolina.",
     "almacenId": "alm_1796605376213",
     "rev": 1797812088013
+  },
+  {
+    "id": 1797869000000,
+    "nombre": "Sistema de Freno Delantero para Moto (sin disco)",
+    "precioActual": 40,
+    "preciosCantidad": [
+      {
+        "desde": 1,
+        "hasta": 9,
+        "precio": 40
+      },
+      {
+        "desde": 10,
+        "hasta": "",
+        "precio": 30
+      }
+    ],
+    "precioOriginal": 0,
+    "descuento": 0,
+    "imagen": "https://tiendamax.org/imagenes/img_1797869000000.webp",
+    "imagenes": [
+      "https://tiendamax.org/imagenes/img_1797869000000.webp"
+    ],
+    "categoria": "MOTOS",
+    "subcategoria": "ACCESORIOS",
+    "stock": 20,
+    "masVendido": false,
+    "usado": false,
+    "garantia": "",
+    "devolucion": false,
+    "slug": "sistema-de-freno-delantero-para-moto-sin-disco",
+    "fechaAgregado": "2026-12-21T19:50:00.000Z",
+    "comision": 2.0,
+    "comisionMoneda": "USD",
+    "specs": [
+      "Sistema de freno delantero completo, sin disco"
+    ],
+    "seoTitle": "Sistema de Freno Delantero para Moto (sin disco) en Cuba | TiendaMax",
+    "seoDescription": "Sistema de freno delantero completo, sin disco. Para moto eléctrica. Pago al recibir.",
+    "ficha": [
+      {
+        "k": "Estado",
+        "v": "Nuevo"
+      }
+    ],
+    "incluye": [
+      "1x Sistema de Freno Delantero para Moto (sin disco)"
+    ],
+    "descripcion": "Sistema de freno delantero completo, sin disco. Para moto eléctrica. Pago al recibir.",
+    "almacenId": "alm_1796605376213",
+    "rev": 1797869000000
+  },
+  {
+    "id": 1797869001000,
+    "nombre": "Sistema de Freno Trasero para Moto (con disco)",
+    "precioActual": 50,
+    "preciosCantidad": [
+      {
+        "desde": 1,
+        "hasta": 9,
+        "precio": 50
+      },
+      {
+        "desde": 10,
+        "hasta": "",
+        "precio": 40
+      }
+    ],
+    "precioOriginal": 0,
+    "descuento": 0,
+    "imagen": "https://tiendamax.org/imagenes/img_1797869001000.webp",
+    "imagenes": [
+      "https://tiendamax.org/imagenes/img_1797869001000.webp"
+    ],
+    "categoria": "MOTOS",
+    "subcategoria": "ACCESORIOS",
+    "stock": 20,
+    "masVendido": false,
+    "usado": false,
+    "garantia": "",
+    "devolucion": false,
+    "slug": "sistema-de-freno-trasero-para-moto-con-disco",
+    "fechaAgregado": "2026-12-21T19:50:00.000Z",
+    "comision": 2.5,
+    "comisionMoneda": "USD",
+    "specs": [
+      "Sistema de freno trasero completo, trae el disco"
+    ],
+    "seoTitle": "Sistema de Freno Trasero para Moto (con disco) en Cuba | TiendaMax",
+    "seoDescription": "Sistema de freno trasero completo, trae el disco. Para moto eléctrica. Pago al recibir.",
+    "ficha": [
+      {
+        "k": "Estado",
+        "v": "Nuevo"
+      }
+    ],
+    "incluye": [
+      "1x Sistema de Freno Trasero para Moto (con disco)"
+    ],
+    "descripcion": "Sistema de freno trasero completo, trae el disco. Para moto eléctrica. Pago al recibir.",
+    "almacenId": "alm_1796605376213",
+    "rev": 1797869001000
+  },
+  {
+    "id": 1797869002000,
+    "nombre": "Caja Controladora Votol EM-50",
+    "precioActual": 85,
+    "preciosCantidad": [
+      {
+        "desde": 1,
+        "hasta": 4,
+        "precio": 85
+      },
+      {
+        "desde": 5,
+        "hasta": 19,
+        "precio": 75
+      },
+      {
+        "desde": 20,
+        "hasta": "",
+        "precio": 70
+      }
+    ],
+    "precioOriginal": 0,
+    "descuento": 0,
+    "imagen": "https://tiendamax.org/imagenes/img_1797869002000.webp",
+    "imagenes": [
+      "https://tiendamax.org/imagenes/img_1797869002000.webp"
+    ],
+    "categoria": "MOTOS",
+    "subcategoria": "ACCESORIOS",
+    "stock": 30,
+    "masVendido": false,
+    "usado": false,
+    "garantia": "",
+    "devolucion": false,
+    "slug": "caja-controladora-votol-em-50",
+    "fechaAgregado": "2026-12-21T19:50:00.000Z",
+    "comision": 4.25,
+    "comisionMoneda": "USD",
+    "specs": [
+      "Controladora Votol EM-50 para moto eléctrica"
+    ],
+    "seoTitle": "Caja Controladora Votol EM-50 en Cuba | TiendaMax",
+    "seoDescription": "Controladora Votol EM-50 para moto eléctrica. Pago al recibir.",
+    "ficha": [
+      {
+        "k": "Estado",
+        "v": "Nuevo"
+      }
+    ],
+    "incluye": [
+      "1x Caja Controladora Votol EM-50"
+    ],
+    "descripcion": "Controladora Votol EM-50 para moto eléctrica. Pago al recibir.",
+    "almacenId": "alm_1796605376213",
+    "rev": 1797869002000
+  },
+  {
+    "id": 1797869003000,
+    "nombre": "Amortiguadores GN125 (pareja)",
+    "precioActual": 40,
+    "preciosCantidad": [
+      {
+        "desde": 1,
+        "hasta": 4,
+        "precio": 40
+      },
+      {
+        "desde": 5,
+        "hasta": "",
+        "precio": 35
+      }
+    ],
+    "precioOriginal": 0,
+    "descuento": 0,
+    "imagen": "https://tiendamax.org/imagenes/img_1797869003000.webp",
+    "imagenes": [
+      "https://tiendamax.org/imagenes/img_1797869003000.webp"
+    ],
+    "categoria": "MOTOS",
+    "subcategoria": "ACCESORIOS",
+    "stock": 10,
+    "masVendido": false,
+    "usado": false,
+    "garantia": "",
+    "devolucion": false,
+    "slug": "amortiguadores-gn125-pareja",
+    "fechaAgregado": "2026-12-21T19:50:00.000Z",
+    "comision": 2.0,
+    "comisionMoneda": "USD",
+    "specs": [
+      "Pareja de amortiguadores GN125, negro"
+    ],
+    "seoTitle": "Amortiguadores GN125 (pareja) en Cuba | TiendaMax",
+    "seoDescription": "Pareja de amortiguadores GN125, negro. Pago al recibir.",
+    "ficha": [
+      {
+        "k": "Estado",
+        "v": "Nuevo"
+      }
+    ],
+    "incluye": [
+      "1x Amortiguadores GN125 (pareja)"
+    ],
+    "descripcion": "Pareja de amortiguadores GN125, negro. Pago al recibir.",
+    "almacenId": "alm_1796605376213",
+    "rev": 1797869003000
+  },
+  {
+    "id": 1797869004000,
+    "nombre": "Sensor K49E",
+    "precioActual": 200,
+    "preciosCantidad": [
+      {
+        "desde": 1,
+        "hasta": 9,
+        "precio": 200
+      },
+      {
+        "desde": 10,
+        "hasta": "",
+        "precio": 150
+      }
+    ],
+    "precioOriginal": 0,
+    "descuento": 0,
+    "imagen": "https://tiendamax.org/imagenes/img_1797869004000.webp",
+    "imagenes": [
+      "https://tiendamax.org/imagenes/img_1797869004000.webp"
+    ],
+    "categoria": "MOTOS",
+    "subcategoria": "ACCESORIOS",
+    "stock": 20,
+    "masVendido": false,
+    "usado": false,
+    "garantia": "",
+    "devolucion": false,
+    "slug": "sensor-k49e",
+    "fechaAgregado": "2026-12-21T19:50:00.000Z",
+    "comision": 10.0,
+    "comisionMoneda": "MN",
+    "specs": [
+      "Sensor K49E para moto eléctrica"
+    ],
+    "seoTitle": "Sensor K49E en Cuba | TiendaMax",
+    "seoDescription": "Sensor K49E para moto eléctrica. Precio en CUP. Pago al recibir.",
+    "ficha": [
+      {
+        "k": "Estado",
+        "v": "Nuevo"
+      }
+    ],
+    "incluye": [
+      "1x Sensor K49E"
+    ],
+    "descripcion": "Sensor K49E para moto eléctrica. Precio en CUP. Pago al recibir.",
+    "almacenId": "alm_1796605376213",
+    "rev": 1797869004000,
+    "moneda": "MN"
+  },
+  {
+    "id": 1797869005000,
+    "nombre": "Portacelular para Moto Rojo",
+    "precioActual": 7,
+    "preciosCantidad": [
+      {
+        "desde": 1,
+        "hasta": 9,
+        "precio": 7
+      },
+      {
+        "desde": 10,
+        "hasta": "",
+        "precio": 5
+      }
+    ],
+    "precioOriginal": 0,
+    "descuento": 0,
+    "imagen": "https://tiendamax.org/imagenes/img_1797869005000.webp",
+    "imagenes": [
+      "https://tiendamax.org/imagenes/img_1797869005000.webp"
+    ],
+    "categoria": "MOTOS",
+    "subcategoria": "ACCESORIOS",
+    "stock": 20,
+    "masVendido": false,
+    "usado": false,
+    "garantia": "",
+    "devolucion": false,
+    "slug": "portacelular-para-moto-rojo",
+    "fechaAgregado": "2026-12-21T19:50:00.000Z",
+    "comision": 0.35,
+    "comisionMoneda": "USD",
+    "specs": [
+      "Portacelular para moto, rojo"
+    ],
+    "seoTitle": "Portacelular para Moto Rojo en Cuba | TiendaMax",
+    "seoDescription": "Portacelular para moto, rojo. Pago al recibir.",
+    "ficha": [
+      {
+        "k": "Estado",
+        "v": "Nuevo"
+      }
+    ],
+    "incluye": [
+      "1x Portacelular para Moto Rojo"
+    ],
+    "descripcion": "Portacelular para moto, rojo. Pago al recibir.",
+    "almacenId": "alm_1796605376213",
+    "rev": 1797869005000
+  },
+  {
+    "id": 1797869006000,
+    "nombre": "Cautín",
+    "precioActual": 5,
+    "preciosCantidad": [
+      {
+        "desde": 1,
+        "hasta": 9,
+        "precio": 5
+      },
+      {
+        "desde": 10,
+        "hasta": 19,
+        "precio": 4
+      },
+      {
+        "desde": 20,
+        "hasta": "",
+        "precio": 3.5
+      }
+    ],
+    "precioOriginal": 0,
+    "descuento": 0,
+    "imagen": "https://tiendamax.org/imagenes/img_1797869006000.webp",
+    "imagenes": [
+      "https://tiendamax.org/imagenes/img_1797869006000.webp"
+    ],
+    "categoria": "MOTOS",
+    "subcategoria": "ACCESORIOS",
+    "stock": 30,
+    "masVendido": false,
+    "usado": false,
+    "garantia": "",
+    "devolucion": false,
+    "slug": "cautin",
+    "fechaAgregado": "2026-12-21T19:50:00.000Z",
+    "comision": 0.25,
+    "comisionMoneda": "USD",
+    "specs": [
+      "Cautín para soldar"
+    ],
+    "seoTitle": "Cautín en Cuba | TiendaMax",
+    "seoDescription": "Cautín para soldar. Pago al recibir.",
+    "ficha": [
+      {
+        "k": "Estado",
+        "v": "Nuevo"
+      }
+    ],
+    "incluye": [
+      "1x Cautín"
+    ],
+    "descripcion": "Cautín para soldar. Pago al recibir.",
+    "almacenId": "alm_1796605376213",
+    "rev": 1797869006000
+  },
+  {
+    "id": 1797869007000,
+    "nombre": "Candado para Disco de Moto",
+    "precioActual": 10,
+    "preciosCantidad": [
+      {
+        "desde": 1,
+        "hasta": 9,
+        "precio": 10
+      },
+      {
+        "desde": 10,
+        "hasta": "",
+        "precio": 8
+      }
+    ],
+    "precioOriginal": 0,
+    "descuento": 0,
+    "imagen": "https://tiendamax.org/imagenes/img_1797869007000.webp",
+    "imagenes": [
+      "https://tiendamax.org/imagenes/img_1797869007000.webp"
+    ],
+    "categoria": "MOTOS",
+    "subcategoria": "ACCESORIOS",
+    "stock": 20,
+    "masVendido": false,
+    "usado": false,
+    "garantia": "",
+    "devolucion": false,
+    "slug": "candado-para-disco-de-moto",
+    "fechaAgregado": "2026-12-21T19:50:00.000Z",
+    "comision": 0.5,
+    "comisionMoneda": "USD",
+    "specs": [
+      "Candado para disco de moto, rojo, con llaves"
+    ],
+    "seoTitle": "Candado para Disco de Moto en Cuba | TiendaMax",
+    "seoDescription": "Candado para disco de moto, rojo, con llaves. Pago al recibir.",
+    "ficha": [
+      {
+        "k": "Estado",
+        "v": "Nuevo"
+      }
+    ],
+    "incluye": [
+      "1x Candado para Disco de Moto"
+    ],
+    "descripcion": "Candado para disco de moto, rojo, con llaves. Pago al recibir.",
+    "almacenId": "alm_1796605376213",
+    "rev": 1797869007000
+  },
+  {
+    "id": 1797869008000,
+    "nombre": "Alarma para Moto Eléctrica 48V-72V",
+    "precioActual": 9,
+    "preciosCantidad": [
+      {
+        "desde": 1,
+        "hasta": 9,
+        "precio": 9
+      },
+      {
+        "desde": 10,
+        "hasta": 29,
+        "precio": 7
+      },
+      {
+        "desde": 30,
+        "hasta": "",
+        "precio": 6
+      }
+    ],
+    "precioOriginal": 0,
+    "descuento": 0,
+    "imagen": "https://tiendamax.org/imagenes/img_1797869008000.webp",
+    "imagenes": [
+      "https://tiendamax.org/imagenes/img_1797869008000.webp"
+    ],
+    "categoria": "MOTOS",
+    "subcategoria": "ACCESORIOS",
+    "stock": 40,
+    "masVendido": false,
+    "usado": false,
+    "garantia": "",
+    "devolucion": false,
+    "slug": "alarma-para-moto-electrica-48v-72v",
+    "fechaAgregado": "2026-12-21T19:50:00.000Z",
+    "comision": 0.45,
+    "comisionMoneda": "USD",
+    "specs": [
+      "Alarma para moto eléctrica de 48V a 72V"
+    ],
+    "seoTitle": "Alarma para Moto Eléctrica 48V-72V en Cuba | TiendaMax",
+    "seoDescription": "Alarma para moto eléctrica de 48V a 72V. Pago al recibir.",
+    "ficha": [
+      {
+        "k": "Estado",
+        "v": "Nuevo"
+      }
+    ],
+    "incluye": [
+      "1x Alarma para Moto Eléctrica 48V-72V"
+    ],
+    "descripcion": "Alarma para moto eléctrica de 48V a 72V. Pago al recibir.",
+    "almacenId": "alm_1796605376213",
+    "rev": 1797869008000
+  },
+  {
+    "id": 1797869009000,
+    "nombre": "Manillas Regulables Robóticas Roja (pareja)",
+    "precioActual": 10,
+    "preciosCantidad": [
+      {
+        "desde": 1,
+        "hasta": 9,
+        "precio": 10
+      },
+      {
+        "desde": 10,
+        "hasta": "",
+        "precio": 8
+      }
+    ],
+    "precioOriginal": 0,
+    "descuento": 0,
+    "imagen": "https://tiendamax.org/imagenes/img_1797869009000.webp",
+    "imagenes": [
+      "https://tiendamax.org/imagenes/img_1797869009000.webp"
+    ],
+    "categoria": "MOTOS",
+    "subcategoria": "ACCESORIOS",
+    "stock": 20,
+    "masVendido": false,
+    "usado": false,
+    "garantia": "",
+    "devolucion": false,
+    "slug": "manillas-regulables-roboticas-roja-pareja",
+    "fechaAgregado": "2026-12-21T19:50:00.000Z",
+    "comision": 0.5,
+    "comisionMoneda": "USD",
+    "specs": [
+      "Pareja de manillas regulables robóticas de freno, color roja"
+    ],
+    "seoTitle": "Manillas Regulables Robóticas Roja (pareja) en Cuba | TiendaMax",
+    "seoDescription": "Pareja de manillas regulables robóticas de freno, color roja. Hay adaptadores para bomba de cable. Pago al recibir.",
+    "ficha": [
+      {
+        "k": "Estado",
+        "v": "Nuevo"
+      }
+    ],
+    "incluye": [
+      "1x Manillas Regulables Robóticas Roja (pareja)"
+    ],
+    "descripcion": "Pareja de manillas regulables robóticas de freno, color roja. Hay adaptadores para bomba de cable. Pago al recibir.",
+    "almacenId": "alm_1796605376213",
+    "rev": 1797869009000
+  },
+  {
+    "id": 1797869010000,
+    "nombre": "Manillas Regulables Robóticas Azul (pareja)",
+    "precioActual": 10,
+    "preciosCantidad": [
+      {
+        "desde": 1,
+        "hasta": 9,
+        "precio": 10
+      },
+      {
+        "desde": 10,
+        "hasta": "",
+        "precio": 8
+      }
+    ],
+    "precioOriginal": 0,
+    "descuento": 0,
+    "imagen": "https://tiendamax.org/imagenes/img_1797869010000.webp",
+    "imagenes": [
+      "https://tiendamax.org/imagenes/img_1797869010000.webp"
+    ],
+    "categoria": "MOTOS",
+    "subcategoria": "ACCESORIOS",
+    "stock": 20,
+    "masVendido": false,
+    "usado": false,
+    "garantia": "",
+    "devolucion": false,
+    "slug": "manillas-regulables-roboticas-azul-pareja",
+    "fechaAgregado": "2026-12-21T19:50:00.000Z",
+    "comision": 0.5,
+    "comisionMoneda": "USD",
+    "specs": [
+      "Pareja de manillas regulables robóticas de freno, color azul"
+    ],
+    "seoTitle": "Manillas Regulables Robóticas Azul (pareja) en Cuba | TiendaMax",
+    "seoDescription": "Pareja de manillas regulables robóticas de freno, color azul. Hay adaptadores para bomba de cable. Pago al recibir.",
+    "ficha": [
+      {
+        "k": "Estado",
+        "v": "Nuevo"
+      }
+    ],
+    "incluye": [
+      "1x Manillas Regulables Robóticas Azul (pareja)"
+    ],
+    "descripcion": "Pareja de manillas regulables robóticas de freno, color azul. Hay adaptadores para bomba de cable. Pago al recibir.",
+    "almacenId": "alm_1796605376213",
+    "rev": 1797869010000
+  },
+  {
+    "id": 1797869011000,
+    "nombre": "Manillas Regulables Robóticas Plateada (pareja)",
+    "precioActual": 10,
+    "preciosCantidad": [
+      {
+        "desde": 1,
+        "hasta": 9,
+        "precio": 10
+      },
+      {
+        "desde": 10,
+        "hasta": "",
+        "precio": 8
+      }
+    ],
+    "precioOriginal": 0,
+    "descuento": 0,
+    "imagen": "https://tiendamax.org/imagenes/img_1797869011000.webp",
+    "imagenes": [
+      "https://tiendamax.org/imagenes/img_1797869011000.webp"
+    ],
+    "categoria": "MOTOS",
+    "subcategoria": "ACCESORIOS",
+    "stock": 20,
+    "masVendido": false,
+    "usado": false,
+    "garantia": "",
+    "devolucion": false,
+    "slug": "manillas-regulables-roboticas-plateada-pareja",
+    "fechaAgregado": "2026-12-21T19:50:00.000Z",
+    "comision": 0.5,
+    "comisionMoneda": "USD",
+    "specs": [
+      "Pareja de manillas regulables robóticas de freno, color plateada"
+    ],
+    "seoTitle": "Manillas Regulables Robóticas Plateada (pareja) en Cuba | TiendaMax",
+    "seoDescription": "Pareja de manillas regulables robóticas de freno, color plateada. Hay adaptadores para bomba de cable. Pago al recibir.",
+    "ficha": [
+      {
+        "k": "Estado",
+        "v": "Nuevo"
+      }
+    ],
+    "incluye": [
+      "1x Manillas Regulables Robóticas Plateada (pareja)"
+    ],
+    "descripcion": "Pareja de manillas regulables robóticas de freno, color plateada. Hay adaptadores para bomba de cable. Pago al recibir.",
+    "almacenId": "alm_1796605376213",
+    "rev": 1797869011000
+  },
+  {
+    "id": 1797869012000,
+    "nombre": "Manillas Regulables Robóticas Dorada (pareja)",
+    "precioActual": 10,
+    "preciosCantidad": [
+      {
+        "desde": 1,
+        "hasta": 9,
+        "precio": 10
+      },
+      {
+        "desde": 10,
+        "hasta": "",
+        "precio": 8
+      }
+    ],
+    "precioOriginal": 0,
+    "descuento": 0,
+    "imagen": "https://tiendamax.org/imagenes/img_1797869012000.webp",
+    "imagenes": [
+      "https://tiendamax.org/imagenes/img_1797869012000.webp"
+    ],
+    "categoria": "MOTOS",
+    "subcategoria": "ACCESORIOS",
+    "stock": 1,
+    "masVendido": false,
+    "usado": false,
+    "garantia": "",
+    "devolucion": false,
+    "slug": "manillas-regulables-roboticas-dorada-pareja",
+    "fechaAgregado": "2026-12-21T19:50:00.000Z",
+    "comision": 0.5,
+    "comisionMoneda": "USD",
+    "specs": [
+      "Pareja de manillas regulables robóticas de freno, color dorada"
+    ],
+    "seoTitle": "Manillas Regulables Robóticas Dorada (pareja) en Cuba | TiendaMax",
+    "seoDescription": "Pareja de manillas regulables robóticas de freno, color dorada. Hay adaptadores para bomba de cable. Pago al recibir.",
+    "ficha": [
+      {
+        "k": "Estado",
+        "v": "Nuevo"
+      }
+    ],
+    "incluye": [
+      "1x Manillas Regulables Robóticas Dorada (pareja)"
+    ],
+    "descripcion": "Pareja de manillas regulables robóticas de freno, color dorada. Hay adaptadores para bomba de cable. Pago al recibir.",
+    "almacenId": "alm_1796605376213",
+    "rev": 1797869012000
+  },
+  {
+    "id": 1797869013000,
+    "nombre": "Manillas Regulables Robóticas Verde (pareja)",
+    "precioActual": 10,
+    "preciosCantidad": [
+      {
+        "desde": 1,
+        "hasta": 9,
+        "precio": 10
+      },
+      {
+        "desde": 10,
+        "hasta": "",
+        "precio": 8
+      }
+    ],
+    "precioOriginal": 0,
+    "descuento": 0,
+    "imagen": "https://tiendamax.org/imagenes/img_1797869013000.webp",
+    "imagenes": [
+      "https://tiendamax.org/imagenes/img_1797869013000.webp"
+    ],
+    "categoria": "MOTOS",
+    "subcategoria": "ACCESORIOS",
+    "stock": 20,
+    "masVendido": false,
+    "usado": false,
+    "garantia": "",
+    "devolucion": false,
+    "slug": "manillas-regulables-roboticas-verde-pareja",
+    "fechaAgregado": "2026-12-21T19:50:00.000Z",
+    "comision": 0.5,
+    "comisionMoneda": "USD",
+    "specs": [
+      "Pareja de manillas regulables robóticas de freno, color verde"
+    ],
+    "seoTitle": "Manillas Regulables Robóticas Verde (pareja) en Cuba | TiendaMax",
+    "seoDescription": "Pareja de manillas regulables robóticas de freno, color verde. Hay adaptadores para bomba de cable. Pago al recibir.",
+    "ficha": [
+      {
+        "k": "Estado",
+        "v": "Nuevo"
+      }
+    ],
+    "incluye": [
+      "1x Manillas Regulables Robóticas Verde (pareja)"
+    ],
+    "descripcion": "Pareja de manillas regulables robóticas de freno, color verde. Hay adaptadores para bomba de cable. Pago al recibir.",
+    "almacenId": "alm_1796605376213",
+    "rev": 1797869013000
+  },
+  {
+    "id": 1797869014000,
+    "nombre": "Timón Robótico Rojo",
+    "precioActual": 40,
+    "preciosCantidad": [
+      {
+        "desde": 1,
+        "hasta": 9,
+        "precio": 40
+      },
+      {
+        "desde": 10,
+        "hasta": "",
+        "precio": 35
+      }
+    ],
+    "precioOriginal": 0,
+    "descuento": 0,
+    "imagen": "https://tiendamax.org/imagenes/img_1797869014000.webp",
+    "imagenes": [
+      "https://tiendamax.org/imagenes/img_1797869014000.webp"
+    ],
+    "categoria": "MOTOS",
+    "subcategoria": "ACCESORIOS",
+    "stock": 20,
+    "masVendido": false,
+    "usado": false,
+    "garantia": "",
+    "devolucion": false,
+    "slug": "timon-robotico-rojo",
+    "fechaAgregado": "2026-12-21T19:50:00.000Z",
+    "comision": 2.0,
+    "comisionMoneda": "USD",
+    "specs": [
+      "Timón robótico para moto, color rojo"
+    ],
+    "seoTitle": "Timón Robótico Rojo en Cuba | TiendaMax",
+    "seoDescription": "Timón robótico para moto, color rojo. Pago al recibir.",
+    "ficha": [
+      {
+        "k": "Estado",
+        "v": "Nuevo"
+      }
+    ],
+    "incluye": [
+      "1x Timón Robótico Rojo"
+    ],
+    "descripcion": "Timón robótico para moto, color rojo. Pago al recibir.",
+    "almacenId": "alm_1796605376213",
+    "rev": 1797869014000
+  },
+  {
+    "id": 1797869015000,
+    "nombre": "Timón Robótico Plateado",
+    "precioActual": 40,
+    "preciosCantidad": [
+      {
+        "desde": 1,
+        "hasta": 9,
+        "precio": 40
+      },
+      {
+        "desde": 10,
+        "hasta": "",
+        "precio": 35
+      }
+    ],
+    "precioOriginal": 0,
+    "descuento": 0,
+    "imagen": "https://tiendamax.org/imagenes/img_1797869015000.webp",
+    "imagenes": [
+      "https://tiendamax.org/imagenes/img_1797869015000.webp"
+    ],
+    "categoria": "MOTOS",
+    "subcategoria": "ACCESORIOS",
+    "stock": 20,
+    "masVendido": false,
+    "usado": false,
+    "garantia": "",
+    "devolucion": false,
+    "slug": "timon-robotico-plateado",
+    "fechaAgregado": "2026-12-21T19:50:00.000Z",
+    "comision": 2.0,
+    "comisionMoneda": "USD",
+    "specs": [
+      "Timón robótico para moto, color plateado"
+    ],
+    "seoTitle": "Timón Robótico Plateado en Cuba | TiendaMax",
+    "seoDescription": "Timón robótico para moto, color plateado. Pago al recibir.",
+    "ficha": [
+      {
+        "k": "Estado",
+        "v": "Nuevo"
+      }
+    ],
+    "incluye": [
+      "1x Timón Robótico Plateado"
+    ],
+    "descripcion": "Timón robótico para moto, color plateado. Pago al recibir.",
+    "almacenId": "alm_1796605376213",
+    "rev": 1797869015000
   }
 ]
