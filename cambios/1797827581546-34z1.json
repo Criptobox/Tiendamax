@@ -1,0 +1,136 @@
+{
+  "v": 1,
+  "creado": "2026-12-21T04:33:01.546Z",
+  "productos": [
+    {
+      "id": 1778212462723,
+      "nombre": "Mannol Antifreeze AG13 (- 40 °c) Hightec 4013. 5L",
+      "precioActual": 15,
+      "precioOriginal": 0,
+      "descuento": 0,
+      "imagen": "https://tiendamax.org/imagenes/img_1778212462723.webp",
+      "imagenes": [
+        "https://tiendamax.org/imagenes/img_1778212462723.webp"
+      ],
+      "categoria": "LUBRICANTES",
+      "subcategoria": "REFRIGERANTES",
+      "stock": 20,
+      "masVendido": false,
+      "usado": false,
+      "slug": "mannol-ag13-4013-5l",
+      "comision": 0.75,
+      "comisionMoneda": "USD",
+      "almacenId": "alm_1796605239010",
+      "garantia": "",
+      "devolucion": false,
+      "rev": 1797827581546,
+      "specs": [
+        "💧 Contenido: 5 L",
+        "🌡️ Protege: -40 °C a +125 °C",
+        "✅ Listo para usar, sin diluir"
+      ],
+      "buscar": "MANNOL",
+      "descripcion": "Para que el motor no se caliente: refrigerante Mannol Antifreeze AG13 Hightec 4013 5L verde, listo para usar sin diluir, 5 L. Protege de -40 °C a +125 °C; que el motor no se caliente: refrigerante verde listo para echar, sin mezclar.",
+      "seoTitle": "Mannol Antifreeze AG13 (- 40 °c) Hightec 4013. 5L",
+      "seoDescription": "Mannol Antifreeze AG13 Hightec 4013 5L 5 L en Cuba. Que el motor no se caliente: refrigerante verde listo para echar, sin mezclar."
+    },
+    {
+      "id": 1778547753925,
+      "nombre": "Mannol Defender 10W - 40 7507. 5L",
+      "precioActual": 30,
+      "precioOriginal": 0,
+      "descuento": 0,
+      "imagen": "https://tiendamax.org/imagenes/img_1783918493021.webp",
+      "imagenes": [
+        "https://tiendamax.org/imagenes/img_1783918493021.webp"
+      ],
+      "categoria": "LUBRICANTES",
+      "subcategoria": "ACEITE DE MOTOR",
+      "stock": 22,
+      "masVendido": false,
+      "usado": false,
+      "slug": "mannol-10w40-7507-5l",
+      "comision": 1.5,
+      "comisionMoneda": "USD",
+      "garantia": "",
+      "devolucion": false,
+      "rev": 1797827581546,
+      "specs": [
+        "🛢️ Viscosidad: SAE 10W-40",
+        "💧 Contenido: 5 L",
+        "🛡️ API SP / ACEA A3/B4"
+      ],
+      "buscar": "MANNOL",
+      "descripcion": "Para el cambio de aceite protegiendo el motor desde el arranque: Mannol Defender 10W - 40 7507 5L, 10W-40, 5 L. Cumple API SP / ACEA A3/B4, base sintético; el cambio de aceite de carros que piden 10W-40.",
+      "seoTitle": "Mannol Defender 10W - 40 7507. 5L en Cuba | TiendaMax",
+      "seoDescription": "Mannol Defender 10W - 40 7507 5L 10W-40, 5 L, API SP / ACEA A3/B4 en Cuba. El cambio de aceite de carros que piden 10W-40; Motores de gasolina."
+    },
+    {
+      "id": 1790963608288,
+      "nombre": "Binoculares de Visión Nocturna Digital 4K 36MP",
+      "precioActual": 55,
+      "precioOriginal": 0,
+      "descuento": 0,
+      "imagen": "https://tiendamax.org/imagenes/img_1790963603542.webp",
+      "imagenes": [
+        "https://tiendamax.org/imagenes/img_1790963603542.webp"
+      ],
+      "categoria": "UTILES",
+      "subcategoria": "DEPORTES",
+      "stock": 1,
+      "masVendido": false,
+      "usado": false,
+      "slug": "binoculares-vision-4k-36mp",
+      "fechaAgregado": "2026-10-02T17:53:28.289Z",
+      "comision": 5,
+      "comisionMoneda": "USD",
+      "almacenId": "alm_1796605239010",
+      "garantia": "",
+      "devolucion": false,
+      "rev": 1797827581546,
+      "specs": [
+        "🎥 Video 4K / Foto 36MP",
+        "🔌 Consumo 3W – 5W (Batería Litio USB-C)",
+        "🌙 Alcance Nocturno 300 m (IR 850nm)"
+      ],
+      "descripcion": "Binoculares de visión nocturna digital 4K y 36MP para ver nítido en oscuridad total o a plena luz del día. Su sensor CMOS y su luz infrarroja de 850 nm distinguen personas, animales y objetos hasta 300 metros de noche, y graban video en 4K. Gastan de 3W a 5W con batería de litio por USB-C.",
+      "seoTitle": "Binoculares de Visión Nocturna Digital 4K 36MP | TiendaMax",
+      "seoDescription": "Ver de noche hasta 300 metros sin que te vean: binoculares digitales 4K de 36MP con infrarrojo de 850 nm, grabación y alcance de 300 m."
+    },
+    {
+      "id": 1793980162525,
+      "nombre": "Aceite Mineral para Transmisión DIMASOIL Digear 80W-90 (1 Litro)",
+      "precioActual": 10,
+      "precioOriginal": 0,
+      "descuento": 0,
+      "imagen": "https://tiendamax.org/imagenes/img_1793980160899.webp",
+      "imagenes": [
+        "https://tiendamax.org/imagenes/img_1793980160899.webp"
+      ],
+      "categoria": "LUBRICANTES",
+      "subcategoria": "ACEITE DE TRANSMISIÓN",
+      "stock": 11,
+      "masVendido": false,
+      "usado": false,
+      "slug": "aceite-digear-80w90-1-litro",
+      "fechaAgregado": "2026-11-06T15:49:22.526Z",
+      "comision": 0.5,
+      "comisionMoneda": "USD",
+      "almacenId": "alm_1796605239010",
+      "garantia": "",
+      "devolucion": false,
+      "rev": 1797827581546,
+      "specs": [
+        "🛢️ Viscosidad: SAE 80W-90",
+        "💧 Contenido: 1 L",
+        "🛡️ API GL-4 / GL-5 / MT-1"
+      ],
+      "buscar": "DIMASOIL Digear 80W90",
+      "descripcion": "Para cambios suaves y sin desgaste en la caja: Dimasoil Digear 80W90, 80W-90, 1 L. Cumple API GL-4 / GL-5 / MT-1, base mineral de alta calidad refinada; cambiar el aceite de la caja de velocidades y el diferencial del carro.",
+      "seoTitle": "Aceite Mineral para Transmisión DIMASOIL Digear 80W-90 (1 Litro)",
+      "seoDescription": "Dimasoil Digear 80W90 80W-90, 1 L, API GL-4 / GL-5 / MT-1 en Cuba. Cambiar el aceite de la caja de velocidades y el diferencial del carro."
+    }
+  ],
+  "eliminados": [],
+  "posiciones": {}
+}
