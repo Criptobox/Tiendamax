@@ -3294,154 +3294,6 @@
     "descripcion": "Cargador de batería de litio marca BIEN, modelo 72V5A con salida de 84V, conector US Pin. Para baterías de litio de patinetas o bicicletas eléctricas de 72V."
   },
   {
-    "id": 1778906733513,
-    "nombre": "Espejos Retrovisores Deportivos Shenao Stealth Winglet",
-    "precioActual": 20,
-    "imagen": "https://tiendamax.org/imagenes/img_1778906731600.webp",
-    "categoria": "MOTOS",
-    "subcategoria": "ACCESORIOS",
-    "stock": 0,
-    "masVendido": false,
-    "usado": false,
-    "garantia": "",
-    "devolucion": false,
-    "descuento": 0,
-    "slug": "espejos-shenao-winglet",
-    "comision": 1.8,
-    "seoTitle": "Espejos Retrovisores Deportivos Shenao Stealth Winglet",
-    "seoDescription": "Transforma radicalmente la estética de tu moto con los espejos retrovisores premium SHENAO de diseño aerodinámico Stealth. Diseñados para los…",
-    "ficha": [
-      {
-        "k": "Marca",
-        "v": "Shenao"
-      },
-      {
-        "k": "Categoría",
-        "v": "Accesorios"
-      },
-      {
-        "k": "Estado",
-        "v": "Nuevo en caja original"
-      }
-    ],
-    "idealPara": [
-      "Mantenimiento preventivo, recarga y protección de vehículos para prolongar la vida útil del motor y sistema eléctrico."
-    ],
-    "incluye": [
-      "1x Espejos Retrovisores Deportivos Shenao Stealth Winglet"
-    ],
-    "rev": 1797009775590,
-    "descripcion": "Espejos retrovisores deportivos marca Shenao, estilo winglet/alerón, acabado negro mate. Incluye tornillería para instalación. Para carros deportivos o tuneados."
-  },
-  {
-    "id": 1778906905279,
-    "nombre": "Espejos Stealth Carbón",
-    "precioActual": 25,
-    "imagen": "https://tiendamax.org/imagenes/img_1778906731600.webp",
-    "categoria": "MOTOS",
-    "subcategoria": "ACCESORIOS",
-    "stock": 0,
-    "masVendido": false,
-    "usado": false,
-    "garantia": "",
-    "devolucion": false,
-    "descuento": 0,
-    "slug": "espejos-stealth-carbon",
-    "comision": 1.8,
-    "seoTitle": "Espejos Stealth Carbón en Cuba | TiendaMax",
-    "seoDescription": "Espejos retrovisores deportivos tipo Stealth, acabado fibra de carbón premium. Incluye tornillería para instalación.",
-    "ficha": [
-      {
-        "k": "✨ Diseño",
-        "v": "Tipo Stealth (alerón)"
-      },
-      {
-        "k": "🎨 Acabado",
-        "v": "Fibra de carbón premium"
-      },
-      {
-        "k": "🔩 Instalación",
-        "v": "Incluye tornillería"
-      }
-    ],
-    "idealPara": [
-      "Mantenimiento preventivo, recarga y protección de vehículos para prolongar la vida útil del motor y sistema eléctrico."
-    ],
-    "incluye": [
-      "1x Par de espejos retrovisores Stealth",
-      "1x Juego de tornillería"
-    ],
-    "caracteristicas": [
-      {
-        "d": "Viene con la tornillería, así que no hay que conseguirla aparte para montarlos."
-      }
-    ],
-    "specs": [
-      "✨ Diseño: Tipo Stealth (alerón)",
-      "🔩 Instalación: Incluye tornillería"
-    ],
-    "rev": 1797009775590,
-    "descripcion": "Espejos retrovisores deportivos tipo Stealth, acabado fibra de carbón premium. Incluye tornillería para instalación."
-  },
-  {
-    "id": 1778907072353,
-    "nombre": "Espejos Stealth Poligonal",
-    "precioActual": 15,
-    "imagen": "https://tiendamax.org/imagenes/img_1778907067761.webp",
-    "categoria": "MOTOS",
-    "subcategoria": "ACCESORIOS",
-    "stock": 0,
-    "masVendido": false,
-    "usado": false,
-    "garantia": "",
-    "devolucion": false,
-    "descuento": 0,
-    "slug": "espejos-stealth-poligonal",
-    "comision": 0.75,
-    "seoTitle": "Espejos Stealth Poligonal en Cuba | TiendaMax",
-    "seoDescription": "Espejos retrovisores deportivos tipo Stealth, diseño poligonal aerodinámico premium, cristal con tinte. Incluye tornillería para instalación.",
-    "ficha": [
-      {
-        "k": "✨ Diseño",
-        "v": "Poligonal aerodinámico (alerón Stealth)"
-      },
-      {
-        "k": "🕶️ Cristal",
-        "v": "Con tinte"
-      },
-      {
-        "k": "🔩 Instalación",
-        "v": "Incluye tornillería"
-      }
-    ],
-    "idealPara": [
-      "Mantenimiento preventivo, recarga y protección de vehículos para prolongar la vida útil del motor y sistema eléctrico."
-    ],
-    "incluye": [
-      "1x Par de espejos retrovisores poligonales",
-      "1x Juego de tornillería"
-    ],
-    "caracteristicas": [
-      {
-        "d": "Cristal con tinte, que corta el reflejo de los faros de atrás por la noche."
-      },
-      {
-        "d": "Viene con la tornillería, así que no hay que conseguirla aparte para montarlos."
-      }
-    ],
-    "specs": [
-      "🕶️ Cristal: Con tinte",
-      "🔩 Instalación: Incluye tornillería"
-    ],
-    "rev": 1797009775590,
-    "precioOriginal": 0,
-    "comisionMoneda": "USD",
-    "imagenes": [
-      "https://tiendamax.org/imagenes/img_1778907067761.webp"
-    ],
-    "descripcion": "Espejos retrovisores deportivos tipo Stealth, diseño poligonal aerodinámico premium, cristal con tinte. Incluye tornillería para instalación."
-  },
-  {
     "id": 1778907260915,
     "nombre": "Calentador Eléctrico",
     "precioActual": 105,
@@ -18974,5 +18826,289 @@
     "descripcion": "Cargador BIEN 48V 3A para baterías de litio de bicicletas, bicimotos y motos eléctricas de 48V. Carga tranquila de 3A para el uso diario. Confirma que tu batería es de litio 48V antes de pedir.",
     "almacenId": "alm_1796605376213",
     "rev": 1797796504566
+  },
+  {
+    "id": 1797812085013,
+    "nombre": "Espejos Alerón Pentagonal",
+    "precioActual": 15,
+    "preciosCantidad": [
+      {
+        "desde": 1,
+        "hasta": 9,
+        "precio": 15
+      },
+      {
+        "desde": 10,
+        "hasta": 29,
+        "precio": 13
+      },
+      {
+        "desde": 30,
+        "hasta": "",
+        "precio": 12
+      }
+    ],
+    "precioOriginal": 0,
+    "descuento": 0,
+    "imagen": "https://tiendamax.org/imagenes/img_1797812085013.webp",
+    "imagenes": [
+      "https://tiendamax.org/imagenes/img_1797812085013.webp"
+    ],
+    "categoria": "MOTOS",
+    "subcategoria": "ACCESORIOS",
+    "stock": 40,
+    "masVendido": false,
+    "usado": false,
+    "garantia": "",
+    "devolucion": false,
+    "slug": "espejos-aleron-pentagonal",
+    "fechaAgregado": "2026-12-20T20:15:00.000Z",
+    "comision": 0.75,
+    "comisionMoneda": "USD",
+    "specs": [
+      "✨ Diseño alerón deportivo",
+      "🪞 Cristal pentagonal",
+      "🔩 Incluye tornillería"
+    ],
+    "seoTitle": "Espejos Alerón Pentagonal en Cuba | TiendaMax",
+    "seoDescription": "Par de espejos retrovisores tipo alerón, negro mate, cristal pentagonal, con tornillería, para moto en La Habana. Pago al recibir.",
+    "ficha": [
+      {
+        "k": "✨ Diseño",
+        "v": "Alerón deportivo"
+      },
+      {
+        "k": "🎨 Acabado",
+        "v": "Negro mate, cristal pentagonal"
+      },
+      {
+        "k": "🔩 Instalación",
+        "v": "Incluye tornillería"
+      },
+      {
+        "k": "Estado",
+        "v": "Nuevo"
+      }
+    ],
+    "incluye": [
+      "1x Par de espejos alerón pentagonal",
+      "1x Juego de tornillería"
+    ],
+    "descripcion": "Par de espejos retrovisores tipo alerón, negro mate, cristal pentagonal. Incluye tornillería para instalación. Para moto eléctrica y de gasolina.",
+    "almacenId": "alm_1796605376213",
+    "rev": 1797812085013
+  },
+  {
+    "id": 1797812086013,
+    "nombre": "Espejos Alerón Rectangular Pequeño",
+    "precioActual": 16,
+    "preciosCantidad": [
+      {
+        "desde": 1,
+        "hasta": 9,
+        "precio": 16
+      },
+      {
+        "desde": 10,
+        "hasta": 29,
+        "precio": 14
+      },
+      {
+        "desde": 30,
+        "hasta": "",
+        "precio": 13
+      }
+    ],
+    "precioOriginal": 0,
+    "descuento": 0,
+    "imagen": "https://tiendamax.org/imagenes/img_1797812086013.webp",
+    "imagenes": [
+      "https://tiendamax.org/imagenes/img_1797812086013.webp"
+    ],
+    "categoria": "MOTOS",
+    "subcategoria": "ACCESORIOS",
+    "stock": 40,
+    "masVendido": false,
+    "usado": false,
+    "garantia": "",
+    "devolucion": false,
+    "slug": "espejos-aleron-rectangular-pequeno",
+    "fechaAgregado": "2026-12-20T20:15:00.000Z",
+    "comision": 0.8,
+    "comisionMoneda": "USD",
+    "specs": [
+      "✨ Diseño alerón deportivo",
+      "🪞 Rectangular pequeño",
+      "🔩 Incluye tornillería"
+    ],
+    "seoTitle": "Espejos Alerón Rectangular Pequeño en Cuba | TiendaMax",
+    "seoDescription": "Par de espejos retrovisores tipo alerón, negro, rectangular pequeño, con tornillería, para moto en La Habana. Pago al recibir.",
+    "ficha": [
+      {
+        "k": "✨ Diseño",
+        "v": "Alerón deportivo"
+      },
+      {
+        "k": "🎨 Acabado",
+        "v": "Negro, rectangular pequeño"
+      },
+      {
+        "k": "🔩 Instalación",
+        "v": "Incluye tornillería"
+      },
+      {
+        "k": "Estado",
+        "v": "Nuevo"
+      }
+    ],
+    "incluye": [
+      "1x Par de espejos alerón rectangular pequeño",
+      "1x Juego de tornillería"
+    ],
+    "descripcion": "Par de espejos retrovisores tipo alerón, negro, rectangular pequeño. Incluye tornillería para instalación. Para moto eléctrica y de gasolina.",
+    "almacenId": "alm_1796605376213",
+    "rev": 1797812086013
+  },
+  {
+    "id": 1797812087013,
+    "nombre": "Espejos Alerón Rectangular Tipo Fibra",
+    "precioActual": 18,
+    "preciosCantidad": [
+      {
+        "desde": 1,
+        "hasta": 9,
+        "precio": 18
+      },
+      {
+        "desde": 10,
+        "hasta": 19,
+        "precio": 16
+      },
+      {
+        "desde": 20,
+        "hasta": "",
+        "precio": 14
+      }
+    ],
+    "precioOriginal": 0,
+    "descuento": 0,
+    "imagen": "https://tiendamax.org/imagenes/img_1797812087013.webp",
+    "imagenes": [
+      "https://tiendamax.org/imagenes/img_1797812087013.webp"
+    ],
+    "categoria": "MOTOS",
+    "subcategoria": "ACCESORIOS",
+    "stock": 30,
+    "masVendido": false,
+    "usado": false,
+    "garantia": "",
+    "devolucion": false,
+    "slug": "espejos-aleron-rectangular-tipo-fibra",
+    "fechaAgregado": "2026-12-20T20:15:00.000Z",
+    "comision": 0.9,
+    "comisionMoneda": "USD",
+    "specs": [
+      "✨ Diseño alerón deportivo",
+      "🎨 Acabado tipo fibra",
+      "🔩 Incluye tornillería"
+    ],
+    "seoTitle": "Espejos Alerón Rectangular Tipo Fibra en Cuba | TiendaMax",
+    "seoDescription": "Par de espejos retrovisores tipo alerón, acabado tipo fibra de carbono, con tornillería, para moto en La Habana. Pago al recibir.",
+    "ficha": [
+      {
+        "k": "✨ Diseño",
+        "v": "Alerón deportivo"
+      },
+      {
+        "k": "🎨 Acabado",
+        "v": "Acabado tipo fibra de carbono"
+      },
+      {
+        "k": "🔩 Instalación",
+        "v": "Incluye tornillería"
+      },
+      {
+        "k": "Estado",
+        "v": "Nuevo"
+      }
+    ],
+    "incluye": [
+      "1x Par de espejos alerón rectangular tipo fibra",
+      "1x Juego de tornillería"
+    ],
+    "descripcion": "Par de espejos retrovisores tipo alerón, acabado tipo fibra de carbono. Incluye tornillería para instalación. Para moto eléctrica y de gasolina.",
+    "almacenId": "alm_1796605376213",
+    "rev": 1797812087013
+  },
+  {
+    "id": 1797812088013,
+    "nombre": "Espejos Alerón Tornazolado",
+    "precioActual": 18,
+    "preciosCantidad": [
+      {
+        "desde": 1,
+        "hasta": 9,
+        "precio": 18
+      },
+      {
+        "desde": 10,
+        "hasta": 19,
+        "precio": 16
+      },
+      {
+        "desde": 20,
+        "hasta": "",
+        "precio": 14
+      }
+    ],
+    "precioOriginal": 0,
+    "descuento": 0,
+    "imagen": "https://tiendamax.org/imagenes/img_1797812088013.webp",
+    "imagenes": [
+      "https://tiendamax.org/imagenes/img_1797812088013.webp"
+    ],
+    "categoria": "MOTOS",
+    "subcategoria": "ACCESORIOS",
+    "stock": 30,
+    "masVendido": false,
+    "usado": false,
+    "garantia": "",
+    "devolucion": false,
+    "slug": "espejos-aleron-tornazolado",
+    "fechaAgregado": "2026-12-20T20:15:00.000Z",
+    "comision": 0.9,
+    "comisionMoneda": "USD",
+    "specs": [
+      "✨ Diseño alerón deportivo",
+      "🌈 Acabado tornazolado",
+      "🔩 Incluye tornillería"
+    ],
+    "seoTitle": "Espejos Alerón Tornazolado en Cuba | TiendaMax",
+    "seoDescription": "Par de espejos retrovisores tipo alerón, tornasol morado-azul, con tornillería, para moto en La Habana. Pago al recibir.",
+    "ficha": [
+      {
+        "k": "✨ Diseño",
+        "v": "Alerón deportivo"
+      },
+      {
+        "k": "🎨 Acabado",
+        "v": "Tornasol morado-azul"
+      },
+      {
+        "k": "🔩 Instalación",
+        "v": "Incluye tornillería"
+      },
+      {
+        "k": "Estado",
+        "v": "Nuevo"
+      }
+    ],
+    "incluye": [
+      "1x Par de espejos alerón tornazolado",
+      "1x Juego de tornillería"
+    ],
+    "descripcion": "Par de espejos retrovisores tipo alerón, tornasol morado-azul. Incluye tornillería para instalación. Para moto eléctrica y de gasolina.",
+    "almacenId": "alm_1796605376213",
+    "rev": 1797812088013
   }
 ]
