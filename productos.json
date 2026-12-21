@@ -3203,7 +3203,7 @@
     "comisionMoneda": "USD",
     "garantia": "",
     "devolucion": false,
-    "rev": 1797857935168,
+    "rev": 1797861707043,
     "specs": [
       "⚡ Voltajes: 72V / 84V",
       "⚡ Capacidad / Corriente: 5A"
@@ -7264,7 +7264,7 @@
     "comisionMoneda": "USD",
     "garantia": "",
     "devolucion": false,
-    "rev": 1797261042479,
+    "rev": 1797861707043,
     "specs": [
       "⚡ Salida de 48V / 5A (54.6V)",
       "🔌 Conector Tipo US Pin",
@@ -16807,7 +16807,7 @@
     ],
     "fechaAgregado": "2026-12-11T16:10:34.239Z",
     "slug": "cargador-litio-bien-72v-7a",
-    "rev": 1797125354017,
+    "rev": 1797861707043,
     "seoTitle": "Cargador de Batería de Litio BIEN 72V 7A en Cuba | TiendaMax",
     "seoDescription": "El Cargador BIEN 72V 7A (Li) está diseñado específicamente para baterías de litio de 72V en motocicletas y triciclos eléctricos, ofreciendo una carga…",
     "descripcion": "El Cargador BIEN 72V 7A (Li) está diseñado específicamente para baterías de litio de 72V en motocicletas y triciclos eléctricos, ofreciendo una carga rápida, estable y segura. Su carcasa robusta con ventilación activa y circuito inteligente de control regula la entrega de corriente para cuidar las celdas y prolongar la vida útil del banco de baterías.",
@@ -17379,7 +17379,7 @@
     ],
     "categoria": "LUBRICANTES",
     "subcategoria": "ACEITE DE TRANSMISIÓN",
-    "stock": 15,
+    "stock": 16,
     "masVendido": false,
     "usado": false,
     "slug": "optimus-80w90-gl5",
@@ -17389,7 +17389,7 @@
     "almacenId": "alm_1796605239010",
     "garantia": "",
     "devolucion": false,
-    "rev": 1797863329136,
+    "rev": 1797531798495,
     "specs": [
       "💧 Contenido: 946 ml",
       "⚙️ Norma: API GL-5",
@@ -18554,7 +18554,7 @@
     ],
     "descripcion": "Cargador BIEN 72V 3A para baterías de litio de motos y triciclos eléctricos de 72V. Carga tranquila de 3A, ideal para el uso diario y cuidar la batería. Confirma que tu batería es de litio 72V antes de pedir.",
     "almacenId": "alm_1796605376213",
-    "rev": 1797796504566
+    "rev": 1797861707043
   },
   {
     "id": 1797796505566,
@@ -18628,7 +18628,7 @@
     ],
     "descripcion": "Cargador BIEN 72V 10A para baterías de litio de motos y triciclos eléctricos de 72V. Carga rápida de 10A para bancos grandes que necesitan recuperar carga en menos tiempo. Confirma que tu batería es de litio 72V antes de pedir.",
     "almacenId": "alm_1796605376213",
-    "rev": 1797796504566
+    "rev": 1797861707043
   },
   {
     "id": 1797796506566,
@@ -18697,7 +18697,7 @@
     ],
     "descripcion": "Cargador BIEN 60V 10A solo para baterías de gel/plomo de 60V de motos y triciclos eléctricos. No usar en baterías de litio. Confirma que tu batería es de gel 60V antes de pedir.",
     "almacenId": "alm_1796605376213",
-    "rev": 1797796504566
+    "rev": 1797861707043
   },
   {
     "id": 1797796507566,
@@ -18776,7 +18776,7 @@
     ],
     "descripcion": "Cargador BIEN 48V 3A para baterías de litio de bicicletas, bicimotos y motos eléctricas de 48V. Carga tranquila de 3A para el uso diario. Confirma que tu batería es de litio 48V antes de pedir.",
     "almacenId": "alm_1796605376213",
-    "rev": 1797796504566
+    "rev": 1797861707043
   },
   {
     "id": 1797812085013,
