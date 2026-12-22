@@ -1184,20 +1184,26 @@ if (_detailPrecioMNEl) {
     document.body.classList.add('tm-modal-producto');
     var _barra = document.getElementById('tmBarra');
     if (_barra) _barra.style.setProperty('display', 'none', 'important');
-    if (detailScroll && window.matchMedia && window.matchMedia('(max-width: 768px)').matches) {
-        detailScroll.style.setProperty('display', 'block', 'important');
-        detailScroll.style.setProperty('position', 'absolute', 'important');
-        detailScroll.style.setProperty('top', '0', 'important');
-        detailScroll.style.setProperty('left', '0', 'important');
-        detailScroll.style.setProperty('right', '0', 'important');
-        detailScroll.style.setProperty('bottom', '0', 'important');
-        detailScroll.style.setProperty('height', 'auto', 'important');
-        detailScroll.style.setProperty('max-height', 'none', 'important');
-        detailScroll.style.setProperty('overflow-y', 'scroll', 'important');
-        detailScroll.style.setProperty('overflow-x', 'hidden', 'important');
-        detailScroll.style.setProperty('touch-action', 'pan-y', 'important');
-        detailScroll.style.setProperty('transform', 'none', 'important');
-        detailScroll.scrollTop = 0;
+    if (window.matchMedia && window.matchMedia('(max-width: 768px)').matches) {
+        // Yan 18:59 v5: desplaza el modal completo; el contenido va
+        // estatico. Inline !important contra cualquier hoja vieja.
+        modal.style.setProperty('display', 'block', 'important');
+        modal.style.setProperty('overflow-y', 'auto', 'important');
+        modal.style.setProperty('overflow-x', 'hidden', 'important');
+        modal.style.setProperty('touch-action', 'pan-y', 'important');
+        modal.style.setProperty('transform', 'none', 'important');
+        if (detailScroll) {
+            detailScroll.style.setProperty('display', 'block', 'important');
+            detailScroll.style.setProperty('position', 'static', 'important');
+            detailScroll.style.setProperty('height', 'auto', 'important');
+            detailScroll.style.setProperty('min-height', '100%', 'important');
+            detailScroll.style.setProperty('max-height', 'none', 'important');
+            detailScroll.style.setProperty('overflow', 'visible', 'important');
+            detailScroll.style.setProperty('touch-action', 'pan-y', 'important');
+            detailScroll.style.setProperty('transform', 'none', 'important');
+            detailScroll.scrollTop = 0;
+        }
+        modal.scrollTop = 0;
     }
     var _sk = document.getElementById('detailSkeleton');
     if (_sk) _sk.classList.add('hide');
@@ -1222,8 +1228,9 @@ function cerrarDetalleModal() {
     document.body.classList.remove('tm-modal-producto');
     var _barra = document.getElementById('tmBarra');
     if (_barra) _barra.style.removeProperty('display');
+    ['display','overflow-y','overflow-x','touch-action','transform'].forEach(function (prop) { modal.style.removeProperty(prop); });
     var _ds = modal.querySelector('.detail-modal-content');
-    if (_ds) ['display','position','top','left','right','bottom','height','max-height','overflow-y','overflow-x','touch-action','transform'].forEach(function (prop) { _ds.style.removeProperty(prop); });
+    if (_ds) ['display','position','top','left','right','bottom','height','min-height','max-height','overflow','overflow-y','overflow-x','touch-action','transform'].forEach(function (prop) { _ds.style.removeProperty(prop); });
     if (typeof tmCerrarFocusTrap === 'function') tmCerrarFocusTrap(modal);
     _detalleProductoActual = null;
     if (typeof actualizarVisibilidadBannerOferta === 'function') {
