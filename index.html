@@ -1461,12 +1461,13 @@ window.tmTemaCSS = function(){
                     <div class="detail-zoom-hint"><svg class="tm-ico tm-ico-ui" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx='10.5' cy='10.5' r='7'/><path d='m20.5 20.5-5-5'/></svg> Toca para ampliar</div>
                     <div id="detailProductBadge" class="badge detail-badge" style="display:none;"></div>
                     <div id="detailMasVendidoBadge" class="badge-vendido detail-badge-hot" style="display:none;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tm-ico tm-ico-ui"><path d='M12 2.5s4.2 4.6 4.2 8.2a4.2 4.2 0 0 1-8.4 0c0-1.2.4-2.2 1-3 .2 1.2.9 2 1.8 2C10 8 12 5.4 12 2.5z'/><path d='M6.2 13.8a5.8 5.8 0 0 0 11.6 0c0-2-1-3.9-2.3-5.4'/></svg> Top Ventas</div>
+                    <div class="detail-float-actions"><button data-action="abrirPanelCompartir" aria-label="Compartir producto" type="button" class="detail-share-float"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg></button><button type="button" id="detailFavBtn" class="detail-cta-fav" onclick="detalleToggleFav(event)" aria-label="Guardar en favoritos" aria-pressed="false"><svg class="detail-heart-icon" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button></div>
+                    <div id="detailProductStock" class="detail-stock"></div>
                     <div id="detailPhotoCounter" class="detail-photo-counter" style="display:none;" aria-live="polite"></div>
                 </div>
                 <div id="detailGalleryThumbs" class="detail-gallery-thumbs" style="display:none;" role="list" aria-label="Galería de imágenes del producto"></div>
             </div>
             <!-- Botón cerrar flotante (separado del header para que quede arriba a la derecha sobre la foto) -->
-            <button data-action="cerrarDetalleModal" aria-label="Cerrar detalle del producto" type="button" class="close-btn close-btn-floating">×</button>
             <!-- NOMBRE + BADGE + RATING (después de la galería) -->
             <div class="modal-header">
                 <div class="detail-header-copy">
@@ -1486,6 +1487,7 @@ window.tmTemaCSS = function(){
                         </div>
 
                         <!-- Precio -->
+                        <div class="detail-price-card">
                         <div class="detail-price-wrap">
                             <span id="detailPriceActual" class="detail-price-main"></span>
                         </div>
@@ -1495,10 +1497,8 @@ window.tmTemaCSS = function(){
                             <span id="detailAhorroBadge" class="detail-ahorro" style="display:none;"></span>
                         </div>
 
-                        <div id="detailCountdown" class="detail-countdown-wrap" style="display:none;"></div>
-
-                        <!-- Stock -->
-                        <div id="detailProductStock" class="detail-stock"></div>
+                        <div id="detailCountdown" class="detail-countdown-wrap" style="display:none;"></div></div>
+                        <div class="detail-trust-row"><div class="detail-trust-card"><span>💬</span>Mensajería Habana</div><div class="detail-trust-card"><span>🔒</span>Pago al recibir</div></div>
                         <div class="stock-bar" style="margin: 6px 0 16px;width:100%;">
                             <div id="detailStockBarFill" class="stock-bar-fill"></div>
                         </div>
@@ -1533,7 +1533,7 @@ window.tmTemaCSS = function(){
 
                         <!-- Línea de acción: favorito + carrito + Pedir -->
                         <div class="detail-cta-row" id="detailCtaRow" aria-label="Acciones del producto">
-                        <button type="button" id="detailFavBtn" class="detail-cta-fav" onclick="detalleToggleFav(event)" aria-label="Guardar en favoritos" aria-pressed="false"><svg class="detail-heart-icon" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+
                         <button type="button" id="detailBuyBtn" class="btn-pedir-whatsapp detail-buy-btn">
                             <span class="btn-pedir-wa-icon">
                                 <svg viewBox="0 0 24 24" width="24" height="24" fill="white" xmlns="http://www.w3.org/2000/svg">
