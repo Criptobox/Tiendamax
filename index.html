@@ -122,7 +122,8 @@ window.tmTemaCSS = function(){
     html.tm-pre-light .header .cart-icon-btn,
     html.tm-pre-light .header .theme-toggle,
     html.tm-pre-light .header button { color: #1A1A1A !important; }
-    </style>
+    
+</style>
     <!-- ===== Cabeceras de seguridad ===== -->
     <!-- Sin frame-ancestors: los navegadores lo ignoran cuando la política llega
          por <meta> (solo vale como cabecera HTTP, que GitHub Pages no permite),
@@ -363,7 +364,7 @@ window.tmTemaCSS = function(){
     <noscript><link rel="stylesheet" href="css/fonts.css?v=8b616cbe"></noscript>
 
     <!-- Preload del bundle JS del núcleo (generado por scripts/build_js_bundle.py) -->
-    <link rel="preload" href="js/tm-bundle.js?v=e4c11607" as="script">
+    <link rel="preload" href="js/tm-bundle.js?v=8e04c7a6" as="script">
 
     <!-- Preload del catálogo: la foto hero (fetchpriority=high) no puede pedirse
          hasta que este JSON responda y arme el <img>; sin este preload, el
@@ -374,7 +375,7 @@ window.tmTemaCSS = function(){
     <!-- CSS unido + minificado (generado por scripts/build_css.py vía GitHub Action).
          Para editar estilos, edita los CSS fuente en /css y la Action regenera este bundle. -->
 
-    <link rel="stylesheet" href="css/bundle.css?v=c2aabef3">
+    <link rel="stylesheet" href="css/bundle.css?v=da3901e0">
     <script>if (document.documentElement.getAttribute('data-tema')) tmTemaCSS();</script>
 
     <!-- Styles moved to bundle.css -->
@@ -536,6 +537,17 @@ body:has(#productDetailModal.modal-show) .tm-bot-bubble{bottom:calc(var(--tm-bar
 #productDetailModal .detail-sticky-cta{position:sticky!important;left:auto!important;right:auto!important;bottom:0!important;width:auto!important;margin-top:14px!important;z-index:20!important}
 #productDetailModal .detail-body{padding-bottom:18px!important}
 .tm-barra{z-index:2200!important;pointer-events:auto!important}
+}
+
+/* Yan 14:54 sigue igual: scroll unico del modal, no anidado */
+@media(max-width:768px){
+#productDetailModal{display:block!important;overflow-y:auto!important;overflow-x:hidden!important;-webkit-overflow-scrolling:touch!important;overscroll-behavior:contain!important;touch-action:pan-y!important;scroll-padding-bottom:96px!important}
+#productDetailModal.hidden{display:none!important;pointer-events:none!important}
+#productDetailModal .detail-modal-content{height:auto!important;min-height:100%!important;max-height:none!important;overflow:visible!important;touch-action:pan-y!important}
+#productDetailModal *{touch-action:pan-y!important}
+#productDetailModal .detail-img{-webkit-user-drag:none!important;user-select:none!important;-webkit-user-select:none!important}
+#productDetailModal .detail-skeleton.hide{display:none!important}
+#productDetailModal .detail-sticky-cta{position:sticky!important;bottom:0!important;z-index:20!important}
 }
 </style>
 </head>
@@ -2069,7 +2081,7 @@ body:has(#productDetailModal.modal-show) .tm-bot-bubble{bottom:calc(var(--tm-bar
         </button>
     </nav>
 
-    <script src="js/tm-bundle.js?v=e4c11607" defer></script>
+    <script src="js/tm-bundle.js?v=8e04c7a6" defer></script>
 
     <!-- Agente de chat: separado del bundle (62 KB min) porque no hace falta
          para el primer render del catálogo. Carga con su propio <script defer>
