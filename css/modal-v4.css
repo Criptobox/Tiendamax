@@ -1342,3 +1342,82 @@ html body:not(.light-mode) #productDetailModal .detail-modal-content {
 @media(min-width:769px){#productDetailModal .detail-modal-content{max-width:720px}}
 body.light-mode #productDetailModal .detail-modal-content{background:#fff;color:#111827}
 body.light-mode #productDetailModal .detail-price-card,body.light-mode #productDetailModal .detail-trust-card{background:#f3f4f6;color:#111827}
+
+/* ===== Corrección captura Yan 2026-12-22: fiel a maqueta, sin duplicados ===== */
+#productDetailModal .detail-modal-content{background:radial-gradient(120% 40% at 50% -5%,#162033 0%,#070b12 55%,#04070c 100%)!important;color:#f8fafc;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+#productDetailModal .detail-modal-content>.detail-image-wrap{padding:12px 12px 0!important;gap:8px!important}
+#productDetailModal .detail-modal-content>.detail-image-wrap .detail-img-frame{height:min(330px,80vw);aspect-ratio:auto;border-radius:26px!important;border:1px solid rgba(148,163,184,.28);background:#fff}
+#productDetailModal .detail-float-actions{top:14px;left:14px;right:14px}
+#productDetailModal .detail-share-float,#productDetailModal .detail-float-actions #detailFavBtn{width:48px!important;height:48px!important;flex:0 0 48px!important;border-radius:50%!important;border:1px solid rgba(255,255,255,.16)!important;background:linear-gradient(145deg,rgba(30,41,59,.94),rgba(2,6,23,.9))!important;color:#fff!important;box-shadow:0 10px 22px rgba(0,0,0,.42)!important;display:flex!important;align-items:center;justify-content:center}
+#productDetailModal .detail-float-actions #detailFavBtn.liked{color:#ff5b68!important}
+#productDetailModal #detailProductStock{left:12px;bottom:12px;padding:9px 13px;background:rgba(4,32,18,.85);font-size:13px}
+#productDetailModal .detail-zoom-hint{right:12px;bottom:12px;padding:9px 13px;background:rgba(2,6,23,.75);font-size:13px;font-weight:650}
+#productDetailModal .detail-photo-counter{display:none!important}
+#productDetailModal .detail-badge{top:72px;left:14px}
+#productDetailModal #detailMasVendidoBadge{top:112px!important;left:14px!important}
+#productDetailModal .detail-modal-content>.modal-header{padding:12px 14px 4px!important;text-align:center}
+#productDetailModal .detail-meta-line{display:flex;justify-content:center;margin:0 0 9px;text-align:center}
+#productDetailModal .detail-category{display:inline-flex!important;align-items:center;gap:7px;padding:6px 13px;border-radius:99px;background:rgba(255,106,0,.10);border:1px solid rgba(255,122,0,.38);color:#ff7a00!important;font-size:12px;font-weight:850;letter-spacing:.7px}
+#productDetailModal .detail-subcategory{color:#ff9a59!important;font-size:12px}
+#productDetailModal #detailProductName{font-family:Inter,system-ui,sans-serif!important;font-size:26px;font-weight:850;line-height:1.16;letter-spacing:-.35px;text-align:center;padding-right:0!important;color:#fff!important}
+#productDetailModal #detailProductName *{color:inherit!important;font-family:inherit!important}
+#productDetailModal .detail-rating-top{justify-content:center}
+#productDetailModal .detail-modal-content>.detail-body{padding:8px 14px 18px!important}
+/* orden: precio -> envio/pago (una sola vez) -> tramos/cantidad/carrito -> resto */
+#productDetailModal .detail-info>.detail-price-card{order:1}
+#productDetailModal .detail-info>#detailTrustBadges{order:2}
+#productDetailModal .detail-info>.stock-bar{display:none!important}
+#productDetailModal .detail-info>#detailCtaRow{order:3}
+#productDetailModal .detail-info>#detailPersonasViendo{order:4}
+#productDetailModal .detail-info>#detailExtraBadges{order:5}
+#productDetailModal .detail-info>#detailSpecBadges{order:6}
+#productDetailModal .detail-info>#detailFicha{order:7}
+#productDetailModal .detail-info>#detailCaracteristicas{order:8}
+#productDetailModal .detail-info>#detailIdealPara{order:9}
+#productDetailModal .detail-info>#detailIncluye{order:10}
+/* precio equilibrado USD | CUP, sin serif ni naranja */
+#productDetailModal .detail-price-card{display:grid;grid-template-columns:1fr 1fr;align-items:center;min-height:74px;padding:12px 8px;margin:4px 0 12px;border-radius:20px;background:linear-gradient(145deg,rgba(30,41,59,.72),rgba(15,23,42,.85));border:1px solid rgba(148,163,184,.24)}
+#productDetailModal .detail-price-wrap{display:flex;justify-content:center;align-items:center;margin:0}
+#productDetailModal .detail-price-main{display:inline-flex;align-items:center;gap:8px;color:#fff!important;font-family:Inter,system-ui,sans-serif!important}
+#productDetailModal .detail-price-main .dp-sym,#productDetailModal .detail-price-main .dp-num{font-family:Inter,system-ui,sans-serif!important;color:#fff!important;font-size:36px;font-weight:900;letter-spacing:-1px;line-height:1}
+#productDetailModal .detail-price-main .dp-cur{background:linear-gradient(135deg,#ff7a00,#ff9e00);color:#fff;border-radius:99px;padding:5px 11px;font-size:13px;font-weight:900;letter-spacing:0}
+#productDetailModal .detail-price-sub{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;margin:0;padding:4px 6px;border-left:1px solid rgba(148,163,184,.35);text-align:center}
+#productDetailModal .detail-price-mn{font-size:20px;font-weight:850;color:#f1f5f9;white-space:nowrap;letter-spacing:-.3px}
+#productDetailModal .detail-price-old{font-size:13px}
+#productDetailModal #detailCountdown{grid-column:1/-1;margin-top:10px}
+/* envio/pago: tarjetas horizontales como maqueta */
+#productDetailModal #detailTrustBadges{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 16px}
+#productDetailModal #detailTrustBadges .detail-trust-card{flex-direction:row;align-items:center;justify-content:center;gap:11px;min-height:60px;padding:12px 14px;border-radius:18px;background:linear-gradient(145deg,rgba(30,41,59,.72),rgba(15,23,42,.85));border:1px solid rgba(148,163,184,.24);text-align:left}
+#productDetailModal #detailTrustBadges .dtc-ic{width:auto;height:auto;margin:0;background:none!important}
+#productDetailModal #detailTrustBadges .dtc-ic svg{width:27px;height:27px}
+#productDetailModal #detailTrustBadges .dtc-tx{width:auto}
+#productDetailModal #detailTrustBadges .dtc-tx b{font-size:15px;white-space:normal}
+#productDetailModal #detailTrustBadges .dtc-tx small{font-size:12px;color:#cbd5e1;white-space:normal}
+/* tramos + stepper + anadir en una fila; Pedir solo en el pie verde */
+#productDetailModal #detailCtaRow{display:flex!important;flex-wrap:wrap;align-items:stretch;gap:10px;margin:0 0 6px}
+#productDetailModal #detailTramosWrap{flex:1 1 100%;order:-1}
+#productDetailModal #detailTramosWrap>div:first-child{color:#cbd5e1;font-size:13px;font-weight:850;letter-spacing:.55px;margin:0 2px 9px}
+#productDetailModal #detailTramosWrap>div:nth-child(2){display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#productDetailModal #detailTramosWrap .categoria-btn{height:54px;border-radius:99px;border:1px solid rgba(148,163,184,.30);background:linear-gradient(145deg,#232f45,#101827);color:#e2e8f0;font-size:16px;font-weight:800;cursor:pointer}
+#productDetailModal #detailTramosWrap .categoria-btn.active{background:linear-gradient(100deg,#ff6500,#ff8a00 55%,#ffa200);color:#fff;border-color:rgba(255,255,255,.18);box-shadow:0 12px 26px rgba(255,106,0,.28)}
+#productDetailModal #detailTramosWrap .detail-ahorro{display:flex;justify-content:center;align-items:center;width:100%;min-height:46px;margin-top:11px;padding:11px 12px;border-radius:99px;color:#fbbf24;background:linear-gradient(90deg,rgba(120,72,0,.34),rgba(245,158,11,.16),rgba(120,72,0,.34));border:1px solid rgba(245,158,11,.55);font-size:14px;font-weight:750;cursor:pointer}
+#productDetailModal #detailQtyRow{display:flex;align-items:center;flex:0 0 118px;margin:0;padding:0;border:0}
+#productDetailModal .detail-qty-label{display:none}
+#productDetailModal .detail-qty-stepper{display:flex;align-items:center;justify-content:space-between;width:118px;height:56px;padding:4px;border-radius:99px;background:linear-gradient(145deg,#1e293b,#0f172a);border:1px solid rgba(148,163,184,.28)}
+#productDetailModal .detail-qty-stepper button{width:36px;height:46px;border-radius:99px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);color:#e2e8f0;font-size:22px}
+#productDetailModal .detail-qty-stepper span{min-width:30px;color:#fff;font-size:19px;font-weight:850}
+#productDetailModal #detailCartBtn{flex:1 1 auto!important;width:auto!important;height:56px!important;min-width:0!important;border-radius:99px!important;border:0!important;background:linear-gradient(100deg,#ff6500,#ff8a00 55%,#ffa200)!important;color:#fff!important;font-size:15px!important;font-weight:900;gap:8px;box-shadow:0 14px 28px rgba(255,106,0,.30)}
+#productDetailModal #detailCartBtn::after{content:"Añadir al carrito"}
+#productDetailModal #detailCartBtn.en-carrito{background:linear-gradient(100deg,#128c4a,#22c55e)!important}
+#productDetailModal #detailCartBtn.en-carrito::after{content:"En el carrito"}
+#productDetailModal #detailBuyBtn:not(:disabled){display:none!important}
+#productDetailModal #detailBuyBtn:disabled{flex:1 1 100%;height:54px;border-radius:99px}
+/* pie WhatsApp verde */
+#productDetailModal .detail-sticky-cta{align-items:center;gap:14px;padding:13px 14px 15px;background:linear-gradient(180deg,rgba(7,11,18,.92),#05080e)!important;border-top:1px solid rgba(148,163,184,.20)}
+#productDetailModal .dsc-price-main{font-family:Inter,system-ui,sans-serif!important;font-size:25px;font-weight:900;letter-spacing:-.5px}
+#productDetailModal .dsc-buy-btn{flex:1;height:58px;border-radius:99px!important;background:linear-gradient(100deg,#128c4a,#22c55e 55%,#25d366)!important;font-size:17px;font-weight:900}
+@media(max-width:380px){#productDetailModal #detailProductName{font-size:23px}#productDetailModal .detail-price-main .dp-sym,#productDetailModal .detail-price-main .dp-num{font-size:31px}#productDetailModal .detail-price-mn{font-size:17px}#productDetailModal #detailQtyRow{flex-basis:108px}#productDetailModal .detail-qty-stepper{width:108px}#productDetailModal #detailCartBtn{font-size:13.5px!important}#productDetailModal #detailTramosWrap .categoria-btn{font-size:14.5px}}
+body.light-mode #productDetailModal .detail-modal-content{background:#fff!important;color:#111827}
+body.light-mode #productDetailModal #detailProductName{color:#111827!important}
+body.light-mode #productDetailModal .detail-price-card,body.light-mode #productDetailModal #detailTrustBadges .detail-trust-card{background:#f3f4f6}
+body.light-mode #productDetailModal .detail-price-main .dp-sym,body.light-mode #productDetailModal .detail-price-main .dp-num,body.light-mode #productDetailModal .detail-price-mn,body.light-mode #productDetailModal #detailTrustBadges .dtc-tx b{color:#111827!important}
