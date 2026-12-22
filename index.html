@@ -363,7 +363,7 @@ window.tmTemaCSS = function(){
     <noscript><link rel="stylesheet" href="css/fonts.css?v=8b616cbe"></noscript>
 
     <!-- Preload del bundle JS del núcleo (generado por scripts/build_js_bundle.py) -->
-    <link rel="preload" href="js/tm-bundle.js?v=eb57dd2b" as="script">
+    <link rel="preload" href="js/tm-bundle.js?v=8e04c7a6" as="script">
 
     <!-- Preload del catálogo: la foto hero (fetchpriority=high) no puede pedirse
          hasta que este JSON responda y arme el <img>; sin este preload, el
@@ -374,7 +374,7 @@ window.tmTemaCSS = function(){
     <!-- CSS unido + minificado (generado por scripts/build_css.py vía GitHub Action).
          Para editar estilos, edita los CSS fuente en /css y la Action regenera este bundle. -->
 
-    <link rel="stylesheet" href="css/bundle.css?v=02ef4883">
+    <link rel="stylesheet" href="css/bundle.css?v=da3901e0">
     <script>if (document.documentElement.getAttribute('data-tema')) tmTemaCSS();</script>
 
     <!-- Styles moved to bundle.css -->
@@ -504,6 +504,20 @@ body:has(#productDetailModal.modal-show) .tm-bot-bubble{bottom:104px!important}
 #productDetailModal .detail-img{width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;object-fit:contain!important;object-position:center center!important}
 #productDetailModal .detail-img:not(.zoomed){transform:none!important}
 #productDetailModal .tmf-r::before,#productDetailModal .tmf-lista li::before{content:none!important}
+
+/* Yan 03:28: Categorías (barra inferior móvil) tapada por el modal.
+   La barra va en z 1095 y el modal en 2100: con un producto abierto no se
+   podía tocar Categorías/Inicio. Jerarquía nueva en móvil: modal 2100 <
+   barra 2200 < carrito 3000 < menú 9999 < lightbox/Max. El CTA Pedir sube
+   por encima de la barra para que no se tapen entre sí, y Max vuelve a su
+   sitio en la fila de la barra (ya no hace falta subirlo a 104px). */
+@media(max-width:768px){
+#productDetailModal{z-index:2100!important;padding-bottom:calc(var(--tm-barra-h,62px) + var(--tm-barra-sep,12px) + 12px + env(safe-area-inset-bottom,0px))!important}
+#productDetailModal.hidden{display:none!important;pointer-events:none!important}
+.tm-barra{z-index:2200!important;pointer-events:auto!important}
+#productDetailModal .detail-sticky-cta{bottom:calc(var(--tm-barra-h,62px) + var(--tm-barra-sep,12px) + 10px + env(safe-area-inset-bottom,0px))!important}
+body:has(#productDetailModal.modal-show) .tm-bot-bubble{bottom:calc(var(--tm-barra-sep,12px) + 3px + env(safe-area-inset-bottom,0px))!important}
+}
 </style>
 </head>
 <body class="tm-no-oferta-banner tm-con-barra">
@@ -2036,7 +2050,7 @@ body:has(#productDetailModal.modal-show) .tm-bot-bubble{bottom:104px!important}
         </button>
     </nav>
 
-    <script src="js/tm-bundle.js?v=eb57dd2b" defer></script>
+    <script src="js/tm-bundle.js?v=8e04c7a6" defer></script>
 
     <!-- Agente de chat: separado del bundle (62 KB min) porque no hace falta
          para el primer render del catálogo. Carga con su propio <script defer>
