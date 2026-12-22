@@ -1175,10 +1175,12 @@ if (_detailPrecioMNEl) {
     // Scroll al top para que el usuario vea el producto desde el inicio
     // La tarjeta completa es el contenedor que hace scroll en el diseño v4.
     const detailScroll = modal.querySelector('.detail-modal-content') || modal.querySelector('.detail-body');
+    modal.scrollTop = 0;
     if (detailScroll) detailScroll.scrollTop = 0;
+    document.body.classList.remove('tm-barra-cubierta');
     var _sk = document.getElementById('detailSkeleton');
     if (_sk) _sk.classList.add('hide');
-    requestAnimationFrame(() => { if (detailScroll) detailScroll.scrollTop = 0; });
+    requestAnimationFrame(() => { modal.scrollTop = 0; if (detailScroll) detailScroll.scrollTop = 0; });
     if (typeof tmAbrirFocusTrap === 'function') tmAbrirFocusTrap(modal);
 }
 
