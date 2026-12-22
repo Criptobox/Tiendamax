@@ -766,7 +766,8 @@
     "comisionMoneda": "USD",
     "garantia": "",
     "devolucion": false,
-    "rev": 1797009775590
+    "rev": 1797009775590,
+    "specs": []
   },
   {
     "id": 1778384507302,
@@ -1148,7 +1149,8 @@
     "comision": 1.8,
     "garantia": "",
     "devolucion": false,
-    "rev": 1797009775590
+    "rev": 1797009775590,
+    "specs": []
   },
   {
     "id": 1778906455757,
@@ -6531,7 +6533,7 @@
     "stock": 20,
     "masVendido": false,
     "usado": false,
-    "slug": "sistema-de-freno-delantero-para-moto-sin-disco",
+    "slug": "freno-delantero-sin-disco",
     "preciosCantidad": [
       {
         "desde": 1,
@@ -6552,7 +6554,7 @@
     "devolucion": false,
     "rev": 1797869000000,
     "specs": [
-      "Sistema de freno delantero completo, sin disco"
+      "✨ Sistema de freno delantero completo, sin disco"
     ]
   },
   {
@@ -6570,7 +6572,7 @@
     "stock": 20,
     "masVendido": false,
     "usado": false,
-    "slug": "sistema-de-freno-trasero-para-moto-con-disco",
+    "slug": "freno-trasero-con-disco",
     "preciosCantidad": [
       {
         "desde": 1,
@@ -6591,7 +6593,7 @@
     "devolucion": false,
     "rev": 1797869001000,
     "specs": [
-      "Sistema de freno trasero completo, trae el disco"
+      "✨ Sistema de freno trasero completo, trae el disco"
     ]
   },
   {
@@ -6635,7 +6637,7 @@
     "devolucion": false,
     "rev": 1797869002000,
     "specs": [
-      "Controladora Votol EM-50 para moto eléctrica"
+      "✨ Controladora Votol EM-50 para moto eléctrica"
     ]
   },
   {
@@ -6674,7 +6676,7 @@
     "devolucion": false,
     "rev": 1797869003000,
     "specs": [
-      "Pareja de amortiguadores GN125, negro"
+      "✨ Pareja de amortiguadores GN125, negro"
     ]
   },
   {
@@ -6713,7 +6715,7 @@
     "devolucion": false,
     "rev": 1797869004000,
     "specs": [
-      "Sensor K49E para moto eléctrica"
+      "✨ Sensor K49E para moto eléctrica"
     ],
     "moneda": "MN"
   },
@@ -6753,7 +6755,7 @@
     "devolucion": false,
     "rev": 1797869005000,
     "specs": [
-      "Portacelular para moto, rojo"
+      "✨ Portacelular para moto, rojo"
     ]
   },
   {
@@ -6797,7 +6799,7 @@
     "devolucion": false,
     "rev": 1797869006000,
     "specs": [
-      "Cautín para soldar"
+      "✨ Cautín para soldar"
     ]
   },
   {
@@ -6836,7 +6838,7 @@
     "devolucion": false,
     "rev": 1797869007000,
     "specs": [
-      "Candado para disco de moto, rojo, con llaves"
+      "✨ Candado para disco de moto, rojo, con llaves"
     ]
   },
   {
@@ -6880,7 +6882,7 @@
     "devolucion": false,
     "rev": 1797869008000,
     "specs": [
-      "Alarma para moto eléctrica de 48V a 72V"
+      "✨ Alarma para moto eléctrica de 48V a 72V"
     ]
   },
   {
@@ -6898,7 +6900,7 @@
     "stock": 20,
     "masVendido": false,
     "usado": false,
-    "slug": "manillas-regulables-roboticas-roja-pareja",
+    "slug": "manillas-roboticas-roja",
     "preciosCantidad": [
       {
         "desde": 1,
@@ -6919,7 +6921,7 @@
     "devolucion": false,
     "rev": 1797869009000,
     "specs": [
-      "Pareja de manillas regulables robóticas de freno, color roja"
+      "✨ Pareja de manillas regulables robóticas de freno, color roja"
     ]
   },
   {
@@ -6937,7 +6939,7 @@
     "stock": 20,
     "masVendido": false,
     "usado": false,
-    "slug": "manillas-regulables-roboticas-azul-pareja",
+    "slug": "manillas-roboticas-azul",
     "preciosCantidad": [
       {
         "desde": 1,
@@ -6958,7 +6960,7 @@
     "devolucion": false,
     "rev": 1797869010000,
     "specs": [
-      "Pareja de manillas regulables robóticas de freno, color azul"
+      "✨ Pareja de manillas regulables robóticas de freno, color azul"
     ]
   },
   {
@@ -6976,7 +6978,7 @@
     "stock": 20,
     "masVendido": false,
     "usado": false,
-    "slug": "manillas-regulables-roboticas-plateada-pareja",
+    "slug": "manillas-roboticas-plateada",
     "preciosCantidad": [
       {
         "desde": 1,
@@ -6997,7 +6999,7 @@
     "devolucion": false,
     "rev": 1797869011000,
     "specs": [
-      "Pareja de manillas regulables robóticas de freno, color plateada"
+      "✨ Pareja de manillas regulables robóticas de freno, color plateada"
     ]
   },
   {
@@ -7015,7 +7017,7 @@
     "stock": 1,
     "masVendido": false,
     "usado": false,
-    "slug": "manillas-regulables-roboticas-dorada-pareja",
+    "slug": "manillas-roboticas-dorada",
     "preciosCantidad": [
       {
         "desde": 1,
@@ -7036,7 +7038,7 @@
     "devolucion": false,
     "rev": 1797869012000,
     "specs": [
-      "Pareja de manillas regulables robóticas de freno, color dorada"
+      "✨ Pareja de manillas regulables robóticas de freno, color dorada"
     ]
   },
   {
@@ -7054,7 +7056,7 @@
     "stock": 20,
     "masVendido": false,
     "usado": false,
-    "slug": "manillas-regulables-roboticas-verde-pareja",
+    "slug": "manillas-roboticas-verde",
     "preciosCantidad": [
       {
         "desde": 1,
@@ -7075,7 +7077,7 @@
     "devolucion": false,
     "rev": 1797869013000,
     "specs": [
-      "Pareja de manillas regulables robóticas de freno, color verde"
+      "✨ Pareja de manillas regulables robóticas de freno, color verde"
     ]
   },
   {
@@ -7114,7 +7116,7 @@
     "devolucion": false,
     "rev": 1797869014000,
     "specs": [
-      "Timón robótico para moto, color rojo"
+      "✨ Timón robótico para moto, color rojo"
     ]
   },
   {
@@ -7153,7 +7155,7 @@
     "devolucion": false,
     "rev": 1797869015000,
     "specs": [
-      "Timón robótico para moto, color plateado"
+      "✨ Timón robótico para moto, color plateado"
     ]
   },
   {
@@ -7171,7 +7173,7 @@
     "stock": 10,
     "masVendido": false,
     "usado": false,
-    "slug": "espiga-de-timon-robotico-roja-con-soporte",
+    "slug": "espiga-timon-roja",
     "preciosCantidad": [
       {
         "desde": 1,
@@ -7192,7 +7194,7 @@
     "devolucion": false,
     "rev": 1797869016000,
     "specs": [
-      "Espiga de timón robótico con soporte, color roja"
+      "✨ Espiga de timón robótico con soporte, color roja"
     ]
   }
 ]
