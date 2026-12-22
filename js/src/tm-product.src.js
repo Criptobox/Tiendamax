@@ -1178,6 +1178,27 @@ if (_detailPrecioMNEl) {
     modal.scrollTop = 0;
     if (detailScroll) detailScroll.scrollTop = 0;
     document.body.classList.remove('tm-barra-cubierta');
+    // Yan 17:54 v4: dentro del modal no hay barra inferior y el scroll
+    // es del contenido en bloque. Inline !important: ninguna hoja vieja
+    // (flex/grid/overflow heredados) puede pisarlo en el telefono.
+    document.body.classList.add('tm-modal-producto');
+    var _barra = document.getElementById('tmBarra');
+    if (_barra) _barra.style.setProperty('display', 'none', 'important');
+    if (detailScroll && window.matchMedia && window.matchMedia('(max-width: 768px)').matches) {
+        detailScroll.style.setProperty('display', 'block', 'important');
+        detailScroll.style.setProperty('position', 'absolute', 'important');
+        detailScroll.style.setProperty('top', '0', 'important');
+        detailScroll.style.setProperty('left', '0', 'important');
+        detailScroll.style.setProperty('right', '0', 'important');
+        detailScroll.style.setProperty('bottom', '0', 'important');
+        detailScroll.style.setProperty('height', 'auto', 'important');
+        detailScroll.style.setProperty('max-height', 'none', 'important');
+        detailScroll.style.setProperty('overflow-y', 'scroll', 'important');
+        detailScroll.style.setProperty('overflow-x', 'hidden', 'important');
+        detailScroll.style.setProperty('touch-action', 'pan-y', 'important');
+        detailScroll.style.setProperty('transform', 'none', 'important');
+        detailScroll.scrollTop = 0;
+    }
     var _sk = document.getElementById('detailSkeleton');
     if (_sk) _sk.classList.add('hide');
     requestAnimationFrame(() => { modal.scrollTop = 0; if (detailScroll) detailScroll.scrollTop = 0; });
@@ -1198,6 +1219,11 @@ function cerrarDetalleModal() {
     modal.classList.remove('modal-show');
     modal.style.removeProperty('display');
     document.body.style.overflow = '';
+    document.body.classList.remove('tm-modal-producto');
+    var _barra = document.getElementById('tmBarra');
+    if (_barra) _barra.style.removeProperty('display');
+    var _ds = modal.querySelector('.detail-modal-content');
+    if (_ds) ['display','position','top','left','right','bottom','height','max-height','overflow-y','overflow-x','touch-action','transform'].forEach(function (prop) { _ds.style.removeProperty(prop); });
     if (typeof tmCerrarFocusTrap === 'function') tmCerrarFocusTrap(modal);
     _detalleProductoActual = null;
     if (typeof actualizarVisibilidadBannerOferta === 'function') {
