@@ -1549,3 +1549,17 @@ body:has(#productDetailModal.modal-show) .tm-bot-label{bottom:115px!important}
 #productDetailModal .detail-img:not(.zoomed){transform:none!important}
 #productDetailModal .tmf-r::before,#productDetailModal .tmf-lista li::before{content:none!important}
 #productDetailModal .detail-sticky-cta{padding-bottom:max(15px,env(safe-area-inset-bottom))!important}
+
+/* Yan 03:28: Categorías (barra inferior móvil) tapada por el modal.
+   La barra va en z 1095 y el modal en 2100: con un producto abierto no se
+   podía tocar Categorías/Inicio. Jerarquía nueva en móvil: modal 2100 <
+   barra 2200 < carrito 3000 < menú 9999 < lightbox/Max. El CTA Pedir sube
+   por encima de la barra para que no se tapen entre sí, y Max vuelve a su
+   sitio en la fila de la barra (ya no hace falta subirlo a 104px). */
+@media(max-width:768px){
+#productDetailModal{z-index:2100!important;padding-bottom:calc(var(--tm-barra-h,62px) + var(--tm-barra-sep,12px) + 12px + env(safe-area-inset-bottom,0px))!important}
+#productDetailModal.hidden{display:none!important;pointer-events:none!important}
+.tm-barra{z-index:2200!important;pointer-events:auto!important}
+#productDetailModal .detail-sticky-cta{bottom:calc(var(--tm-barra-h,62px) + var(--tm-barra-sep,12px) + 10px + env(safe-area-inset-bottom,0px))!important}
+body:has(#productDetailModal.modal-show) .tm-bot-bubble{bottom:calc(var(--tm-barra-sep,12px) + 3px + env(safe-area-inset-bottom,0px))!important}
+}
