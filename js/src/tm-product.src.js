@@ -1547,3 +1547,19 @@ window.addEventListener('resize', function() {
     }, 250);
 });
 
+// Yan 03:28: la barra inferior (Inicio/Categorías/Carrito/Más) queda por
+// encima del modal en móvil (z 2200 > 2100). Al tocarla con un producto
+// abierto hay que cerrar el modal primero; si no, Categorías se abre
+// detrás y parece que no deja entrar. Captura: corre antes que el
+// data-action/onclick de cada botón, que luego hace lo suyo (carrito/menú).
+(function () {
+    var barra = document.getElementById('tmBarra');
+    if (!barra || barra._tmCierraModal) return;
+    barra._tmCierraModal = true;
+    barra.addEventListener('click', function () {
+        var modal = document.getElementById('productDetailModal');
+        if (modal && modal.classList.contains('modal-show') && typeof cerrarDetalleModal === 'function') {
+            cerrarDetalleModal();
+        }
+    }, true);
+})();
