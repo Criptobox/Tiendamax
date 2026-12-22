@@ -1582,3 +1582,17 @@ body:has(#productDetailModal.modal-show) .tm-bot-bubble{bottom:calc(var(--tm-bar
 #productDetailModal .detail-body{padding-bottom:18px!important}
 .tm-barra{z-index:2200!important;pointer-events:auto!important}
 }
+
+/* Yan 14:54 "sigue igual": scroll anidado -> scroll unico del modal.
+   El gesto empezaba sobre foto/botones y no llegaba al contenedor interno.
+   Ahora desplaza el modal completo, todo hijo acepta pan-y, skeleton
+   oculto sale del flujo y Pedir queda sticky al fondo de ese scroll. */
+@media(max-width:768px){
+#productDetailModal{display:block!important;overflow-y:auto!important;overflow-x:hidden!important;-webkit-overflow-scrolling:touch!important;overscroll-behavior:contain!important;touch-action:pan-y!important;scroll-padding-bottom:96px!important}
+#productDetailModal.hidden{display:none!important;pointer-events:none!important}
+#productDetailModal .detail-modal-content{height:auto!important;min-height:100%!important;max-height:none!important;overflow:visible!important;touch-action:pan-y!important}
+#productDetailModal *{touch-action:pan-y!important}
+#productDetailModal .detail-img{-webkit-user-drag:none!important;user-select:none!important;-webkit-user-select:none!important}
+#productDetailModal .detail-skeleton.hide{display:none!important}
+#productDetailModal .detail-sticky-cta{position:sticky!important;bottom:0!important;z-index:20!important}
+}
