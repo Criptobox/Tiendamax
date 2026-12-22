@@ -364,7 +364,7 @@ window.tmTemaCSS = function(){
     <noscript><link rel="stylesheet" href="css/fonts.css?v=8b616cbe"></noscript>
 
     <!-- Preload del bundle JS del núcleo (generado por scripts/build_js_bundle.py) -->
-    <link rel="preload" href="js/tm-bundle.js?v=e4c11607" as="script">
+    <link rel="preload" href="js/tm-bundle.js?v=8e04c7a6" as="script">
 
     <!-- Preload del catálogo: la foto hero (fetchpriority=high) no puede pedirse
          hasta que este JSON responda y arme el <img>; sin este preload, el
@@ -375,7 +375,7 @@ window.tmTemaCSS = function(){
     <!-- CSS unido + minificado (generado por scripts/build_css.py vía GitHub Action).
          Para editar estilos, edita los CSS fuente en /css y la Action regenera este bundle. -->
 
-    <link rel="stylesheet" href="css/bundle.css?v=fd6067bb">
+    <link rel="stylesheet" href="css/bundle.css?v=da3901e0">
     <script>if (document.documentElement.getAttribute('data-tema')) tmTemaCSS();</script>
 
     <!-- Styles moved to bundle.css -->
@@ -548,6 +548,45 @@ body:has(#productDetailModal.modal-show) .tm-bot-bubble{bottom:calc(var(--tm-bar
 #productDetailModal .detail-img{-webkit-user-drag:none!important;user-select:none!important;-webkit-user-select:none!important}
 #productDetailModal .detail-skeleton.hide{display:none!important}
 #productDetailModal .detail-sticky-cta{position:sticky!important;bottom:0!important;z-index:20!important}
+}
+
+/* Yan 16:27 v3: sin scroll, pastillas desalineadas, Max no sale.
+   Scroll vuelve al contenido (altura exacta sobre la barra, sin transform
+   de entrada que rompe sticky/scroll en Android); modal no desplaza.
+   Stock/ampliar misma altura y linea base; contador arriba al centro para
+   no chocar con stock. Max: barra-inferior.js pone .tm-barra-cubierta y
+   lo apaga (opacity 0) cuando algo tapa la barra; con el modal abierto
+   la barra queda visible, asi que Max se fuerza visible en su sitio. */
+@media(max-width:768px){
+#productDetailModal{position:fixed!important;top:0!important;left:0!important;right:0!important;bottom:calc(var(--tm-barra-h,62px) + var(--tm-barra-sep,12px) + env(safe-area-inset-bottom,0px))!important;height:auto!important;max-height:none!important;padding:0!important;margin:0!important;display:block!important;overflow:hidden!important;z-index:2100!important;pointer-events:auto!important}
+#productDetailModal.hidden{display:none!important;pointer-events:none!important}
+#productDetailModal .detail-modal-content{position:relative!important;width:100%!important;max-width:100%!important;height:100%!important;min-height:0!important;max-height:100%!important;margin:0!important;border-radius:0!important;overflow-x:hidden!important;overflow-y:auto!important;-webkit-overflow-scrolling:touch!important;overscroll-behavior:contain!important;touch-action:pan-y!important;transform:none!important;transition:none!important;scroll-padding-bottom:96px!important;pointer-events:auto!important}
+#productDetailModal *{touch-action:pan-y!important}
+#productDetailModal .detail-gallery-thumbs,#productDetailModal .detail-gallery-thumbs *{touch-action:pan-x pan-y!important}
+#productDetailModal .detail-skeleton{pointer-events:none!important}
+#productDetailModal .detail-skeleton.hide{display:none!important}
+#productDetailModal .detail-img{-webkit-user-drag:none!important;user-select:none!important;-webkit-user-select:none!important}
+#productDetailModal .detail-image-wrap{padding:14px 14px 0!important;margin:0!important;box-sizing:border-box!important}
+#productDetailModal .detail-img-frame{position:relative!important;width:100%!important;height:auto!important;aspect-ratio:1/1!important;max-height:min(340px,88vw)!important;padding:18px!important;box-sizing:border-box!important;margin:0 auto!important}
+#productDetailModal #detailProductStock,#productDetailModal .detail-zoom-hint{position:absolute!important;bottom:14px!important;z-index:6!important;display:inline-flex!important;align-items:center!important;gap:6px!important;height:36px!important;min-height:36px!important;max-width:calc(50% - 18px)!important;box-sizing:border-box!important;padding:0 12px!important;margin:0!important;border-radius:99px!important;font-size:12.5px!important;line-height:1!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+#productDetailModal #detailProductStock{left:14px!important;right:auto!important}
+#productDetailModal .detail-zoom-hint{right:14px!important;left:auto!important}
+#productDetailModal #detailProductStock svg,#productDetailModal .detail-zoom-hint svg{width:15px!important;height:15px!important;flex:0 0 15px!important;vertical-align:0!important}
+#productDetailModal .detail-photo-counter{position:absolute!important;top:14px!important;bottom:auto!important;left:50%!important;right:auto!important;transform:translateX(-50%)!important;z-index:6!important;height:28px!important;display:inline-flex!important;align-items:center!important;padding:0 10px!important;box-sizing:border-box!important;border-radius:99px!important;line-height:1!important}
+#productDetailModal .detail-photo-counter[style*="display:none"],#productDetailModal .detail-photo-counter[style*="display: none"]{display:none!important}
+#productDetailModal .modal-header{padding:12px 14px 2px!important;box-sizing:border-box!important}
+#productDetailModal .detail-body{padding:6px 14px 18px!important;box-sizing:border-box!important}
+#productDetailModal .detail-price-card,#productDetailModal #detailTrustBadges,#productDetailModal .tm-tiers,#productDetailModal .tm-gift,#productDetailModal .detail-actions-row,#productDetailModal .tm-feat,#productDetailModal .tmf-sec{width:100%!important;max-width:100%!important;box-sizing:border-box!important;margin-left:0!important;margin-right:0!important}
+#productDetailModal #detailTrustBadges{display:grid!important;grid-template-columns:1fr 1fr!important;gap:10px!important;align-items:stretch!important}
+#productDetailModal .detail-trust-card{height:100%!important;min-height:64px!important;box-sizing:border-box!important;align-items:center!important}
+#productDetailModal .tm-tiers{display:grid!important;grid-template-columns:1fr 1fr!important;gap:10px!important;align-items:stretch!important}
+#productDetailModal .tm-tiers .categoria-btn{display:flex!important;align-items:center!important;justify-content:center!important;height:54px!important;box-sizing:border-box!important}
+#productDetailModal .detail-actions-row{align-items:stretch!important}
+#productDetailModal .detail-sticky-cta{position:sticky!important;bottom:0!important;left:auto!important;right:auto!important;width:100%!important;box-sizing:border-box!important;margin:14px 0 0!important;z-index:30!important;align-items:center!important}
+.tm-barra{z-index:2200!important;pointer-events:auto!important}
+body:has(#productDetailModal.modal-show) .tm-bot-bubble,html body.tm-con-barra.tm-barra-cubierta:has(#productDetailModal.modal-show) .tm-bot-bubble{display:flex!important;visibility:visible!important;opacity:1!important;transform:none!important;translate:none!important;pointer-events:auto!important;z-index:100002!important;width:56px!important;height:56px!important;right:auto!important;left:calc(12px + var(--tm-barra-w,min(440px,calc(100vw - 92px))) + 10px)!important;bottom:calc(var(--tm-barra-sep,12px) + 3px + env(safe-area-inset-bottom,0px))!important}
+.tm-bot-label{display:none!important}
+.tm-bot-panel{z-index:100003!important;pointer-events:auto!important}
 }
 </style>
 </head>
@@ -2081,7 +2120,7 @@ body:has(#productDetailModal.modal-show) .tm-bot-bubble{bottom:calc(var(--tm-bar
         </button>
     </nav>
 
-    <script src="js/tm-bundle.js?v=e4c11607" defer></script>
+    <script src="js/tm-bundle.js?v=8e04c7a6" defer></script>
 
     <!-- Agente de chat: separado del bundle (62 KB min) porque no hace falta
          para el primer render del catálogo. Carga con su propio <script defer>
