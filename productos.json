@@ -13076,7 +13076,7 @@
     "precioActual": 1650,
     "precioOriginal": 1800,
     "descuento": 8,
-    "stock": 5,
+    "stock": 0,
     "comision": 30,
     "comisionMoneda": "USD",
     "categoria": "MOTOS",
@@ -13187,7 +13187,7 @@
       "🎁 Regalos incluidos: 1× Casco de protección + 1× Malla elástica de agarre para carga"
     ],
     "slug": "moto-707-3000w-48v-50ah",
-    "rev": 1797009775590,
+    "rev": 1797921517395,
     "seoTitle": "Moto Eléctrica YOAZAKI 707 (GALACTICA 3000W / 48V 50Ah)",
     "seoDescription": "La scooter eléctrica YOAZAKI 707 (Edición GALACTICA 3000W) es una versión de alto rendimiento optimizada para ofrecer máxima autonomía y potencia en…",
     "almacenId": "alm_1796605239010",
