@@ -1170,7 +1170,7 @@
     "comisionMoneda": "USD",
     "garantia": "",
     "devolucion": false,
-    "rev": 1797857935168,
+    "rev": 1797861707043,
     "specs": [
       "⚡ Voltajes: 72V / 84V",
       "⚡ Capacidad / Corriente: 5A"
@@ -2591,7 +2591,7 @@
     "almacenId": "alm_1796605376213",
     "garantia": "",
     "devolucion": false,
-    "rev": 1797261042479,
+    "rev": 1797861707043,
     "specs": [
       "⚡ Salida de 48V / 5A (54.6V)",
       "🔌 Conector Tipo US Pin",
@@ -5498,7 +5498,7 @@
     "almacenId": "alm_1796605376213",
     "garantia": "",
     "devolucion": false,
-    "rev": 1797125354017,
+    "rev": 1797861707043,
     "specs": [
       "⚡ Salida: 72V / 7A (Litio - Li)",
       "🛡️ 6 Protecciones Integradas",
@@ -6187,7 +6187,7 @@
     "almacenId": "alm_1796605376213",
     "garantia": "",
     "devolucion": false,
-    "rev": 1797796504566,
+    "rev": 1797861707043,
     "specs": [
       "⚡ Salida: 72V / 3A (Litio)",
       "🔋 Para batería de litio 72V",
@@ -6233,7 +6233,7 @@
     "almacenId": "alm_1796605376213",
     "garantia": "",
     "devolucion": false,
-    "rev": 1797796504566,
+    "rev": 1797861707043,
     "specs": [
       "⚡ Salida: 72V / 10A (Litio)",
       "🔋 Para batería de litio 72V",
@@ -6274,7 +6274,7 @@
     "almacenId": "alm_1796605376213",
     "garantia": "",
     "devolucion": false,
-    "rev": 1797796504566,
+    "rev": 1797861707043,
     "specs": [
       "⚡ Salida: 60V / 10A (Gel)",
       "🔋 Solo gel/plomo, no litio",
@@ -6325,7 +6325,7 @@
     "almacenId": "alm_1796605376213",
     "garantia": "",
     "devolucion": false,
-    "rev": 1797796504566,
+    "rev": 1797861707043,
     "specs": [
       "⚡ Salida: 48V / 3A (Litio)",
       "🔋 Para batería de litio 48V",
