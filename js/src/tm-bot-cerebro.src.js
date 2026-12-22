@@ -2532,6 +2532,9 @@ function _cargarSinonimos(){
     let m = t.match(/\b(?:si\s+)?(?:compro|comprando|llevo|llevando|quiero|necesito|dame|pido|pedir|comprar)\s+(\d{1,3}|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|once|doce|quince|veinte|treinta|cincuenta)\b/);
     if(!m) m = t.match(/\bcuanto\s+(?:salen|cuestan|serian|seria|es)\s+(?:por\s+)?(\d{1,3}|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|once|doce|quince|veinte)\b/);
     if(!m) m = t.match(/\b(\d{1,3}|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|once|doce|quince|veinte)\s+unidades\b/);
+    // «10 cargadores 72v 3a»: número al principio pegado a un producto.
+    if(!m) m = t.match(/^(\d{1,3})\s+(?=[a-z])/) && /\b(cargador|manilla|timon|espiga|alarma|espejo|freno|router|camara|bateria|panel|inversor)/.test(t)
+      ? t.match(/^(\d{1,3})\s+/) : null;
     if(!m) return 0;
     const n = /^\d+$/.test(m[1]) ? parseInt(m[1], 10) : (_NUM_PALABRA[m[1]] || 0);
     return (n >= 2 && n <= 500) ? n : 0;
@@ -3369,10 +3372,35 @@ function _cargarSinonimos(){
   /* Al por mayor depende del producto (ver el trigger en detectIntent): sin
      descuento fijo ni cantidad mínima. El MC4 es el ejemplo que pone el dueño:
      baja de precio a partir de 10 unidades (1–9 $2,00; 10–49 $1,75; 50+ $1,50). */
-  R.porMayor = () => ({
-    response: `🛒 Al por mayor depende del producto: algunos tienen precio por cantidad en su ficha — por ejemplo, el conector MC4 baja de precio a partir de 10 unidades. Mira la ficha del producto que te interesa, o dime cuál es y cuántos quieres y te digo si tiene precio por cantidad.`,
-    quickReplies: ['📦 Categorías','💬 WhatsApp']
-  });
+  R.porMayor = (text) => {
+    // «precio mayorista manillas»: si nombra el producto, sus tramos
+    // reales, no el ejemplo genérico del MC4.
+    const mentions = text ? detectProductMentions(text).filter(p => p.stock > 0) : [];
+    let prods = mentions;
+    if(!prods.length && text){
+      const _gen = new Set(['precio','mayorista','mayor','cantidad','descuento','para','moto','motos']);
+      const _toks = cleanForMatch(text).split(' ').filter(w => w.length > 3 && !_gen.has(w))
+        .map(w => w.replace(/es$/, '').replace(/s$/, ''));
+      prods = PRODUCTOS.filter(p => p.stock > 0 && _toks.some(w =>
+        cleanForMatch(p.nombre).split(' ').some(nw => nw === w || nw === w + 's' || nw === w + 'es')));
+    }
+    const conTramo = prods.filter(p => p._orig && Array.isArray(p._orig.preciosCantidad)
+      && p._orig.preciosCantidad.length > 1).sort((a, b) => a.precio - b.precio).slice(0, 4);
+    if(conTramo.length){
+      let body = `🛒 <strong>Precio por cantidad</strong> de lo que pediste:\n\n`;
+      conTramo.forEach(p => {
+        body += `• <strong>${escapeHtml(String(p.nombre).split('|')[0].trim())}</strong> — ` +
+          p._orig.preciosCantidad.map(tr => `desde ${tr.desde} u: ${fmtP(p, Number(tr.precio))}`).join(' · ') +
+          ` · <em>${stockText(p)}</em>\n`;
+      });
+      body += `\nDime cuántos quieres y te doy el total exacto.`;
+      return { response: body, products: conTramo, quickReplies: ['💬 WhatsApp','📦 Categorías'] };
+    }
+    return {
+      response: `🛒 Al por mayor depende del producto: algunos tienen precio por cantidad en su ficha — por ejemplo, el conector MC4 baja de precio a partir de 10 unidades. Mira la ficha del producto que te interesa, o dime cuál es y cuántos quieres y te digo si tiene precio por cantidad.`,
+      quickReplies: ['📦 Categorías','💬 WhatsApp']
+    };
+  };
 
   /* Las zonas de mensajería las pone el dueño en ⚙️ Configuración → 🚚
      Mensajería y llegan en config.json (tmEnviosCfg, en el bundle de la
@@ -3853,6 +3881,16 @@ function _cargarSinonimos(){
     [/\b(inbersor\w*|invasor\w*|inversor\w*)\b/, 'inversor'],
     [/\bdextron\b/, 'dexron'],
     [/\bmanol\b/, 'mannol'],
+    /* Piezas de moto (2026-12-21): «cargador motorina» enseñaba el
+       limpiador interno de motor (Engine Flush) porque «motorina» no
+       casaba con nada y «motor» sí; «retrovisores» no entendía nada. */
+    [/\bmotorina\w*\b/, 'moto electrica cargador'],
+    [/\b(retrovisor\w*|espejos?\s+(de\s+|para\s+)?moto)\b/, 'espejos aleron'],
+    [/\b(pinza|bomba)\s+de\s+freno\b/, 'sistema freno moto'],
+    [/\bsoporte\s+(de\s+)?(celular|telefono)\b/, 'portacelular'],
+    [/\bmanubrio\w*\b/, 'timon'],
+    [/\bpalancas?\s+de\s+freno\b/, 'manillas regulables'],
+    [/\bsoldador\s+electrico\b/, 'cautin'],
   ];
   /* Añade a la consulta las palabras que el catálogo sí usa. No quita nada:
      solo da más por dónde encontrar. */
@@ -7181,6 +7219,24 @@ ${notasHTML}
       if(mentions.length) prods = mentions;
     }
     if(!prods || !prods.length){
+      // «quiero 5 espigas» / «cuánto salen 10 manillas»: una sola palabra
+      // distintiva no basta para detectProductMentions (pide 2), y Max
+      // enseñaba MC4 y paneles. Se busca por esa palabra en el nombre,
+      // con el apellido (voltaje/color) filtrando como siempre.
+      const _gen = new Set(['quiero','necesito','cuanto','salen','cuestan','descuento','cantidad','precio','mayorista','unidades','comprar','compro','llevo','para','moto','motos','motorina']);
+      const _toks = cleanForMatch(text).split(' ').filter(w => w.length > 3 && !_gen.has(w) && !/^\d+$/.test(w))
+        .map(w => w.replace(/es$/, '').replace(/s$/, ''));
+      if(_toks.length){
+        const _cand = PRODUCTOS.filter(p => p.stock > 0 && _toks.some(w =>
+          cleanForMatch(p.nombre).split(' ').some(nw => nw === w || nw === w + 's' || nw === w + 'es')));
+        if(_cand.length){
+          const f = _filtrarApellido(text, _cand);
+          prods = (f.aps.length && f.lista.length) ? f.lista : _cand;
+          prods = prods.slice().sort((a, b) => a.precio - b.precio);
+        }
+      }
+    }
+    if(!prods || !prods.length){
       const sub = _detectarSubcategoria(text);
       if(sub) prods = PRODUCTOS.filter(p => p.subcategoria === sub && p.stock > 0)
         .sort((a, b) => a.precio - b.precio);
@@ -7193,6 +7249,20 @@ ${notasHTML}
     if(!prods || !prods.length){
       const { uno, lista } = _hiloFoco();
       prods = (uno ? [uno] : lista).filter(p => p.stock > 0);
+    }
+    if(prods.length && n < 2){
+      const conTramo = prods.filter(p => p._orig && Array.isArray(p._orig.preciosCantidad)
+        && p._orig.preciosCantidad.length > 1).slice(0, 4);
+      if(conTramo.length){
+        let body = `🧮 <strong>Precio por cantidad</strong> de lo que pediste:\n\n`;
+        conTramo.forEach(p => {
+          body += `• <strong>${escapeHtml(String(p.nombre).split('|')[0].trim())}</strong> — ` +
+            p._orig.preciosCantidad.map(tr => `desde ${tr.desde} u: ${fmtP(p, Number(tr.precio))}`).join(' · ') +
+            ` · <em>${stockText(p)}</em>\n`;
+        });
+        body += `\nDime cuántos quieres y te doy el total exacto.`;
+        return { response: body, products: conTramo, quickReplies: ['💬 WhatsApp','📦 Categorías'] };
+      }
     }
     if(!prods.length || n < 2){
       const conTramo = PRODUCTOS.filter(p => p.stock > 0 && p._orig

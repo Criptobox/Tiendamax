@@ -1279,6 +1279,152 @@
       "limpia gomas",
       "negro gomas",
       "espuma gomas"
+    ],
+    "1797005434238": [
+      "cargador bien moto",
+      "cargador rapido motorina"
+    ],
+    "1796790039575": [
+      "extensores amortiguador cromado",
+      "extensor amortiguador moto"
+    ],
+    "1797796504566": [
+      "cargador motorina",
+      "cargador litio moto",
+      "cargador bateria moto",
+      "cargador lento moto"
+    ],
+    "1797796505566": [
+      "cargador rapido moto",
+      "cargador litio moto",
+      "cargador bateria moto",
+      "cargador motorina"
+    ],
+    "1797796506566": [
+      "cargador gel moto",
+      "cargador bateria gel",
+      "cargador triciclo gel",
+      "cargador plomo moto"
+    ],
+    "1797796507566": [
+      "cargador motorina",
+      "cargador litio moto",
+      "cargador bateria moto",
+      "cargador lento moto"
+    ],
+    "1797812085013": [
+      "retrovisores moto",
+      "espejos moto electrica",
+      "espejo aleron pentagonal",
+      "retrovisor aleron"
+    ],
+    "1797812086013": [
+      "retrovisores moto",
+      "espejos moto electrica",
+      "espejo aleron rectangular",
+      "retrovisor aleron"
+    ],
+    "1797812087013": [
+      "retrovisores moto",
+      "espejos moto electrica",
+      "espejo tipo fibra",
+      "retrovisor aleron"
+    ],
+    "1797812088013": [
+      "espejo tornazolado",
+      "retrovisor tornazolado"
+    ],
+    "1797869000000": [
+      "pinza freno delantero",
+      "bomba freno delantero",
+      "freno delantero moto",
+      "sistema freno delantero"
+    ],
+    "1797869001000": [
+      "pinza freno trasero",
+      "bomba freno trasero",
+      "freno trasero moto",
+      "sistema freno trasero"
+    ],
+    "1797869002000": [
+      "caja votol",
+      "controladora moto electrica",
+      "caja controladora moto",
+      "controladora votol"
+    ],
+    "1797869003000": [
+      "amortiguadores gn",
+      "amortiguador moto gn",
+      "suspension gn",
+      "amortiguadores traseros gn"
+    ],
+    "1797869004000": [
+      "sensor moto electrica",
+      "sensor para moto",
+      "sensor motorina"
+    ],
+    "1797869005000": [
+      "soporte celular moto",
+      "porta telefono moto",
+      "soporte telefono moto",
+      "portacelular rojo"
+    ],
+    "1797869006000": [
+      "cautin soldar",
+      "soldador electrico",
+      "lapiz soldador",
+      "cautin para soldar"
+    ],
+    "1797869007000": [
+      "candado disco moto",
+      "candado rueda moto",
+      "candado moto llaves"
+    ],
+    "1797869008000": [
+      "alarma motorina",
+      "alarma moto electrica",
+      "alarma antirrobo moto"
+    ],
+    "1797869000009": [
+      "manillas roboticas roja",
+      "manilla regulable roja",
+      "palancas freno roja"
+    ],
+    "1797869000010": [
+      "manillas roboticas azul",
+      "manilla regulable azul",
+      "palancas freno azul"
+    ],
+    "1797869000011": [
+      "manillas roboticas plateada",
+      "manilla regulable plateada",
+      "palancas freno plateada"
+    ],
+    "1797869000012": [
+      "manillas roboticas dorada",
+      "manilla regulable dorada",
+      "palancas freno dorada"
+    ],
+    "1797869000013": [
+      "manillas roboticas verde",
+      "manilla regulable verde",
+      "palancas freno verde"
+    ],
+    "1797869014000": [
+      "timon robotico rojo",
+      "manubrio robotico rojo",
+      "timon moto rojo"
+    ],
+    "1797869015000": [
+      "timon robotico plateado",
+      "manubrio robotico plateado",
+      "timon moto plateado"
+    ],
+    "1797869016000": [
+      "espiga timon",
+      "soporte timon robotico",
+      "base timon moto",
+      "espiga robotica roja"
     ]
   },
   "categorias": {
@@ -1319,7 +1465,10 @@
       "scooter",
       "motocicleta",
       "repuestos de moto",
-      "motos eléctricas"
+      "motos eléctricas",
+      "piezas de moto",
+      "accesorios moto",
+      "repuestos motorina"
     ],
     "SEGURIDAD": [
       "vigilancia",

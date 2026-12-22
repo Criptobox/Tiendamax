@@ -188,5 +188,45 @@ for (const q of ['quiero un inversor para nevera', 'inversor para nevera', 'este
 { const a = una('manol 10w40');
   ok(/Mannol/.test(a.nombres[0] || ''), '«manol 10w40» Mannol primero: ' + a.nombres.join(' | ')); }
 
+// ── Moto y cargadores nuevos (2026-12-21) ────────────────────────────
+// Sinónimos: cómo llama la gente a las piezas nuevas.
+{ const a = una('cargador motorina');
+  ok(a.nombres.some(n => /Cargador/.test(n)) && !a.nombres.some(n => /Engine Flush/.test(n)),
+     '«cargador motorina» da cargadores, no limpiador: ' + a.nombres.join(' | ')); }
+{ const a = una('retrovisores');
+  ok(a.nombres.some(n => /Espejos Alerón/.test(n)),
+     '«retrovisores» da espejos alerón: ' + a.nombres.join(' | ')); }
+{ const a = una('soporte celular moto');
+  ok(a.nombres.some(n => /Portacelular/.test(n)),
+     '«soporte celular moto» da portacelular: ' + a.nombres.join(' | ')); }
+{ const a = una('pinza de freno delantero');
+  ok(a.nombres.some(n => /Freno Delantero/.test(n)),
+     '«pinza de freno delantero» da el freno: ' + a.nombres.join(' | ')); }
+{ const a = una('manubrio robotico');
+  ok(a.nombres.some(n => /Timón Robótico/.test(n)),
+     '«manubrio robotico» da timón: ' + a.nombres.join(' | ')); }
+// Precio por cantidad con el producto nombrado en una palabra.
+{ const esp = buscar(/Espiga de Timón/); if (esp && esp.stock >= 5) {
+  const a = una('quiero 5 espigas');
+  ok(/Espiga/.test(a.texto) && /5 ×/.test(a.texto) && /200/.test(a.texto),
+     '«quiero 5 espigas» total con tramo: ' + a.texto.slice(0, 200)); } }
+{ const a = una('cuanto salen 10 manillas');
+  ok(/Manillas Regulables/.test(a.texto) && /10 ×/.test(a.texto),
+     '«10 manillas» total roboticas: ' + a.texto.slice(0, 200)); }
+{ const a = una('10 cargadores 72v 3a');
+  ok(/72V 3A/.test(a.texto) && /300/.test(a.texto),
+     '«10 cargadores 72v 3a» total 300: ' + a.texto.slice(0, 200)); }
+{ const a = una('descuento por cantidad timon');
+  ok(/Timón Robótico/.test(a.texto) && /desde 10 u/.test(a.texto),
+     '«descuento por cantidad timon» tramos del timón: ' + a.texto.slice(0, 200)); }
+{ const a = una('precio mayorista manillas');
+  ok(/Manillas Regulables/.test(a.texto) && /desde 10 u/.test(a.texto),
+     '«precio mayorista manillas» tramos reales: ' + a.texto.slice(0, 200)); }
+// Alternativas del mismo tipo.
+{ const a = una('alternativas espejos');
+  ok(a.nombres.length >= 2 && a.nombres.every(n => /Espejos/.test(n)),
+     '«alternativas espejos» solo espejos: ' + a.nombres.join(' | ')); }
+
+
 if (fallos.length) { console.error('FALLOS:\n- ' + fallos.join('\n- ')); process.exit(1); }
 console.log('max fallos 2026-12-18: ok');
