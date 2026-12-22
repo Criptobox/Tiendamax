@@ -374,7 +374,7 @@ window.tmTemaCSS = function(){
     <!-- CSS unido + minificado (generado por scripts/build_css.py vía GitHub Action).
          Para editar estilos, edita los CSS fuente en /css y la Action regenera este bundle. -->
 
-    <link rel="stylesheet" href="css/bundle.css?v=d95c85b8">
+    <link rel="stylesheet" href="css/bundle.css?v=da3901e0">
     <script>if (document.documentElement.getAttribute('data-tema')) tmTemaCSS();</script>
 
     <!-- Styles moved to bundle.css -->
@@ -1471,6 +1471,10 @@ window.tmTemaCSS = function(){
             <!-- NOMBRE + BADGE + RATING (después de la galería) -->
             <div class="modal-header">
                 <div class="detail-header-copy">
+<div class="detail-meta-line">
+                            <p id="detailProductCategory" class="detail-category"></p>
+                            <p id="detailSubcategoria" class="detail-subcategory" style="display:none;"></p>
+                        </div>
                     <div id="detailNuevoBadge" class="detail-badge-nuevo" style="display:none;">Recién llegado</div>
                     <h2 id="detailProductName">Detalle del Producto</h2>
                     <div id="detailRatingTop" class="detail-rating-top" style="display:none;align-items:center;gap:7px;" aria-live="polite"></div>
@@ -1481,10 +1485,6 @@ window.tmTemaCSS = function(){
                 <!-- Info principal -->
                 <div class="detail-grid">
                     <div class="detail-info">
-                        <div class="detail-meta-line">
-                            <p id="detailProductCategory" class="detail-category"></p>
-                            <p id="detailSubcategoria" class="detail-subcategory" style="display:none;"></p>
-                        </div>
 
                         <!-- Precio -->
                         <div class="detail-price-card">
@@ -1498,7 +1498,6 @@ window.tmTemaCSS = function(){
                         </div>
 
                         <div id="detailCountdown" class="detail-countdown-wrap" style="display:none;"></div></div>
-                        <div class="detail-trust-row"><div class="detail-trust-card"><span>💬</span>Mensajería Habana</div><div class="detail-trust-card"><span>🔒</span>Pago al recibir</div></div>
                         <div class="stock-bar" style="margin: 6px 0 16px;width:100%;">
                             <div id="detailStockBarFill" class="stock-bar-fill"></div>
                         </div>
@@ -1521,6 +1520,8 @@ window.tmTemaCSS = function(){
                         <!-- Personas viendo -->
                         <div id="detailPersonasViendo" class="contador-personas" style="display:none;"></div>
 
+                        <!-- Línea de acción: favorito + carrito + Pedir -->
+                        <div class="detail-cta-row" id="detailCtaRow" aria-label="Acciones del producto">
                         <!-- Selector de cantidad -->
                         <div id="detailQtyRow" class="detail-qty-row">
                             <div class="detail-qty-label">Cantidad<small id="detailQtyStock"></small></div>
@@ -1530,10 +1531,6 @@ window.tmTemaCSS = function(){
                                 <button type="button" onclick="detalleQtyDelta(1)" aria-label="Agregar una unidad">+</button>
                             </div>
                         </div>
-
-                        <!-- Línea de acción: favorito + carrito + Pedir -->
-                        <div class="detail-cta-row" id="detailCtaRow" aria-label="Acciones del producto">
-
                         <button type="button" id="detailBuyBtn" class="btn-pedir-whatsapp detail-buy-btn">
                             <span class="btn-pedir-wa-icon">
                                 <svg viewBox="0 0 24 24" width="24" height="24" fill="white" xmlns="http://www.w3.org/2000/svg">
