@@ -697,7 +697,7 @@ if (_detailPrecioMNEl) {
     } else if (_stockN <= 3) {
         stockEl.innerHTML = `<span style="color:#e67e22;font-weight:700;">⚠️ ¡Últimas ${_stockN} unidades!</span>`;
     } else {
-        stockEl.innerHTML = `<span>${tmIcoUI('📦')} ${_stockN} unidades disponibles</span>`;
+        stockEl.innerHTML = `<span>${tmIcoUI('📦')} ${_stockN} disponibles</span>`;
     }
     stockEl.classList.toggle('stock-bajo', _stockN > 0 && _stockN <= 3);
     document.getElementById('detailStockBarFill').style.width =
