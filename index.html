@@ -363,7 +363,7 @@ window.tmTemaCSS = function(){
     <noscript><link rel="stylesheet" href="css/fonts.css?v=8b616cbe"></noscript>
 
     <!-- Preload del bundle JS del núcleo (generado por scripts/build_js_bundle.py) -->
-    <link rel="preload" href="js/tm-bundle.js?v=e7151b6a" as="script">
+    <link rel="preload" href="js/tm-bundle.js?v=8e04c7a6" as="script">
 
     <!-- Preload del catálogo: la foto hero (fetchpriority=high) no puede pedirse
          hasta que este JSON responda y arme el <img>; sin este preload, el
@@ -374,7 +374,7 @@ window.tmTemaCSS = function(){
     <!-- CSS unido + minificado (generado por scripts/build_css.py vía GitHub Action).
          Para editar estilos, edita los CSS fuente en /css y la Action regenera este bundle. -->
 
-    <link rel="stylesheet" href="css/bundle.css?v=f62a1ca2">
+    <link rel="stylesheet" href="css/bundle.css?v=da3901e0">
     <script>if (document.documentElement.getAttribute('data-tema')) tmTemaCSS();</script>
 
     <!-- Styles moved to bundle.css -->
@@ -517,6 +517,25 @@ body:has(#productDetailModal.modal-show) .tm-bot-bubble{bottom:104px!important}
 .tm-barra{z-index:2200!important;pointer-events:auto!important}
 #productDetailModal .detail-sticky-cta{bottom:calc(var(--tm-barra-h,62px) + var(--tm-barra-sep,12px) + 10px + env(safe-area-inset-bottom,0px))!important}
 body:has(#productDetailModal.modal-show) .tm-bot-bubble{bottom:calc(var(--tm-barra-sep,12px) + 3px + env(safe-area-inset-bottom,0px))!important}
+}
+
+/* Yan 13:23: modal congelado, foto cortada arriba y barra tapando.
+   Causa: padding-bottom en el contenedor + contenido a 94vh centrado en
+   flex empujaba la foto fuera por arriba y dejaba el scroll sin recorrido
+   util; la barra y el CTA flotaban sobre el contenido. Ahora en movil el
+   modal ocupa solo el area sobre la barra, el contenido llena ese area y
+   es el unico scroll (pan-y), y Pedir queda sticky dentro, sin solapes. */
+@media(max-width:768px){
+#productDetailModal{position:fixed!important;top:0!important;left:0!important;right:0!important;bottom:calc(var(--tm-barra-h,62px) + var(--tm-barra-sep,12px) + env(safe-area-inset-bottom,0px))!important;height:auto!important;max-height:none!important;padding:0!important;margin:0!important;display:flex!important;align-items:stretch!important;justify-content:center!important;overflow:hidden!important;pointer-events:auto!important}
+#productDetailModal.hidden{display:none!important;pointer-events:none!important}
+#productDetailModal .detail-modal-content{width:100%!important;max-width:100%!important;height:100%!important;max-height:100%!important;margin:0!important;border-radius:0!important;overflow-x:hidden!important;overflow-y:auto!important;-webkit-overflow-scrolling:touch!important;overscroll-behavior:contain!important;touch-action:pan-y!important;pointer-events:auto!important;scroll-padding-bottom:96px!important}
+#productDetailModal .detail-skeleton.hide{opacity:0!important;visibility:hidden!important;pointer-events:none!important}
+#productDetailModal .detail-image-wrap{padding:14px 14px 0!important;flex:none!important}
+#productDetailModal .detail-img-frame{height:auto!important;aspect-ratio:1/1!important;max-height:min(340px,88vw)!important;padding:18px!important;box-sizing:border-box!important}
+#productDetailModal .detail-img{touch-action:pan-y!important}
+#productDetailModal .detail-sticky-cta{position:sticky!important;left:auto!important;right:auto!important;bottom:0!important;width:auto!important;margin-top:14px!important;z-index:20!important}
+#productDetailModal .detail-body{padding-bottom:18px!important}
+.tm-barra{z-index:2200!important;pointer-events:auto!important}
 }
 </style>
 </head>
@@ -2050,7 +2069,7 @@ body:has(#productDetailModal.modal-show) .tm-bot-bubble{bottom:calc(var(--tm-bar
         </button>
     </nav>
 
-    <script src="js/tm-bundle.js?v=e7151b6a" defer></script>
+    <script src="js/tm-bundle.js?v=8e04c7a6" defer></script>
 
     <!-- Agente de chat: separado del bundle (62 KB min) porque no hace falta
          para el primer render del catálogo. Carga con su propio <script defer>
