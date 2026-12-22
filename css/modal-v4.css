@@ -1523,3 +1523,17 @@ body.light-mode #productDetailModal .detail-price-main .dp-sym,body.light-mode #
 #productDetailModal .tm-feat li{display:flex!important;width:auto!important;flex:none!important}
 #productDetailModal .tm-feat-img{max-width:30%!important;height:118px!important}
 @media(max-width:380px){#productDetailModal .tm-tiers .categoria-btn{font-size:13.5px!important}#productDetailModal #detailCartBtn{font-size:13px!important}}
+
+/* Yan 03:03: sin foto picada en caracteristicas, ficha con aire */
+#productDetailModal .tm-feat-img{display:none!important}
+#productDetailModal .tm-feat{min-height:0!important;padding:18px!important}
+#productDetailModal .tm-feat ul{width:100%!important}
+#productDetailModal .tm-feat li{margin:13px 0!important;line-height:1.45!important}
+#productDetailModal .tmf-sec{padding:18px!important;margin-top:14px!important}
+#productDetailModal .tmf-r{padding:14px 2px!important}
+#productDetailModal .tmf-r:first-child{border-top:0!important}
+#productDetailModal .tmf-k{margin-bottom:5px!important;line-height:1.35!important}
+#productDetailModal .tmf-v{line-height:1.45!important;margin-top:0!important}
+#productDetailModal .tmf-n{line-height:1.4!important;margin-top:3px!important}
+#productDetailModal .tmf-lista li,#productDetailModal .tmf-c{line-height:1.5!important;margin:12px 0!important}
+#productDetailModal .tmf-sec h4{margin:0 0 8px!important}
