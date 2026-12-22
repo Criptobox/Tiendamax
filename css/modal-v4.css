@@ -1507,3 +1507,19 @@ body.light-mode #productDetailModal .detail-price-main .dp-sym,body.light-mode #
 #productDetailModal .dsc-buy-btn{flex:1!important;height:58px!important;border-radius:99px!important;background:linear-gradient(100deg,#128c4a,#22c55e 55%,#25d366)!important;color:#fff!important;font:900 17px Inter,system-ui,sans-serif!important}
 @media(max-width:380px){#productDetailModal #detailProductName{font-size:23px!important}#productDetailModal .dp-sym,#productDetailModal .dp-num{font-size:28px!important}#productDetailModal .detail-price-mn{font-size:15.5px!important}#productDetailModal .detail-actions-row{grid-template-columns:108px minmax(0,1fr)!important}#productDetailModal #detailQtyRow,#productDetailModal .detail-qty-stepper{width:108px!important}#productDetailModal #detailCartBtn{font-size:13.5px!important}#productDetailModal .tm-tiers .categoria-btn{font-size:14.5px!important}#productDetailModal .tm-feat li{font-size:13.5px!important}#productDetailModal .tm-feat ul{width:62%!important}#productDetailModal .tm-feat-img{height:118px!important;max-width:31%!important}}
 
+
+/* Fix captura Yan 02:52: nada se sale ni se solapa */
+#productDetailModal #detailProductStock{max-width:47%!important;font-size:12px!important;padding:7px 9px!important}
+#productDetailModal .detail-zoom-hint{max-width:43%!important;font-size:12px!important;padding:7px 9px!important}
+#productDetailModal .detail-price-card{grid-template-columns:minmax(0,.98fr) minmax(0,1.02fr)!important;padding:12px 4px!important;overflow:hidden!important}
+#productDetailModal .dp-sym,#productDetailModal .dp-num{font-size:clamp(25px,7.4vw,33px)!important;color:#fff!important}
+#productDetailModal .dp-cur{padding:4px 7px!important;font-size:11px!important}
+#productDetailModal .detail-price-mn{font-size:clamp(14px,4.3vw,18px)!important}
+#productDetailModal .tm-tiers .categoria-btn{white-space:nowrap!important;padding:0 6px!important;font-size:15px!important;overflow:hidden!important;text-overflow:ellipsis!important}
+#productDetailModal #detailCartBtn::before,#productDetailModal #detailCartBtn::after{content:none!important;display:none!important}
+#productDetailModal #detailCartBtn{font-size:14.5px!important;padding:0 10px!important;overflow:hidden!important}
+#productDetailModal .detail-spec-badges.tm-feat{display:block!important}
+#productDetailModal .tm-feat ul{display:block!important;width:66%!important}
+#productDetailModal .tm-feat li{display:flex!important;width:auto!important;flex:none!important}
+#productDetailModal .tm-feat-img{max-width:30%!important;height:118px!important}
+@media(max-width:380px){#productDetailModal .tm-tiers .categoria-btn{font-size:13.5px!important}#productDetailModal #detailCartBtn{font-size:13px!important}}
