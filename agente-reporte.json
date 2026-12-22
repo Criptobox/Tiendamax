@@ -1,10 +1,10 @@
 {
-  "generado": "2026-12-21T18:28:06.459857+00:00",
-  "productos": 225,
-  "urgentes": 44,
+  "generado": "2026-12-22T16:22:22.602619+00:00",
+  "productos": 242,
+  "urgentes": 57,
   "advertencias": 0,
-  "info": 18,
-  "resumen": "Anoche revisé tus 225 productos y encontré 44 urgente(s), 18 de info.",
+  "info": 20,
+  "resumen": "Anoche revisé tus 242 productos y encontré 57 urgente(s), 20 de info.",
   "detalle": [
     {
       "tipo": "nombre",
@@ -227,6 +227,71 @@
       "detalle": "→ Cargador BIEN 60V 10A Para Batería de Gel"
     },
     {
+      "tipo": "nombre",
+      "nombre": "Sistema de Freno Delantero para Moto (sin Disco)",
+      "detalle": "→ Sistema de Freno Delantero Para Moto (Sin Disco)"
+    },
+    {
+      "tipo": "nombre",
+      "nombre": "Sistema de Freno Trasero para Moto (con Disco)",
+      "detalle": "→ Sistema de Freno Trasero Para Moto (Con Disco)"
+    },
+    {
+      "tipo": "nombre",
+      "nombre": "Amortiguadores GN125 (pareja)",
+      "detalle": "→ Amortiguadores GN125 (Pareja)"
+    },
+    {
+      "tipo": "nombre",
+      "nombre": "Portacelular para Moto Rojo",
+      "detalle": "→ Portacelular Para Moto Rojo"
+    },
+    {
+      "tipo": "desc",
+      "nombre": "Cautín",
+      "detalle": "solo 36 caracteres"
+    },
+    {
+      "tipo": "nombre",
+      "nombre": "Candado para Disco de Moto",
+      "detalle": "→ Candado Para Disco de Moto"
+    },
+    {
+      "tipo": "nombre",
+      "nombre": "Alarma para Moto Eléctrica 48V-72V",
+      "detalle": "→ Alarma Para Moto Eléctrica 48V-72V"
+    },
+    {
+      "tipo": "nombre",
+      "nombre": "Manillas Regulables Robóticas Roja (pareja)",
+      "detalle": "→ Manillas Regulables Robóticas Roja (Pareja)"
+    },
+    {
+      "tipo": "nombre",
+      "nombre": "Manillas Regulables Robóticas Azul (pareja)",
+      "detalle": "→ Manillas Regulables Robóticas Azul (Pareja)"
+    },
+    {
+      "tipo": "nombre",
+      "nombre": "Manillas Regulables Robóticas Plateada (pareja)",
+      "detalle": "→ Manillas Regulables Robóticas Plateada (Pareja)"
+    },
+    {
+      "tipo": "nombre",
+      "nombre": "Manillas Regulables Robóticas Dorada (pareja)",
+      "detalle": "→ Manillas Regulables Robóticas Dorada (Pareja)"
+    },
+    {
+      "tipo": "nombre",
+      "nombre": "Manillas Regulables Robóticas Verde (pareja)",
+      "detalle": "→ Manillas Regulables Robóticas Verde (Pareja)"
+    },
+    {
+      "tipo": "nombre",
+      "nombre": "Espiga de Timón Robótico Roja con Soporte",
+      "detalle": "→ Espiga de Timón Robótico Roja Con Soporte"
+    },
+    {
       "tipo": "stock_bajo",
       "nombre": "Controlador MPPT 100A POWMR",
       "detalle": "quedan 2"
@@ -239,71 +304,6 @@
     {
       "tipo": "stock_bajo",
       "nombre": "Cerradura Inteligente Biométrica con Huella y Teclado",
-      "detalle": "quedan 2"
-    },
-    {
-      "tipo": "stock_bajo",
-      "nombre": "Controlador Solar de 60 Amp POWMR M60 ULTRA",
-      "detalle": "quedan 3"
-    },
-    {
-      "tipo": "stock_bajo",
-      "nombre": "Gorro de Buceo / Capucha de Neopreno Gianso 3MM",
-      "detalle": "quedan 2"
-    },
-    {
-      "tipo": "stock_bajo",
-      "nombre": "TP-Link Archer C54",
-      "detalle": "quedan 1"
-    },
-    {
-      "tipo": "stock_bajo",
-      "nombre": "Inversor Tataliken 4000W (24V)",
-      "detalle": "quedan 1"
-    },
-    {
-      "tipo": "stock_bajo",
-      "nombre": "Cámara Solar QW8-WIFI",
-      "detalle": "quedan 2"
-    },
-    {
-      "tipo": "stock_bajo",
-      "nombre": "Controlador MPPT Boost 1200W",
-      "detalle": "quedan 3"
-    },
-    {
-      "tipo": "stock_bajo",
-      "nombre": "Bielmeier FLUXMAX140 110V 140A Máquina de Soldadura Multiproceso 3 en 1",
-      "detalle": "quedan 2"
-    },
-    {
-      "tipo": "stock_bajo",
-      "nombre": "TP-Link RE705X / RE605X (Repetidor)",
-      "detalle": "quedan 2"
-    },
-    {
-      "tipo": "stock_bajo",
-      "nombre": "Binoculares de Visión Nocturna Digital 4K 36MP",
-      "detalle": "quedan 1"
-    },
-    {
-      "tipo": "stock_bajo",
-      "nombre": "Cámara de reversa",
-      "detalle": "quedan 2"
-    },
-    {
-      "tipo": "stock_bajo",
-      "nombre": "Fluido ATF Fanfaro ATF III 8603 (4 L)",
-      "detalle": "quedan 3"
-    },
-    {
-      "tipo": "stock_bajo",
-      "nombre": "Cámara Dahua Dual Light",
-      "detalle": "quedan 3"
-    },
-    {
-      "tipo": "stock_bajo",
-      "nombre": "Aceite de Motor Fanfaro 15W-40 (5 L)",
       "detalle": "quedan 2"
     }
   ]
