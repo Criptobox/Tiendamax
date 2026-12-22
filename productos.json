@@ -4450,7 +4450,7 @@
     ],
     "categoria": "WIFI",
     "subcategoria": "ROUTERS",
-    "stock": 1,
+    "stock": 0,
     "masVendido": false,
     "usado": true,
     "slug": "tplink-archer-c54",
@@ -4459,7 +4459,7 @@
     "almacenId": "alm_1796605239010",
     "garantia": "",
     "devolucion": false,
-    "rev": 1797431115194,
+    "rev": 1797982472555,
     "specs": [
       "⚡ AC1200 Doble Banda",
       "📶 4 Antenas Externas",
