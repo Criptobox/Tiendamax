@@ -363,7 +363,7 @@ window.tmTemaCSS = function(){
     <noscript><link rel="stylesheet" href="css/fonts.css?v=8b616cbe"></noscript>
 
     <!-- Preload del bundle JS del núcleo (generado por scripts/build_js_bundle.py) -->
-    <link rel="preload" href="js/tm-bundle.js?v=6479dd49" as="script">
+    <link rel="preload" href="js/tm-bundle.js?v=8e04c7a6" as="script">
 
     <!-- Preload del catálogo: la foto hero (fetchpriority=high) no puede pedirse
          hasta que este JSON responda y arme el <img>; sin este preload, el
@@ -374,7 +374,7 @@ window.tmTemaCSS = function(){
     <!-- CSS unido + minificado (generado por scripts/build_css.py vía GitHub Action).
          Para editar estilos, edita los CSS fuente en /css y la Action regenera este bundle. -->
 
-    <link rel="stylesheet" href="css/bundle.css?v=17bc7919">
+    <link rel="stylesheet" href="css/bundle.css?v=da3901e0">
     <script>if (document.documentElement.getAttribute('data-tema')) tmTemaCSS();</script>
 
     <!-- Styles moved to bundle.css -->
@@ -436,7 +436,10 @@ window.tmTemaCSS = function(){
 #productDetailModal .detail-qty-stepper span{min-width:30px!important;text-align:center!important;color:#fff!important;font:850 19px Inter,system-ui,sans-serif!important}
 #productDetailModal #detailCartBtn{display:flex!important;align-items:center!important;justify-content:center!important;gap:8px!important;width:100%!important;height:56px!important;min-width:0!important;border-radius:99px!important;border:0!important;background:linear-gradient(100deg,#ff6500,#ff8a00 55%,#ffa200)!important;color:#fff!important;font:900 15px Inter,system-ui,sans-serif!important;box-shadow:0 14px 28px rgba(255,106,0,.30)!important;cursor:pointer!important}
 #productDetailModal #detailCartBtn.en-carrito{background:linear-gradient(100deg,#128c4a,#22c55e)!important}
-#productDetailModal #detailCartBtn svg{width:22px!important;height:22px!important}
+#productDetailModal #detailCartBtn::after{content:none!important;display:none!important}
+#productDetailModal #detailCartBtn{box-sizing:border-box!important;padding:0 16px!important;overflow:visible!important;white-space:nowrap!important}
+#productDetailModal #detailCartBtn svg{flex:0 0 22px!important;width:22px!important;height:22px!important;overflow:visible!important}
+#productDetailModal #detailCartBtn span{white-space:nowrap!important}
 #productDetailModal #detailBuyBtn:not(:disabled){display:none!important}
 #productDetailModal #detailBuyBtn:disabled{display:flex!important;grid-column:1/-1!important;height:54px!important;border-radius:99px!important;align-items:center!important;justify-content:center!important}
 #productDetailModal .contador-personas{margin:10px 2px 0!important;color:#94a3b8!important;font:650 13px Inter,system-ui,sans-serif!important}
@@ -1993,7 +1996,7 @@ window.tmTemaCSS = function(){
         </button>
     </nav>
 
-    <script src="js/tm-bundle.js?v=6479dd49" defer></script>
+    <script src="js/tm-bundle.js?v=8e04c7a6" defer></script>
 
     <!-- Agente de chat: separado del bundle (62 KB min) porque no hace falta
          para el primer render del catálogo. Carga con su propio <script defer>
