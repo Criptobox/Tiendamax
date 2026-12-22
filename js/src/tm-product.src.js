@@ -1176,6 +1176,9 @@ if (_detailPrecioMNEl) {
     // La tarjeta completa es el contenedor que hace scroll en el diseño v4.
     const detailScroll = modal.querySelector('.detail-modal-content') || modal.querySelector('.detail-body');
     if (detailScroll) detailScroll.scrollTop = 0;
+    var _sk = document.getElementById('detailSkeleton');
+    if (_sk) _sk.classList.add('hide');
+    requestAnimationFrame(() => { if (detailScroll) detailScroll.scrollTop = 0; });
     if (typeof tmAbrirFocusTrap === 'function') tmAbrirFocusTrap(modal);
 }
 
