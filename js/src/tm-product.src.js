@@ -399,7 +399,7 @@ function _tmPintarPreciosDetalle() {
       if (esMN || !tasa) {
          _detailPrecioMNEl.style.display = 'none';
       } else {
-         _detailPrecioMNEl.textContent = `≈ ${tmMN(precioUnit * tasa)} MN` + (hasOrig? ` ·`: '');
+         _detailPrecioMNEl.textContent = `≈ ${tmMN(precioUnit * tasa)} CUP` + (hasOrig? ` ·`: '');
          _detailPrecioMNEl.style.display = 'inline';
       }
    }
@@ -410,7 +410,7 @@ function _tmPintarPreciosDetalle() {
       const tasa = typeof getTasaMNPara === 'function'? getTasaMNPara(p): (typeof getTasaMN === 'function'? getTasaMN(): 0);
       if (stickyPrice) stickyPrice.textContent = _stickyMN? `${tmMN(total)} MN`: `$${Number(total || 0).toFixed(2)}`;
       if (stickyPriceSub) {
-           stickyPriceSub.textContent = (!_stickyMN && tasa > 0)? `≈ ${tmMN(total * tasa)} MN`: '';
+           stickyPriceSub.textContent = (!_stickyMN && tasa > 0)? `≈ ${tmMN(total * tasa)} CUP`: '';
       }
    }
 }
@@ -439,7 +439,7 @@ function _tmPintarTramosDetalle() {
    if (!wrap.isConnected) fila.after(wrap);
    const cant = Math.max(1, safeNum(_detalleCantidad) || 1);
    const activo = _tmTramoDe(p, cant);
-   let html = '<div>PRECIO POR CANTIDAD</div><div>';
+   let html = '<div class="tm-tiers-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2H2v10l9.3 9.3a1 1 0 0 0 1.4 0l8.6-8.6a1 1 0 0 0 0-1.4Z"/><circle cx="7" cy="7" r="1.4" fill="currentColor"/></svg>PRECIO POR CANTIDAD</div><div class="tm-tiers">';
    for (let i = 0; i < tramos.length; i++) {
         const t = tramos[i] || {};
       const desde = parseFloat(t.desde) || 0;
@@ -449,14 +449,14 @@ function _tmPintarTramosDetalle() {
    html += '</div>';
    const sig = tramos.findIndex(function (t) { return (parseFloat(t && t.desde) || 0) > cant; });
    if (sig < 0) {
-        html += '<button type="button" class="detail-ahorro" disabled>Ya tienes el mejor precio</button>';
+        html += '<button type="button" class="detail-ahorro tm-gift" disabled>Ya tienes el mejor precio</button>';
    } else {
         const tSig = tramos[sig] || {};
       const desdeSig = parseFloat(tSig.desde) || 0;
       const precioSig = parseFloat(tSig.precio) || 0;
       const unit = precioPorCantidad(p, cant);
       const ahorro = Math.max(0, (unit - precioSig) * desdeSig);
-        html += `<button type="button" class="detail-ahorro" data-desde="${desdeSig}">Lleva ${desdeSig - cant} más y paga $${precioSig.toFixed(2)} c/u · ahorra $${ahorro.toFixed(2)}</button>`;
+        html += `<button type="button" class="detail-ahorro tm-gift" data-desde="${desdeSig}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="8" width="18" height="4"/><path d="M5 12v9h14v-9M12 8v13M12 8s-4 0-4-2.5S12 3 12 8Zm0 0s4 0 4-2.5S12 3 12 8Z"/></svg><span>Lleva ${desdeSig - cant} más y paga $${precioSig.toFixed(2)} c/u · ahorra $${ahorro.toFixed(2)}</span></button>`;
    }
    wrap.innerHTML = html;
 }
@@ -479,7 +479,7 @@ function _tmDetalleCartSvg(enCarro) {
 }
 function _tmSyncDetalleCart(btn, enCarro) {
     if (!btn) return;
-    btn.innerHTML = _tmDetalleCartSvg(enCarro);
+    btn.innerHTML = _tmDetalleCartSvg(enCarro) + '<span>' + (enCarro ? 'En el carrito' : 'Añadir al carrito') + '</span>';
     btn.classList.toggle('en-carrito', enCarro);
 }
 function detalleToggleFav(ev) {
@@ -546,7 +546,7 @@ function abrirDetalleProducto(id) {
     // en las dos últimas palabras (aquí sí, el título es el ancla visual del
     // modal). tmNombreHTML escapa el texto; los paths del SVG son constantes.
     const _dpn = document.getElementById('detailProductName');
-    if (typeof tmNombreHTML === 'function') _dpn.innerHTML = tmNombreHTML(p.nombre, { acento: true });
+    if (typeof tmNombreHTML === 'function') _dpn.innerHTML = tmNombreHTML(p.nombre, { acento: false });
     else _dpn.textContent = p.nombre;
 
     // Imagen + galería (reset zoom)
@@ -641,7 +641,7 @@ if (_detailPrecioMNEl) {
     if (_esMN) {
         _detailPrecioMNEl.style.display = 'none';
     } else if (_tasaModal > 0) {
-        const _mnTxt = `≈ ${tmMN(precioUnit * _tasaModal)} MN`;
+        const _mnTxt = `≈ ${tmMN(precioUnit * _tasaModal)} CUP`;
         _detailPrecioMNEl.textContent = _hasPrecioOrigLinea ? `${_mnTxt} ·` : _mnTxt;
         _detailPrecioMNEl.style.display = 'inline';
     } else {
@@ -754,14 +754,14 @@ if (_detailPrecioMNEl) {
             if (idx > 0 && idx < str.length - 1) {
                 const label = str.slice(0, idx).trim();
                 const value = str.slice(idx + 1).trim();
-                return `<div class="dsr-row"><span class="dsr-label">${ico}<span>${escapeHtml(label)}</span></span><span class="dsr-value">${escapeHtml(value)}</span></div>`;
+                return `<li><span class="tm-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg></span><span><b>${escapeHtml(label)}:</b> ${escapeHtml(value)}</span></li>`;
             }
-            return `<div class="dsr-row dsr-nolabel"><span class="dsr-value">${ico}<span>${escapeHtml(str)}</span></span></div>`;
+            return `<li><span class="tm-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg></span><span>${escapeHtml(str)}</span></li>`;
         });
         // Garantía se muestra en la tarjeta de confianza de arriba (#detailTrustBadges) — no repetir acá.
         if (rows.length > 0) {
-            specBadgesEl.className = 'detail-spec-badges detail-spec-table';
-            specBadgesEl.innerHTML = rows.join('');
+            specBadgesEl.className = 'detail-spec-badges tm-feat';
+            specBadgesEl.innerHTML = '<h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg>CARACTERÍSTICAS PRINCIPALES</h3><ul>' + rows.join('') + '</ul>' + (p.imagen ? '<img class="tm-feat-img" src="' + escapeAttr(p.imagen) + '" alt="" loading="lazy">' : '');
             specBadgesEl.style.display = 'block';
         } else {
             specBadgesEl.innerHTML = '';
@@ -901,8 +901,8 @@ if (_detailPrecioMNEl) {
     const trustBadgesEl = document.getElementById('detailTrustBadges');
     if (trustBadgesEl) {
         const cards = [
-            { ic: _tmTrustIconSvg('shipping'), t: 'Envío', s: escapeHtml((typeof getEnvioTexto === 'function') ? getEnvioTexto() : 'Según zona') },
-            { ic: _tmTrustIconSvg('payment'), t: 'Pago seguro', s: 'Contra entrega' }
+            { ic: _tmTrustIconSvg('shipping'), t: 'Mensajería Habana', s: '' },
+            { ic: _tmTrustIconSvg('payment'), t: 'Pago al recibir', s: '' }
         ];
         const _garantiaCorta = _tmGarantiaCorta(p.garantia);
         if (_garantiaCorta) {
@@ -923,13 +923,13 @@ if (_detailPrecioMNEl) {
         try {
             const _esEscritorio = window.matchMedia && window.matchMedia('(min-width:768px)').matches;
             const _foto = document.querySelector('#productDetailModal .detail-image-wrap');
-            const _pills = document.querySelector('#productDetailModal .detail-share-pills');
+            const _pills = document.querySelector('#productDetailModal .detail-price-card');
             if (_esEscritorio && _foto) {
                 _foto.appendChild(trustBadgesEl);
                 trustBadgesEl.classList.add('dtb-en-foto');
             } else if (_pills && _pills.parentNode) {
                 // Volver a su sitio original (por si se abrió antes en escritorio)
-                _pills.parentNode.insertBefore(trustBadgesEl, _pills);
+                _pills.after(trustBadgesEl);
                 trustBadgesEl.classList.remove('dtb-en-foto');
             }
         } catch (e) { /* si algo falla, se queda donde estaba */ }
@@ -1130,7 +1130,7 @@ if (_detailPrecioMNEl) {
         } else {
             cartRowEl.style.display = '';
             const enCarro = carrito.some(x => x.id === p.id);
-            cartRowEl.className = 'detail-cta-icon' + (enCarro ? ' en-carrito' : '');
+            cartRowEl.className = 'detail-add-cart' + (enCarro ? ' en-carrito' : '');
             _tmSyncDetalleCart(cartRowEl, enCarro);
             cartRowEl.title = enCarro ? 'En el carrito — ver carrito' : 'Agregar al carrito';
             cartRowEl.setAttribute('aria-label', cartRowEl.title);
@@ -1140,7 +1140,7 @@ if (_detailPrecioMNEl) {
                     abrirCarrito();
                 } else {
                     agregarAlCarrito(p.id, _detalleCantidad, cartRowEl);
-                    cartRowEl.className = 'detail-cta-icon en-carrito';
+                    cartRowEl.className = 'detail-add-cart en-carrito';
                     _tmSyncDetalleCart(cartRowEl, true);
                     cartRowEl.title = 'En el carrito — ver carrito';
                 }
