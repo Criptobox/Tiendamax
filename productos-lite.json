@@ -2263,6 +2263,7 @@
     "devolucion": false,
     "rev": 1797009775590,
     "specs": [
+      "📡 Ubiquiti",
       "❌ Sin POE",
       "🌐 Enlaces de Alto Rendimiento",
       "🚀 Velocidad de 450+ Mbps"
@@ -2564,6 +2565,7 @@
     "devolucion": false,
     "rev": 1797009775590,
     "specs": [
+      "📡 Ubiquiti",
       "⚡ 5 GHz airMAX Alta Eficiencia",
       "📶 Antena Direccional Integrada",
       "🔌 Puertos Ethernet con PoE Pasivo"
@@ -2682,6 +2684,7 @@
     "devolucion": false,
     "rev": 1797009775590,
     "specs": [
+      "📡 Ubiquiti",
       "⚡ 2.4 GHz airMAX de Alto Rendimiento",
       "📶 Antena Direccional Integrada de Doble Polarización",
       "🔌 Conectividad Ethernet con Soporte PoE Pasivo"
@@ -2946,6 +2949,7 @@
     "devolucion": false,
     "rev": 1797009775590,
     "specs": [
+      "📡 Ubiquiti",
       "⚡ 2.4 GHz airMAX de Alto Rendimiento",
       "📶 Antena Direccional Integrada de Doble Polarización",
       "🔌 Conectividad Ethernet con Soporte PoE Pasivo"
@@ -3114,6 +3118,7 @@
     "devolucion": false,
     "rev": 1797009775590,
     "specs": [
+      "📡 Ubiquiti",
       "📡 8 dBi antena integrada",
       "🔌 10/100 Mbps Ethernet",
       "🔌 24V PoE"
@@ -6867,7 +6872,7 @@
       "https://tiendamax.org/imagenes/img_1797869008000.webp"
     ],
     "categoria": "MOTOS",
-    "subcategoria": "ACCESORIOS",
+    "subcategoria": "ALARMAS",
     "stock": 40,
     "masVendido": false,
     "usado": false,
