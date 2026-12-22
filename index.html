@@ -363,7 +363,7 @@ window.tmTemaCSS = function(){
     <noscript><link rel="stylesheet" href="css/fonts.css?v=8b616cbe"></noscript>
 
     <!-- Preload del bundle JS del núcleo (generado por scripts/build_js_bundle.py) -->
-    <link rel="preload" href="js/tm-bundle.js?v=eb57dd2b" as="script">
+    <link rel="preload" href="js/tm-bundle.js?v=8e04c7a6" as="script">
 
     <!-- Preload del catálogo: la foto hero (fetchpriority=high) no puede pedirse
          hasta que este JSON responda y arme el <img>; sin este preload, el
@@ -374,7 +374,7 @@ window.tmTemaCSS = function(){
     <!-- CSS unido + minificado (generado por scripts/build_css.py vía GitHub Action).
          Para editar estilos, edita los CSS fuente en /css y la Action regenera este bundle. -->
 
-    <link rel="stylesheet" href="css/bundle.css?v=eff4e0d9">
+    <link rel="stylesheet" href="css/bundle.css?v=da3901e0">
     <script>if (document.documentElement.getAttribute('data-tema')) tmTemaCSS();</script>
 
     <!-- Styles moved to bundle.css -->
@@ -494,6 +494,16 @@ window.tmTemaCSS = function(){
 #productDetailModal .tmf-n{line-height:1.4!important;margin-top:3px!important}
 #productDetailModal .tmf-lista li,#productDetailModal .tmf-c{line-height:1.5!important;margin:12px 0!important}
 #productDetailModal .tmf-sec h4{margin:0 0 8px!important}
+
+/* Yan 03:20: Max sobre modal, foto entera */
+.tm-bot-bubble,.tm-bot-label{z-index:100002!important;pointer-events:auto!important}
+.tm-bot-panel{z-index:100003!important;pointer-events:auto!important}
+body:has(#productDetailModal.modal-show) .tm-bot-bubble{bottom:104px!important}
+#productDetailModal .detail-image-wrap{padding:14px 14px 0!important}
+#productDetailModal .detail-img-frame{height:auto!important;aspect-ratio:1/1!important;max-height:min(360px,92vw)!important;padding:16px!important;box-sizing:border-box!important;display:flex!important;align-items:center!important;justify-content:center!important}
+#productDetailModal .detail-img{width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;object-fit:contain!important;object-position:center center!important}
+#productDetailModal .detail-img:not(.zoomed){transform:none!important}
+#productDetailModal .tmf-r::before,#productDetailModal .tmf-lista li::before{content:none!important}
 </style>
 </head>
 <body class="tm-no-oferta-banner tm-con-barra">
@@ -2026,7 +2036,7 @@ window.tmTemaCSS = function(){
         </button>
     </nav>
 
-    <script src="js/tm-bundle.js?v=eb57dd2b" defer></script>
+    <script src="js/tm-bundle.js?v=8e04c7a6" defer></script>
 
     <!-- Agente de chat: separado del bundle (62 KB min) porque no hace falta
          para el primer render del catálogo. Carga con su propio <script defer>
