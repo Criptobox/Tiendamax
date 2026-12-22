@@ -154,8 +154,12 @@ for (const q of ['quiero un inversor para nevera', 'inversor para nevera', 'este
   ok(/no vendo/.test(a.texto) && !a.nombres.some(n => /YOAZAKI/.test(n)),
      '«batería de moto eléctrica» no vende la moto: ' + a.nombres.join(' | ')); }
 { const a = una('alarma');
-  ok(/Alarma como tal/.test(a.texto) && /no tengo/.test(a.texto),
-     '«alarma» dice que no hay alarma como tal: ' + a.texto.slice(0, 140)); }
+  ok(a.nombres.some(n=>/Alarma/.test(n)),'«alarma» ofrece alarma moto: '+a.texto.slice(0,140)); }
+// «disco» tiene dos formas en moto: candado para disco y freno de disco.
+// Las dos tienen que salir, no solo una.
+{ const a = una('disco');
+  ok(a.nombres.some(n=>/Candado para Disco/.test(n)) && a.nombres.some(n=>/Freno.*disco/i.test(n)),
+     '«disco» ofrece candado y freno: ' + a.nombres.join(' | ')); }
 { const a = una('gomas de moto');
   ok(/no vendo/.test(a.texto), '«gomas de moto» dice que no hay: ' + a.texto.slice(0, 100)); }
 
