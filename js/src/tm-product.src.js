@@ -1121,8 +1121,13 @@ if (_detailPrecioMNEl) {
             cartRowEl = document.createElement('button');
             cartRowEl.id = 'detailCartBtn';
             cartRowEl.type = 'button';
-            // insertar antes del botón Pedir (después del corazón)
-            ctaRow.insertBefore(cartRowEl, detailBuyRow);
+            // Insertar antes del botón Pedir, en SU padre real: en el modal
+            // nuevo Pedir vive dentro de .detail-actions-row, no es hijo
+            // directo de #detailCtaRow; insertBefore sobre ctaRow lanzaba
+            // NotFoundError y el modal nunca llegaba a abrirse.
+            detailBuyRow.parentNode.insertBefore(cartRowEl, detailBuyRow);
+        } else if (cartRowEl.parentNode !== detailBuyRow.parentNode) {
+            detailBuyRow.parentNode.insertBefore(cartRowEl, detailBuyRow);
         }
         // Sin stock: no se puede agregar al carrito → ocultar
         if (p.stock === 0) {
