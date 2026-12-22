@@ -2728,28 +2728,33 @@
     "id": 1778547461235,
     "nombre": "Mannol ts - 4 SHPD 15W - 40 7104. 5L",
     "precioActual": 30,
+    "precioOriginal": 0,
+    "descuento": 0,
     "imagen": "https://tiendamax.org/imagenes/img_1783919083218.webp",
+    "imagenes": [
+      "https://tiendamax.org/imagenes/img_1783919083218.webp"
+    ],
     "categoria": "LUBRICANTES",
     "subcategoria": "ACEITE DE MOTOR",
-    "stock": 51,
+    "stock": 50,
     "masVendido": false,
     "usado": false,
-    "garantia": "",
-    "devolucion": false,
-    "descuento": 0,
     "slug": "mannol-ts4-15w40-7104-5l",
-    "seoTitle": "Mannol ts - 4 SHPD 15W - 40 7104. 5L en Cuba | TiendaMax",
-    "seoDescription": "Mannol ts - 4 SHPD 15W - 40 7104 5L 15W-40, 5 L, API CI-4 Plus/CH-4/SL / ACEA E7 en Cuba. El cambio de aceite de camiones y motores diésel.",
-    "precioOriginal": 0,
     "comision": 1.5,
     "comisionMoneda": "USD",
+    "garantia": "",
+    "devolucion": false,
+    "rev": 1797920536655,
     "specs": [
       "🛢️ Viscosidad: SAE 15W-40",
       "💧 Contenido: 5 L",
       "🛡️ API CI-4 Plus/CH-4/SL / ACEA E7"
     ],
-    "imagenes": [
-      "https://tiendamax.org/imagenes/img_1783919083218.webp"
+    "descripcion": "Para el cambio de aceite protegiendo el motor desde el arranque: Mannol ts - 4 SHPD 15W - 40 7104 5L, 15W-40, 5 L. Cumple API CI-4 Plus/CH-4/SL / ACEA E7; el cambio de aceite de camiones y motores diésel de trabajo.",
+    "seoTitle": "Mannol ts - 4 SHPD 15W - 40 7104. 5L en Cuba | TiendaMax",
+    "seoDescription": "Mannol ts - 4 SHPD 15W - 40 7104 5L 15W-40, 5 L, API CI-4 Plus/CH-4/SL / ACEA E7 en Cuba. El cambio de aceite de camiones y motores diésel.",
+    "slugsAnteriores": [
+      "mannol-ts-4-15w40-7104-5l"
     ],
     "ficha": [
       {
@@ -2773,17 +2778,6 @@
         "v": "El cambio de aceite de camiones"
       }
     ],
-    "idealPara": [
-      "El cambio de aceite de camiones y motores diésel de trabajo."
-    ],
-    "incluye": [
-      "1x Mannol ts - 4 SHPD 15W - 40 7104. 5L"
-    ],
-    "slugsAnteriores": [
-      "mannol-ts-4-15w40-7104-5l"
-    ],
-    "rev": 1797009775590,
-    "descripcion": "Para el cambio de aceite protegiendo el motor desde el arranque: Mannol ts - 4 SHPD 15W - 40 7104 5L, 15W-40, 5 L. Cumple API CI-4 Plus/CH-4/SL / ACEA E7; el cambio de aceite de camiones y motores diésel de trabajo.",
     "caracteristicas": [
       {
         "t": "Viscosidad 15W-40",
@@ -2797,6 +2791,12 @@
         "t": "Envase de 5 L",
         "d": "para el cambio completo o rellenar"
       }
+    ],
+    "idealPara": [
+      "El cambio de aceite de camiones y motores diésel de trabajo."
+    ],
+    "incluye": [
+      "1x Mannol ts - 4 SHPD 15W - 40 7104. 5L"
     ]
   },
   {
@@ -10254,7 +10254,7 @@
     ],
     "categoria": "WIFI",
     "subcategoria": "ANTENAS Y CPE",
-    "stock": 6,
+    "stock": 2,
     "masVendido": false,
     "usado": false,
     "slug": "mikrotik-sxtsq-5-lite",
@@ -10263,12 +10263,15 @@
     "comisionMoneda": "USD",
     "garantia": "",
     "devolucion": false,
-    "rev": 1797431115194,
+    "rev": 1797920536655,
     "specs": [
       "📶 5 GHz (16 dBi)",
       "🔌 Consumo máx. 6W",
       "🎯 Alcance 5 a 8 km"
     ],
+    "descripcion": "MikroTik SXTsq Lite5 para exteriores, ultracompacto y ligero, como equipo cliente en redes WISP o para enlaces punto a punto en 5 GHz. Consume apenas 6W, así que va bien con sistemas solares, bancos de baterías o UPS sin gastar la reserva.",
+    "seoTitle": "MikroTik SXTsq 5 Lite en Cuba | TiendaMax",
+    "seoDescription": "Internet de cliente a 5 u 8 km gastando casi nada: MikroTik SXTsq Lite5 de 6W, con antena de 16 dBi en 5 GHz y alcance de 5 a 8 km.",
     "ficha": [
       {
         "k": "Marca",
@@ -10373,10 +10376,7 @@
       "1× Inyector PoE Pasivo",
       "1× Abrazadera metálica para fijación a mástil o tubo",
       "(Nota: el soporte articulado ajustable mostrado instalado en poste se adquiere por separado o según la variante de kit)"
-    ],
-    "seoTitle": "MikroTik SXTsq 5 Lite en Cuba | TiendaMax",
-    "seoDescription": "Internet de cliente a 5 u 8 km gastando casi nada: MikroTik SXTsq Lite5 de 6W, con antena de 16 dBi en 5 GHz y alcance de 5 a 8 km.",
-    "descripcion": "MikroTik SXTsq Lite5 para exteriores, ultracompacto y ligero, como equipo cliente en redes WISP o para enlaces punto a punto en 5 GHz. Consume apenas 6W, así que va bien con sistemas solares, bancos de baterías o UPS sin gastar la reserva."
+    ]
   },
   {
     "id": 1790104688838,
