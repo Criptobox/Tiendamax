@@ -363,7 +363,7 @@ window.tmTemaCSS = function(){
     <noscript><link rel="stylesheet" href="css/fonts.css?v=8b616cbe"></noscript>
 
     <!-- Preload del bundle JS del núcleo (generado por scripts/build_js_bundle.py) -->
-    <link rel="preload" href="js/tm-bundle.js?v=6479dd49" as="script">
+    <link rel="preload" href="js/tm-bundle.js?v=8e04c7a6" as="script">
 
     <!-- Preload del catálogo: la foto hero (fetchpriority=high) no puede pedirse
          hasta que este JSON responda y arme el <img>; sin este preload, el
@@ -374,7 +374,7 @@ window.tmTemaCSS = function(){
     <!-- CSS unido + minificado (generado por scripts/build_css.py vía GitHub Action).
          Para editar estilos, edita los CSS fuente en /css y la Action regenera este bundle. -->
 
-    <link rel="stylesheet" href="css/bundle.css?v=22352046">
+    <link rel="stylesheet" href="css/bundle.css?v=da3901e0">
     <script>if (document.documentElement.getAttribute('data-tema')) tmTemaCSS();</script>
 
     <!-- Styles moved to bundle.css -->
@@ -464,6 +464,22 @@ window.tmTemaCSS = function(){
 #productDetailModal .dsc-price-main{font:900 25px Inter,system-ui,sans-serif!important;color:#fff!important}
 #productDetailModal .dsc-buy-btn{flex:1!important;height:58px!important;border-radius:99px!important;background:linear-gradient(100deg,#128c4a,#22c55e 55%,#25d366)!important;color:#fff!important;font:900 17px Inter,system-ui,sans-serif!important}
 @media(max-width:380px){#productDetailModal #detailProductName{font-size:23px!important}#productDetailModal .dp-sym,#productDetailModal .dp-num{font-size:28px!important}#productDetailModal .detail-price-mn{font-size:15.5px!important}#productDetailModal .detail-actions-row{grid-template-columns:108px minmax(0,1fr)!important}#productDetailModal #detailQtyRow,#productDetailModal .detail-qty-stepper{width:108px!important}#productDetailModal #detailCartBtn{font-size:13.5px!important}#productDetailModal .tm-tiers .categoria-btn{font-size:14.5px!important}#productDetailModal .tm-feat li{font-size:13.5px!important}#productDetailModal .tm-feat ul{width:62%!important}#productDetailModal .tm-feat-img{height:118px!important;max-width:31%!important}}
+
+/* Fix captura Yan 02:52: nada se sale ni se solapa */
+#productDetailModal #detailProductStock{max-width:47%!important;font-size:12px!important;padding:7px 9px!important}
+#productDetailModal .detail-zoom-hint{max-width:43%!important;font-size:12px!important;padding:7px 9px!important}
+#productDetailModal .detail-price-card{grid-template-columns:minmax(0,.98fr) minmax(0,1.02fr)!important;padding:12px 4px!important;overflow:hidden!important}
+#productDetailModal .dp-sym,#productDetailModal .dp-num{font-size:clamp(25px,7.4vw,33px)!important;color:#fff!important}
+#productDetailModal .dp-cur{padding:4px 7px!important;font-size:11px!important}
+#productDetailModal .detail-price-mn{font-size:clamp(14px,4.3vw,18px)!important}
+#productDetailModal .tm-tiers .categoria-btn{white-space:nowrap!important;padding:0 6px!important;font-size:15px!important;overflow:hidden!important;text-overflow:ellipsis!important}
+#productDetailModal #detailCartBtn::before,#productDetailModal #detailCartBtn::after{content:none!important;display:none!important}
+#productDetailModal #detailCartBtn{font-size:14.5px!important;padding:0 10px!important;overflow:hidden!important}
+#productDetailModal .detail-spec-badges.tm-feat{display:block!important}
+#productDetailModal .tm-feat ul{display:block!important;width:66%!important}
+#productDetailModal .tm-feat li{display:flex!important;width:auto!important;flex:none!important}
+#productDetailModal .tm-feat-img{max-width:30%!important;height:118px!important}
+@media(max-width:380px){#productDetailModal .tm-tiers .categoria-btn{font-size:13.5px!important}#productDetailModal #detailCartBtn{font-size:13px!important}}
 </style>
 </head>
 <body class="tm-no-oferta-banner tm-con-barra">
@@ -1996,7 +2012,7 @@ window.tmTemaCSS = function(){
         </button>
     </nav>
 
-    <script src="js/tm-bundle.js?v=6479dd49" defer></script>
+    <script src="js/tm-bundle.js?v=8e04c7a6" defer></script>
 
     <!-- Agente de chat: separado del bundle (62 KB min) porque no hace falta
          para el primer render del catálogo. Carga con su propio <script defer>
