@@ -1537,3 +1537,15 @@ body.light-mode #productDetailModal .detail-price-main .dp-sym,body.light-mode #
 #productDetailModal .tmf-n{line-height:1.4!important;margin-top:3px!important}
 #productDetailModal .tmf-lista li,#productDetailModal .tmf-c{line-height:1.5!important;margin:12px 0!important}
 #productDetailModal .tmf-sec h4{margin:0 0 8px!important}
+
+/* Yan 03:20: Max funciona sobre modal, foto entera, pulido */
+.tm-bot-bubble,.tm-bot-label{z-index:100002!important;pointer-events:auto!important}
+.tm-bot-panel{z-index:100003!important;pointer-events:auto!important}
+body:has(#productDetailModal.modal-show) .tm-bot-bubble{bottom:104px!important}
+body:has(#productDetailModal.modal-show) .tm-bot-label{bottom:115px!important}
+#productDetailModal .detail-image-wrap{padding:14px 14px 0!important}
+#productDetailModal .detail-img-frame{height:auto!important;aspect-ratio:1/1!important;max-height:min(360px,92vw)!important;padding:16px!important;box-sizing:border-box!important;display:flex!important;align-items:center!important;justify-content:center!important}
+#productDetailModal .detail-img{width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;object-fit:contain!important;object-position:center center!important}
+#productDetailModal .detail-img:not(.zoomed){transform:none!important}
+#productDetailModal .tmf-r::before,#productDetailModal .tmf-lista li::before{content:none!important}
+#productDetailModal .detail-sticky-cta{padding-bottom:max(15px,env(safe-area-inset-bottom))!important}
