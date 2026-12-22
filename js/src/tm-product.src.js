@@ -761,7 +761,7 @@ if (_detailPrecioMNEl) {
         // Garantía se muestra en la tarjeta de confianza de arriba (#detailTrustBadges) — no repetir acá.
         if (rows.length > 0) {
             specBadgesEl.className = 'detail-spec-badges tm-feat';
-            specBadgesEl.innerHTML = '<h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg>CARACTERÍSTICAS PRINCIPALES</h3><ul>' + rows.join('') + '</ul>' + (p.imagen ? '<img class="tm-feat-img" src="' + escapeAttr(p.imagen) + '" alt="" loading="lazy">' : '');
+            specBadgesEl.innerHTML = '<h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg>CARACTERÍSTICAS PRINCIPALES</h3><ul>' + rows.join('') + '</ul>';
             specBadgesEl.style.display = 'block';
         } else {
             specBadgesEl.innerHTML = '';
