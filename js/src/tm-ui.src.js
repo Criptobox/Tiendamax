@@ -1654,24 +1654,63 @@ renderizarProductos = function() {
                 ? tmNombreHTML(_tmTruncar2Lineas(_varCard.resto, 56))
                 : escapeHtml(_tmTruncar2Lineas(_varCard.resto, 56)))
             : '';
-        // Estilo Forja (captura de Yan 2026-12-23): categoría pequeña,
-        // nombre en 2 líneas y la variante como chip debajo (punto de
-        // color si es color; pastillas si es especificación 72V|7A).
+        // Estilo Forja EXACTO (captura de Yan 2026-12-23): pastilla de
+        // categoría con icono, nombre en 2 líneas y la variante como
+        // chip debajo (punto de color si es color; pastilla única con
+        // segmentos si es especificación, 72V | 7A). Sin filas extra:
+        // meta/garantía/precio anterior/cuenta atrás quedan en la ficha.
         const _coloresCard = {azul:'#2563eb',negra:'#111',negro:'#111',roja:'#e11d2e',rojo:'#e11d2e',plateada:'#c0c6ce',plateado:'#c0c6ce',dorada:'#d4a017',dorado:'#d4a017',verde:'#16a34a',cromado:'#d7dde6',gris:'#8a8f98',blanca:'#f5f5f5',blanco:'#f5f5f5',beige:'#d8c3a5'};
+        const _icoSeg = function(x){
+            if (/V$|W$/i.test(x)) return '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z"/></svg>';
+            if (/A$/i.test(x)) return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="8" width="17" height="9" rx="2"/><path d="M22 11v3M6 11v3M10 11v3"/></svg>';
+            if (/L$|ml$/i.test(x)) return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3c3 4 6 7.2 6 10a6 6 0 1 1-12 0c0-2.8 3-6 6-10z"/></svg>';
+            if (/GB$/i.test(x)) return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg>';
+            return '';
+        };
         const _chipHTML = _varCard ? (function(){
             const v = _varCard.variante;
             const c = _coloresCard[v.toLowerCase()];
-            if (c) return '<span class="pv2-chip-color"><span class="pv2-dot" style="background:' + c + '"></span>' + escapeHtml(v) + '</span>';
-            return v.split(' · ').map(function(x){ return '<span class="pv2-chip">' + escapeHtml(x) + '</span>'; }).join('');
+            if (c) return '<span class="pv2-chip-color' + (/^negr[ao]$/i.test(v) ? ' negra' : '') + '"><span class="pv2-dot" style="background:' + c + '"></span>' + escapeHtml(v) + '</span>';
+            return '<span class="pv2-chip-spec">' + v.split(' · ').map(function(x){
+                return '<span class="pv2-chip-seg">' + _icoSeg(x) + escapeHtml(x) + '</span>';
+            }).join('<span class="pv2-chip-div"></span>') + '</span>';
         })() : '';
-        const _marcaCard = _varCard ? _varCard.marca : [producto.categoria, producto.subcategoria].filter(Boolean).join(' · ');
+        // Pastilla de categoría como la referencia: icono + «Motos ·
+        // Partes y Piezas» (título, no mayúsculas de la base de datos).
+        const _catIcos = {
+            'MOTOS': '<circle cx="5.5" cy="17" r="3.2"/><circle cx="18.5" cy="17" r="3.2"/><path d="M5.5 17 9 10h4l2.5 7M13 10l-1.5-3H9M15.5 17 13 10"/>',
+            'LUBRICANTES': '<path d="M12 3c3 4 6 7.2 6 10a6 6 0 1 1-12 0c0-2.8 3-6 6-10z"/>',
+            'ENERGIA': '<path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z"/>',
+            'WIFI': '<path d="M2.5 9a15 15 0 0 1 19 0M5.5 12.5a10.5 10.5 0 0 1 13 0M8.6 16a6 6 0 0 1 6.8 0"/><circle cx="12" cy="19.4" r="1.1" fill="currentColor" stroke="none"/>',
+            'SEGURIDAD': '<path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/>',
+            'HOGAR': '<path d="M3 11.5 12 4l9 7.5M5.5 10v10h13V10"/>',
+            'CARROS': '<path d="M4 16 6 8.5A2 2 0 0 1 8 7h8a2 2 0 0 1 2 1.5L20 16M4 16h16M4 16v3M20 16v3"/><circle cx="7.5" cy="16.5" r=".6" fill="currentColor"/><circle cx="16.5" cy="16.5" r=".6" fill="currentColor"/>',
+            'CELULARES': '<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M10.5 5h3"/>',
+            'AUDIO': '<path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="7" rx="1.5"/><rect x="17" y="14" width="4" height="7" rx="1.5"/>',
+            'TARJETAS': '<rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19"/>',
+            'GYM': '<path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11"/>',
+            'ROPA': '<path d="M9 4 3.5 7.5 6 11l2-1v10h8V10l2 1 2.5-3.5L15 4a3 3 0 0 1-6 0z"/>',
+            'JUEGOS': '<path d="M7 8h10a5 5 0 0 1 5 5c0 2.2-1.8 4-4 4-1.2 0-2.3-.6-3-1.5H9C8.3 16.4 7.2 17 6 17c-2.2 0-4-1.8-4-4a5 5 0 0 1 5-5z"/><path d="M7.5 11v4M5.5 13h4"/>'
+        };
+        const _catIco = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+            + (_catIcos[String(producto.categoria || '').toUpperCase()]
+               || '<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12 20 7.5M12 12 4 7.5M12 12v9"/>')
+            + '</svg>';
+        const _tituloCat = function(t){
+            return String(t || '').toLowerCase().split(' ').map(function(w, i){
+                if (!w) return w;
+                if (i > 0 && /^(y|de|la|el|en)$/.test(w)) return w;
+                return w.charAt(0).toUpperCase() + w.slice(1);
+            }).join(' ');
+        };
+        const _marcaCard = [producto.categoria, producto.subcategoria].filter(Boolean).map(_tituloCat).join(' · ');
         const _nombreCardHTML = _varCard ? _restoHTML
             : ((typeof tmNombreHTML === 'function')
                 ? tmNombreHTML(_tmTruncar2Lineas(producto.nombre, 56))
                 : escapeHtml(_tmTruncar2Lineas(producto.nombre, 56)));
         const _tituloHTML = '<div class="pv2-title-b">' +
             '<button type="button" class="pv2-title-btn" onclick="event.stopPropagation();abrirDetalleProducto(' + _id + ')">' +
-                '<span class="pv2-variant-brand">' + escapeHtml(_marcaCard) + '</span>' +
+                '<span class="pv2-variant-brand"><span class="pv2-cat-ico">' + _catIco + '</span><span class="pv2-cat-txt">' + escapeHtml(_marcaCard) + '</span></span>' +
                 '<span class="pv2-variant-sub">' + _nombreCardHTML + '</span>' +
                 '<span class="pv2-chip-row">' + _chipHTML + '</span>' +
             '</button>' +
@@ -1684,33 +1723,35 @@ renderizarProductos = function() {
         // que no dice nada y encima parece roto. Va el descuento si lo hay, y
         // si no una palabra corta: lo que sí cabe y sí informa.
         const _txt = 'OFERTA';
-        const _tieneGarantia = producto.garantia && String(producto.garantia).trim();
         const _hasDescuento = producto.precioOriginal > 0 && producto.precioOriginal > producto.precioActual;
         const _pctDesc = _hasDescuento ? Math.round((1 - producto.precioActual / producto.precioOriginal) * 100) : 0;
-        // Badge en la esquina de la foto. Agotado: solo 'AGOTADO' (sin hype).
-        const _vendidos = (typeof _tmVendidosCount === 'function') ? _tmVendidosCount(_id) : 0;
+        // Badge en la esquina de la foto, solo lo que la referencia
+        // admite: AGOTADO u oferta/descuento. «Últimas N», vendidos y
+        // Destacado salen de la tarjeta (siguen en la ficha).
         const _tag = esAgotado
             ? '<span class="pv2-tag out">AGOTADO</span>'
             : (esOfertaDia ? '<span class="pv2-tag oferta">' + (_hasDescuento ? '-' + _pctDesc + '%' : _txt) + '</span>'
-                : (_hasDescuento ? '<span class="pv2-tag">-' + _pctDesc + '%</span>'
-                    : (_stk > 0 && _stk <= 3 ? '<span class="pv2-tag last">' + tmIcoUI('⚡') + ' Últimas ' + _stk + '</span>'
-                        : (_vendidos >= 3 ? '<span class="pv2-tag hot">' + tmIcoUI('🔥') + ' ' + _vendidos + ' vendidos</span>'
-                            : (producto.masVendido ? '<span class="pv2-tag hot">' + tmIcoUI('🔥') + ' Destacado</span>' : '')))));
+                : (_hasDescuento ? '<span class="pv2-tag">-' + _pctDesc + '%</span>' : ''));
         // Producto digital (tarjeta regalo, recarga): precio en USDT, sin pago
         // al recibir, y «Pedir» abre la ficha para elegir importe — ver
         // tm-digital.src.js.
         const _dig = typeof tmEsDigital === 'function' && tmEsDigital(producto);
        const _tramosCard = Array.isArray(producto.preciosCantidad) ? producto.preciosCantidad : [];
        const _minTramoCard = _tramosCard.length ? Math.min.apply(null, _tramosCard.map(function(t){ return parseFloat(t && t.precio) || 0; })) : 0;
-       // «Desde $X» ya no tapa la foto: va junto al precio (maqueta B).
-       const _desdeCard = (!_dig && _tramosCard.length)
-            ? '<span class="pv2-desde">▦ Desde $' + _minTramoCard.toFixed(2) + ' por cantidad</span>' : '';
+       // «Desde $X por cantidad» en una línea bajo el precio, con icono
+       // de caja como la referencia. Sin tramos se reserva la línea
+       // vacía para que precio y botón alineen en toda la fila.
+       const _desdeCard = _dig ? ''
+            : (_tramosCard.length
+                ? '<span class="pv2-desde"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12 20 7.5M12 12 4 7.5M12 12v9"/></svg>Desde $' + _minTramoCard.toFixed(2) + ' por cantidad</span>'
+                : '<span class="pv2-desde pv2-desde-ghost" aria-hidden="true">&nbsp;</span>');
         // Botón Pedir / Avísame (ancho completo). Agotado: texto corto + color distinto.
+        const _waIcoCard = '<span class="btn-pedir-wa-icon-sm"><svg viewBox="0 0 24 24" width="14" height="14" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></span>';
         const _btn = _dig
-            ? '<button class="btn-pedir-card pv2-pedir" type="button" onclick="event.stopPropagation();abrirDetalleProducto(' + _id + ')">' + tmIcoUI('⚡') + ' Pedir</button>'
+            ? '<button class="btn-pedir-card pv2-pedir" type="button" onclick="event.stopPropagation();abrirDetalleProducto(' + _id + ')">' + _waIcoCard + ' Pedir Ahora <span class="pv2-pedir-arrow">›</span></button>'
             : esAgotado
-            ? '<button class="btn-pedir-card pv2-aviso" type="button" onclick="event.stopPropagation();abrirDetalleProducto(' + _id + ')">' + tmIcoUI('🔔') + ' Avísame</button>'
-            : '<button class="btn-pedir-card pv2-pedir" data-nombre="' + _nom + '" onclick="event.stopPropagation(); tmComprar(event, ' + _id + ', this.dataset.nombre)" type="button"><span class="btn-pedir-wa-icon-sm"><svg viewBox="0 0 24 24" width="14" height="14" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></span> Pedir Ahora <span class="pv2-pedir-arrow">›</span></button>';
+            ? '<button class="btn-pedir-card pv2-aviso" type="button" onclick="event.stopPropagation();abrirDetalleProducto(' + _id + ')">' + tmIcoUI('🔔') + ' Avísame <span class="pv2-pedir-arrow">›</span></button>'
+            : '<button class="btn-pedir-card pv2-pedir" data-nombre="' + _nom + '" onclick="event.stopPropagation(); tmComprar(event, ' + _id + ', this.dataset.nombre)" type="button">' + _waIcoCard + ' Pedir Ahora <span class="pv2-pedir-arrow">›</span></button>';
         // Lazy loading: first N products above fold get eager+fetchpriority=high for LCP;
         // everything else (below fold, paginated, side sections) gets lazy for bandwidth.
         var _imgAttrs = ' src="' + _img + '" alt="' + _nom + '" width="480" height="480" loading="' + (_lazy ? 'lazy' : 'eager') + '" decoding="async"' + (_lazy ? '' : ' fetchpriority="high"') + ' onerror="this.style.opacity=\'0.25\'"';
@@ -1727,37 +1768,17 @@ renderizarProductos = function() {
                 // stopPropagation evita que el clic llegue además a la
                 // tarjeta y abra el detalle dos veces.
                 _tituloHTML +
-                '<div class="pv2-meta">' + (typeof _tmMetaCard === 'function' ? _tmMetaCard(_id) : '') + '</div>' +
-                (typeof renderCountdownHtml === 'function' ? renderCountdownHtml(_id) : '') +
                 '<div class="pv2-foot">' +
-                    (_dig ? '<div class="pv2-price">' + tmDigitalPrecioCardHTML(producto) + '</div>' +
-                            '<div class="tm-dig-trust">' + tmIcoUI('⚡') + ' Código por WhatsApp</div>' : '') +
-                    (_dig ? '' : '<div class="pv2-price">' +
-                        // El porcentaje ya sale en la esquina de la foto (.pv2-tag);
-                        // repetirlo aquí hacía que "-13%" apareciera dos veces en la
-                        // misma tarjeta. Se queda solo el precio anterior tachado, que
-                        // es el dato que la insignia no da.
-                        // La fila del precio anterior se dibuja SIEMPRE: cuando no hay
-                        // descuento va vacía y oculta (visibility, no display) para que
-                        // reserve su alto. Si no, la tarjeta con descuento salía ~15px
-                        // más alta que sus vecinas y rompía la rejilla.
-                        (_hasDescuento
-                            ? '<div class="pv2-oldrow"><span class="pv2-old"' + tmPrecioAntesAttrs(producto) + '>' + tmPrecioAntesTexto(producto) + '</span></div>'
-                            : '<div class="pv2-oldrow pv2-oldrow-ghost" aria-hidden="true"><span class="pv2-old">&nbsp;</span></div>') +
-                        // data-mn marca el precio que ya está en moneda nacional: el conmutador
-                        // USD/MN no lo reescribe, porque no es una conversión sino su precio.
-                        (typeof tmEsMN === 'function' && tmEsMN(producto)
-                            ? '<span class="precio-actual" data-mn="1">' + tmPrecioTexto(producto) + '</span>'
-                            : '<span class="precio-actual" data-usd="' + safeNum(producto.precioActual) + '">$' + Number(producto.precioActual).toFixed(2) + ' USD</span>') +
-                        _desdeCard +
-'</div>') +
-                    // Sin «Pago al recibir» en la tarjeta (propuesta B); la
-                    // garantía sí se sigue diciendo cuando la hay.
-                    (!_dig
-                        ? ((!esAgotado && _tieneGarantia)
-                            ? '<div class="pv2-trust">' + tmIcoUI('🛡') + ' Garantía</div>'
-                            : '<div class="pv2-trust pv2-trust-vacia" aria-hidden="true">&nbsp;</div>')
-                        : '') +
+                    (_dig
+                        ? '<div class="pv2-price">' + tmDigitalPrecioCardHTML(producto) + '</div>'
+                        : '<div class="pv2-price">' +
+                            // data-mn marca el precio que ya está en moneda nacional: el conmutador
+                            // USD/MN no lo reescribe, porque no es una conversión sino su precio.
+                            (typeof tmEsMN === 'function' && tmEsMN(producto)
+                                ? '<span class="precio-actual" data-mn="1">' + tmPrecioTexto(producto) + '</span>'
+                                : '<span class="precio-actual" data-usd="' + safeNum(producto.precioActual) + '">$' + Number(producto.precioActual).toFixed(2) + ' USD</span>') +
+                            _desdeCard +
+                          '</div>') +
                     _btn +
                 '</div>' +
                 '<span class="stock-count">' + (esAgotado ? 0 : _stk) + '</span>' +
