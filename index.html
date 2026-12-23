@@ -364,7 +364,7 @@ window.tmTemaCSS = function(){
     <noscript><link rel="stylesheet" href="css/fonts.css?v=8b616cbe"></noscript>
 
     <!-- Preload del bundle JS del núcleo (generado por scripts/build_js_bundle.py) -->
-    <link rel="preload" href="js/tm-bundle.js?v=0ba8dc01" as="script">
+    <link rel="preload" href="js/tm-bundle.js?v=8e04c7a6" as="script">
 
     <!-- Preload del catálogo: la foto hero (fetchpriority=high) no puede pedirse
          hasta que este JSON responda y arme el <img>; sin este preload, el
@@ -375,7 +375,7 @@ window.tmTemaCSS = function(){
     <!-- CSS unido + minificado (generado por scripts/build_css.py vía GitHub Action).
          Para editar estilos, edita los CSS fuente en /css y la Action regenera este bundle. -->
 
-    <link rel="stylesheet" href="css/bundle.css?v=e82f6842">
+    <link rel="stylesheet" href="css/bundle.css?v=da3901e0">
     <script>if (document.documentElement.getAttribute('data-tema')) tmTemaCSS();</script>
 
     <!-- Styles moved to bundle.css -->
@@ -718,6 +718,16 @@ html body #productDetailModal .tm-feat h3{padding-left:4px!important}
 html body #productDetailModal .tm-feat ul{width:100%!important;box-sizing:border-box!important;padding:0!important;margin:0!important}
 html body #productDetailModal .tm-feat li{display:flex!important;align-items:flex-start!important;gap:12px!important;width:100%!important;box-sizing:border-box!important;padding:10px 4px 10px 6px!important;margin:0!important}
 html body #productDetailModal .tm-feat .tm-check{flex:0 0 23px!important;width:23px!important;height:23px!important;margin:1px 0 0 0!important;transform:none!important;position:static!important}
+
+/* v11 (prueba movil 22:49): «Ya tienes el mejor precio» se partia en
+   columna estrecha, una palabra por linea. Causa: ese estado del banner
+   es un boton disabled SIN icono ni span (solo texto), pero la regla v8
+   lo pone en grid de 2 columnas (22px + texto) pensado para icono+span,
+   asi que el texto caia en la columna de 22px del icono. El estado sin
+   icono va en flex centrado a todo ancho; el de icono+texto sigue grid. */
+html body #productDetailModal .tm-gift:disabled,html body #productDetailModal .tm-gift:not(:has(>svg)){display:flex!important;flex-direction:row!important;justify-content:center!important;align-items:center!important;grid-template-columns:none!important;width:100%!important;min-width:0!important;max-width:100%!important;box-sizing:border-box!important;text-align:center!important;white-space:normal!important;word-break:normal!important;overflow-wrap:normal!important;line-height:1.35!important;padding:12px 16px!important}
+html body #productDetailModal .tm-gift:has(>svg){display:grid!important;grid-template-columns:22px minmax(0,auto)!important;justify-content:center!important;align-items:center!important;column-gap:10px!important}
+html body #productDetailModal .tm-gift>span{min-width:0!important;white-space:normal!important;word-break:normal!important;overflow-wrap:normal!important}
 
 
 
@@ -2253,7 +2263,7 @@ html body #productDetailModal .tm-feat .tm-check{flex:0 0 23px!important;width:2
         </button>
     </nav>
 
-    <script src="js/tm-bundle.js?v=0ba8dc01" defer></script>
+    <script src="js/tm-bundle.js?v=8e04c7a6" defer></script>
 
     <!-- Agente de chat: separado del bundle (62 KB min) porque no hace falta
          para el primer render del catálogo. Carga con su propio <script defer>
