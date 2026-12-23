@@ -1680,3 +1680,9 @@ html body #productDetailModal .detail-skeleton{pointer-events:none!important}
 html body #productDetailModal .detail-skeleton.hide{display:none!important}
 html body #productDetailModal .detail-sticky-cta{position:fixed!important;left:0!important;right:0!important;bottom:0!important;width:100%!important;box-sizing:border-box!important;margin:0!important;z-index:2200!important;padding-bottom:calc(13px + env(safe-area-inset-bottom,0px))!important}
 }
+
+/* Yan v6: Max no tapa Pedir. ID + welcome; JS tambien lo oculta inline
+   (la regla v5 por clase no basto en el telefono). Vuelve al cerrar. */
+@media(max-width:768px){
+html body.tm-modal-producto #tmBotBubble,html body.tm-modal-producto .tm-bot-bubble,html body.tm-modal-producto .tm-bot-label,html body.tm-modal-producto #tmBotWelcome,html body.tm-modal-producto .tm-bot-welcome,body:has(#productDetailModal:not(.hidden)) #tmBotBubble,body:has(#productDetailModal:not(.hidden)) .tm-bot-bubble,body:has(#productDetailModal:not(.hidden)) .tm-bot-label,body:has(#productDetailModal:not(.hidden)) #tmBotWelcome,body:has(#productDetailModal:not(.hidden)) .tm-bot-welcome{display:none!important;visibility:hidden!important;opacity:0!important;pointer-events:none!important}
+}
