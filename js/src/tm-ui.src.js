@@ -204,8 +204,53 @@ if (typeof mostrarVistaCategoria === 'function') {
                 if (fresh) Object.assign(subcategorias, fresh);
             } catch(e) {}
         }
+        // Atras desde una categoria debe volver a Inicio, no salir de la
+        // tienda (Yan 2026-12-23): la vista no creaba entrada en el
+        // historial. Solo se empuja al entrar desde otra vista; cambiar de
+        // categoria ya dentro reemplaza, para que un solo Atras llegue a
+        // Inicio. El modal de producto empuja la suya encima: Atras lo
+        // cierra y el siguiente Atras cae aqui.
+        var _vcAntes = document.getElementById('vistaCategoria');
+        var _enCategoria = !!(_vcAntes && _vcAntes.style.display !== 'none' && _vcAntes.style.display !== '');
         _origMostrarVistaCat(categoria);
+        try {
+            if (_enCategoria || (history.state && history.state.vistaCategoria)) {
+                history.replaceState({ vistaCategoria: categoria }, '');
+            } else {
+                history.pushState({ vistaCategoria: categoria }, '');
+            }
+        } catch (e) {}
     };
+    // Al caer Atras en la entrada inicial con la categoria aun visible,
+    // se vuelve a Inicio. Si hay una capa abierta (modal, carrito, menu,
+    // busqueda), ese Atras es para cerrarla y la categoria se queda.
+    window.addEventListener('popstate', function () {
+        var vc = document.getElementById('vistaCategoria');
+        if (!vc || vc.style.display === 'none' || vc.style.display === '') return;
+        if (history.state && history.state.vistaCategoria) return;
+        var modal = document.getElementById('productDetailModal');
+        if (modal && !modal.classList.contains('hidden')) return;
+        var menu = document.getElementById('mobileMenuOverlay');
+        if (menu && menu.classList.contains('open')) return;
+        var panel = document.getElementById('heroSearchPanel');
+        if (panel && panel.classList.contains('visible')) return;
+        if (document.body && document.body.classList.contains('cart-open')) return;
+        if (typeof volverAlInicio === 'function') volverAlInicio();
+    });
+    // «Inicio» tocado a mano desde la categoria: la entrada empujada se
+    // marca inicial, para que el siguiente Atras salga de verdad y no
+    // consuma un toque sin cambiar nada.
+    if (typeof volverAlInicio === 'function') {
+        const _origVolverAlInicio = volverAlInicio;
+        volverAlInicio = function () {
+            try {
+                if (history.state && history.state.vistaCategoria) {
+                    history.replaceState({ initial: true }, '');
+                }
+            } catch (e) {}
+            _origVolverAlInicio();
+        };
+    }
 }
 
 // ═══════════════════════════════════════════════════════
