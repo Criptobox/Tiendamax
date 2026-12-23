@@ -1686,3 +1686,15 @@ html body #productDetailModal .detail-sticky-cta{position:fixed!important;left:0
 @media(max-width:768px){
 html body.tm-modal-producto #tmBotBubble,html body.tm-modal-producto .tm-bot-bubble,html body.tm-modal-producto .tm-bot-label,html body.tm-modal-producto #tmBotWelcome,html body.tm-modal-producto .tm-bot-welcome,body:has(#productDetailModal:not(.hidden)) #tmBotBubble,body:has(#productDetailModal:not(.hidden)) .tm-bot-bubble,body:has(#productDetailModal:not(.hidden)) .tm-bot-label,body:has(#productDetailModal:not(.hidden)) #tmBotWelcome,body:has(#productDetailModal:not(.hidden)) .tm-bot-welcome{display:none!important;visibility:hidden!important;opacity:0!important;pointer-events:none!important}
 }
+
+/* v7: la capa invisible que tapaba los toques era el panel de Max cerrado.
+   tm-bot lo deja opacity:0 y pointer-events:none, pero las reglas de arriba
+   (.tm-bot-panel{pointer-events:auto!important}) lo reactivaban cerrado y
+   en movil ese panel es pantalla completa con z-index 100003, sobre el
+   modal (2100): interceptaba cada toque. Cerrado nunca intercepta; abierto
+   si; con el modal de producto abierto, ni burbuja ni panel. */
+html body .tm-bot-panel:not(.open),html body #tmBotPanel:not(.open){pointer-events:none!important}
+html body .tm-bot-panel.open,html body #tmBotPanel.open{z-index:100003!important;pointer-events:auto!important}
+@media(max-width:768px){
+html body.tm-modal-producto .tm-bot-panel,html body.tm-modal-producto #tmBotPanel,body:has(#productDetailModal:not(.hidden)) .tm-bot-panel,body:has(#productDetailModal:not(.hidden)) #tmBotPanel{display:none!important;visibility:hidden!important;opacity:0!important;pointer-events:none!important}
+}
