@@ -1792,3 +1792,15 @@ html body #productDetailModal .detail-actions-row>#detailCartBtn{grid-column:2!i
    pero sin rellenar solido: es un aviso, no un boton que se toca. */
 html body #productDetailModal .tm-gift:disabled{color:#4ade80!important;background:linear-gradient(90deg,rgba(18,140,74,.34),rgba(34,197,94,.18),rgba(18,140,74,.34))!important;border:1px solid rgba(74,222,128,.60)!important;box-shadow:0 8px 22px rgba(34,197,94,.16)!important;cursor:default!important;opacity:1!important}
 html body.light-mode #productDetailModal .tm-gift:disabled{color:#15803d!important;background:linear-gradient(90deg,rgba(34,197,94,.20),rgba(74,222,128,.12),rgba(34,197,94,.20))!important;border-color:rgba(21,128,61,.55)!important;box-shadow:none!important}
+
+/* v14 (Yan 2026-12-23 01:07: banner fino y elegante, como la captura;
+   el de ahora se ve muy grande y poco elegante). Pastilla baja:
+   menos padding, letra e icono mas pequenos y peso mas ligero, fondo
+   y borde mas suaves, sin sombra pesada. Igual en dorado («Lleva 4
+   mas...», tocable) y en verde («Ya tienes el mejor precio»). */
+html body #productDetailModal .tm-gift{min-height:0!important;margin-top:9px!important;padding:8px 14px!important;font:650 13px/1.3 Inter,system-ui,sans-serif!important;letter-spacing:.1px!important;border-color:rgba(245,158,11,.42)!important;background:linear-gradient(90deg,rgba(120,72,0,.26),rgba(245,158,11,.11),rgba(120,72,0,.26))!important;box-shadow:none!important}
+html body #productDetailModal .tm-gift:has(>svg){grid-template-columns:18px minmax(0,auto)!important;column-gap:8px!important}
+html body #productDetailModal .tm-gift svg{width:18px!important;height:18px!important;flex:0 0 18px!important}
+html body #productDetailModal .tm-gift span{line-height:1.3!important}
+html body #productDetailModal .tm-gift:disabled,html body #productDetailModal .tm-gift:not(:has(>svg)){padding:8px 14px!important;line-height:1.3!important}
+html body #productDetailModal .tm-gift:disabled{border-color:rgba(74,222,128,.45)!important;background:linear-gradient(90deg,rgba(18,140,74,.26),rgba(34,197,94,.12),rgba(18,140,74,.26))!important;box-shadow:none!important}
