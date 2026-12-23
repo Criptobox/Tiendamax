@@ -431,9 +431,15 @@ function _tmPintarTramosDetalle() {
    if (!wrap) {
         wrap = document.createElement('div');
       wrap.id = 'detailTramosWrap';
+   }
+   // Yan 22:16: #detailTramosWrap ya viene en el HTML, asi que el listener
+   // no puede ir solo al crearlo: sin esto tocar 5+ (o el banner) no hacia
+   // nada. Se engancha una sola vez, exista ya o se cree aqui.
+   if (!wrap.dataset.tmTramosListo) {
+      wrap.dataset.tmTramosListo = '1';
       wrap.addEventListener('click', function (ev) {
            const b = ev.target.closest('button[data-desde]');
-         if (b) _tmFijarCantidadDetalle(parseFloat(b.getAttribute('data-desde')) || 1);
+         if (b && !b.disabled) _tmFijarCantidadDetalle(parseFloat(b.getAttribute('data-desde')) || 1);
       });
    }
    if (!wrap.isConnected) fila.after(wrap);
@@ -444,7 +450,7 @@ function _tmPintarTramosDetalle() {
         const t = tramos[i] || {};
       const desde = parseFloat(t.desde) || 0;
       const precio = parseFloat(t.precio) || 0;
-          html += `<button type="button" class="categoria-btn${i === activo ? ' active' : ''}" data-desde="${desde}">${desde}+ · $${precio.toFixed(2)} c/u</button>`;
+          html += `<button type="button" class="categoria-btn${i === activo ? ' active' : ''}" data-desde="${desde}" aria-pressed="${i === activo ? 'true' : 'false'}">${desde}+ · $${precio.toFixed(2)} c/u</button>`;
    }
    html += '</div>';
    const sig = tramos.findIndex(function (t) { return (parseFloat(t && t.desde) || 0) > cant; });
