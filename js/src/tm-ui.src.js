@@ -1654,21 +1654,28 @@ renderizarProductos = function() {
                 ? tmNombreHTML(_tmTruncar2Lineas(_varCard.resto, 56))
                 : escapeHtml(_tmTruncar2Lineas(_varCard.resto, 56)))
             : '';
-        const _tituloHTML = _varCard
-            ? '<div class="pv2-title-b">' +
-                '<button type="button" class="pv2-title-btn" onclick="event.stopPropagation();abrirDetalleProducto(' + _id + ')">' +
-                    '<span class="pv2-variant-brand">' + escapeHtml(_varCard.marca) + '</span>' +
-                    '<span class="pv2-variant' + (_varCard.variante.length > 16 ? ' pv2-variant-muy-larga' : (_varCard.variante.length > 11 ? ' pv2-variant-larga' : '')) + '">' + escapeHtml(_varCard.variante) + '</span>' +
-                    '<span class="pv2-variant-sub">' + _restoHTML + '</span>' +
-                '</button>' +
-              '</div>'
-            : '<div class="pv2-title-3l">' +
-                '<button type="button" class="pv2-title-btn" onclick="event.stopPropagation();abrirDetalleProducto(' + _id + ')">' +
-                    ((typeof tmNombreHTML === 'function')
-                        ? tmNombreHTML(_tmTruncar2Lineas(producto.nombre, 78))
-                        : escapeHtml(_tmTruncar2Lineas(producto.nombre, 78))) +
-                '</button>' +
-              '</div>';
+        // Estilo Forja (captura de Yan 2026-12-23): categoría pequeña,
+        // nombre en 2 líneas y la variante como chip debajo (punto de
+        // color si es color; pastillas si es especificación 72V|7A).
+        const _coloresCard = {azul:'#2563eb',negra:'#111',negro:'#111',roja:'#e11d2e',rojo:'#e11d2e',plateada:'#c0c6ce',plateado:'#c0c6ce',dorada:'#d4a017',dorado:'#d4a017',verde:'#16a34a',cromado:'#d7dde6',gris:'#8a8f98',blanca:'#f5f5f5',blanco:'#f5f5f5',beige:'#d8c3a5'};
+        const _chipHTML = _varCard ? (function(){
+            const v = _varCard.variante;
+            const c = _coloresCard[v.toLowerCase()];
+            if (c) return '<span class="pv2-chip-color"><span class="pv2-dot" style="background:' + c + '"></span>' + escapeHtml(v) + '</span>';
+            return v.split(' · ').map(function(x){ return '<span class="pv2-chip">' + escapeHtml(x) + '</span>'; }).join('');
+        })() : '';
+        const _marcaCard = _varCard ? _varCard.marca : [producto.categoria, producto.subcategoria].filter(Boolean).join(' · ');
+        const _nombreCardHTML = _varCard ? _restoHTML
+            : ((typeof tmNombreHTML === 'function')
+                ? tmNombreHTML(_tmTruncar2Lineas(producto.nombre, 56))
+                : escapeHtml(_tmTruncar2Lineas(producto.nombre, 56)));
+        const _tituloHTML = '<div class="pv2-title-b">' +
+            '<button type="button" class="pv2-title-btn" onclick="event.stopPropagation();abrirDetalleProducto(' + _id + ')">' +
+                '<span class="pv2-variant-brand">' + escapeHtml(_marcaCard) + '</span>' +
+                '<span class="pv2-variant-sub">' + _nombreCardHTML + '</span>' +
+                '<span class="pv2-chip-row">' + _chipHTML + '</span>' +
+            '</button>' +
+          '</div>';
         const _img = escapeAttr(producto.imagen);
         const _stk = safeNum(producto.stock);
         // La etiqueta de la esquina NO lleva el texto libre de la oferta. Ese
@@ -1697,13 +1704,13 @@ renderizarProductos = function() {
        const _minTramoCard = _tramosCard.length ? Math.min.apply(null, _tramosCard.map(function(t){ return parseFloat(t && t.precio) || 0; })) : 0;
        // «Desde $X» ya no tapa la foto: va junto al precio (maqueta B).
        const _desdeCard = (!_dig && _tramosCard.length)
-            ? '<span class="pv2-desde">Desde $' + _minTramoCard.toFixed(2) + ' por cantidad</span>' : '';
+            ? '<span class="pv2-desde">▦ Desde $' + _minTramoCard.toFixed(2) + ' por cantidad</span>' : '';
         // Botón Pedir / Avísame (ancho completo). Agotado: texto corto + color distinto.
         const _btn = _dig
             ? '<button class="btn-pedir-card pv2-pedir" type="button" onclick="event.stopPropagation();abrirDetalleProducto(' + _id + ')">' + tmIcoUI('⚡') + ' Pedir</button>'
             : esAgotado
             ? '<button class="btn-pedir-card pv2-aviso" type="button" onclick="event.stopPropagation();abrirDetalleProducto(' + _id + ')">' + tmIcoUI('🔔') + ' Avísame</button>'
-            : '<button class="btn-pedir-card pv2-pedir" data-nombre="' + _nom + '" onclick="event.stopPropagation(); tmComprar(event, ' + _id + ', this.dataset.nombre)" type="button"><span class="btn-pedir-wa-icon-sm"><svg viewBox="0 0 24 24" width="14" height="14" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></span> Pedir</button>';
+            : '<button class="btn-pedir-card pv2-pedir" data-nombre="' + _nom + '" onclick="event.stopPropagation(); tmComprar(event, ' + _id + ', this.dataset.nombre)" type="button"><span class="btn-pedir-wa-icon-sm"><svg viewBox="0 0 24 24" width="14" height="14" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></span> Pedir Ahora <span class="pv2-pedir-arrow">›</span></button>';
         // Lazy loading: first N products above fold get eager+fetchpriority=high for LCP;
         // everything else (below fold, paginated, side sections) gets lazy for bandwidth.
         var _imgAttrs = ' src="' + _img + '" alt="' + _nom + '" width="480" height="480" loading="' + (_lazy ? 'lazy' : 'eager') + '" decoding="async"' + (_lazy ? '' : ' fetchpriority="high"') + ' onerror="this.style.opacity=\'0.25\'"';
