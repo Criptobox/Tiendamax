@@ -1649,10 +1649,20 @@ renderizarProductos = function() {
         // <button> del título para seguir siendo enfocable/anunciable.
         const _varCard = (typeof _tmVarianteTarjeta === 'function')
             ? _tmVarianteTarjeta(producto) : null;
+        // Nombre SIN truncar en JS (antes _tmTruncar2Lineas cortaba a
+        // 56 caracteres y la tarjeta enseñaba «…»): 3 líneas en CSS y
+        // letra menor según largo (nom-largo/nom-xl). Solo en nombres
+        // larguísimos (>74) se deja fuera la cola SEO tras « | »; el
+        // nombre completo sigue en alt, WhatsApp y la ficha.
+        const _nomCardTxt = _varCard ? _varCard.resto : (producto.nombre || '');
+        const _nomCardDisp = (_nomCardTxt.length > 74 && _nomCardTxt.indexOf(' | ') > 0)
+            ? _nomCardTxt.split(' | ')[0] : _nomCardTxt;
+        const _nomClase = _nomCardDisp.length > 68 ? ' nom-xl'
+            : (_nomCardDisp.length > 54 ? ' nom-largo' : '');
         const _restoHTML = _varCard
             ? ((typeof tmNombreHTML === 'function')
-                ? tmNombreHTML(_tmTruncar2Lineas(_varCard.resto, 56))
-                : escapeHtml(_tmTruncar2Lineas(_varCard.resto, 56)))
+                ? tmNombreHTML(_nomCardDisp)
+                : escapeHtml(_nomCardDisp))
             : '';
         // Estilo Forja EXACTO (captura de Yan 2026-12-23): pastilla de
         // categoría con icono, nombre en 2 líneas y la variante como
@@ -1671,7 +1681,8 @@ renderizarProductos = function() {
             const v = _varCard.variante;
             const c = _coloresCard[v.toLowerCase()];
             if (c) return '<span class="pv2-chip-color' + (/^negr[ao]$/i.test(v) ? ' negra' : '') + '"><span class="pv2-dot" style="background:' + c + '"></span>' + escapeHtml(v) + '</span>';
-            return '<span class="pv2-chip-spec">' + v.split(' · ').map(function(x){
+            const _chipClase = v.length > 19 ? ' chip-xl' : (v.length > 15 ? ' chip-largo' : '');
+            return '<span class="pv2-chip-spec' + _chipClase + '">' + v.split(' · ').map(function(x){
                 return '<span class="pv2-chip-seg">' + _icoSeg(x) + escapeHtml(x) + '</span>';
             }).join('<span class="pv2-chip-div"></span>') + '</span>';
         })() : '';
@@ -1703,15 +1714,21 @@ renderizarProductos = function() {
                 return w.charAt(0).toUpperCase() + w.slice(1);
             }).join(' ');
         };
-        const _marcaCard = [producto.categoria, producto.subcategoria].filter(Boolean).map(_tituloCat).join(' · ');
+        // Pastilla de categoría: si «Categoría · Subcategoría» no cabe
+        // (>24 caracteres salía con «…», p. ej. Lubricantes · Aceite de
+        // Transmisión), se enseña solo la subcategoría (máx. 21 en el
+        // catálogo) y el icono sigue diciendo la categoría.
+        const _marcaCompleta = [producto.categoria, producto.subcategoria].filter(Boolean).map(_tituloCat).join(' · ');
+        const _marcaCard = (_marcaCompleta.length > 24 && producto.subcategoria)
+            ? _tituloCat(producto.subcategoria) : _marcaCompleta;
         const _nombreCardHTML = _varCard ? _restoHTML
             : ((typeof tmNombreHTML === 'function')
-                ? tmNombreHTML(_tmTruncar2Lineas(producto.nombre, 56))
-                : escapeHtml(_tmTruncar2Lineas(producto.nombre, 56)));
+                ? tmNombreHTML(_nomCardDisp)
+                : escapeHtml(_nomCardDisp));
         const _tituloHTML = '<div class="pv2-title-b">' +
             '<button type="button" class="pv2-title-btn" onclick="event.stopPropagation();abrirDetalleProducto(' + _id + ')">' +
                 '<span class="pv2-variant-brand"><span class="pv2-cat-ico">' + _catIco + '</span><span class="pv2-cat-txt">' + escapeHtml(_marcaCard) + '</span></span>' +
-                '<span class="pv2-variant-sub">' + _nombreCardHTML + '</span>' +
+                '<span class="pv2-variant-sub' + _nomClase + '">' + _nombreCardHTML + '</span>' +
                 '<span class="pv2-chip-row">' + _chipHTML + '</span>' +
             '</button>' +
           '</div>';
