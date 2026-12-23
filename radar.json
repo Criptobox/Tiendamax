@@ -1,6 +1,6 @@
 {
-  "actualizado": "2026-12-22T17:55:37.740757+00:00",
-  "fecha": "2026-12-22",
+  "actualizado": "2026-12-23T17:45:19.027802+00:00",
+  "fecha": "2026-12-23",
   "fuentes": [
     "revolico",
     "porlalivre",
@@ -30,12 +30,6 @@
         "texto": "Precio competitivo respecto al mercado"
       },
       "historial": [
-        {
-          "fecha": "2026-12-08",
-          "mediana": 640.0,
-          "min": 600.0,
-          "tu": 620.0
-        },
         {
           "fecha": "2026-12-10",
           "mediana": 640.0,
@@ -110,6 +104,12 @@
         },
         {
           "fecha": "2026-12-22",
+          "mediana": 610.0,
+          "min": 565.0,
+          "tu": 565.0
+        },
+        {
+          "fecha": "2026-12-23",
           "mediana": 610.0,
           "min": 565.0,
           "tu": 565.0
@@ -210,12 +210,6 @@
       },
       "historial": [
         {
-          "fecha": "2026-12-08",
-          "mediana": 115.0,
-          "min": 115.0,
-          "tu": 115.0
-        },
-        {
           "fecha": "2026-12-10",
           "mediana": 115.0,
           "min": 115.0,
@@ -292,6 +286,12 @@
           "mediana": 115.0,
           "min": 115.0,
           "tu": 115.0
+        },
+        {
+          "fecha": "2026-12-23",
+          "mediana": 115.0,
+          "min": 115.0,
+          "tu": 115.0
         }
       ],
       "muestras": [
@@ -325,21 +325,15 @@
       "convertidos": 0,
       "mercado": {
         "min": 75.0,
-        "mediana": 110.0,
-        "n": 18
+        "mediana": 120.0,
+        "n": 19
       },
-      "deltaAyerMediana": 0.0,
+      "deltaAyerMediana": 10.0,
       "estado": "competitivo",
       "sugerencia": {
         "texto": "Precio competitivo respecto al mercado"
       },
       "historial": [
-        {
-          "fecha": "2026-12-08",
-          "mediana": 112.5,
-          "min": 51.0,
-          "tu": 75.0
-        },
         {
           "fecha": "2026-12-10",
           "mediana": 112.5,
@@ -415,6 +409,12 @@
         {
           "fecha": "2026-12-22",
           "mediana": 110.0,
+          "min": 75.0,
+          "tu": 75.0
+        },
+        {
+          "fecha": "2026-12-23",
+          "mediana": 120.0,
           "min": 75.0,
           "tu": 75.0
         }
@@ -539,6 +539,15 @@
         },
         {
           "fuente": "revolico",
+          "titulo": "130 USD Controlador Solar Boost Q7-LUMINA MPPT 1200W nuevo con mensajería !",
+          "precio": 130.0,
+          "url": "https://www.revolico.com/item/controlador-solar-boost-q7-lumina-mppt-1200w-nuevo-con-mensajeria-56299820",
+          "dias": null,
+          "moneda": "USD",
+          "orig": 130.0
+        },
+        {
+          "fuente": "revolico",
           "titulo": "135 USD Controlador solar Boost Q7 Lumina Mppt 1200w",
           "precio": 135.0,
           "url": "https://www.revolico.com/item/controlador-solar-boost-q7-lumina-mppt-1200w-58408912",
@@ -595,7 +604,7 @@
       "mercado": {
         "min": 78.0,
         "mediana": 115.0,
-        "n": 13
+        "n": 14
       },
       "deltaAyerMediana": 0.0,
       "estado": "competitivo",
@@ -603,12 +612,6 @@
         "texto": "Precio competitivo respecto al mercado"
       },
       "historial": [
-        {
-          "fecha": "2026-12-08",
-          "mediana": 115.0,
-          "min": 78.0,
-          "tu": 105.0
-        },
         {
           "fecha": "2026-12-10",
           "mediana": 110.0,
@@ -683,6 +686,12 @@
         },
         {
           "fecha": "2026-12-22",
+          "mediana": 115.0,
+          "min": 78.0,
+          "tu": 105.0
+        },
+        {
+          "fecha": "2026-12-23",
           "mediana": 115.0,
           "min": 78.0,
           "tu": 105.0
@@ -799,6 +808,15 @@
         },
         {
           "fuente": "revolico",
+          "titulo": "170 USD Cargador de batería",
+          "precio": 170.0,
+          "url": "https://www.revolico.com/item/cargador-de-bateria-59771964",
+          "dias": null,
+          "moneda": "USD",
+          "orig": 170.0
+        },
+        {
+          "fuente": "revolico",
           "titulo": "170 USD Cargador De Batería",
           "precio": 170.0,
           "url": "https://www.revolico.com/item/cargador-de-bateria-59616091",
@@ -827,12 +845,6 @@
         "texto": "Estás por debajo de todos (mín $60); hay margen para subir"
       },
       "historial": [
-        {
-          "fecha": "2026-12-08",
-          "mediana": 60.0,
-          "min": 60.0,
-          "tu": 45.0
-        },
         {
           "fecha": "2026-12-10",
           "mediana": 60.0,
@@ -907,6 +919,12 @@
         },
         {
           "fecha": "2026-12-22",
+          "mediana": 60.0,
+          "min": 60.0,
+          "tu": 45.0
+        },
+        {
+          "fecha": "2026-12-23",
           "mediana": 60.0,
           "min": 60.0,
           "tu": 45.0
@@ -944,12 +962,6 @@
       },
       "historial": [
         {
-          "fecha": "2026-12-08",
-          "mediana": 65.0,
-          "min": 45.0,
-          "tu": 65.0
-        },
-        {
           "fecha": "2026-12-10",
           "mediana": 65.0,
           "min": 45.0,
@@ -1023,6 +1035,12 @@
         },
         {
           "fecha": "2026-12-22",
+          "mediana": 67.0,
+          "min": 45.0,
+          "tu": 65.0
+        },
+        {
+          "fecha": "2026-12-23",
           "mediana": 67.0,
           "min": 45.0,
           "tu": 65.0
@@ -1141,12 +1159,6 @@
       },
       "historial": [
         {
-          "fecha": "2026-12-08",
-          "mediana": 110.0,
-          "min": 96.96,
-          "tu": 110.0
-        },
-        {
           "fecha": "2026-12-10",
           "mediana": 110.0,
           "min": 96.96,
@@ -1220,6 +1232,12 @@
         },
         {
           "fecha": "2026-12-22",
+          "mediana": 110.0,
+          "min": 96.96,
+          "tu": 110.0
+        },
+        {
+          "fecha": "2026-12-23",
           "mediana": 110.0,
           "min": 96.96,
           "tu": 110.0
@@ -1365,12 +1383,6 @@
       },
       "historial": [
         {
-          "fecha": "2026-12-08",
-          "mediana": 145.0,
-          "min": 115.0,
-          "tu": 120.0
-        },
-        {
           "fecha": "2026-12-10",
           "mediana": 145.0,
           "min": 115.0,
@@ -1444,6 +1456,12 @@
         },
         {
           "fecha": "2026-12-22",
+          "mediana": 132.5,
+          "min": 115.0,
+          "tu": 120.0
+        },
+        {
+          "fecha": "2026-12-23",
           "mediana": 132.5,
           "min": 115.0,
           "tu": 120.0
