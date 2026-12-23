@@ -1868,7 +1868,6 @@ renderizarProductos = function() {
         card.innerHTML =
             '<div class="pv2-photo">' +
                 _tag +
-                (producto.categoria ? '<span class="pv2-cat-corner">' + escapeHtml(String(producto.categoria).toUpperCase()) + '</span>' : '') +
                 getMeGustaHTML(_id) +
                 '<img' + _imgAttrs + '>' +
             '</div>' +
