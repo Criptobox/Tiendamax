@@ -1654,11 +1654,57 @@ renderizarProductos = function() {
         // letra menor según largo (nom-largo/nom-xl). Solo en nombres
         // larguísimos (>74) se deja fuera la cola SEO tras « | »; el
         // nombre completo sigue en alt, WhatsApp y la ficha.
+        // Nombre CORTO y claro para la tarjeta (Yan 2026-12-23: los
+        // largos se abrevian dando a entender qué es, en 2 líneas como
+        // la referencia; el completo sigue en alt/WhatsApp/ficha).
+        // Fuera la cola SEO tras « | » siempre y, si aún es largo,
+        // paréntesis de apoyo y muletillas; marcas/modelos se quedan.
+        const _nomCorto = function(t){
+            var x = String(t || '').split(' | ')[0].replace(/\s+/g,' ').trim();
+            if (x.length > 42) x = x.replace(/\([^)]*\)/g,' ').replace(/\s+/g,' ').trim();
+            var reps = [
+                [/^Juego de Manillas/i,'Manillas'],
+                [/^Interruptor de Transferencia Automática/i,'Transferencia Automática'],
+                [/^Protector de Sobretensión y Corriente con Pantalla Digital/i,'Protector Sobretensión Digital'],
+                [/^Par de Posapiés \/ Estriberas Abatibles de Aluminio para Moto/i,'Posapiés Abatibles de Aluminio'],
+                [/^Aflojatodo y Disolvente de Óxido con Disulfuro de Molibdeno/i,'Aflojatodo Mannol'],
+                [/^Disyuntor Termomagnético DC/i,'Disyuntor DC'],
+                [/^Cargador Inteligente de Baterías/i,'Cargador Inteligente'],
+                [/^Batería Recargable de Litio/i,'Batería de Litio'],
+                [/^Filtro de Aceite Tipo Cartucho \/ Elemento/i,'Filtro de Aceite Cartucho'],
+                [/^Aceite Semisintético para Moto/i,'Aceite Semisintético Moto'],
+                [/^Aceite Sintético para Transmisión Automática/i,'Aceite Sintético Transmisión'],
+                [/^Aceite Mineral para Transmisión/i,'Aceite Mineral Transmisión'],
+                [/^Aceite Sintético para Moto/i,'Aceite Sintético Moto'],
+                [/^Líquido de Frenos Sintético/i,'Líquido de Frenos'],
+                [/^Limpiador de Inyectores Diésel/i,'Limpiador Inyectores Diésel'],
+                [/^Desodorizante de Aire Acondicionado/i,'Desodorizante Aire Acond.'],
+                [/^Aditivo Multifuncional para Gasolina/i,'Aditivo para Gasolina'],
+                [/^Espuma Limpiadora de Tapicería/i,'Espuma Limpiadora'],
+                [/^Sellador de Fugas de Aceite/i,'Sellador Fugas de Aceite'],
+                [/^Gamuza Sintética/i,'Gamuza'],
+                [/^Bielmeier FLUXMAX140 Máquina de Soldadura Multiproceso 3 en 1/i,'Soldadora Bielmeier FLUXMAX140 3 en 1'],
+                [/\s+80 Ciclos de Carga/i,''],
+                [/^Limpiador Inyectores Diésel Mannol Diesel Jet Cleaner/i,'Limpiador Inyectores Mannol'],
+                [/^Limpiador de Inyectores Mannol Injector Cleaner/i,'Limpiador Inyectores Mannol'],
+                [/^Cerradura Inteligente Biométrica con Huella y Teclado/i,'Cerradura Inteligente con Huella'],
+                [/^Protector de Voltaje y Sobrecorriente/i,'Protector de Voltaje'],
+                [/^Proteína Whey Protein 1UP Nutrition Coconut Ice Cream/i,'Proteína Whey 1UP Coconut'],
+                [/^Sistema de Seguridad Zosi para el Hogar/i,'Sistema de Seguridad Zosi'],
+                [/^Limpiador Interno de Motor Motor Force Engine Flush/i,'Limpiador Interno Motor Force'],
+                [/\s+SAE$/i,''],
+                [/\bpara Moto\b/i,''],
+                [/\bde Alta Definición\b/i,''],
+                [/\s+/g,' ']
+            ];
+            if (x.length > 42) reps.forEach(function(r){ x = x.replace(r[0], r[1]); });
+            x = x.replace(/\s+/g,' ').replace(/[\s·\/-]+$/,'').trim();
+            return x;
+        };
         const _nomCardTxt = _varCard ? _varCard.resto : (producto.nombre || '');
-        const _nomCardDisp = (_nomCardTxt.length > 74 && _nomCardTxt.indexOf(' | ') > 0)
-            ? _nomCardTxt.split(' | ')[0] : _nomCardTxt;
-        const _nomClase = _nomCardDisp.length > 68 ? ' nom-xl'
-            : (_nomCardDisp.length > 54 ? ' nom-largo' : '');
+        const _nomCardDisp = _nomCorto(_nomCardTxt);
+        const _nomClase = _nomCardDisp.length > 50 ? ' nom-xl'
+            : (_nomCardDisp.length > 40 ? ' nom-largo' : '');
         const _restoHTML = _varCard
             ? ((typeof tmNombreHTML === 'function')
                 ? tmNombreHTML(_nomCardDisp)
@@ -1718,9 +1764,23 @@ renderizarProductos = function() {
         // (>24 caracteres salía con «…», p. ej. Lubricantes · Aceite de
         // Transmisión), se enseña solo la subcategoría (máx. 21 en el
         // catálogo) y el icono sigue diciendo la categoría.
-        const _marcaCompleta = [producto.categoria, producto.subcategoria].filter(Boolean).map(_tituloCat).join(' · ');
-        const _marcaCard = (_marcaCompleta.length > 24 && producto.subcategoria)
-            ? _tituloCat(producto.subcategoria) : _marcaCompleta;
+        // Pastilla COMPLETA «Motos · Partes y Piezas» (Yan: se veía
+        // solo «Motos»): subcategorías largas se abrevian claras y la
+        // letra baja según el largo; nunca «…» ni corte.
+        const _subCorta = {
+            'ACEITE DE TRANSMISIÓN':'Aceite Transmisión',
+            'ACEITE PARA MOTOS':'Aceite Motos',
+            'LÍQUIDO DE FRENOS':'Líquido Frenos',
+            'CONTROLADORES SOLARES':'Controladores',
+            'ANTENAS Y CPE':'Antenas y CPE',
+            'VISA Y MASTERCARD':'Visa/Mastercard',
+            'ACCESORIOS DE RED':'Accesorios Red',
+            'SALUD Y BIENESTAR':'Salud'
+        }[String(producto.subcategoria || '').toUpperCase()] || _tituloCat(producto.subcategoria);
+        const _marcaCard = [producto.categoria ? _tituloCat(producto.categoria) : '', _subCorta]
+            .filter(Boolean).join(' · ');
+        const _pillClase = _marcaCard.length > 30 ? ' pill-xl'
+            : (_marcaCard.length > 24 ? ' pill-larga' : '');
         const _nombreCardHTML = _varCard ? _restoHTML
             : ((typeof tmNombreHTML === 'function')
                 ? tmNombreHTML(_nomCardDisp)
@@ -1765,16 +1825,17 @@ renderizarProductos = function() {
         // Botón Pedir / Avísame (ancho completo). Agotado: texto corto + color distinto.
         const _waIcoCard = '<span class="btn-pedir-wa-icon-sm"><svg viewBox="0 0 24 24" width="14" height="14" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></span>';
         const _btn = _dig
-            ? '<button class="btn-pedir-card pv2-pedir" type="button" onclick="event.stopPropagation();abrirDetalleProducto(' + _id + ')">' + _waIcoCard + ' Pedir Ahora <span class="pv2-pedir-arrow">›</span></button>'
+            ? '<button class="btn-pedir-card pv2-pedir" type="button" onclick="event.stopPropagation();abrirDetalleProducto(' + _id + ')">' + _waIcoCard + '<span class="pv2-pedir-txt">Pedir Ahora</span><span class="pv2-pedir-arrow">›</span></button>'
             : esAgotado
-            ? '<button class="btn-pedir-card pv2-aviso" type="button" onclick="event.stopPropagation();abrirDetalleProducto(' + _id + ')">' + tmIcoUI('🔔') + ' Avísame <span class="pv2-pedir-arrow">›</span></button>'
-            : '<button class="btn-pedir-card pv2-pedir" data-nombre="' + _nom + '" onclick="event.stopPropagation(); tmComprar(event, ' + _id + ', this.dataset.nombre)" type="button">' + _waIcoCard + ' Pedir Ahora <span class="pv2-pedir-arrow">›</span></button>';
+            ? '<button class="btn-pedir-card pv2-aviso" type="button" onclick="event.stopPropagation();abrirDetalleProducto(' + _id + ')">' + tmIcoUI('🔔') + '<span class="pv2-pedir-txt">Avísame</span><span class="pv2-pedir-arrow">›</span></button>'
+            : '<button class="btn-pedir-card pv2-pedir" data-nombre="' + _nom + '" onclick="event.stopPropagation(); tmComprar(event, ' + _id + ', this.dataset.nombre)" type="button">' + _waIcoCard + '<span class="pv2-pedir-txt">Pedir Ahora</span><span class="pv2-pedir-arrow">›</span></button>';
         // Lazy loading: first N products above fold get eager+fetchpriority=high for LCP;
         // everything else (below fold, paginated, side sections) gets lazy for bandwidth.
         var _imgAttrs = ' src="' + _img + '" alt="' + _nom + '" width="480" height="480" loading="' + (_lazy ? 'lazy' : 'eager') + '" decoding="async"' + (_lazy ? '' : ' fetchpriority="high"') + ' onerror="this.style.opacity=\'0.25\'"';
         card.innerHTML =
             '<div class="pv2-photo">' +
                 _tag +
+                (producto.categoria ? '<span class="pv2-cat-corner">' + escapeHtml(String(producto.categoria).toUpperCase()) + '</span>' : '') +
                 getMeGustaHTML(_id) +
                 '<img' + _imgAttrs + '>' +
             '</div>' +
