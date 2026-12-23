@@ -1836,10 +1836,13 @@ html body #productDetailModal .detail-price-mn{font-size:clamp(13px,4.1vw,18px)!
 html body .producto-card .pv2-cat{display:none!important}
 html body .producto-card .pv2-status{display:none!important}
 html body .producto-card .pv2-status.agotado{display:block!important}
-html body .producto-card .pv2-variant-brand{font-size:11px!important;font-weight:800!important;letter-spacing:.08em!important;text-transform:uppercase!important;opacity:.62!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
-html body .producto-card .pv2-variant{color:#ff7a1a!important;font-size:clamp(21px,6vw,27px)!important;line-height:1.12!important;font-weight:900!important;letter-spacing:-.5px!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;margin-top:2px!important}
+html body .producto-card .pv2-variant-brand{display:block!important;font-size:11px!important;font-weight:800!important;letter-spacing:.08em!important;text-transform:uppercase!important;opacity:.62!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+html body .producto-card .pv2-variant{display:block!important;color:#ff7a1a!important;font-size:clamp(21px,6vw,27px)!important;line-height:1.12!important;font-weight:900!important;letter-spacing:-.5px!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;margin-top:2px!important}
 html body .producto-card .pv2-variant-sub{font-size:14px!important;line-height:1.3!important;font-weight:650!important;min-height:37px!important;margin-top:3px!important;display:-webkit-box!important;-webkit-line-clamp:2!important;-webkit-box-orient:vertical!important;overflow:hidden!important}
-html body .producto-card .pv2-title-3l{height:auto!important;max-height:none!important;min-height:57px!important;line-height:19px!important;font-size:15px!important;display:-webkit-box!important;-webkit-line-clamp:3!important;-webkit-box-orient:vertical!important;overflow:hidden!important;white-space:normal!important}
+html body .producto-card .pv2-title-b,html body .producto-card .pv2-title-3l{height:auto!important;max-height:none!important;min-height:86px!important;overflow:hidden!important;white-space:normal!important}
+html body .producto-card .pv2-title-b .pv2-title-btn,html body .producto-card .pv2-title-3l .pv2-title-btn{display:block!important;width:100%!important;text-align:left!important}
+html body .producto-card .pv2-title-3l .pv2-title-btn{line-height:19px!important;font-size:15px!important;display:-webkit-box!important;-webkit-line-clamp:3!important;-webkit-box-orient:vertical!important;overflow:hidden!important}
 html body .producto-card .pv2-desde{display:block!important;font-size:12px!important;opacity:.68!important;margin-top:2px!important}
-html body .producto-card .pv2-foot{flex-direction:column!important;align-items:stretch!important;gap:9px!important}
+html body .producto-card .pv2-body{display:flex!important;flex-direction:column!important;flex:1 1 auto!important}
+html body .producto-card .pv2-foot{flex-direction:column!important;align-items:stretch!important;gap:9px!important;margin-top:auto!important}
 html body .producto-card .pv2-foot .btn-pedir-card{width:100%!important;justify-content:center!important}
