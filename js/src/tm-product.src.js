@@ -396,6 +396,18 @@ function _tmPintarPreciosDetalle() {
    // por su lado (y el pie decia MN y arriba CUP), y al llegar la tasa
    // de config.json una zona quedaba con la vieja (39.600 vs 40.000).
    const tasa = typeof getTasaMNPara === 'function'? getTasaMNPara(p): (typeof getTasaMN === 'function'? getTasaMN(): 0);
+   // Yan 2026-12-23 09:08: con un precio grande ($1650.00 / ≈1.633.500 CUP)
+   // las dos mitades de la tarjeta se solapan (la pastilla USD pisa el
+   // divisor y el CUP). Precio grande = tarjeta apilada (USD arriba,
+   // CUP + Antes debajo, divisor horizontal); el normal sigue en dos
+   // mitades como la maqueta aprobada.
+   const _priceCard = document.querySelector('#productDetailModal .detail-price-card');
+   if (_priceCard) {
+      const _grande = esMN
+         ? String(tmMN(Number(precioUnit || 0))).length >= 7
+         : (precioUnit >= 1000 || (tasa > 0 && precioUnit * tasa >= 1000000));
+      _priceCard.classList.toggle('tm-precio-grande', !!_grande);
+   }
    const _detailPrecioMNEl = document.getElementById('detailPriceMN');
    if (_detailPrecioMNEl) {
       const hasOrig = p.precioOriginal > 0 && parseFloat(p.precioOriginal) > parseFloat(p.precioActual);
@@ -547,11 +559,35 @@ function abrirDetalleProducto(id) {
     
     if (typeof tmTrackVista === 'function') tmTrackVista(id); // 📊 Analytics
     if (typeof actualizarVisibilidadBannerOferta === 'function') actualizarVisibilidadBannerOferta(false);
+    // Yan 2026-12-23 09:08: «si le doy atrás sale de la página, no vuelve
+    // a los productos». Causa: entrando por enlace directo (#producto-id)
+    // el hash ya coincide y no se hacia pushState, asi que no habia
+    // entrada del catalogo en el historial y Atras salia del sitio.
+    // Entrada directa: la entrada actual se convierte en la base
+    // (catalogo, sin hash ni ?producto=) y se empuja la del producto;
+    // Atras cae en el catalogo y el popstate cierra el modal. Desde el
+    // catalogo se empuja como antes. Si el modal ya esta abierto con
+    // este producto (reintentos del deep link) no se toca el historial.
+    const _modalYaAbierto = _detalleProductoActual && String(_detalleProductoActual.id) === String(id)
+        && document.getElementById('productDetailModal')
+        && !document.getElementById('productDetailModal').classList.contains('hidden');
     _detalleProductoActual = p;
-    // Deep link: actualizar URL sin recargar
-    // pushState para que el botón "Atrás" cierre el modal en lugar de salir del sitio
-    if (location.hash !== '#producto-' + id) {
-        history.pushState({ modalProducto: id }, '', '#producto-' + id);
+    if (!_modalYaAbierto) {
+        try {
+            const _hashProd = '#producto-' + id;
+            const _st = history.state;
+            const _enEntradaProducto = location.hash === _hashProd && _st && String(_st.modalProducto) === String(id);
+            if (!_enEntradaProducto) {
+                if (location.hash === _hashProd || /[?&](producto|p)=/.test(location.search)) {
+                    const _u = new URL(location.href);
+                    _u.hash = '';
+                    _u.searchParams.delete('producto');
+                    _u.searchParams.delete('p');
+                    history.replaceState({ initial: true }, '', _u.pathname + _u.search);
+                }
+                history.pushState({ modalProducto: id }, '', _hashProd);
+            }
+        } catch (e) {}
     }
     
     // SEO dinámico: actualizar meta tags para este producto
@@ -1653,4 +1689,21 @@ window.addEventListener('resize', function() {
             cerrarDetalleModal();
         }
     }, true);
+})();
+
+// Yan 2026-12-23 09:08: Atras debe volver a los productos, no salir de
+// la pagina. Respaldo del popstate de tm-data: si el historial ya no
+// apunta a un producto y el modal sigue abierto, se cierra y queda el
+// catalogo. Si apunta a otro producto (relacionado -> Atras) no se
+// toca: ese flujo lo resuelve el deep link reabriendo el anterior.
+(function () {
+    if (window._tmModalPopstate) return;
+    window._tmModalPopstate = true;
+    window.addEventListener('popstate', function () {
+        if (/^#producto-/.test(location.hash || '')) return;
+        var modal = document.getElementById('productDetailModal');
+        if (modal && !modal.classList.contains('hidden') && typeof cerrarDetalleModal === 'function') {
+            cerrarDetalleModal();
+        }
+    });
 })();
