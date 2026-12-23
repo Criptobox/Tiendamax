@@ -392,9 +392,12 @@ function _tmPintarPreciosDetalle() {
       ? `<span class="dp-num">${tmMN(Number(precioUnit || 0))}</span><span class="dp-cur">MN</span>`
            : `<span class="dp-sym">$</span><span class="dp-num">${Number(precioUnit || 0).toFixed(2)}</span><span class="dp-cur">USD</span>`;
    }
+   // Una sola tasa para arriba y para el pie: antes cada zona la pedia
+   // por su lado (y el pie decia MN y arriba CUP), y al llegar la tasa
+   // de config.json una zona quedaba con la vieja (39.600 vs 40.000).
+   const tasa = typeof getTasaMNPara === 'function'? getTasaMNPara(p): (typeof getTasaMN === 'function'? getTasaMN(): 0);
    const _detailPrecioMNEl = document.getElementById('detailPriceMN');
    if (_detailPrecioMNEl) {
-      const tasa = typeof getTasaMNPara === 'function'? getTasaMNPara(p): (typeof getTasaMN === 'function'? getTasaMN(): 0);
       const hasOrig = p.precioOriginal > 0 && parseFloat(p.precioOriginal) > parseFloat(p.precioActual);
       if (esMN || !tasa) {
          _detailPrecioMNEl.style.display = 'none';
@@ -407,7 +410,6 @@ function _tmPintarPreciosDetalle() {
    const stickyPriceSub = document.getElementById('detailStickyPriceSub');
    if (stickyPrice || stickyPriceSub) {
         const _stickyMN = p.moneda === 'MN';
-      const tasa = typeof getTasaMNPara === 'function'? getTasaMNPara(p): (typeof getTasaMN === 'function'? getTasaMN(): 0);
       if (stickyPrice) stickyPrice.textContent = _stickyMN? `${tmMN(total)} MN`: `$${Number(total || 0).toFixed(2)}`;
       if (stickyPriceSub) {
            stickyPriceSub.textContent = (!_stickyMN && tasa > 0)? `≈ ${tmMN(total * tasa)} CUP`: '';
@@ -1049,7 +1051,7 @@ if (_detailPrecioMNEl) {
         if (stickyPrice) stickyPrice.textContent = _stickyMN ? `${tmMN(_stickyTotal)} MN` : `$${Number(_stickyTotal || 0).toFixed(2)}`;
         if (stickyPriceSub) {
             const _tasaSticky = typeof getTasaMNPara === 'function'? getTasaMNPara(p): (typeof getTasaMN === 'function'? getTasaMN(): 0);
-            stickyPriceSub.textContent = (!_stickyMN && _tasaSticky > 0) ? `≈ ${tmMN(_stickyTotal * _tasaSticky)} MN` : '';
+            stickyPriceSub.textContent = (!_stickyMN && _tasaSticky > 0) ? `≈ ${tmMN(_stickyTotal * _tasaSticky)} CUP` : '';
         }
         if (stickyBuyText) { if (p.stock === 0) stickyBuyText.innerHTML = tmIcoUI('🔔') + ' Avísame'; else stickyBuyText.textContent = 'Pedir'; }
         if (stickyBuyBtn) {
@@ -1063,6 +1065,13 @@ if (_detailPrecioMNEl) {
         if (stickyWaIcon) stickyWaIcon.style.display = p.stock === 0 ? 'none' : '';
         stickyCta.style.display = 'flex';
     }
+    // La tasa puede llegar despues de abrir (config.json): repintar
+    // precios para que arriba y pie nunca queden con tasas distintas.
+    [700, 2200].forEach(function (ms) {
+        setTimeout(function () {
+            if (_detalleProductoActual && String(_detalleProductoActual.id) === String(p.id)) _tmPintarPreciosDetalle();
+        }, ms);
+    });
 
     // Productos relacionados: primero recomendaciones IA guardadas, luego misma categoría.
     const recIds = Array.isArray(p.recomendados) ? p.recomendados.map(String) : [];
