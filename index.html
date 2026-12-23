@@ -364,7 +364,7 @@ window.tmTemaCSS = function(){
     <noscript><link rel="stylesheet" href="css/fonts.css?v=8b616cbe"></noscript>
 
     <!-- Preload del bundle JS del núcleo (generado por scripts/build_js_bundle.py) -->
-    <link rel="preload" href="js/tm-bundle.js?v=2a7a58ff" as="script">
+    <link rel="preload" href="js/tm-bundle.js?v=8e04c7a6" as="script">
 
     <!-- Preload del catálogo: la foto hero (fetchpriority=high) no puede pedirse
          hasta que este JSON responda y arme el <img>; sin este preload, el
@@ -375,7 +375,7 @@ window.tmTemaCSS = function(){
     <!-- CSS unido + minificado (generado por scripts/build_css.py vía GitHub Action).
          Para editar estilos, edita los CSS fuente en /css y la Action regenera este bundle. -->
 
-    <link rel="stylesheet" href="css/bundle.css?v=8803f6e2">
+    <link rel="stylesheet" href="css/bundle.css?v=da3901e0">
     <script>if (document.documentElement.getAttribute('data-tema')) tmTemaCSS();</script>
 
     <!-- Styles moved to bundle.css -->
@@ -2274,7 +2274,7 @@ html body #productDetailModal .tm-gift>span{min-width:0!important;white-space:no
         </button>
     </nav>
 
-    <script src="js/tm-bundle.js?v=2a7a58ff" defer></script>
+    <script src="js/tm-bundle.js?v=8e04c7a6" defer></script>
 
     <!-- Agente de chat: separado del bundle (62 KB min) porque no hace falta
          para el primer render del catálogo. Carga con su propio <script defer>
@@ -2842,8 +2842,9 @@ html body .producto-card.pcard-v2 .pv2-foot .btn-pedir-card.pv2-aviso{background
 html body .producto-card.pcard-v2 .btn-pedir-wa-icon-sm{display:inline-flex!important;flex:0 0 auto!important}
 html body .producto-card.pcard-v2 .btn-pedir-wa-icon-sm svg{width:20px!important;height:20px!important;display:block!important}
 html body .producto-card.pcard-v2 .pv2-pedir-arrow,html body #productosGrid .producto-card.pcard-v2 .pv2-pedir-arrow,html body #masVendidosGrid .producto-card.pcard-v2 .pv2-pedir-arrow{position:static!important;inset:auto!important;transform:none!important;flex:0 0 auto!important;margin-left:auto!important;font-size:20px!important;line-height:1!important;font-weight:900!important}html body .producto-card.pcard-v2 .pv2-pedir-txt{flex:1 1 auto!important;min-width:0!important;text-align:center!important;overflow:hidden!important;white-space:nowrap!important}
-html body .producto-card.pcard-v2 .pv2-variant-brand.pill-larga{font-size:10px!important;padding:0 8px 0 3px!important;gap:5px!important}
-html body .producto-card.pcard-v2 .pv2-variant-brand.pill-xl{font-size:9px!important;padding:0 7px 0 3px!important;gap:4px!important}
+html body .producto-card.pcard-v2 .pv2-variant-brand.pill-larga{font-size:9.5px!important;padding:0 7px 0 3px!important;gap:4px!important;letter-spacing:-.03em!important}
+html body .producto-card.pcard-v2 .pv2-variant-brand.pill-xl{font-size:8.5px!important;padding:0 6px 0 3px!important;gap:4px!important;letter-spacing:-.03em!important}
+html body .producto-card.pcard-v2 .pv2-variant-brand.pill-larga .pv2-cat-ico,html body .producto-card.pcard-v2 .pv2-variant-brand.pill-xl .pv2-cat-ico{flex-basis:16px!important;width:16px!important;height:16px!important}
 html body .producto-card.pcard-v2 .pv2-cat-corner{position:absolute!important;left:10px!important;bottom:10px!important;z-index:3!important;background:#ff6b35!important;color:#241100!important;font-size:10px!important;font-weight:800!important;letter-spacing:.05em!important;padding:5px 11px!important;border-radius:999px!important;box-shadow:0 6px 14px rgba(255,107,53,.4)!important;white-space:nowrap!important}
 html body .producto-card.pcard-v2.card-agotado .pv2-cat-corner{background:#5a5a64!important;color:#e8e8ee!important;box-shadow:none!important}
 
