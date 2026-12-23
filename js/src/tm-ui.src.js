@@ -1658,7 +1658,7 @@ renderizarProductos = function() {
             ? '<h3 class="pv2-title pv2-title-b">' +
                 '<button type="button" class="pv2-title-btn" onclick="event.stopPropagation();abrirDetalleProducto(' + _id + ')">' +
                     '<span class="pv2-variant-brand">' + escapeHtml(_varCard.marca) + '</span>' +
-                    '<span class="pv2-variant">' + escapeHtml(_varCard.variante) + '</span>' +
+                    '<span class="pv2-variant' + (_varCard.variante.length > 16 ? ' pv2-variant-muy-larga' : (_varCard.variante.length > 11 ? ' pv2-variant-larga' : '')) + '">' + escapeHtml(_varCard.variante) + '</span>' +
                     '<span class="pv2-variant-sub">' + _restoHTML + '</span>' +
                 '</button>' +
               '</h3>'
@@ -1746,8 +1746,11 @@ renderizarProductos = function() {
 '</div>') +
                     // Sin «Pago al recibir» en la tarjeta (propuesta B); la
                     // garantía sí se sigue diciendo cuando la hay.
-                    (!esAgotado && !_dig && _tieneGarantia
-                        ? '<div class="pv2-trust">' + tmIcoUI('🛡') + ' Garantía</div>' : '') +
+                    (!_dig
+                        ? ((!esAgotado && _tieneGarantia)
+                            ? '<div class="pv2-trust">' + tmIcoUI('🛡') + ' Garantía</div>'
+                            : '<div class="pv2-trust pv2-trust-vacia" aria-hidden="true">&nbsp;</div>')
+                        : '') +
                     _btn +
                 '</div>' +
                 '<span class="stock-count">' + (esAgotado ? 0 : _stk) + '</span>' +
