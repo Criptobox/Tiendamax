@@ -372,33 +372,8 @@ function renderizarGaleriaDetalle(producto) {
         });
     });
     _initSwipeGaleria(img);
-    _montarFlechasGaleria(img, thumbs);
 }
 
-// Flechas sobre la foto para pasar de imagen. El deslizamiento con el dedo ya
-// existía (_initSwipeGaleria), pero en escritorio no había forma visible de
-// saber que hay más de una foto ni de avanzar sin apuntar a las miniaturas.
-function _montarFlechasGaleria(img, thumbs) {
-    const marco = img && img.parentElement;
-    if (!marco) return;
-    marco.querySelectorAll('.dgal-nav').forEach(e => e.remove());
-    const lista = () => Array.from(thumbs.querySelectorAll('.detail-gallery-thumb'));
-    if (lista().length < 2) return;
-    const mover = (paso) => {
-        const t = lista();
-        const i = t.findIndex(b => b.classList.contains('active'));
-        t[((i < 0 ? 0 : i) + paso + t.length) % t.length].click();
-    };
-    [['prev', '‹', -1], ['next', '›', 1]].forEach(([clase, glifo, paso]) => {
-        const b = document.createElement('button');
-        b.type = 'button';
-        b.className = 'dgal-nav dgal-' + clase;
-        b.setAttribute('aria-label', paso < 0 ? 'Imagen anterior' : 'Imagen siguiente');
-        b.textContent = glifo;
-        b.addEventListener('click', (e) => { e.stopPropagation(); mover(paso); });
-        marco.appendChild(b);
-    });
-}
 
 // ===== DETALLE DE PRODUCTO =====
 
