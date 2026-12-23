@@ -1812,3 +1812,20 @@ html body #productDetailModal .tm-gift:disabled{border-color:rgba(74,222,128,.45
    Texto e icono blancos sobre el verde, como «Pedir». */
 html body #productDetailModal #detailCartBtn.en-carrito{color:#fff!important;background:linear-gradient(100deg,#128c4a,#22c55e)!important;border:1px solid rgba(255,255,255,.35)!important;box-shadow:0 14px 28px rgba(34,197,94,.30)!important;text-shadow:0 1px 2px rgba(0,0,0,.25)!important}
 html body #productDetailModal #detailCartBtn.en-carrito span,html body #productDetailModal #detailCartBtn.en-carrito svg{color:#fff!important;opacity:1!important}
+
+/* v16 (Yan 2026-12-23 09:08: precio grande solapado, $1650.00 /
+   aprox. 1.633.500 CUP). En dos mitades la pastilla USD pisaba el
+   divisor y el CUP. Con .tm-precio-grande (lo pone el JS cuando el
+   precio o su CUP son de 7+ cifras) la tarjeta se apila: USD centrado
+   arriba y CUP + Antes en una linea debajo, divisor horizontal.
+   El precio normal sigue en dos mitades como la maqueta. */
+html body #productDetailModal .detail-price-card.tm-precio-grande{grid-template-columns:minmax(0,1fr)!important;padding:14px 12px!important;row-gap:8px!important;overflow:hidden!important}
+html body #productDetailModal .detail-price-card.tm-precio-grande .detail-price-wrap{justify-content:center!important}
+html body #productDetailModal .detail-price-card.tm-precio-grande .dp-sym,html body #productDetailModal .detail-price-card.tm-precio-grande .dp-num{font-size:clamp(30px,9vw,38px)!important}
+html body #productDetailModal .detail-price-card.tm-precio-grande .detail-price-sub{flex-direction:row!important;flex-wrap:wrap!important;align-items:baseline!important;justify-content:center!important;gap:2px 7px!important;border-left:none!important;border-top:1px solid rgba(148,163,184,.35)!important;padding:9px 4px 0!important}
+html body #productDetailModal .detail-price-card.tm-precio-grande .detail-price-mn{font-size:clamp(16px,5vw,20px)!important}
+html body #productDetailModal .detail-price-card.tm-precio-grande .detail-price-old{font-size:14px!important;white-space:nowrap!important}
+/* Sin solape tampoco en el precio normal en pantallas estrechas:
+   el CUP encoge con el ancho en vez de pisar la mitad del USD. */
+html body #productDetailModal .detail-price-sub{min-width:0!important}
+html body #productDetailModal .detail-price-mn{font-size:clamp(13px,4.1vw,18px)!important}
