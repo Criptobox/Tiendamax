@@ -24,6 +24,68 @@ function _tmTruncar2Lineas(texto, maxChars) {
     return t.substring(0, corte).trim() + '…';
 }
 
+/* Propuesta B (tarjetas): lo que diferencia al producto manda.
+   Extrae SOLO variantes escritas en el nombre (voltaje/amperaje,
+   viscosidad/contenido, capacidad, color o modelo). Si no hay una
+   variante clara devuelve null y la tarjeta cae a la propuesta A:
+   nombre completo en 3 líneas. No inventa datos. */
+// [variante-tarjeta-inicio]
+function _tmVarianteTarjeta(producto) {
+    var n = String((producto && producto.nombre) || '').replace(/\s+/g, ' ').trim();
+    if (!n) return null;
+    var m = null, variante = '';
+    var colores = 'Azul|Negra|Negro|Roja|Rojo|Plateada|Plateado|Dorada|Dorado|Verde|Cromado|Gris|Blanca|Blanco|Beige';
+    var reglas = [
+        // Espejos: el tipo es la variante (Pentagonal, Rectangular…)
+        [/^Espejos Alerón\s+(.+)$/i, function (x) { return x[1]; }],
+        // Almacenamiento (itel 64GB vs 128GB): primer GB del nombre
+        [/\b(\d+)\s*GB\b/i, function (x) { return x[1] + 'GB'; }],
+        // Voltaje + amperaje (cargadores BIEN 72V 10A, PoE 24V 0.3A)
+        [/\b(\d+(?:[.,]\d+)?)\s*V\b[^\d]{0,14}?(\d+(?:[.,]\d+)?)\s*A\b/i,
+            function (x) { return x[1] + 'V · ' + x[2] + 'A'; }],
+        // Viscosidad + contenido (20W-50 · 1L, 5W30 · 5L)
+        [/\b(\d{1,2})\s*W\s*-?\s*(\d{2})\b.*?\b(\d+(?:[.,]\d+)?)\s*(Litros?|L|ml)\b/i,
+            function (x) { return x[1] + 'W-' + x[2] + ' · ' + x[3] + (/^L/i.test(x[4]) ? 'L' : x[4]); }],
+        [/\b(\d{1,2})\s*W\s*-?\s*(\d{2})\b/i,
+            function (x) { return x[1] + 'W-' + x[2]; }],
+        // Potencia (620W panel, 4000W inversor, 3.6KW)
+        [/\b(\d+(?:[.,]\d+)?)\s*(KW|W)\b/i, function (x) { return x[1] + x[2].toUpperCase(); }],
+        // Capacidad batería (60Ah, 100Ah)
+        [/\b(\d+(?:[.,]\d+)?)\s*Ah\b/i, function (x) { return x[1] + 'Ah'; }],
+        // Amperaje solo (MPPT 100A, VEVOR 35A, Lubrim 75A)
+        [/\b(\d+(?:[.,]\d+)?)\s*A\b/, function (x) { return x[1] + 'A'; }],
+        // Contenido (450 ml, 5L, 500g, 9 kg)
+        [/\b(\d+(?:[.,]\d+)?)\s*(ml|L|kg|g)\b/i, function (x) { return x[1] + x[2]; }],
+        // Medida llanta + color (R14 Rojo)
+        [new RegExp('\\b(R\\d{2})\\s+(' + colores + ')\\b', 'i'),
+            function (x) { return x[1] + ' · ' + x[2]; }],
+        // Color al final (manillas Azul/Negra/Rojo, extensores Cromado)
+        [new RegExp('\\b(' + colores + ')(\\s*\\(pareja\\))?\\s*$', 'i'),
+            function (x) { return x[1]; }],
+        // Modelo al final (Votol EM-50, Sensor K49E, SCT SM165)
+        [/\b([A-Z]{1,4}-?\d{2,}[A-Z0-9-]*)\s*$/i, function (x) { return x[1]; }]
+    ];
+    for (var i = 0; i < reglas.length; i++) {
+        m = n.match(reglas[i][0]);
+        if (m) { variante = reglas[i][1](m); break; }
+    }
+    if (!m || !variante) return null;
+    // Resto = qué es, sin la variante ni paréntesis de apoyo
+    var resto = n.replace(m[0], ' ')
+        .replace(/\([^)]*\)/g, ' ')
+        .replace(/[()]/g, ' ')
+        .replace(/\s*[|·-]\s*$/g, '')
+        .replace(/\s+/g, ' ')
+        .replace(/\s+([.,])/g, '$1')
+        .trim();
+    if (/^Espejos Alerón/i.test(n)) resto = 'Espejos Alerón';
+    if (resto.length < 4) resto = n;
+    var marca = [producto.categoria, producto.subcategoria]
+        .filter(Boolean).join(' · ');
+    return { variante: variante, resto: resto, marca: marca };
+}
+// [variante-tarjeta-fin]
+
 
 // ===== COMPRESIÓN DE IMÁGENES =====
 // Comprime una imagen (File o base64) a máximo ~40KB manteniendo buena calidad visual
@@ -147,14 +209,20 @@ function renderizarProductos(isLoadMore = false) {
         card.className = 'producto-card pcard-v2 tm-anim-card' + (_esAgotado ? ' card-agotado' : '');
         card.dataset.productId = String(producto.id);
         card.onclick = () => abrirDetalleProducto(producto.id);
-        const _nombreCorto = _tmTruncar2Lineas(producto.nombre);
-        // `_nombre` sigue siendo texto plano escapado: alimenta alt="" y
-        // data-nombre (el mensaje de WhatsApp), donde el emoji sí se conserva.
-        const _nombre = escapeHtml(_nombreCorto);
-        // El título visible cambia el emoji por su ícono de línea (mismo
-        // trazo que las categorías). En la parrilla va SIN acento naranja:
-        // ahí el color lo lleva el precio.
-        const _nombreHTML = (typeof tmNombreHTML === 'function') ? tmNombreHTML(_nombreCorto) : _nombre;
+        // Propuesta B: variante grande; sin variante clara, nombre
+        // completo en 3 líneas (propuesta A). alt/data-nombre llevan
+        // siempre el nombre COMPLETO (WhatsApp no recibe truncados).
+        const _nombre = escapeHtml(producto.nombre || '');
+        const _varCard = _tmVarianteTarjeta(producto);
+        const _nombreHTML = _varCard
+            ? '<div class="pv2-variant-brand">' + escapeHtml(_varCard.marca) + '</div>'
+              + '<div class="pv2-variant">' + escapeHtml(_varCard.variante) + '</div>'
+              + '<div class="pv2-variant-sub">' + escapeHtml(_tmTruncar2Lineas(_varCard.resto, 56)) + '</div>'
+            : '<h3 class="pv2-title pv2-title-3l">'
+              + ((typeof tmNombreHTML === 'function')
+                    ? tmNombreHTML(_tmTruncar2Lineas(producto.nombre, 78))
+                    : escapeHtml(_tmTruncar2Lineas(producto.nombre, 78)))
+              + '</h3>';
         const _img    = escapeAttr(producto.imagen);
         const _id     = safeNum(producto.id);
         const _cat    = escapeHtml(producto.categoria || '');
@@ -177,10 +245,11 @@ function renderizarProductos(isLoadMore = false) {
             : '<button class="btn-pedir-card pv2-pedir" onclick="event.stopPropagation();tmComprar(event,' + _id + ',this.dataset.nombre)" data-nombre="' + _nombre + '" type="button"><span class="btn-pedir-wa-icon-sm"><svg viewBox="0 0 24 24" width="14" height="14" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></span> Pedir</button>';
        const _tramosCard = Array.isArray(producto.preciosCantidad) ? producto.preciosCantidad : [];
        const _minTramoCard = _tramosCard.length ? Math.min.apply(null, _tramosCard.map(t => parseFloat(t && t.precio) || 0)) : 0;
-       const _tramosFoto = _tramosCard.length ? '<span style="position:absolute;top:' + ((_tieneDesc || _tmVendidosCount(_id) >= 3 || producto.masVendido) ? '48' : '10') + 'px;left:10px;z-index:3;background:#FF6B35;color:#fff;padding:4px 9px;border-radius:20px;font-weight:700;font-size:11px">Desde $' + _minTramoCard.toFixed(2) + '</span>' : '';
+       // «Desde $X» ya no tapa la foto: va junto al precio (maqueta B).
+       const _desdeCard = _tramosCard.length
+            ? '<span class="pv2-desde">Desde $' + _minTramoCard.toFixed(2) + ' por cantidad</span>' : '';
         card.innerHTML = `
             <div class="pv2-photo">
-            ${_tramosFoto}
                 <img src="${_img}" alt="${_nombre}" loading="${idx < 6 ? 'eager' : 'lazy'}" decoding="async"${idx < 6 ? ' fetchpriority="high"' : ''} onerror="this.style.display='none'">
             </div>
             <div class="pv2-veil"></div>
@@ -191,8 +260,7 @@ function renderizarProductos(isLoadMore = false) {
                     : (producto.masVendido ? '<span class="pv2-hot"><i>●</i> Más vendido</span>' : '')}
             </div>
             <div class="pv2-body">
-                ${_cat ? `<span class="pv2-cat">${_cat}</span>` : ''}
-                <h3 class="pv2-title" style="height:36px;max-height:36px;min-height:36px;overflow:hidden;line-height:18px;white-space:normal;">${_nombreHTML}</h3>
+                ${_nombreHTML}
                 ${_estado}
                 ${typeof renderCountdownHtml === 'function' ? renderCountdownHtml(_id) : ''}
                 <div class="pv2-foot">
@@ -201,6 +269,7 @@ function renderizarProductos(isLoadMore = false) {
                             ? `<span class="pv2-old"${tmPrecioAntesAttrs(producto)}>${tmPrecioAntesTexto(producto)}</span>`
                             : `<span class="pv2-old pv2-oldrow-ghost" aria-hidden="true">&nbsp;</span>`}
                         <span class="precio-actual" data-usd="${safeNum(producto.precioActual)}">${_precioNum}${_precioCur}</span>
+                        ${_desdeCard}
                         <span class="pv2-tax">Impuestos incluidos</span>
                </div>
                     ${_pedirBtn}
@@ -303,33 +372,8 @@ function renderizarGaleriaDetalle(producto) {
         });
     });
     _initSwipeGaleria(img);
-    _montarFlechasGaleria(img, thumbs);
 }
 
-// Flechas sobre la foto para pasar de imagen. El deslizamiento con el dedo ya
-// existía (_initSwipeGaleria), pero en escritorio no había forma visible de
-// saber que hay más de una foto ni de avanzar sin apuntar a las miniaturas.
-function _montarFlechasGaleria(img, thumbs) {
-    const marco = img && img.parentElement;
-    if (!marco) return;
-    marco.querySelectorAll('.dgal-nav').forEach(e => e.remove());
-    const lista = () => Array.from(thumbs.querySelectorAll('.detail-gallery-thumb'));
-    if (lista().length < 2) return;
-    const mover = (paso) => {
-        const t = lista();
-        const i = t.findIndex(b => b.classList.contains('active'));
-        t[((i < 0 ? 0 : i) + paso + t.length) % t.length].click();
-    };
-    [['prev', '‹', -1], ['next', '›', 1]].forEach(([clase, glifo, paso]) => {
-        const b = document.createElement('button');
-        b.type = 'button';
-        b.className = 'dgal-nav dgal-' + clase;
-        b.setAttribute('aria-label', paso < 0 ? 'Imagen anterior' : 'Imagen siguiente');
-        b.textContent = glifo;
-        b.addEventListener('click', (e) => { e.stopPropagation(); mover(paso); });
-        marco.appendChild(b);
-    });
-}
 
 // ===== DETALLE DE PRODUCTO =====
 
