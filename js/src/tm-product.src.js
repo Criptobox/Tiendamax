@@ -1184,6 +1184,7 @@ if (_detailPrecioMNEl) {
     document.body.classList.add('tm-modal-producto');
     var _barra = document.getElementById('tmBarra');
     if (_barra) _barra.style.setProperty('display', 'none', 'important');
+    _tmVigilarMaxEnModal();
     if (window.matchMedia && window.matchMedia('(max-width: 768px)').matches) {
         // Yan 18:59 v5: desplaza el modal completo; el contenido va
         // estatico. Inline !important contra cualquier hoja vieja.
@@ -1211,6 +1212,32 @@ if (_detailPrecioMNEl) {
     if (typeof tmAbrirFocusTrap === 'function') tmAbrirFocusTrap(modal);
 }
 
+
+// Yan v6: Max fuera del modal (tapaba Pedir). Inline !important +
+// observer por si tm-bot crea la burbuja despues de abrir el producto.
+var _tmMaxObserver = null;
+function _tmOcultarMaxEnModal() {
+    document.querySelectorAll('#tmBotBubble,.tm-bot-bubble,.tm-bot-label,#tmBotWelcome,.tm-bot-welcome').forEach(function (el) {
+        el.style.setProperty('display', 'none', 'important');
+        el.style.setProperty('visibility', 'hidden', 'important');
+        el.style.setProperty('pointer-events', 'none', 'important');
+    });
+}
+function _tmVigilarMaxEnModal() {
+    _tmOcultarMaxEnModal();
+    if (_tmMaxObserver || typeof MutationObserver === 'undefined') return;
+    _tmMaxObserver = new MutationObserver(function () {
+        if (document.body.classList.contains('tm-modal-producto')) _tmOcultarMaxEnModal();
+    });
+    _tmMaxObserver.observe(document.body, { childList: true });
+}
+function _tmRestaurarMaxTrasModal() {
+    if (_tmMaxObserver) { _tmMaxObserver.disconnect(); _tmMaxObserver = null; }
+    document.querySelectorAll('#tmBotBubble,.tm-bot-bubble,.tm-bot-label,#tmBotWelcome,.tm-bot-welcome').forEach(function (el) {
+        ['display','visibility','pointer-events'].forEach(function (prop) { el.style.removeProperty(prop); });
+    });
+}
+
 function cerrarDetalleModal() {
     if (_detalleCountdownInterval) { clearInterval(_detalleCountdownInterval); _detalleCountdownInterval = null; }
     // FIX: cerrar panel de compartir si estaba abierto
@@ -1228,6 +1255,7 @@ function cerrarDetalleModal() {
     document.body.classList.remove('tm-modal-producto');
     var _barra = document.getElementById('tmBarra');
     if (_barra) _barra.style.removeProperty('display');
+    _tmRestaurarMaxTrasModal();
     ['display','overflow-y','overflow-x','touch-action','transform'].forEach(function (prop) { modal.style.removeProperty(prop); });
     var _ds = modal.querySelector('.detail-modal-content');
     if (_ds) ['display','position','top','left','right','bottom','height','min-height','max-height','overflow','overflow-y','overflow-x','touch-action','transform'].forEach(function (prop) { _ds.style.removeProperty(prop); });
