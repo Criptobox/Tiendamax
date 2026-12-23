@@ -1895,8 +1895,9 @@ html body .producto-card.pcard-v2 .pv2-foot .btn-pedir-card.pv2-aviso{background
 html body .producto-card.pcard-v2 .btn-pedir-wa-icon-sm{display:inline-flex!important;flex:0 0 auto!important}
 html body .producto-card.pcard-v2 .btn-pedir-wa-icon-sm svg{width:20px!important;height:20px!important;display:block!important}
 html body .producto-card.pcard-v2 .pv2-pedir-arrow,html body #productosGrid .producto-card.pcard-v2 .pv2-pedir-arrow,html body #masVendidosGrid .producto-card.pcard-v2 .pv2-pedir-arrow{position:static!important;inset:auto!important;transform:none!important;flex:0 0 auto!important;margin-left:auto!important;font-size:20px!important;line-height:1!important;font-weight:900!important}html body .producto-card.pcard-v2 .pv2-pedir-txt{flex:1 1 auto!important;min-width:0!important;text-align:center!important;overflow:hidden!important;white-space:nowrap!important}
-html body .producto-card.pcard-v2 .pv2-variant-brand.pill-larga{font-size:10px!important;padding:0 8px 0 3px!important;gap:5px!important}
-html body .producto-card.pcard-v2 .pv2-variant-brand.pill-xl{font-size:9px!important;padding:0 7px 0 3px!important;gap:4px!important}
+html body .producto-card.pcard-v2 .pv2-variant-brand.pill-larga{font-size:9.5px!important;padding:0 7px 0 3px!important;gap:4px!important;letter-spacing:-.03em!important}
+html body .producto-card.pcard-v2 .pv2-variant-brand.pill-xl{font-size:8.5px!important;padding:0 6px 0 3px!important;gap:4px!important;letter-spacing:-.03em!important}
+html body .producto-card.pcard-v2 .pv2-variant-brand.pill-larga .pv2-cat-ico,html body .producto-card.pcard-v2 .pv2-variant-brand.pill-xl .pv2-cat-ico{flex-basis:16px!important;width:16px!important;height:16px!important}
 html body .producto-card.pcard-v2 .pv2-cat-corner{position:absolute!important;left:10px!important;bottom:10px!important;z-index:3!important;background:#ff6b35!important;color:#241100!important;font-size:10px!important;font-weight:800!important;letter-spacing:.05em!important;padding:5px 11px!important;border-radius:999px!important;box-shadow:0 6px 14px rgba(255,107,53,.4)!important;white-space:nowrap!important}
 html body .producto-card.pcard-v2.card-agotado .pv2-cat-corner{background:#5a5a64!important;color:#e8e8ee!important;box-shadow:none!important}
 
