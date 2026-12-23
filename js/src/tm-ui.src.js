@@ -1591,12 +1591,39 @@ renderizarProductos = function() {
         card.onclick = () => abrirDetalleProducto(producto.id);
         card.dataset.productId = String(producto.id);
         const _id  = safeNum(producto.id);
-        const _nomCorto = _tmTruncar2Lineas(producto.nombre);
-        // `_nom` sigue siendo texto plano escapado (alt="" y data-nombre, que
-        // alimenta el mensaje de WhatsApp: ahí el emoji sí se conserva).
-        const _nom = escapeHtml(_nomCorto);
-        // El título visible cambia el emoji por su ícono de línea (tm-iconos).
-        const _nomHTML = (typeof tmNombreHTML === 'function') ? tmNombreHTML(_nomCorto) : _nom;
+        // `_nom` es el nombre COMPLETO escapado (alt="" y data-nombre, que
+        // alimenta el mensaje de WhatsApp: ahí el emoji sí se conserva y
+        // nunca va truncado, propuesta B).
+        const _nom = escapeHtml(producto.nombre || '');
+        // Propuesta B (la variante manda), aplicada AQUÍ porque este
+        // _tmCrearCard es el que pinta las tarjetas reales: el render de
+        // tm-product queda sobrescrito por este archivo. Con variante
+        // clara: categoría/subcategoría pequeña, variante grande en
+        // naranja y debajo qué es (2 líneas). Sin variante clara:
+        // propuesta A, nombre en 3 líneas. El bloque va dentro del
+        // <button> del título para seguir siendo enfocable/anunciable.
+        const _varCard = (typeof _tmVarianteTarjeta === 'function')
+            ? _tmVarianteTarjeta(producto) : null;
+        const _restoHTML = _varCard
+            ? ((typeof tmNombreHTML === 'function')
+                ? tmNombreHTML(_tmTruncar2Lineas(_varCard.resto, 56))
+                : escapeHtml(_tmTruncar2Lineas(_varCard.resto, 56)))
+            : '';
+        const _tituloHTML = _varCard
+            ? '<h3 class="pv2-title pv2-title-b">' +
+                '<button type="button" class="pv2-title-btn" onclick="event.stopPropagation();abrirDetalleProducto(' + _id + ')">' +
+                    '<span class="pv2-variant-brand">' + escapeHtml(_varCard.marca) + '</span>' +
+                    '<span class="pv2-variant">' + escapeHtml(_varCard.variante) + '</span>' +
+                    '<span class="pv2-variant-sub">' + _restoHTML + '</span>' +
+                '</button>' +
+              '</h3>'
+            : '<h3 class="pv2-title pv2-title-3l">' +
+                '<button type="button" class="pv2-title-btn" onclick="event.stopPropagation();abrirDetalleProducto(' + _id + ')">' +
+                    ((typeof tmNombreHTML === 'function')
+                        ? tmNombreHTML(_tmTruncar2Lineas(producto.nombre, 78))
+                        : escapeHtml(_tmTruncar2Lineas(producto.nombre, 78))) +
+                '</button>' +
+              '</h3>';
         const _img = escapeAttr(producto.imagen);
         const _stk = safeNum(producto.stock);
         // La etiqueta de la esquina NO lleva el texto libre de la oferta. Ese
@@ -1605,7 +1632,6 @@ renderizarProductos = function() {
         // que no dice nada y encima parece roto. Va el descuento si lo hay, y
         // si no una palabra corta: lo que sí cabe y sí informa.
         const _txt = 'OFERTA';
-        const _cat = escapeHtml(producto.categoria || '');
         const _tieneGarantia = producto.garantia && String(producto.garantia).trim();
         const _hasDescuento = producto.precioOriginal > 0 && producto.precioOriginal > producto.precioActual;
         const _pctDesc = _hasDescuento ? Math.round((1 - producto.precioActual / producto.precioOriginal) * 100) : 0;
@@ -1624,7 +1650,9 @@ renderizarProductos = function() {
         const _dig = typeof tmEsDigital === 'function' && tmEsDigital(producto);
        const _tramosCard = Array.isArray(producto.preciosCantidad) ? producto.preciosCantidad : [];
        const _minTramoCard = _tramosCard.length ? Math.min.apply(null, _tramosCard.map(function(t){ return parseFloat(t && t.precio) || 0; })) : 0;
-       const _tramosFoto = (!_dig && _tramosCard.length) ? '<span style="position:absolute;top:' + (_tag ? '48' : '10') + 'px;left:10px;z-index:3;background:#FF6B35;color:#fff;padding:4px 9px;border-radius:20px;font-weight:700;font-size:11px">Desde $' + _minTramoCard.toFixed(2) + '</span>' : '';
+       // «Desde $X» ya no tapa la foto: va junto al precio (maqueta B).
+       const _desdeCard = (!_dig && _tramosCard.length)
+            ? '<span class="pv2-desde">Desde $' + _minTramoCard.toFixed(2) + ' por cantidad</span>' : '';
         // Botón Pedir / Avísame (ancho completo). Agotado: texto corto + color distinto.
         const _btn = _dig
             ? '<button class="btn-pedir-card pv2-pedir" type="button" onclick="event.stopPropagation();abrirDetalleProducto(' + _id + ')">' + tmIcoUI('⚡') + ' Pedir</button>'
@@ -1637,19 +1665,16 @@ renderizarProductos = function() {
         card.innerHTML =
             '<div class="pv2-photo">' +
                 _tag +
-           _tramosFoto +
                 getMeGustaHTML(_id) +
                 '<img' + _imgAttrs + '>' +
             '</div>' +
             '<div class="pv2-body">' +
-                (_cat ? '<span class="pv2-cat">' + _cat + '</span>' : '') +
-                // El título es el destino accesible de la tarjeta: un <button>
-                // real, con el nombre del producto como nombre accesible. El
-                // stopPropagation evita que el clic llegue además a la tarjeta y
-                // abra el detalle dos veces.
-                '<h3 class="pv2-title" style="height:36px;max-height:36px;min-height:36px;overflow:hidden;line-height:18px;white-space:normal;">' +
-                    '<button type="button" class="pv2-title-btn" onclick="event.stopPropagation();abrirDetalleProducto(' + _id + ')">' + _nomHTML + '</button>' +
-                '</h3>' +
+                // Sin pastilla de categoría (propuesta B): ese espacio va a
+                // la variante/nombre. El título sigue siendo el destino
+                // accesible de la tarjeta: un <button> real. El
+                // stopPropagation evita que el clic llegue además a la
+                // tarjeta y abra el detalle dos veces.
+                _tituloHTML +
                 '<div class="pv2-meta">' + (typeof _tmMetaCard === 'function' ? _tmMetaCard(_id) : '') + '</div>' +
                 (typeof renderCountdownHtml === 'function' ? renderCountdownHtml(_id) : '') +
                 '<div class="pv2-foot">' +
@@ -1672,8 +1697,12 @@ renderizarProductos = function() {
                         (typeof tmEsMN === 'function' && tmEsMN(producto)
                             ? '<span class="precio-actual" data-mn="1">' + tmPrecioTexto(producto) + '</span>'
                             : '<span class="precio-actual" data-usd="' + safeNum(producto.precioActual) + '">$' + Number(producto.precioActual).toFixed(2) + ' USD</span>') +
+                        _desdeCard +
 '</div>') +
-                    (esAgotado || _dig ? '' : '<div class="pv2-trust">' + tmIcoUI('🔒') + ' Pago al recibir' + (_tieneGarantia ? ' · ' + tmIcoUI('🛡') + ' Garantía' : '') + '</div>') +
+                    // Sin «Pago al recibir» en la tarjeta (propuesta B); la
+                    // garantía sí se sigue diciendo cuando la hay.
+                    (!esAgotado && !_dig && _tieneGarantia
+                        ? '<div class="pv2-trust">' + tmIcoUI('🛡') + ' Garantía</div>' : '') +
                     _btn +
                 '</div>' +
                 '<span class="stock-count">' + (esAgotado ? 0 : _stk) + '</span>' +
