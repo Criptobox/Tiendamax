@@ -1833,7 +1833,8 @@ html body #productDetailModal .detail-price-mn{font-size:clamp(13px,4.1vw,18px)!
 /* ===== Tarjetas estilo Forja EXACTO (captura de Yan 2026-12-23) =====
    Como la referencia MOTOS FORJA, sin filas extra: foto apaisada con
    margen y esquinas redondeadas + corazón negro, pastilla de
-   categoría con icono, nombre en 2 líneas, variante como chip
+   categoría con icono, nombre en 3 líneas (sin truncar: letra menor si es largo),
+   variante como chip
    (punto de color o pastilla única 72V | 7A), precio naranja pegado
    al chip, «Desde $X por cantidad» en UNA línea (reservada si no
    hay, para alinear la fila) y botón verde «Pedir Ahora ›».
@@ -1853,8 +1854,8 @@ html body .producto-card.pcard-v2 .pv2-photo .btn-megusta{position:absolute!impo
 html body .producto-card.pcard-v2 .pv2-photo .btn-megusta.liked{color:#e74c3c!important;background:#111114!important}
 html body .producto-card.pcard-v2 .pv2-tag{top:10px!important;left:10px!important}
 html body .producto-card.pcard-v2 .pv2-body{display:flex!important;flex-direction:column!important;flex:1 1 auto!important;gap:0!important;padding:10px 12px 12px!important;box-sizing:border-box!important;min-width:0!important}
-html body .producto-card.pcard-v2 .pv2-title-b{display:block!important;height:108px!important;min-height:108px!important;max-height:108px!important;margin:0!important;padding:0!important;overflow:hidden!important;white-space:normal!important;box-sizing:border-box!important}
-html body .producto-card.pcard-v2 .pv2-title-b>.pv2-title-btn{display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;gap:0!important;width:100%!important;height:108px!important;margin:0!important;padding:0!important;overflow:hidden!important;text-align:left!important;box-sizing:border-box!important;background:none!important;border:0!important;font:inherit!important;color:inherit!important;cursor:pointer!important;-webkit-appearance:none!important;appearance:none!important}
+html body .producto-card.pcard-v2 .pv2-title-b{display:block!important;height:129px!important;min-height:129px!important;max-height:129px!important;margin:0!important;padding:0!important;overflow:hidden!important;white-space:normal!important;box-sizing:border-box!important}
+html body .producto-card.pcard-v2 .pv2-title-b>.pv2-title-btn{display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;gap:0!important;width:100%!important;height:129px!important;margin:0!important;padding:0!important;overflow:hidden!important;text-align:left!important;box-sizing:border-box!important;background:none!important;border:0!important;font:inherit!important;color:inherit!important;cursor:pointer!important;-webkit-appearance:none!important;appearance:none!important}
 html body .producto-card.pcard-v2 .pv2-title-btn .tm-ico-nombre{display:none!important}
 html body .producto-card.pcard-v2 .pv2-variant-brand{display:inline-flex!important;align-items:center!important;align-self:flex-start!important;gap:6px!important;flex:0 0 24px!important;height:24px!important;max-width:100%!important;padding:0 10px 0 4px!important;border-radius:999px!important;background:rgba(255,255,255,.07)!important;font-size:11.5px!important;font-weight:600!important;line-height:24px!important;letter-spacing:.01em!important;color:rgba(255,255,255,.74)!important;white-space:nowrap!important;overflow:hidden!important;box-sizing:border-box!important}
 html body.light-mode .producto-card.pcard-v2 .pv2-variant-brand{background:rgba(0,0,0,.06)!important;color:#555a63!important}
@@ -1862,13 +1863,17 @@ html body .producto-card.pcard-v2 .pv2-cat-ico{display:grid!important;place-item
 html body.light-mode .producto-card.pcard-v2 .pv2-cat-ico{background:rgba(0,0,0,.08)!important;color:#555a63!important}
 html body .producto-card.pcard-v2 .pv2-cat-ico svg{width:13px!important;height:13px!important;display:block!important}
 html body .producto-card.pcard-v2 .pv2-cat-txt{overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important}
-html body .producto-card.pcard-v2 .pv2-variant-sub{display:-webkit-box!important;-webkit-box-orient:vertical!important;-webkit-line-clamp:2!important;line-clamp:2!important;flex:0 0 42px!important;height:42px!important;min-height:42px!important;max-height:42px!important;margin-top:8px!important;overflow:hidden!important;font-size:15.5px!important;line-height:21px!important;font-weight:700!important;letter-spacing:-.01em!important;color:#fff!important}
+html body .producto-card.pcard-v2 .pv2-variant-sub{display:-webkit-box!important;-webkit-box-orient:vertical!important;-webkit-line-clamp:3!important;line-clamp:3!important;flex:0 0 63px!important;height:63px!important;min-height:63px!important;max-height:63px!important;margin-top:8px!important;overflow:hidden!important;font-size:15.5px!important;line-height:21px!important;font-weight:700!important;letter-spacing:-.01em!important;color:#fff!important}
 html body.light-mode .producto-card.pcard-v2 .pv2-variant-sub{color:#14161a!important}
 html body .producto-card.pcard-v2 .pv2-variant-sub .tm-nom-txt{display:inline!important;max-height:none!important;overflow:visible!important}
 html body .producto-card.pcard-v2.card-agotado .pv2-variant-sub{opacity:.55!important}
+html body .producto-card.pcard-v2 .pv2-variant-sub.nom-largo{font-size:14px!important;line-height:20px!important}
+html body .producto-card.pcard-v2 .pv2-variant-sub.nom-xl{font-size:12.5px!important;line-height:19px!important}
 html body .producto-card.pcard-v2 .pv2-chip-row{display:flex!important;align-items:center!important;gap:6px!important;flex:0 0 28px!important;height:28px!important;margin-top:6px!important;overflow:hidden!important;white-space:nowrap!important}
 html body .producto-card.pcard-v2 .pv2-chip-spec{display:inline-flex!important;align-items:center!important;gap:8px!important;height:28px!important;max-width:100%!important;padding:0 11px!important;border:1px solid rgba(255,122,26,.55)!important;border-radius:9px!important;background:rgba(255,122,26,.07)!important;color:#ff8a3d!important;font-size:13.5px!important;font-weight:800!important;line-height:1!important;box-sizing:border-box!important;overflow:hidden!important}
 html body .producto-card.pcard-v2 .pv2-chip-seg{display:inline-flex!important;align-items:center!important;gap:5px!important}
+html body .producto-card.pcard-v2 .pv2-chip-spec.chip-largo{font-size:12px!important;padding:0 8px!important;gap:6px!important}
+html body .producto-card.pcard-v2 .pv2-chip-spec.chip-xl{font-size:11px!important;padding:0 7px!important;gap:5px!important}
 html body .producto-card.pcard-v2 .pv2-chip-seg svg{width:14px!important;height:14px!important;display:block!important;flex:0 0 14px!important}
 html body .producto-card.pcard-v2 .pv2-chip-div{flex:0 0 1px!important;width:1px!important;height:14px!important;background:rgba(255,138,61,.45)!important}
 html body .producto-card.pcard-v2 .pv2-chip-color{display:inline-flex!important;align-items:center!important;gap:9px!important;height:28px!important;color:#ff8a3d!important;font-size:15px!important;font-weight:650!important;line-height:1!important}
