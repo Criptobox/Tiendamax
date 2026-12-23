@@ -423,7 +423,10 @@ function _tmPintarTramosDetalle() {
    let wrap = document.getElementById('detailTramosWrap');
    const tramos = (p && Array.isArray(p.preciosCantidad)) ? p.preciosCantidad : [];
    if (!tramos.length) {
-        if (wrap) wrap.remove();
+        // No borrar el wrap: si se borra, al recrearlo para otro producto
+        // caia dentro de la rejilla del stepper (columna de 118px) y los
+        // tramos salian en circulos con el banner en ovalo (Yan 23:55).
+        if (wrap) { wrap.innerHTML = ''; wrap.style.display = 'none'; }
       return;
    }
    const fila = document.getElementById('detailQtyRow');
@@ -442,7 +445,14 @@ function _tmPintarTramosDetalle() {
          if (b && !b.disabled) _tmFijarCantidadDetalle(parseFloat(b.getAttribute('data-desde')) || 1);
       });
    }
-   if (!wrap.isConnected) fila.after(wrap);
+   // Siempre fuera de .detail-actions-row, antes de ella dentro de
+   // #detailCtaRow: dentro de la rejilla se encoge a la columna de 118px.
+   wrap.style.display = '';
+   const acciones = fila.closest('.detail-actions-row');
+   const cta = document.getElementById('detailCtaRow');
+   if (acciones && cta && wrap.parentNode !== cta) cta.insertBefore(wrap, acciones);
+   else if (!wrap.isConnected && acciones) acciones.before(wrap);
+   else if (!wrap.isConnected) fila.after(wrap);
    const cant = Math.max(1, safeNum(_detalleCantidad) || 1);
    const activo = _tmTramoDe(p, cant);
    let html = '<div class="tm-tiers-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2H2v10l9.3 9.3a1 1 0 0 0 1.4 0l8.6-8.6a1 1 0 0 0 0-1.4Z"/><circle cx="7" cy="7" r="1.4" fill="currentColor"/></svg>PRECIO POR CANTIDAD</div><div class="tm-tiers">';
