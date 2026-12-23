@@ -1,0 +1,264 @@
+{
+  "v": 1,
+  "creado": "2026-12-23T14:28:56.903Z",
+  "productos": [
+    {
+      "id": 1778212462723,
+      "nombre": "Mannol Antifreeze AG13 (- 40 °c) Hightec 4013. 5L",
+      "precioActual": 15,
+      "precioOriginal": 0,
+      "descuento": 0,
+      "imagen": "https://tiendamax.org/imagenes/img_1778212462723.webp",
+      "imagenes": [
+        "https://tiendamax.org/imagenes/img_1778212462723.webp"
+      ],
+      "categoria": "LUBRICANTES",
+      "subcategoria": "REFRIGERANTES",
+      "stock": 21,
+      "masVendido": false,
+      "usado": false,
+      "slug": "mannol-ag13-4013-5l",
+      "comision": 0.75,
+      "comisionMoneda": "USD",
+      "almacenId": "alm_1796605239010",
+      "garantia": "",
+      "devolucion": false,
+      "rev": 1798036136903,
+      "specs": [
+        "💧 Contenido: 5 L",
+        "🌡️ Protege: -40 °C a +125 °C",
+        "✅ Listo para usar, sin diluir"
+      ],
+      "descripcion": "Para que el motor no se caliente: refrigerante Mannol Antifreeze AG13 Hightec 4013 5L verde, listo para usar sin diluir, 5 L. Protege de -40 °C a +125 °C; que el motor no se caliente: refrigerante verde listo para echar, sin mezclar.",
+      "seoTitle": "Mannol Antifreeze AG13 (- 40 °c) Hightec 4013. 5L",
+      "seoDescription": "Mannol Antifreeze AG13 Hightec 4013 5L 5 L en Cuba. Que el motor no se caliente: refrigerante verde listo para echar, sin mezclar.",
+      "slugsAnteriores": [
+        "mannol-ag13-40-c-4013-5l"
+      ],
+      "ficha": [
+        {
+          "k": "Marca",
+          "v": "MANNOL"
+        },
+        {
+          "k": "Contenido",
+          "v": "5 L"
+        },
+        {
+          "k": "Temperatura",
+          "v": "-40 °C a +125 °C"
+        },
+        {
+          "k": "Uso",
+          "v": "Que el motor no se caliente"
+        },
+        {
+          "k": "Subcategoría",
+          "v": "Refrigerantes"
+        }
+      ],
+      "caracteristicas": [
+        {
+          "t": "Envase de 5 L",
+          "d": "para el cambio completo o rellenar"
+        },
+        {
+          "t": "Listo para usar",
+          "d": "se echa directo, sin mezclar con agua"
+        },
+        {
+          "t": "Protege -40 °C a +125 °C",
+          "d": "contra el frío y el sobrecalentamiento"
+        }
+      ],
+      "idealPara": [
+        "Que el motor no se caliente: refrigerante verde listo para echar, sin mezclar."
+      ],
+      "incluye": [
+        "1x Mannol Antifreeze AG13 ( - 40 °c) Hightec 4013. 5L"
+      ]
+    },
+    {
+      "id": 1778213940333,
+      "nombre": "Mannol Safari 20W - 50 7404 5L",
+      "precioActual": 25,
+      "precioOriginal": 0,
+      "descuento": 0,
+      "imagen": "https://tiendamax.org/imagenes/img_1783918626441.webp",
+      "imagenes": [
+        "https://tiendamax.org/imagenes/img_1783918626441.webp"
+      ],
+      "categoria": "LUBRICANTES",
+      "subcategoria": "ACEITE DE MOTOR",
+      "stock": 40,
+      "masVendido": false,
+      "usado": false,
+      "slug": "mannol-safari-20w50-7404-5l",
+      "comision": 1.25,
+      "comisionMoneda": "USD",
+      "almacenId": "alm_1796605239010",
+      "garantia": "",
+      "devolucion": false,
+      "rev": 1798036136903,
+      "specs": [
+        "🛢️ Viscosidad: SAE 20W-50",
+        "💧 Contenido: 5 L",
+        "🛡️ API SN/CH-4"
+      ],
+      "seoTitle": "Mannol Safari 20W - 50 7404 5L en Cuba | TiendaMax",
+      "seoDescription": "Mannol Safari 20W - 50 7404 5L 20W-50, 5 L, API SN/CH-4 en Cuba. El cambio de aceite de carros con motor ya trabajado, que piden aceite más.",
+      "ficha": [
+        {
+          "k": "Marca",
+          "v": "MANNOL"
+        },
+        {
+          "k": "Viscosidad (SAE)",
+          "v": "20W-50"
+        },
+        {
+          "k": "Contenido",
+          "v": "5 L"
+        },
+        {
+          "k": "Normas",
+          "v": "API SN/CH-4"
+        },
+        {
+          "k": "Uso",
+          "v": "El cambio de aceite de carros"
+        }
+      ],
+      "idealPara": [
+        "El cambio de aceite de carros con motor ya trabajado, que piden aceite más espeso."
+      ],
+      "incluye": [
+        "1x Mannol Safari 20W - 50 7404 5L"
+      ],
+      "descripcion": "Para el cambio de aceite protegiendo el motor desde el arranque: Mannol Safari 20W - 50 7404 5L, 20W-50, 5 L. Cumple API SN/CH-4; el cambio de aceite de carros con motor ya trabajado, que piden aceite más espeso.",
+      "caracteristicas": [
+        {
+          "t": "Viscosidad 20W-50",
+          "d": "la que pide el manual de tu motor"
+        },
+        {
+          "t": "Normas API SN/CH-4",
+          "d": "las especificadas para este uso"
+        },
+        {
+          "t": "Envase de 5 L",
+          "d": "para el cambio completo o rellenar"
+        }
+      ]
+    },
+    {
+      "id": 1793980162525,
+      "nombre": "Aceite Mineral para Transmisión DIMASOIL Digear 80W-90 (1 Litro)",
+      "precioActual": 10,
+      "precioOriginal": 0,
+      "descuento": 0,
+      "imagen": "https://tiendamax.org/imagenes/img_1793980160899.webp",
+      "imagenes": [
+        "https://tiendamax.org/imagenes/img_1793980160899.webp"
+      ],
+      "categoria": "LUBRICANTES",
+      "subcategoria": "ACEITE DE TRANSMISIÓN",
+      "stock": 12,
+      "masVendido": false,
+      "usado": false,
+      "slug": "aceite-digear-80w90-1-litro",
+      "fechaAgregado": "2026-11-06T15:49:22.526Z",
+      "comision": 0.5,
+      "comisionMoneda": "USD",
+      "almacenId": "alm_1796605239010",
+      "garantia": "",
+      "devolucion": false,
+      "rev": 1798036136903,
+      "specs": [
+        "🛢️ Viscosidad: SAE 80W-90",
+        "💧 Contenido: 1 L",
+        "🛡️ API GL-4 / GL-5 / MT-1"
+      ],
+      "descripcion": "Para cambios suaves y sin desgaste en la caja: Dimasoil Digear 80W90, 80W-90, 1 L. Cumple API GL-4 / GL-5 / MT-1, base mineral de alta calidad refinada; cambiar el aceite de la caja de velocidades y el diferencial del carro.",
+      "seoTitle": "Aceite Mineral para Transmisión DIMASOIL Digear 80W-90 (1 Litro)",
+      "seoDescription": "Dimasoil Digear 80W90 80W-90, 1 L, API GL-4 / GL-5 / MT-1 en Cuba. Cambiar el aceite de la caja de velocidades y el diferencial del carro.",
+      "ficha": [
+        {
+          "k": "Marca",
+          "v": "DIMASOIL"
+        },
+        {
+          "k": "Modelo",
+          "v": "Digear 80W90"
+        },
+        {
+          "k": "Contenido",
+          "v": "1 Litro"
+        },
+        {
+          "k": "Viscosidad",
+          "v": "SAE 80W-90"
+        },
+        {
+          "k": "API",
+          "v": "API GL-4 / API GL-5 / API MT-1"
+        }
+      ],
+      "caracteristicas": [
+        {
+          "t": "Capacidad de Carga de Extrema",
+          "d": "protege engranajes sometidos a altos torques e impactos mecánicos"
+        },
+        {
+          "t": "Viscosidad Multigrado 80W-90",
+          "d": "excelente fluidez en frío para facilitar el engranaje de marchas"
+        },
+        {
+          "t": "Compatibilidad Multinorma",
+          "d": "aditivación balanceada que protege tanto engranajes hipoides pesados"
+        }
+      ],
+      "idealPara": [
+        "Cambiar el aceite de la caja de velocidades y el diferencial del carro."
+      ],
+      "incluye": [
+        "1× Botella de Aceite Mineral para Transmisión DIMASOIL Digear 80W90 (1 Litro)"
+      ]
+    },
+    {
+      "id": 1797005434238,
+      "nombre": "Cargador de Batería de Litio BIEN 72V 7A",
+      "precioActual": 70,
+      "precioOriginal": 0,
+      "descuento": 0,
+      "imagen": "https://tiendamax.org/imagenes/img_1797005428324.webp",
+      "imagenes": [
+        "https://tiendamax.org/imagenes/img_1797005428324.webp",
+        "https://tiendamax.org/imagenes/img_1797005431888.webp"
+      ],
+      "categoria": "MOTOS",
+      "subcategoria": "CARGADORES",
+      "stock": 12,
+      "masVendido": false,
+      "usado": false,
+      "slug": "cargador-litio-bien-72v-7a",
+      "fechaAgregado": "2026-12-11T16:10:34.239Z",
+      "comision": 3,
+      "comisionMoneda": "USD",
+      "almacenId": "alm_1796605376213",
+      "garantia": "",
+      "devolucion": false,
+      "rev": 1798036136903,
+      "specs": [
+        "⚡ Salida: 72V / 7A (Litio - Li)",
+        "🛡️ 6 Protecciones Integradas",
+        "🔌 Enchufe Plano Tipo A (NEMA 1-15P)"
+      ],
+      "seoTitle": "Cargador de Batería de Litio BIEN 72V 7A en Cuba | TiendaMax",
+      "seoDescription": "El Cargador BIEN 72V 7A (Li) está diseñado específicamente para baterías de litio de 72V en motocicletas y triciclos eléctricos, ofreciendo una carga…",
+      "descripcion": "El Cargador BIEN 72V 7A (Li) está diseñado específicamente para baterías de litio de 72V en motocicletas y triciclos eléctricos, ofreciendo una carga rápida, estable y segura. Su carcasa robusta con ventilación activa y circuito inteligente de control regula la entrega de corriente para cuidar las celdas y prolongar la vida útil del banco de baterías."
+    }
+  ],
+  "eliminados": [],
+  "posiciones": {}
+}
