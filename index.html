@@ -364,7 +364,7 @@ window.tmTemaCSS = function(){
     <noscript><link rel="stylesheet" href="css/fonts.css?v=8b616cbe"></noscript>
 
     <!-- Preload del bundle JS del núcleo (generado por scripts/build_js_bundle.py) -->
-    <link rel="preload" href="js/tm-bundle.js?v=65d3f0f9" as="script">
+    <link rel="preload" href="js/tm-bundle.js?v=8e04c7a6" as="script">
 
     <!-- Preload del catálogo: la foto hero (fetchpriority=high) no puede pedirse
          hasta que este JSON responda y arme el <img>; sin este preload, el
@@ -375,7 +375,7 @@ window.tmTemaCSS = function(){
     <!-- CSS unido + minificado (generado por scripts/build_css.py vía GitHub Action).
          Para editar estilos, edita los CSS fuente en /css y la Action regenera este bundle. -->
 
-    <link rel="stylesheet" href="css/bundle.css?v=5bf240d2">
+    <link rel="stylesheet" href="css/bundle.css?v=da3901e0">
     <script>if (document.documentElement.getAttribute('data-tema')) tmTemaCSS();</script>
 
     <!-- Styles moved to bundle.css -->
@@ -652,6 +652,34 @@ html body .tm-bot-panel.open,html body #tmBotPanel.open{z-index:100003!important
 @media(max-width:768px){
 html body.tm-modal-producto .tm-bot-panel,html body.tm-modal-producto #tmBotPanel,body:has(#productDetailModal:not(.hidden)) .tm-bot-panel,body:has(#productDetailModal:not(.hidden)) #tmBotPanel{display:none!important;visibility:hidden!important;opacity:0!important;pointer-events:none!important}
 }
+
+
+/* Yan 22:16 v8: sin bordes pegados a las letras, tramo tocable, banner alineado.
+   Se conserva la tarjeta exterior; fuera las cajas interiores que el CSS
+   viejo ponia al titulo, a cada caracteristica y a la tabla de la ficha. */
+#productDetailModal .tm-feat h3,#productDetailModal .tm-feat ul,#productDetailModal .tm-feat li,#productDetailModal .tmf-sec .tmf-tabla,#productDetailModal .tmf-sec .tmf-cuerpo,#productDetailModal .tmf-sec .tmf-cars,#productDetailModal .tmf-sec .tmf-c,#productDetailModal .tmf-sec .tmf-lista,#productDetailModal .tmf-sec .tmf-lista li,#productDetailModal .tmf-sec .tmf-cab{border:0!important;border-left:0!important;border-right:0!important;background:none!important;background-image:none!important;box-shadow:none!important;border-radius:0!important}
+#productDetailModal .tm-feat h3{padding:0!important;margin:0 0 6px!important}
+#productDetailModal .tm-feat ul{padding:0!important;margin:0!important}
+#productDetailModal .tm-feat li{padding:9px 0!important;margin:0!important}
+#productDetailModal .tm-feat li+li{border-top:1px solid rgba(148,163,184,.14)!important}
+#productDetailModal .tmf-sec{padding:18px!important}
+#productDetailModal .tmf-sec h4{padding:0!important;margin:0 0 4px!important;border:0!important;background:none!important;box-shadow:none!important}
+#productDetailModal .tmf-sec .tmf-tabla,#productDetailModal .tmf-sec .tmf-cuerpo,#productDetailModal .tmf-sec .tmf-cars,#productDetailModal .tmf-sec .tmf-lista{padding:0!important;margin:0!important}
+#productDetailModal .tmf-sec .tmf-r{padding:14px 0!important;border-left:0!important;border-right:0!important;border-bottom:0!important;background:none!important;box-shadow:none!important;border-radius:0!important}
+#productDetailModal .tmf-sec .tmf-r+.tmf-r{border-top:1px solid rgba(148,163,184,.16)!important}
+#productDetailModal .tmf-sec .tmf-c,#productDetailModal .tmf-sec .tmf-lista li{padding:11px 0!important;margin:0!important}
+#productDetailModal .tmf-sec .tmf-c+.tmf-c,#productDetailModal .tmf-sec .tmf-lista li+li{border-top:1px solid rgba(148,163,184,.14)!important}
+/* Banner regalo: icono y texto como un solo grupo centrado y alineado */
+#productDetailModal .tm-gift{display:grid!important;grid-template-columns:22px minmax(0,auto)!important;justify-content:center!important;align-items:center!important;column-gap:10px!important;text-align:left!important;padding:12px 16px!important;line-height:1.35!important}
+#productDetailModal .tm-gift svg{width:22px!important;height:22px!important;flex:none!important;margin:0!important;align-self:center!important}
+#productDetailModal .tm-gift span{display:block!important;min-width:0!important;text-align:left!important;line-height:1.35!important}
+#productDetailModal .tm-tiers .categoria-btn{pointer-events:auto!important;touch-action:manipulation!important;-webkit-tap-highlight-color:transparent!important}
+#productDetailModal .tm-gift:not(:disabled){pointer-events:auto!important;touch-action:manipulation!important;-webkit-tap-highlight-color:transparent!important}
+
+
+/* Yan 22:17: esquinas de arriba de la barra de abajo (precio + Pedir)
+   semi-redondeadas; las de abajo rectas, sale del borde inferior. */
+html body #productDetailModal .detail-sticky-cta{border-radius:22px 22px 0 0!important}
 
 </style>
 </head>
@@ -2185,7 +2213,7 @@ html body.tm-modal-producto .tm-bot-panel,html body.tm-modal-producto #tmBotPane
         </button>
     </nav>
 
-    <script src="js/tm-bundle.js?v=65d3f0f9" defer></script>
+    <script src="js/tm-bundle.js?v=8e04c7a6" defer></script>
 
     <!-- Agente de chat: separado del bundle (62 KB min) porque no hace falta
          para el primer render del catálogo. Carga con su propio <script defer>
