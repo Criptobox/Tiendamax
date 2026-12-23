@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-21T20:09:51Z",
+ "actualizado": "2026-12-23T03:14:52Z",
  "origen": "https://axontech92.github.io/AXONTECH/",
  "total": 122,
  "productos": [
@@ -576,7 +576,7 @@
    "nombre": "Hamaca con mosquitero",
    "precio": 15.0,
    "precioMoneda": "USD",
-   "stock": 13,
+   "stock": 12,
    "categoria": "Hogar",
    "comision": 1500.0,
    "comisionMoneda": "MN",
@@ -1085,7 +1085,7 @@
    "nombre": "Router TP-Link Archer C54 Reacondicionado",
    "precio": 70.0,
    "precioMoneda": "USD",
-   "stock": 1,
+   "stock": 0,
    "categoria": "Wifi",
    "comision": 10.0,
    "comisionMoneda": "USD",
@@ -1366,5 +1366,5 @@
   }
  ],
  "reservasDesconocidas": true,
- "origenActualizado": "2026-12-21T14:31:23.232Z"
+ "origenActualizado": "2026-12-22T23:34:34.498Z"
 }
