@@ -1753,7 +1753,7 @@ renderizarProductos = function() {
             return '';
         };
         const _chipHTML = _varCard ? (function(){
-            const v = _varCard.variante;
+            const v = _varCard.variante.replace(/Rectangular/i,'Rect.').replace(/Pentagonal/i,'Pentag.');
             const c = _coloresCard[v.toLowerCase()];
             if (c) return '<span class="pv2-chip-color' + (/^negr[ao]$/i.test(v) ? ' negra' : '') + '"><span class="pv2-dot" style="background:' + c + '"></span>' + escapeHtml(v) + '</span>';
             const _chipClase = v.length > 19 ? ' chip-xl' : (v.length > 15 ? ' chip-largo' : '');
