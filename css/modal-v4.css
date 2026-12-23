@@ -1895,3 +1895,10 @@ html body .producto-card.pcard-v2 .pv2-foot .btn-pedir-card.pv2-aviso{background
 html body .producto-card.pcard-v2 .btn-pedir-wa-icon-sm{display:inline-flex!important;flex:0 0 auto!important}
 html body .producto-card.pcard-v2 .btn-pedir-wa-icon-sm svg{width:20px!important;height:20px!important;display:block!important}
 html body .producto-card.pcard-v2 .pv2-pedir-arrow{position:absolute!important;right:14px!important;top:50%!important;transform:translateY(-50%)!important;font-size:22px!important;line-height:1!important;font-weight:900!important}
+
+/* X para cerrar la hoja de compartir sin salir del producto (Yan 2026-12-23) */
+#productDetailModal .panel-compartir-cabecera{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px!important;margin:0 0 14px!important}
+#productDetailModal .panel-compartir-cabecera .panel-compartir-titulo{margin:0!important}
+#productDetailModal .panel-compartir-cerrar{display:grid!important;place-items:center!important;flex:0 0 38px!important;width:38px!important;height:38px!important;margin:0!important;padding:0!important;border-radius:50%!important;border:1px solid rgba(255,255,255,.16)!important;background:rgba(255,255,255,.08)!important;color:#e2e8f0!important;cursor:pointer!important;-webkit-appearance:none!important;appearance:none!important}
+#productDetailModal .panel-compartir-cerrar svg{display:block!important;width:18px!important;height:18px!important}
+#productDetailModal .panel-compartir-cerrar:active{background:rgba(255,255,255,.16)!important}
