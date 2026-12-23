@@ -1655,20 +1655,20 @@ renderizarProductos = function() {
                 : escapeHtml(_tmTruncar2Lineas(_varCard.resto, 56)))
             : '';
         const _tituloHTML = _varCard
-            ? '<h3 class="pv2-title pv2-title-b">' +
+            ? '<div class="pv2-title-b">' +
                 '<button type="button" class="pv2-title-btn" onclick="event.stopPropagation();abrirDetalleProducto(' + _id + ')">' +
                     '<span class="pv2-variant-brand">' + escapeHtml(_varCard.marca) + '</span>' +
                     '<span class="pv2-variant' + (_varCard.variante.length > 16 ? ' pv2-variant-muy-larga' : (_varCard.variante.length > 11 ? ' pv2-variant-larga' : '')) + '">' + escapeHtml(_varCard.variante) + '</span>' +
                     '<span class="pv2-variant-sub">' + _restoHTML + '</span>' +
                 '</button>' +
-              '</h3>'
-            : '<h3 class="pv2-title pv2-title-3l">' +
+              '</div>'
+            : '<div class="pv2-title-3l">' +
                 '<button type="button" class="pv2-title-btn" onclick="event.stopPropagation();abrirDetalleProducto(' + _id + ')">' +
                     ((typeof tmNombreHTML === 'function')
                         ? tmNombreHTML(_tmTruncar2Lineas(producto.nombre, 78))
                         : escapeHtml(_tmTruncar2Lineas(producto.nombre, 78))) +
                 '</button>' +
-              '</h3>';
+              '</div>';
         const _img = escapeAttr(producto.imagen);
         const _stk = safeNum(producto.stock);
         // La etiqueta de la esquina NO lleva el texto libre de la oferta. Ese
