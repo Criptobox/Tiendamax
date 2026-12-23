@@ -392,14 +392,29 @@ function _tmPintarPreciosDetalle() {
       ? `<span class="dp-num">${tmMN(Number(precioUnit || 0))}</span><span class="dp-cur">MN</span>`
            : `<span class="dp-sym">$</span><span class="dp-num">${Number(precioUnit || 0).toFixed(2)}</span><span class="dp-cur">USD</span>`;
    }
+   // Una sola tasa para arriba y para el pie: antes cada zona la pedia
+   // por su lado (y el pie decia MN y arriba CUP), y al llegar la tasa
+   // de config.json una zona quedaba con la vieja (39.600 vs 40.000).
+   const tasa = typeof getTasaMNPara === 'function'? getTasaMNPara(p): (typeof getTasaMN === 'function'? getTasaMN(): 0);
+   // Yan 2026-12-23 09:08: con un precio grande ($1650.00 / ≈1.633.500 CUP)
+   // las dos mitades de la tarjeta se solapan (la pastilla USD pisa el
+   // divisor y el CUP). Precio grande = tarjeta apilada (USD arriba,
+   // CUP + Antes debajo, divisor horizontal); el normal sigue en dos
+   // mitades como la maqueta aprobada.
+   const _priceCard = document.querySelector('#productDetailModal .detail-price-card');
+   if (_priceCard) {
+      const _grande = esMN
+         ? String(tmMN(Number(precioUnit || 0))).length >= 7
+         : (precioUnit >= 1000 || (tasa > 0 && precioUnit * tasa >= 1000000));
+      _priceCard.classList.toggle('tm-precio-grande', !!_grande);
+   }
    const _detailPrecioMNEl = document.getElementById('detailPriceMN');
    if (_detailPrecioMNEl) {
-      const tasa = typeof getTasaMNPara === 'function'? getTasaMNPara(p): (typeof getTasaMN === 'function'? getTasaMN(): 0);
       const hasOrig = p.precioOriginal > 0 && parseFloat(p.precioOriginal) > parseFloat(p.precioActual);
       if (esMN || !tasa) {
          _detailPrecioMNEl.style.display = 'none';
       } else {
-         _detailPrecioMNEl.textContent = `≈ ${tmMN(precioUnit * tasa)} MN` + (hasOrig? ` ·`: '');
+         _detailPrecioMNEl.textContent = `≈ ${tmMN(precioUnit * tasa)} CUP` + (hasOrig? ` ·`: '');
          _detailPrecioMNEl.style.display = 'inline';
       }
    }
@@ -407,10 +422,9 @@ function _tmPintarPreciosDetalle() {
    const stickyPriceSub = document.getElementById('detailStickyPriceSub');
    if (stickyPrice || stickyPriceSub) {
         const _stickyMN = p.moneda === 'MN';
-      const tasa = typeof getTasaMNPara === 'function'? getTasaMNPara(p): (typeof getTasaMN === 'function'? getTasaMN(): 0);
       if (stickyPrice) stickyPrice.textContent = _stickyMN? `${tmMN(total)} MN`: `$${Number(total || 0).toFixed(2)}`;
       if (stickyPriceSub) {
-           stickyPriceSub.textContent = (!_stickyMN && tasa > 0)? `≈ ${tmMN(total * tasa)} MN`: '';
+           stickyPriceSub.textContent = (!_stickyMN && tasa > 0)? `≈ ${tmMN(total * tasa)} CUP`: '';
       }
    }
 }
@@ -423,7 +437,10 @@ function _tmPintarTramosDetalle() {
    let wrap = document.getElementById('detailTramosWrap');
    const tramos = (p && Array.isArray(p.preciosCantidad)) ? p.preciosCantidad : [];
    if (!tramos.length) {
-        if (wrap) wrap.remove();
+        // No borrar el wrap: si se borra, al recrearlo para otro producto
+        // caia dentro de la rejilla del stepper (columna de 118px) y los
+        // tramos salian en circulos con el banner en ovalo (Yan 23:55).
+        if (wrap) { wrap.innerHTML = ''; wrap.style.display = 'none'; }
       return;
    }
    const fila = document.getElementById('detailQtyRow');
@@ -431,32 +448,45 @@ function _tmPintarTramosDetalle() {
    if (!wrap) {
         wrap = document.createElement('div');
       wrap.id = 'detailTramosWrap';
+   }
+   // Yan 22:16: #detailTramosWrap ya viene en el HTML, asi que el listener
+   // no puede ir solo al crearlo: sin esto tocar 5+ (o el banner) no hacia
+   // nada. Se engancha una sola vez, exista ya o se cree aqui.
+   if (!wrap.dataset.tmTramosListo) {
+      wrap.dataset.tmTramosListo = '1';
       wrap.addEventListener('click', function (ev) {
            const b = ev.target.closest('button[data-desde]');
-         if (b) _tmFijarCantidadDetalle(parseFloat(b.getAttribute('data-desde')) || 1);
+         if (b && !b.disabled) _tmFijarCantidadDetalle(parseFloat(b.getAttribute('data-desde')) || 1);
       });
    }
-   if (!wrap.isConnected) fila.after(wrap);
+   // Siempre fuera de .detail-actions-row, antes de ella dentro de
+   // #detailCtaRow: dentro de la rejilla se encoge a la columna de 118px.
+   wrap.style.display = '';
+   const acciones = fila.closest('.detail-actions-row');
+   const cta = document.getElementById('detailCtaRow');
+   if (acciones && cta && wrap.parentNode !== cta) cta.insertBefore(wrap, acciones);
+   else if (!wrap.isConnected && acciones) acciones.before(wrap);
+   else if (!wrap.isConnected) fila.after(wrap);
    const cant = Math.max(1, safeNum(_detalleCantidad) || 1);
    const activo = _tmTramoDe(p, cant);
-   let html = '<div>PRECIO POR CANTIDAD</div><div>';
+   let html = '<div class="tm-tiers-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2H2v10l9.3 9.3a1 1 0 0 0 1.4 0l8.6-8.6a1 1 0 0 0 0-1.4Z"/><circle cx="7" cy="7" r="1.4" fill="currentColor"/></svg>PRECIO POR CANTIDAD</div><div class="tm-tiers">';
    for (let i = 0; i < tramos.length; i++) {
         const t = tramos[i] || {};
       const desde = parseFloat(t.desde) || 0;
       const precio = parseFloat(t.precio) || 0;
-          html += `<button type="button" class="categoria-btn${i === activo ? ' active' : ''}" data-desde="${desde}">${desde}+ · $${precio.toFixed(2)} c/u</button>`;
+          html += `<button type="button" class="categoria-btn${i === activo ? ' active' : ''}" data-desde="${desde}" aria-pressed="${i === activo ? 'true' : 'false'}">${desde}+ · $${precio.toFixed(2)} c/u</button>`;
    }
    html += '</div>';
    const sig = tramos.findIndex(function (t) { return (parseFloat(t && t.desde) || 0) > cant; });
    if (sig < 0) {
-        html += '<button type="button" class="detail-ahorro" disabled>Ya tienes el mejor precio</button>';
+        html += '<button type="button" class="detail-ahorro tm-gift" disabled>Ya tienes el mejor precio</button>';
    } else {
         const tSig = tramos[sig] || {};
       const desdeSig = parseFloat(tSig.desde) || 0;
       const precioSig = parseFloat(tSig.precio) || 0;
       const unit = precioPorCantidad(p, cant);
       const ahorro = Math.max(0, (unit - precioSig) * desdeSig);
-        html += `<button type="button" class="detail-ahorro" data-desde="${desdeSig}">Lleva ${desdeSig - cant} más y paga $${precioSig.toFixed(2)} c/u · ahorra $${ahorro.toFixed(2)}</button>`;
+        html += `<button type="button" class="detail-ahorro tm-gift" data-desde="${desdeSig}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="8" width="18" height="4"/><path d="M5 12v9h14v-9M12 8v13M12 8s-4 0-4-2.5S12 3 12 8Zm0 0s4 0 4-2.5S12 3 12 8Z"/></svg><span>Lleva ${desdeSig - cant} más y paga $${precioSig.toFixed(2)} c/u · ahorra $${ahorro.toFixed(2)}</span></button>`;
    }
    wrap.innerHTML = html;
 }
@@ -479,7 +509,7 @@ function _tmDetalleCartSvg(enCarro) {
 }
 function _tmSyncDetalleCart(btn, enCarro) {
     if (!btn) return;
-    btn.innerHTML = _tmDetalleCartSvg(enCarro);
+    btn.innerHTML = _tmDetalleCartSvg(enCarro) + '<span>' + (enCarro ? 'En el carrito' : 'Añadir al carrito') + '</span>';
     btn.classList.toggle('en-carrito', enCarro);
 }
 function detalleToggleFav(ev) {
@@ -529,11 +559,35 @@ function abrirDetalleProducto(id) {
     
     if (typeof tmTrackVista === 'function') tmTrackVista(id); // 📊 Analytics
     if (typeof actualizarVisibilidadBannerOferta === 'function') actualizarVisibilidadBannerOferta(false);
+    // Yan 2026-12-23 09:08: «si le doy atrás sale de la página, no vuelve
+    // a los productos». Causa: entrando por enlace directo (#producto-id)
+    // el hash ya coincide y no se hacia pushState, asi que no habia
+    // entrada del catalogo en el historial y Atras salia del sitio.
+    // Entrada directa: la entrada actual se convierte en la base
+    // (catalogo, sin hash ni ?producto=) y se empuja la del producto;
+    // Atras cae en el catalogo y el popstate cierra el modal. Desde el
+    // catalogo se empuja como antes. Si el modal ya esta abierto con
+    // este producto (reintentos del deep link) no se toca el historial.
+    const _modalYaAbierto = _detalleProductoActual && String(_detalleProductoActual.id) === String(id)
+        && document.getElementById('productDetailModal')
+        && !document.getElementById('productDetailModal').classList.contains('hidden');
     _detalleProductoActual = p;
-    // Deep link: actualizar URL sin recargar
-    // pushState para que el botón "Atrás" cierre el modal en lugar de salir del sitio
-    if (location.hash !== '#producto-' + id) {
-        history.pushState({ modalProducto: id }, '', '#producto-' + id);
+    if (!_modalYaAbierto) {
+        try {
+            const _hashProd = '#producto-' + id;
+            const _st = history.state;
+            const _enEntradaProducto = location.hash === _hashProd && _st && String(_st.modalProducto) === String(id);
+            if (!_enEntradaProducto) {
+                if (location.hash === _hashProd || /[?&](producto|p)=/.test(location.search)) {
+                    const _u = new URL(location.href);
+                    _u.hash = '';
+                    _u.searchParams.delete('producto');
+                    _u.searchParams.delete('p');
+                    history.replaceState({ initial: true }, '', _u.pathname + _u.search);
+                }
+                history.pushState({ modalProducto: id }, '', _hashProd);
+            }
+        } catch (e) {}
     }
     
     // SEO dinámico: actualizar meta tags para este producto
@@ -546,7 +600,7 @@ function abrirDetalleProducto(id) {
     // en las dos últimas palabras (aquí sí, el título es el ancla visual del
     // modal). tmNombreHTML escapa el texto; los paths del SVG son constantes.
     const _dpn = document.getElementById('detailProductName');
-    if (typeof tmNombreHTML === 'function') _dpn.innerHTML = tmNombreHTML(p.nombre, { acento: true });
+    if (typeof tmNombreHTML === 'function') _dpn.innerHTML = tmNombreHTML(p.nombre, { acento: false });
     else _dpn.textContent = p.nombre;
 
     // Imagen + galería (reset zoom)
@@ -641,7 +695,7 @@ if (_detailPrecioMNEl) {
     if (_esMN) {
         _detailPrecioMNEl.style.display = 'none';
     } else if (_tasaModal > 0) {
-        const _mnTxt = `≈ ${tmMN(precioUnit * _tasaModal)} MN`;
+        const _mnTxt = `≈ ${tmMN(precioUnit * _tasaModal)} CUP`;
         _detailPrecioMNEl.textContent = _hasPrecioOrigLinea ? `${_mnTxt} ·` : _mnTxt;
         _detailPrecioMNEl.style.display = 'inline';
     } else {
@@ -697,7 +751,7 @@ if (_detailPrecioMNEl) {
     } else if (_stockN <= 3) {
         stockEl.innerHTML = `<span style="color:#e67e22;font-weight:700;">⚠️ ¡Últimas ${_stockN} unidades!</span>`;
     } else {
-        stockEl.innerHTML = `<span>${tmIcoUI('📦')} ${_stockN} unidades disponibles</span>`;
+        stockEl.innerHTML = `<span>${tmIcoUI('📦')} ${_stockN} disponibles</span>`;
     }
     stockEl.classList.toggle('stock-bajo', _stockN > 0 && _stockN <= 3);
     document.getElementById('detailStockBarFill').style.width =
@@ -754,14 +808,14 @@ if (_detailPrecioMNEl) {
             if (idx > 0 && idx < str.length - 1) {
                 const label = str.slice(0, idx).trim();
                 const value = str.slice(idx + 1).trim();
-                return `<div class="dsr-row"><span class="dsr-label">${ico}<span>${escapeHtml(label)}</span></span><span class="dsr-value">${escapeHtml(value)}</span></div>`;
+                return `<li><span class="tm-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg></span><span><b>${escapeHtml(label)}:</b> ${escapeHtml(value)}</span></li>`;
             }
-            return `<div class="dsr-row dsr-nolabel"><span class="dsr-value">${ico}<span>${escapeHtml(str)}</span></span></div>`;
+            return `<li><span class="tm-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg></span><span>${escapeHtml(str)}</span></li>`;
         });
         // Garantía se muestra en la tarjeta de confianza de arriba (#detailTrustBadges) — no repetir acá.
         if (rows.length > 0) {
-            specBadgesEl.className = 'detail-spec-badges detail-spec-table';
-            specBadgesEl.innerHTML = rows.join('');
+            specBadgesEl.className = 'detail-spec-badges tm-feat';
+            specBadgesEl.innerHTML = '<h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg>CARACTERÍSTICAS PRINCIPALES</h3><ul>' + rows.join('') + '</ul>';
             specBadgesEl.style.display = 'block';
         } else {
             specBadgesEl.innerHTML = '';
@@ -901,8 +955,8 @@ if (_detailPrecioMNEl) {
     const trustBadgesEl = document.getElementById('detailTrustBadges');
     if (trustBadgesEl) {
         const cards = [
-            { ic: _tmTrustIconSvg('shipping'), t: 'Envío', s: escapeHtml((typeof getEnvioTexto === 'function') ? getEnvioTexto() : 'Según zona') },
-            { ic: _tmTrustIconSvg('payment'), t: 'Pago seguro', s: 'Contra entrega' }
+            { ic: _tmTrustIconSvg('shipping'), t: 'Mensajería Habana', s: '' },
+            { ic: _tmTrustIconSvg('payment'), t: 'Pago al recibir', s: '' }
         ];
         const _garantiaCorta = _tmGarantiaCorta(p.garantia);
         if (_garantiaCorta) {
@@ -923,13 +977,13 @@ if (_detailPrecioMNEl) {
         try {
             const _esEscritorio = window.matchMedia && window.matchMedia('(min-width:768px)').matches;
             const _foto = document.querySelector('#productDetailModal .detail-image-wrap');
-            const _pills = document.querySelector('#productDetailModal .detail-share-pills');
+            const _pills = document.querySelector('#productDetailModal .detail-price-card');
             if (_esEscritorio && _foto) {
                 _foto.appendChild(trustBadgesEl);
                 trustBadgesEl.classList.add('dtb-en-foto');
             } else if (_pills && _pills.parentNode) {
                 // Volver a su sitio original (por si se abrió antes en escritorio)
-                _pills.parentNode.insertBefore(trustBadgesEl, _pills);
+                _pills.after(trustBadgesEl);
                 trustBadgesEl.classList.remove('dtb-en-foto');
             }
         } catch (e) { /* si algo falla, se queda donde estaba */ }
@@ -1033,7 +1087,7 @@ if (_detailPrecioMNEl) {
         if (stickyPrice) stickyPrice.textContent = _stickyMN ? `${tmMN(_stickyTotal)} MN` : `$${Number(_stickyTotal || 0).toFixed(2)}`;
         if (stickyPriceSub) {
             const _tasaSticky = typeof getTasaMNPara === 'function'? getTasaMNPara(p): (typeof getTasaMN === 'function'? getTasaMN(): 0);
-            stickyPriceSub.textContent = (!_stickyMN && _tasaSticky > 0) ? `≈ ${tmMN(_stickyTotal * _tasaSticky)} MN` : '';
+            stickyPriceSub.textContent = (!_stickyMN && _tasaSticky > 0) ? `≈ ${tmMN(_stickyTotal * _tasaSticky)} CUP` : '';
         }
         if (stickyBuyText) { if (p.stock === 0) stickyBuyText.innerHTML = tmIcoUI('🔔') + ' Avísame'; else stickyBuyText.textContent = 'Pedir'; }
         if (stickyBuyBtn) {
@@ -1047,6 +1101,13 @@ if (_detailPrecioMNEl) {
         if (stickyWaIcon) stickyWaIcon.style.display = p.stock === 0 ? 'none' : '';
         stickyCta.style.display = 'flex';
     }
+    // La tasa puede llegar despues de abrir (config.json): repintar
+    // precios para que arriba y pie nunca queden con tasas distintas.
+    [700, 2200].forEach(function (ms) {
+        setTimeout(function () {
+            if (_detalleProductoActual && String(_detalleProductoActual.id) === String(p.id)) _tmPintarPreciosDetalle();
+        }, ms);
+    });
 
     // Productos relacionados: primero recomendaciones IA guardadas, luego misma categoría.
     const recIds = Array.isArray(p.recomendados) ? p.recomendados.map(String) : [];
@@ -1121,8 +1182,13 @@ if (_detailPrecioMNEl) {
             cartRowEl = document.createElement('button');
             cartRowEl.id = 'detailCartBtn';
             cartRowEl.type = 'button';
-            // insertar antes del botón Pedir (después del corazón)
-            ctaRow.insertBefore(cartRowEl, detailBuyRow);
+            // Insertar antes del botón Pedir, en SU padre real: en el modal
+            // nuevo Pedir vive dentro de .detail-actions-row, no es hijo
+            // directo de #detailCtaRow; insertBefore sobre ctaRow lanzaba
+            // NotFoundError y el modal nunca llegaba a abrirse.
+            detailBuyRow.parentNode.insertBefore(cartRowEl, detailBuyRow);
+        } else if (cartRowEl.parentNode !== detailBuyRow.parentNode) {
+            detailBuyRow.parentNode.insertBefore(cartRowEl, detailBuyRow);
         }
         // Sin stock: no se puede agregar al carrito → ocultar
         if (p.stock === 0) {
@@ -1130,7 +1196,7 @@ if (_detailPrecioMNEl) {
         } else {
             cartRowEl.style.display = '';
             const enCarro = carrito.some(x => x.id === p.id);
-            cartRowEl.className = 'detail-cta-icon' + (enCarro ? ' en-carrito' : '');
+            cartRowEl.className = 'detail-add-cart' + (enCarro ? ' en-carrito' : '');
             _tmSyncDetalleCart(cartRowEl, enCarro);
             cartRowEl.title = enCarro ? 'En el carrito — ver carrito' : 'Agregar al carrito';
             cartRowEl.setAttribute('aria-label', cartRowEl.title);
@@ -1140,7 +1206,7 @@ if (_detailPrecioMNEl) {
                     abrirCarrito();
                 } else {
                     agregarAlCarrito(p.id, _detalleCantidad, cartRowEl);
-                    cartRowEl.className = 'detail-cta-icon en-carrito';
+                    cartRowEl.className = 'detail-add-cart en-carrito';
                     _tmSyncDetalleCart(cartRowEl, true);
                     cartRowEl.title = 'En el carrito — ver carrito';
                 }
@@ -1170,8 +1236,67 @@ if (_detailPrecioMNEl) {
     // Scroll al top para que el usuario vea el producto desde el inicio
     // La tarjeta completa es el contenedor que hace scroll en el diseño v4.
     const detailScroll = modal.querySelector('.detail-modal-content') || modal.querySelector('.detail-body');
+    modal.scrollTop = 0;
     if (detailScroll) detailScroll.scrollTop = 0;
+    document.body.classList.remove('tm-barra-cubierta');
+    // Yan 17:54 v4: dentro del modal no hay barra inferior y el scroll
+    // es del contenido en bloque. Inline !important: ninguna hoja vieja
+    // (flex/grid/overflow heredados) puede pisarlo en el telefono.
+    document.body.classList.add('tm-modal-producto');
+    var _barra = document.getElementById('tmBarra');
+    if (_barra) _barra.style.setProperty('display', 'none', 'important');
+    _tmVigilarMaxEnModal();
+    if (window.matchMedia && window.matchMedia('(max-width: 768px)').matches) {
+        // Yan 18:59 v5: desplaza el modal completo; el contenido va
+        // estatico. Inline !important contra cualquier hoja vieja.
+        modal.style.setProperty('display', 'block', 'important');
+        modal.style.setProperty('overflow-y', 'auto', 'important');
+        modal.style.setProperty('overflow-x', 'hidden', 'important');
+        modal.style.setProperty('touch-action', 'pan-y', 'important');
+        modal.style.setProperty('transform', 'none', 'important');
+        if (detailScroll) {
+            detailScroll.style.setProperty('display', 'block', 'important');
+            detailScroll.style.setProperty('position', 'static', 'important');
+            detailScroll.style.setProperty('height', 'auto', 'important');
+            detailScroll.style.setProperty('min-height', '100%', 'important');
+            detailScroll.style.setProperty('max-height', 'none', 'important');
+            detailScroll.style.setProperty('overflow', 'visible', 'important');
+            detailScroll.style.setProperty('touch-action', 'pan-y', 'important');
+            detailScroll.style.setProperty('transform', 'none', 'important');
+            detailScroll.scrollTop = 0;
+        }
+        modal.scrollTop = 0;
+    }
+    var _sk = document.getElementById('detailSkeleton');
+    if (_sk) _sk.classList.add('hide');
+    requestAnimationFrame(() => { modal.scrollTop = 0; if (detailScroll) detailScroll.scrollTop = 0; });
     if (typeof tmAbrirFocusTrap === 'function') tmAbrirFocusTrap(modal);
+}
+
+
+// Yan v6: Max fuera del modal (tapaba Pedir). Inline !important +
+// observer por si tm-bot crea la burbuja despues de abrir el producto.
+var _tmMaxObserver = null;
+function _tmOcultarMaxEnModal() {
+    document.querySelectorAll('#tmBotBubble,.tm-bot-bubble,.tm-bot-label,#tmBotWelcome,.tm-bot-welcome').forEach(function (el) {
+        el.style.setProperty('display', 'none', 'important');
+        el.style.setProperty('visibility', 'hidden', 'important');
+        el.style.setProperty('pointer-events', 'none', 'important');
+    });
+}
+function _tmVigilarMaxEnModal() {
+    _tmOcultarMaxEnModal();
+    if (_tmMaxObserver || typeof MutationObserver === 'undefined') return;
+    _tmMaxObserver = new MutationObserver(function () {
+        if (document.body.classList.contains('tm-modal-producto')) _tmOcultarMaxEnModal();
+    });
+    _tmMaxObserver.observe(document.body, { childList: true });
+}
+function _tmRestaurarMaxTrasModal() {
+    if (_tmMaxObserver) { _tmMaxObserver.disconnect(); _tmMaxObserver = null; }
+    document.querySelectorAll('#tmBotBubble,.tm-bot-bubble,.tm-bot-label,#tmBotWelcome,.tm-bot-welcome').forEach(function (el) {
+        ['display','visibility','pointer-events'].forEach(function (prop) { el.style.removeProperty(prop); });
+    });
 }
 
 function cerrarDetalleModal() {
@@ -1188,6 +1313,13 @@ function cerrarDetalleModal() {
     modal.classList.remove('modal-show');
     modal.style.removeProperty('display');
     document.body.style.overflow = '';
+    document.body.classList.remove('tm-modal-producto');
+    var _barra = document.getElementById('tmBarra');
+    if (_barra) _barra.style.removeProperty('display');
+    _tmRestaurarMaxTrasModal();
+    ['display','overflow-y','overflow-x','touch-action','transform'].forEach(function (prop) { modal.style.removeProperty(prop); });
+    var _ds = modal.querySelector('.detail-modal-content');
+    if (_ds) ['display','position','top','left','right','bottom','height','min-height','max-height','overflow','overflow-y','overflow-x','touch-action','transform'].forEach(function (prop) { _ds.style.removeProperty(prop); });
     if (typeof tmCerrarFocusTrap === 'function') tmCerrarFocusTrap(modal);
     _detalleProductoActual = null;
     if (typeof actualizarVisibilidadBannerOferta === 'function') {
@@ -1542,3 +1674,36 @@ window.addEventListener('resize', function() {
     }, 250);
 });
 
+// Yan 03:28: la barra inferior (Inicio/Categorías/Carrito/Más) queda por
+// encima del modal en móvil (z 2200 > 2100). Al tocarla con un producto
+// abierto hay que cerrar el modal primero; si no, Categorías se abre
+// detrás y parece que no deja entrar. Captura: corre antes que el
+// data-action/onclick de cada botón, que luego hace lo suyo (carrito/menú).
+(function () {
+    var barra = document.getElementById('tmBarra');
+    if (!barra || barra._tmCierraModal) return;
+    barra._tmCierraModal = true;
+    barra.addEventListener('click', function () {
+        var modal = document.getElementById('productDetailModal');
+        if (modal && modal.classList.contains('modal-show') && typeof cerrarDetalleModal === 'function') {
+            cerrarDetalleModal();
+        }
+    }, true);
+})();
+
+// Yan 2026-12-23 09:08: Atras debe volver a los productos, no salir de
+// la pagina. Respaldo del popstate de tm-data: si el historial ya no
+// apunta a un producto y el modal sigue abierto, se cierra y queda el
+// catalogo. Si apunta a otro producto (relacionado -> Atras) no se
+// toca: ese flujo lo resuelve el deep link reabriendo el anterior.
+(function () {
+    if (window._tmModalPopstate) return;
+    window._tmModalPopstate = true;
+    window.addEventListener('popstate', function () {
+        if (/^#producto-/.test(location.hash || '')) return;
+        var modal = document.getElementById('productDetailModal');
+        if (modal && !modal.classList.contains('hidden') && typeof cerrarDetalleModal === 'function') {
+            cerrarDetalleModal();
+        }
+    });
+})();
