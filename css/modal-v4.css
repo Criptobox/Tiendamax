@@ -1772,3 +1772,16 @@ html body #productDetailModal .tm-feat .tm-check{flex:0 0 23px!important;width:2
 html body #productDetailModal .tm-gift:disabled,html body #productDetailModal .tm-gift:not(:has(>svg)){display:flex!important;flex-direction:row!important;justify-content:center!important;align-items:center!important;grid-template-columns:none!important;width:100%!important;min-width:0!important;max-width:100%!important;box-sizing:border-box!important;text-align:center!important;white-space:normal!important;word-break:normal!important;overflow-wrap:normal!important;line-height:1.35!important;padding:12px 16px!important}
 html body #productDetailModal .tm-gift:has(>svg){display:grid!important;grid-template-columns:22px minmax(0,auto)!important;justify-content:center!important;align-items:center!important;column-gap:10px!important}
 html body #productDetailModal .tm-gift>span{min-width:0!important;white-space:normal!important;word-break:normal!important;overflow-wrap:normal!important}
+
+/* v12 (Yan 23:55: tramos en circulos, banner ovalo, carrito recortado).
+   Causa: un producto sin tramos borraba #detailTramosWrap y al recrearlo
+   el JS lo insertaba tras la fila de cantidad, DENTRO de la rejilla
+   .detail-actions-row (118px + 1fr): caia en la columna de 118px y todo
+   se encogia a circulos/ovalo, con el stepper al lado y el carrito en la
+   fila siguiente recortado. El JS ya lo recoloca fuera; esta defensa CSS
+   lo salva aunque quede dentro: fila completa de la rejilla. */
+html body #productDetailModal .detail-actions-row>#detailTramosWrap{grid-column:1/-1!important;width:100%!important;min-width:0!important;max-width:100%!important}
+html body #productDetailModal #detailTramosWrap .tm-tiers .categoria-btn{aspect-ratio:auto!important;min-height:54px!important;height:auto!important;border-radius:99px!important}
+html body #productDetailModal #detailTramosWrap .tm-gift{width:100%!important;min-width:0!important;max-width:100%!important;box-sizing:border-box!important;border-radius:99px!important}
+html body #productDetailModal .detail-actions-row>#detailQtyRow{grid-column:1!important}
+html body #productDetailModal .detail-actions-row>#detailCartBtn{grid-column:2!important;width:100%!important;min-width:0!important;max-width:100%!important;box-sizing:border-box!important}
