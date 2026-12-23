@@ -364,7 +364,7 @@ window.tmTemaCSS = function(){
     <noscript><link rel="stylesheet" href="css/fonts.css?v=8b616cbe"></noscript>
 
     <!-- Preload del bundle JS del núcleo (generado por scripts/build_js_bundle.py) -->
-    <link rel="preload" href="js/tm-bundle.js?v=2a7a58ff" as="script">
+    <link rel="preload" href="js/tm-bundle.js?v=8e04c7a6" as="script">
 
     <!-- Preload del catálogo: la foto hero (fetchpriority=high) no puede pedirse
          hasta que este JSON responda y arme el <img>; sin este preload, el
@@ -375,7 +375,7 @@ window.tmTemaCSS = function(){
     <!-- CSS unido + minificado (generado por scripts/build_css.py vía GitHub Action).
          Para editar estilos, edita los CSS fuente en /css y la Action regenera este bundle. -->
 
-    <link rel="stylesheet" href="css/bundle.css?v=292d6d3c">
+    <link rel="stylesheet" href="css/bundle.css?v=da3901e0">
     <script>if (document.documentElement.getAttribute('data-tema')) tmTemaCSS();</script>
 
     <!-- Styles moved to bundle.css -->
@@ -2274,7 +2274,7 @@ html body #productDetailModal .tm-gift>span{min-width:0!important;white-space:no
         </button>
     </nav>
 
-    <script src="js/tm-bundle.js?v=2a7a58ff" defer></script>
+    <script src="js/tm-bundle.js?v=8e04c7a6" defer></script>
 
     <!-- Agente de chat: separado del bundle (62 KB min) porque no hace falta
          para el primer render del catálogo. Carga con su propio <script defer>
@@ -2857,6 +2857,19 @@ html body .producto-card.pcard-v2.card-agotado .pv2-cat-corner{background:#5a5a6
 #productDetailModal .panel-compartir-cerrar{display:grid!important;place-items:center!important;flex:0 0 38px!important;width:38px!important;height:38px!important;margin:0!important;padding:0!important;border-radius:50%!important;border:1px solid rgba(255,255,255,.16)!important;background:rgba(255,255,255,.08)!important;color:#e2e8f0!important;cursor:pointer!important;-webkit-appearance:none!important;appearance:none!important}
 #productDetailModal .panel-compartir-cerrar svg{display:block!important;width:18px!important;height:18px!important}
 #productDetailModal .panel-compartir-cerrar:active{background:rgba(255,255,255,.16)!important}
+
+
+/* Pastilla esquina + chip + Pedir: selectores con ID de grid (Yan 2026-12-23)
+   Las reglas viejas de #masVendidosGrid/#productosGrid ganaban por ID:
+   la pastilla naranja quedaba montada en el borde de la foto, el chip
+   «Rectangular Tipo Fibra» y «Pedir Ahora» se cortaban y el ojo volvía. */
+html body #productosGrid .producto-card.pcard-v2 .pv2-cat-corner,html body #masVendidosGrid .producto-card.pcard-v2 .pv2-cat-corner,html body #meGustaGrid .producto-card.pcard-v2 .pv2-cat-corner,html body #recientesGrid .producto-card.pcard-v2 .pv2-cat-corner{position:absolute!important;left:8px!important;bottom:8px!important;top:auto!important;right:auto!important;transform:none!important;margin:0!important;z-index:3!important;background:#ff6b35!important;color:#241100!important;font-size:9px!important;font-weight:800!important;letter-spacing:.04em!important;line-height:1!important;padding:4px 9px!important;border-radius:999px!important;box-shadow:0 4px 10px rgba(255,107,53,.35)!important;white-space:nowrap!important}
+html body #productosGrid .producto-card.pcard-v2 .pv2-meta,html body #masVendidosGrid .producto-card.pcard-v2 .pv2-meta,html body #meGustaGrid .producto-card.pcard-v2 .pv2-meta,html body #recientesGrid .producto-card.pcard-v2 .pv2-meta,html body #masVendidosGrid .producto-card.pcard-v2 .pv2-trust{display:none!important}
+html body #productosGrid .producto-card.pcard-v2 .pv2-chip-spec,html body #masVendidosGrid .producto-card.pcard-v2 .pv2-chip-spec,html body #meGustaGrid .producto-card.pcard-v2 .pv2-chip-spec,html body #recientesGrid .producto-card.pcard-v2 .pv2-chip-spec{max-width:100%!important;overflow:hidden!important;white-space:nowrap!important;box-sizing:border-box!important}
+html body #productosGrid .producto-card.pcard-v2 .pv2-chip-spec.chip-xl,html body #masVendidosGrid .producto-card.pcard-v2 .pv2-chip-spec.chip-xl,html body #meGustaGrid .producto-card.pcard-v2 .pv2-chip-spec.chip-xl,html body #recientesGrid .producto-card.pcard-v2 .pv2-chip-spec.chip-xl{font-size:10px!important;letter-spacing:-.02em!important;padding:0 7px!important;gap:4px!important}
+html body .producto-card.pcard-v2 .pv2-chip-spec.chip-xl .pv2-chip-seg svg{display:none!important}
+html body #productosGrid .producto-card.pcard-v2 .pv2-foot .btn-pedir-card,html body #masVendidosGrid .producto-card.pcard-v2 .pv2-foot .btn-pedir-card,html body #meGustaGrid .producto-card.pcard-v2 .pv2-foot .btn-pedir-card,html body #recientesGrid .producto-card.pcard-v2 .pv2-foot .btn-pedir-card{font-size:13.5px!important;padding:0 10px!important;gap:6px!important;overflow:hidden!important}
+html body .producto-card.pcard-v2 .pv2-pedir-txt{overflow:visible!important;text-overflow:clip!important}
 
 </style>
 
