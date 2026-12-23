@@ -1660,8 +1660,8 @@ renderizarProductos = function() {
         // Fuera la cola SEO tras « | » siempre y, si aún es largo,
         // paréntesis de apoyo y muletillas; marcas/modelos se quedan.
         const _nomCorto = function(t){
-            var x = String(t || '').split(' | ')[0].replace(/\s+/g,' ').trim();
-            if (x.length > 42) x = x.replace(/\([^)]*\)/g,' ').replace(/\s+/g,' ').trim();
+            var x = String(t || '').split(' | ')[0].replace(/Marca Registrada\s*/i,'').replace(/\s+/g,' ').trim();
+            if (x.length > 40) x = x.replace(/\([^)]*\)/g,' ').replace(/\s+/g,' ').trim();
             var reps = [
                 [/^Juego de Manillas/i,'Manillas'],
                 [/^Interruptor de Transferencia Automática/i,'Transferencia Automática'],
@@ -1692,19 +1692,48 @@ renderizarProductos = function() {
                 [/^Proteína Whey Protein 1UP Nutrition Coconut Ice Cream/i,'Proteína Whey 1UP Coconut'],
                 [/^Sistema de Seguridad Zosi para el Hogar/i,'Sistema de Seguridad Zosi'],
                 [/^Limpiador Interno de Motor Motor Force Engine Flush/i,'Limpiador Interno Motor Force'],
+                [/\bMannol [A-Za-z][A-Za-z -]*? (\d{4})\b/i,'Mannol $1'],
+                [/\bMannol (Air-Con Fresh|Oil Leak-Stop|Tire Cleaner|Brake Fluid|Chain Cleaner|Textile Foam|Octane Plus|Rust Dissolver)\b/i,'Mannol'],
+                [/^Desodorizante Aire Acond\./i,'Desodorizante'],
+                [/^Protector Sobretensión Digital Voltage/i,'Protector Sobretensión'],
+                [/^(Aceite (?:Semi)?sintético) Moto 4T Fanfaro [A-Z]-4T\+/i,'$1 Fanfaro'],
+                [/de Doble Puerta/i,'2 Puertas'],
+                [/Elevador de Octanaje/i,'Octanaje'],
+                [/\s+Octane Booster/i,''],
+                [/\s+Recargable/i,''],
+                [/\s+Flower Fan Light/i,''],
+                [/Panel Solar Fotovoltaico GCL Solar [A-Z0-9\/-]+/i,'Panel Solar GCL'],
+                [/Gorro de Buceo \/ Capucha de Neopreno/i,'Gorro Buceo Neopreno'],
+                [/\s+Brake Fluid/i,''],
+                [/Binoculares de Visión Nocturna Digital/i,'Binoculares Visión Nocturna'],
+                [/con Control Bluetooth/i,'Bluetooth'],
+                [/\s+Super Heavy Duty/i,''],
+                [/Marca Registrada/i,''],
+                [/High Temperature/i,'Alta Temp.'],
+                [/\s+Casuales/i,''],
+                [/de 60 Amp/i,'60A'],
+                [/\s+Inteligente/i,''],
+                [/^(Aceite (?:Sintético|Mineral)) Transmisión/i,'$1'],
+                [/Audífonos Diademas Gaming Inalámbricos/i,'Audífonos Gaming'],
+                [/KIT de 4 Cámaras Zosi/i,'KIT 4 Cámaras Zosi + Disco'],
+                [/Espiga de Timón Robótico Roja con Soporte/i,'Espiga Timón Robótico Roja'],
+                [/Grasa Multipropósito/i,'Grasa'],
+                [/Filtro de Combustible \/ Diésel/i,'Filtro Diésel'],
+                [/\b(\w+) \1\b/i,'$1'],
+                [/\s+(de|y|con|para|en)$/i,''],
                 [/\s+SAE$/i,''],
                 [/\bpara Moto\b/i,''],
                 [/\bde Alta Definición\b/i,''],
                 [/\s+/g,' ']
             ];
-            if (x.length > 42) reps.forEach(function(r){ x = x.replace(r[0], r[1]); });
+            if (x.length > 40) reps.forEach(function(r){ x = x.replace(r[0], r[1]); });
             x = x.replace(/\s+/g,' ').replace(/[\s·\/-]+$/,'').trim();
             return x;
         };
         const _nomCardTxt = _varCard ? _varCard.resto : (producto.nombre || '');
         const _nomCardDisp = _nomCorto(_nomCardTxt);
-        const _nomClase = _nomCardDisp.length > 50 ? ' nom-xl'
-            : (_nomCardDisp.length > 40 ? ' nom-largo' : '');
+        const _nomClase = _nomCardDisp.length > 44 ? ' nom-xl'
+            : (_nomCardDisp.length > 38 ? ' nom-largo' : '');
         const _restoHTML = _varCard
             ? ((typeof tmNombreHTML === 'function')
                 ? tmNombreHTML(_nomCardDisp)
@@ -1768,26 +1797,30 @@ renderizarProductos = function() {
         // solo «Motos»): subcategorías largas se abrevian claras y la
         // letra baja según el largo; nunca «…» ni corte.
         const _subCorta = {
-            'ACEITE DE TRANSMISIÓN':'Aceite Transmisión',
-            'ACEITE PARA MOTOS':'Aceite Motos',
-            'LÍQUIDO DE FRENOS':'Líquido Frenos',
+            'ACEITE DE TRANSMISIÓN':'Transmisión',
+            'ACEITE DE MOTOR':'Motor',
+            'ACEITE PARA MOTOS':'Motos',
+            'LÍQUIDO DE FRENOS':'Frenos',
+            'ELECTRODOMÉSTICOS':'Electrodom.',
+            'VISA Y MASTERCARD':'Visa/MC',
             'CONTROLADORES SOLARES':'Controladores',
             'ANTENAS Y CPE':'Antenas y CPE',
-            'VISA Y MASTERCARD':'Visa/Mastercard',
             'ACCESORIOS DE RED':'Accesorios Red',
             'SALUD Y BIENESTAR':'Salud'
         }[String(producto.subcategoria || '').toUpperCase()] || _tituloCat(producto.subcategoria);
-        const _marcaCard = [producto.categoria ? _tituloCat(producto.categoria) : '', _subCorta]
+        const _catCorta = {'ENERGIA':'Energía','UTILES':'Útiles','WIFI':'WiFi'}[String(producto.categoria || '').toUpperCase()] || _tituloCat(producto.categoria);
+        let _marcaCard = [producto.categoria ? _catCorta : '', _subCorta]
             .filter(Boolean).join(' · ');
-        const _pillClase = _marcaCard.length > 30 ? ' pill-xl'
-            : (_marcaCard.length > 24 ? ' pill-larga' : '');
+        if (_marcaCard.length > 25) _marcaCard = _marcaCard.replace(/^Lubricantes/,'Lubric.');
+        const _pillClase = _marcaCard.length > 25 ? ' pill-xl'
+            : (_marcaCard.length > 20 ? ' pill-larga' : '');
         const _nombreCardHTML = _varCard ? _restoHTML
             : ((typeof tmNombreHTML === 'function')
                 ? tmNombreHTML(_nomCardDisp)
                 : escapeHtml(_nomCardDisp));
         const _tituloHTML = '<div class="pv2-title-b">' +
             '<button type="button" class="pv2-title-btn" onclick="event.stopPropagation();abrirDetalleProducto(' + _id + ')">' +
-                '<span class="pv2-variant-brand"><span class="pv2-cat-ico">' + _catIco + '</span><span class="pv2-cat-txt">' + escapeHtml(_marcaCard) + '</span></span>' +
+                '<span class="pv2-variant-brand' + _pillClase + '"><span class="pv2-cat-ico">' + _catIco + '</span><span class="pv2-cat-txt">' + escapeHtml(_marcaCard) + '</span></span>' +
                 '<span class="pv2-variant-sub' + _nomClase + '">' + _nombreCardHTML + '</span>' +
                 '<span class="pv2-chip-row">' + _chipHTML + '</span>' +
             '</button>' +
@@ -1820,7 +1853,7 @@ renderizarProductos = function() {
        // vacía para que precio y botón alineen en toda la fila.
        const _desdeCard = _dig ? ''
             : (_tramosCard.length
-                ? '<span class="pv2-desde"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12 20 7.5M12 12 4 7.5M12 12v9"/></svg>Desde $' + _minTramoCard.toFixed(2) + ' por cantidad</span>'
+                ? '<span class="pv2-desde"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12 20 7.5M12 12 4 7.5M12 12v9"/></svg>Desde $' + _minTramoCard.toFixed(2).replace(/\.00$/,'') + ' por cantidad</span>'
                 : '<span class="pv2-desde pv2-desde-ghost" aria-hidden="true">&nbsp;</span>');
         // Botón Pedir / Avísame (ancho completo). Agotado: texto corto + color distinto.
         const _waIcoCard = '<span class="btn-pedir-wa-icon-sm"><svg viewBox="0 0 24 24" width="14" height="14" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></span>';
