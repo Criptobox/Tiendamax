@@ -364,7 +364,7 @@ window.tmTemaCSS = function(){
     <noscript><link rel="stylesheet" href="css/fonts.css?v=8b616cbe"></noscript>
 
     <!-- Preload del bundle JS del núcleo (generado por scripts/build_js_bundle.py) -->
-    <link rel="preload" href="js/tm-bundle.js?v=2a7a58ff" as="script">
+    <link rel="preload" href="js/tm-bundle.js?v=8e04c7a6" as="script">
 
     <!-- Preload del catálogo: la foto hero (fetchpriority=high) no puede pedirse
          hasta que este JSON responda y arme el <img>; sin este preload, el
@@ -375,7 +375,7 @@ window.tmTemaCSS = function(){
     <!-- CSS unido + minificado (generado por scripts/build_css.py vía GitHub Action).
          Para editar estilos, edita los CSS fuente en /css y la Action regenera este bundle. -->
 
-    <link rel="stylesheet" href="css/bundle.css?v=a3951b62">
+    <link rel="stylesheet" href="css/bundle.css?v=da3901e0">
     <script>if (document.documentElement.getAttribute('data-tema')) tmTemaCSS();</script>
 
     <!-- Styles moved to bundle.css -->
@@ -2274,7 +2274,7 @@ html body #productDetailModal .tm-gift>span{min-width:0!important;white-space:no
         </button>
     </nav>
 
-    <script src="js/tm-bundle.js?v=2a7a58ff" defer></script>
+    <script src="js/tm-bundle.js?v=8e04c7a6" defer></script>
 
     <!-- Agente de chat: separado del bundle (62 KB min) porque no hace falta
          para el primer render del catálogo. Carga con su propio <script defer>
@@ -2797,8 +2797,11 @@ html body .producto-card.pcard-v2{border-radius:24px!important;overflow:hidden!i
 html body.light-mode .producto-card.pcard-v2{background:#f4f5f7!important;border-color:rgba(0,0,0,.08)!important;box-shadow:0 8px 20px rgba(0,0,0,.08)!important;color:#14161a!important}
 html body .producto-card.pcard-v2 .pv2-photo{position:relative!important;margin:6px 6px 0!important;border-radius:18px!important;overflow:hidden!important;aspect-ratio:6/5!important;background:#fff!important}
 html body .producto-card.pcard-v2 .pv2-photo img{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:contain!important;object-position:center!important}
-html body .producto-card.pcard-v2 .pv2-photo .btn-megusta{position:absolute!important;top:8px!important;right:8px!important;width:34px!important;height:34px!important;border-radius:50%!important;background:#111114!important;border:0!important;color:#fff!important;display:grid!important;place-items:center!important;z-index:3!important}
-html body .producto-card.pcard-v2 .pv2-photo .btn-megusta.liked{color:#e74c3c!important;background:#111114!important}
+html body .producto-card.pcard-v2 .pv2-photo button.btn-megusta,html body #productosGrid .producto-card.pcard-v2 .pv2-photo button.btn-megusta,html body #masVendidosGrid .producto-card.pcard-v2 .pv2-photo button.btn-megusta,html body #meGustaGrid .producto-card.pcard-v2 .pv2-photo button.btn-megusta,html body #recientesGrid .producto-card.pcard-v2 .pv2-photo button.btn-megusta{position:absolute!important;top:8px!important;right:8px!important;left:auto!important;width:38px!important;height:38px!important;min-width:38px!important;min-height:38px!important;aspect-ratio:1!important;margin:0!important;padding:0!important;border-radius:50%!important;background:#111114!important;border:0!important;box-shadow:0 4px 12px rgba(0,0,0,.28)!important;color:#fff!important;display:grid!important;place-items:center!important;line-height:0!important;z-index:3!important;-webkit-appearance:none!important;appearance:none!important}
+html body .producto-card.pcard-v2 .pv2-photo button.btn-megusta svg{display:block!important;width:19px!important;height:19px!important;margin:0!important;pointer-events:none!important}
+html body .producto-card.pcard-v2 .pv2-photo button.btn-megusta.liked,html body.light-mode .producto-card.pcard-v2 .pv2-photo button.btn-megusta.liked{color:#ff4757!important;background:#111114!important;border:0!important}
+html body.light-mode .producto-card.pcard-v2 .pv2-photo button.btn-megusta{background:#111114!important;border:0!important;color:#fff!important;box-shadow:0 4px 12px rgba(0,0,0,.28)!important}
+html body .producto-card.pcard-v2 .pv2-photo button.btn-megusta:active{transform:scale(.92)!important}
 html body .producto-card.pcard-v2 .pv2-tag{top:10px!important;left:10px!important}
 html body .producto-card.pcard-v2 .pv2-body{display:flex!important;flex-direction:column!important;flex:1 1 auto!important;gap:0!important;padding:10px 12px 12px!important;box-sizing:border-box!important;min-width:0!important}
 html body .producto-card.pcard-v2 .pv2-title-b{display:block!important;height:108px!important;min-height:108px!important;max-height:108px!important;margin:0!important;padding:0!important;overflow:hidden!important;white-space:normal!important;box-sizing:border-box!important}
