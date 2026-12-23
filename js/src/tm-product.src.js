@@ -217,11 +217,11 @@ function renderizarProductos(isLoadMore = false) {
         const _nombreHTML = _varCard
             ? '<div class="pv2-variant-brand">' + escapeHtml(_varCard.marca) + '</div>'
               + '<div class="pv2-variant">' + escapeHtml(_varCard.variante) + '</div>'
-              + '<div class="pv2-variant-sub">' + escapeHtml(_varCard.resto) + '</div>'
+              + '<div class="pv2-variant-sub">' + escapeHtml(_tmTruncar2Lineas(_varCard.resto, 56)) + '</div>'
             : '<h3 class="pv2-title pv2-title-3l">'
               + ((typeof tmNombreHTML === 'function')
-                    ? tmNombreHTML(producto.nombre)
-                    : escapeHtml(producto.nombre))
+                    ? tmNombreHTML(_tmTruncar2Lineas(producto.nombre, 78))
+                    : escapeHtml(_tmTruncar2Lineas(producto.nombre, 78)))
               + '</h3>';
         const _img    = escapeAttr(producto.imagen);
         const _id     = safeNum(producto.id);

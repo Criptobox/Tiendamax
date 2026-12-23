@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-23T03:14:52Z",
+ "actualizado": "2026-12-23T17:49:53Z",
  "origen": "https://axontech92.github.io/AXONTECH/",
  "total": 122,
  "productos": [
@@ -409,7 +409,7 @@
    "nombre": "Controlador solar mppt de 48/60/72 V y 1200 W",
    "precio": 75.0,
    "precioMoneda": "USD",
-   "stock": 25,
+   "stock": 24,
    "categoria": "Energia",
    "comision": 5.0,
    "comisionMoneda": "USD",
@@ -822,7 +822,7 @@
    "nombre": "Mikrotik SXTsq 5 lite",
    "precio": 130.0,
    "precioMoneda": "USD",
-   "stock": 4,
+   "stock": 3,
    "categoria": "Wifi",
    "comision": 10.0,
    "comisionMoneda": "USD",
@@ -1366,5 +1366,5 @@
   }
  ],
  "reservasDesconocidas": true,
- "origenActualizado": "2026-12-22T23:34:34.498Z"
+ "origenActualizado": "2026-12-23T14:40:17.861Z"
 }
