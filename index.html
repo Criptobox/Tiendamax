@@ -364,7 +364,7 @@ window.tmTemaCSS = function(){
     <noscript><link rel="stylesheet" href="css/fonts.css?v=8b616cbe"></noscript>
 
     <!-- Preload del bundle JS del núcleo (generado por scripts/build_js_bundle.py) -->
-    <link rel="preload" href="js/tm-bundle.js?v=0ba8dc01" as="script">
+    <link rel="preload" href="js/tm-bundle.js?v=8e04c7a6" as="script">
 
     <!-- Preload del catálogo: la foto hero (fetchpriority=high) no puede pedirse
          hasta que este JSON responda y arme el <img>; sin este preload, el
@@ -375,7 +375,7 @@ window.tmTemaCSS = function(){
     <!-- CSS unido + minificado (generado por scripts/build_css.py vía GitHub Action).
          Para editar estilos, edita los CSS fuente en /css y la Action regenera este bundle. -->
 
-    <link rel="stylesheet" href="css/bundle.css?v=d0e515cf">
+    <link rel="stylesheet" href="css/bundle.css?v=da3901e0">
     <script>if (document.documentElement.getAttribute('data-tema')) tmTemaCSS();</script>
 
     <!-- Styles moved to bundle.css -->
@@ -2263,7 +2263,7 @@ html body #productDetailModal .tm-gift>span{min-width:0!important;white-space:no
         </button>
     </nav>
 
-    <script src="js/tm-bundle.js?v=0ba8dc01" defer></script>
+    <script src="js/tm-bundle.js?v=8e04c7a6" defer></script>
 
     <!-- Agente de chat: separado del bundle (62 KB min) porque no hace falta
          para el primer render del catálogo. Carga con su propio <script defer>
@@ -2707,6 +2707,20 @@ html body.light-mode .notif-estado-texto { color: #1a1a1a !important; }
 html body.light-mode .notif-estado-subtexto { color: #555 !important; }
 html body.light-mode .notif-modal-info { color: #333 !important; }
 html body.light-mode .notif-modal-footer { color: #888 !important; }
+
+/* v12 (Yan 23:55: tramos en circulos, banner ovalo, carrito recortado).
+   Causa: un producto sin tramos borraba #detailTramosWrap y al recrearlo
+   el JS lo insertaba tras la fila de cantidad, DENTRO de la rejilla
+   .detail-actions-row (118px + 1fr): caia en la columna de 118px y todo
+   se encogia a circulos/ovalo, con el stepper al lado y el carrito en la
+   fila siguiente recortado. El JS ya lo recoloca fuera; esta defensa CSS
+   lo salva aunque quede dentro: fila completa de la rejilla. */
+html body #productDetailModal .detail-actions-row>#detailTramosWrap{grid-column:1/-1!important;width:100%!important;min-width:0!important;max-width:100%!important}
+html body #productDetailModal #detailTramosWrap .tm-tiers .categoria-btn{aspect-ratio:auto!important;min-height:54px!important;height:auto!important;border-radius:99px!important}
+html body #productDetailModal #detailTramosWrap .tm-gift{width:100%!important;min-width:0!important;max-width:100%!important;box-sizing:border-box!important;border-radius:99px!important}
+html body #productDetailModal .detail-actions-row>#detailQtyRow{grid-column:1!important}
+html body #productDetailModal .detail-actions-row>#detailCartBtn{grid-column:2!important;width:100%!important;min-width:0!important;max-width:100%!important;box-sizing:border-box!important}
+
 </style>
 
 <script>
