@@ -364,7 +364,7 @@ window.tmTemaCSS = function(){
     <noscript><link rel="stylesheet" href="css/fonts.css?v=8b616cbe"></noscript>
 
     <!-- Preload del bundle JS del núcleo (generado por scripts/build_js_bundle.py) -->
-    <link rel="preload" href="js/tm-bundle.js?v=ef095b73" as="script">
+    <link rel="preload" href="js/tm-bundle.js?v=8e04c7a6" as="script">
 
     <!-- Preload del catálogo: la foto hero (fetchpriority=high) no puede pedirse
          hasta que este JSON responda y arme el <img>; sin este preload, el
@@ -375,7 +375,7 @@ window.tmTemaCSS = function(){
     <!-- CSS unido + minificado (generado por scripts/build_css.py vía GitHub Action).
          Para editar estilos, edita los CSS fuente en /css y la Action regenera este bundle. -->
 
-    <link rel="stylesheet" href="css/bundle.css?v=43c8ed57">
+    <link rel="stylesheet" href="css/bundle.css?v=da3901e0">
     <script>if (document.documentElement.getAttribute('data-tema')) tmTemaCSS();</script>
 
     <!-- Styles moved to bundle.css -->
@@ -2271,7 +2271,7 @@ html body #productDetailModal .tm-gift>span{min-width:0!important;white-space:no
         </button>
     </nav>
 
-    <script src="js/tm-bundle.js?v=ef095b73" defer></script>
+    <script src="js/tm-bundle.js?v=8e04c7a6" defer></script>
 
     <!-- Agente de chat: separado del bundle (62 KB min) porque no hace falta
          para el primer render del catálogo. Carga con su propio <script defer>
@@ -2774,35 +2774,38 @@ html body #productDetailModal .detail-price-card.tm-precio-grande .detail-price-
 html body #productDetailModal .detail-price-sub{min-width:0!important}
 html body #productDetailModal .detail-price-mn{font-size:clamp(13px,4.1vw,18px)!important}
 
-/* ===== Tarjetas propuesta B: la variante manda (maqueta aprobada) =====
-   Alineación 2026-12-23: se gana a las reglas viejas de h3.pv2-title
-   (36px, botón flex en fila) que recortaban la variante por abajo y
-   empujaban el resto fuera; alturas fijas en título/meta/precio para
-   que precio y Pedir caigan a la misma altura en toda la fila. */
+/* ===== Tarjetas estilo Forja (captura de Yan 2026-12-23) =====
+   Foto con margen y esquinas redondeadas, categoría pequeña, nombre
+   en 2 líneas, variante como chip (punto de color o pastillas
+   72V|7A), precio naranja, «Desde» con icono y Pedir Ahora verde
+   con flecha. Título sin h3: las reglas viejas con ID de grid
+   (h3.pv2-title 36px) no alcanzan a div.pv2-title-b. */
 html body .producto-card .pv2-cat{display:none!important}
 html body .producto-card .pv2-status{display:none!important}
 html body .producto-card .pv2-status.agotado{display:block!important}
-html body .producto-card.pcard-v2 .pv2-body{display:flex!important;flex-direction:column!important;flex:1 1 auto!important;gap:0!important;padding:10px 12px 12px!important;box-sizing:border-box!important;min-width:0!important}
-html body .producto-card.pcard-v2 .pv2-title-b,html body .producto-card.pcard-v2 .pv2-title-3l{display:block!important;height:96px!important;min-height:96px!important;max-height:96px!important;margin:0!important;padding:0!important;overflow:hidden!important;white-space:normal!important;box-sizing:border-box!important}
-html body .producto-card.pcard-v2 .pv2-title-b>.pv2-title-btn{display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;gap:0!important;width:100%!important;height:96px!important;margin:0!important;padding:0!important;overflow:hidden!important;text-align:left!important;box-sizing:border-box!important}
-html body .producto-card.pcard-v2 .pv2-title-3l>.pv2-title-btn{display:-webkit-box!important;-webkit-box-orient:vertical!important;-webkit-line-clamp:3!important;line-clamp:3!important;width:100%!important;height:96px!important;margin:0!important;padding:0!important;overflow:hidden!important;text-align:left!important;font-size:15px!important;line-height:20px!important;box-sizing:border-box!important}
-html body .producto-card.pcard-v2 .pv2-title-btn{background:none!important;border:0!important;font:inherit!important;color:inherit!important;letter-spacing:inherit!important;cursor:pointer!important;-webkit-appearance:none!important;appearance:none!important}
+html body .producto-card.pcard-v2{border-radius:22px!important;overflow:hidden!important}
+html body .producto-card.pcard-v2 .pv2-photo{margin:8px 8px 0!important;border-radius:16px!important;overflow:hidden!important}
+html body .producto-card.pcard-v2 .pv2-body{display:flex!important;flex-direction:column!important;flex:1 1 auto!important;gap:0!important;padding:10px 14px 14px!important;box-sizing:border-box!important;min-width:0!important}
+html body .producto-card.pcard-v2 .pv2-title-b{display:block!important;height:100px!important;min-height:100px!important;max-height:100px!important;margin:0!important;padding:0!important;overflow:hidden!important;white-space:normal!important;box-sizing:border-box!important}
+html body .producto-card.pcard-v2 .pv2-title-b>.pv2-title-btn{display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;gap:0!important;width:100%!important;height:100px!important;margin:0!important;padding:0!important;overflow:hidden!important;text-align:left!important;box-sizing:border-box!important;background:none!important;border:0!important;font:inherit!important;color:inherit!important;cursor:pointer!important;-webkit-appearance:none!important;appearance:none!important}
 html body .producto-card.pcard-v2 .pv2-title-btn .tm-ico-nombre{display:none!important}
-html body .producto-card.pcard-v2 .pv2-variant-brand{display:block!important;flex:0 0 14px!important;height:14px!important;line-height:14px!important;font-size:10px!important;font-weight:800!important;letter-spacing:.04em!important;text-transform:uppercase!important;opacity:.62!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
-html body .producto-card.pcard-v2 .pv2-variant{display:block!important;flex:0 0 36px!important;height:36px!important;line-height:34px!important;padding-bottom:2px!important;box-sizing:border-box!important;color:#ff7a1a!important;font-size:clamp(20px,5.8vw,26px)!important;font-weight:900!important;letter-spacing:-.5px!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;margin-top:2px!important}
-html body .producto-card.pcard-v2 .pv2-variant-larga{font-size:19px!important;letter-spacing:-.7px!important}
-html body .producto-card.pcard-v2 .pv2-variant-muy-larga{font-size:16.5px!important;letter-spacing:-.7px!important}
-html body .producto-card.pcard-v2 .pv2-variant-sub{display:-webkit-box!important;-webkit-box-orient:vertical!important;-webkit-line-clamp:2!important;line-clamp:2!important;flex:0 0 38px!important;height:38px!important;min-height:38px!important;max-height:38px!important;margin-top:3px!important;overflow:hidden!important;font-size:13.5px!important;line-height:19px!important;font-weight:650!important}
+html body .producto-card.pcard-v2 .pv2-variant-brand{display:block!important;flex:0 0 16px!important;height:16px!important;line-height:16px!important;font-size:11px!important;font-weight:600!important;letter-spacing:.01em!important;text-transform:capitalize!important;opacity:.75!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+html body .producto-card.pcard-v2 .pv2-variant-sub{display:-webkit-box!important;-webkit-box-orient:vertical!important;-webkit-line-clamp:2!important;line-clamp:2!important;flex:0 0 46px!important;height:46px!important;min-height:46px!important;max-height:46px!important;margin-top:2px!important;overflow:hidden!important;font-size:16px!important;line-height:23px!important;font-weight:700!important}
 html body .producto-card.pcard-v2 .pv2-variant-sub .tm-nom-txt{display:inline!important;max-height:none!important;overflow:visible!important}
-html body .producto-card.pcard-v2 .pv2-meta{display:flex!important;align-items:center!important;flex:0 0 18px!important;height:18px!important;min-height:18px!important;margin-top:4px!important;overflow:hidden!important;white-space:nowrap!important}
-html body .producto-card.pcard-v2 .pv2-foot{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:8px!important;margin-top:auto!important;padding-top:8px!important;min-width:0!important}
+html body .producto-card.pcard-v2 .pv2-chip-row{display:flex!important;align-items:center!important;gap:6px!important;flex:0 0 30px!important;height:30px!important;margin-top:4px!important;overflow:hidden!important;white-space:nowrap!important}
+html body .producto-card.pcard-v2 .pv2-chip{display:inline-flex!important;align-items:center!important;height:26px!important;padding:0 10px!important;border:1px solid rgba(255,122,26,.55)!important;border-radius:8px!important;background:rgba(255,122,26,.08)!important;color:#ff8a3d!important;font-size:13px!important;font-weight:800!important;line-height:1!important}
+html body .producto-card.pcard-v2 .pv2-chip-color{display:inline-flex!important;align-items:center!important;gap:8px!important;height:26px!important;color:#ff8a3d!important;font-size:14px!important;font-weight:700!important;line-height:1!important}
+html body .producto-card.pcard-v2 .pv2-dot{display:inline-block!important;width:20px!important;height:20px!important;border-radius:50%!important;border:1px solid rgba(255,255,255,.35)!important;flex:0 0 20px!important}
+html body .producto-card.pcard-v2 .pv2-meta{display:flex!important;align-items:center!important;flex:0 0 18px!important;height:18px!important;min-height:18px!important;margin-top:2px!important;overflow:hidden!important;white-space:nowrap!important}
+html body .producto-card.pcard-v2 .pv2-foot{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:8px!important;margin-top:auto!important;padding-top:6px!important;min-width:0!important}
 html body .producto-card.pcard-v2 .pv2-price{display:flex!important;flex-direction:column!important;justify-content:flex-start!important;flex:0 0 76px!important;height:76px!important;min-height:76px!important;margin:0!important;overflow:hidden!important;line-height:1!important}
 html body .producto-card.pcard-v2 .pv2-oldrow{display:flex!important;align-items:center!important;flex:0 0 16px!important;height:16px!important;line-height:16px!important;margin:0!important;overflow:hidden!important;white-space:nowrap!important}
-html body .producto-card.pcard-v2 .precio-actual{display:block!important;flex:0 0 26px!important;height:26px!important;line-height:26px!important;overflow:hidden!important;white-space:nowrap!important;text-overflow:ellipsis!important}
-html body .producto-card.pcard-v2 .pv2-desde{display:block!important;flex:0 0 32px!important;height:32px!important;line-height:16px!important;font-size:12px!important;opacity:.68!important;margin-top:2px!important;overflow:hidden!important}
+html body .producto-card.pcard-v2 .precio-actual{display:block!important;flex:0 0 28px!important;height:28px!important;line-height:28px!important;overflow:hidden!important;white-space:nowrap!important;text-overflow:ellipsis!important;color:#ff7a1a!important;font-size:21px!important;font-weight:900!important}
+html body .producto-card.pcard-v2 .pv2-desde{display:block!important;flex:0 0 32px!important;height:32px!important;line-height:16px!important;font-size:12.5px!important;opacity:.85!important;margin-top:2px!important;overflow:hidden!important}
 html body .producto-card.pcard-v2 .pv2-trust{display:flex!important;align-items:center!important;flex:0 0 16px!important;height:16px!important;line-height:16px!important;margin:0!important;overflow:hidden!important;white-space:nowrap!important}
 html body .producto-card.pcard-v2 .pv2-trust-vacia{visibility:hidden!important}
-html body .producto-card.pcard-v2 .pv2-foot .btn-pedir-card{display:flex!important;align-items:center!important;justify-content:center!important;width:100%!important;max-width:none!important;height:46px!important;min-height:46px!important;margin:0!important;padding:0 10px!important;box-sizing:border-box!important;align-self:stretch!important}
+html body .producto-card.pcard-v2 .pv2-foot .btn-pedir-card{display:flex!important;align-items:center!important;justify-content:center!important;gap:8px!important;width:100%!important;max-width:none!important;height:48px!important;min-height:48px!important;margin:0!important;padding:0 14px!important;box-sizing:border-box!important;align-self:stretch!important;border-radius:14px!important;font-size:15px!important;font-weight:800!important}
+html body .producto-card.pcard-v2 .pv2-pedir-arrow{margin-left:auto!important;font-size:20px!important;line-height:1!important;font-weight:900!important}
 
 </style>
 
