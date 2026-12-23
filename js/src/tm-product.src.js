@@ -1456,6 +1456,24 @@ function abrirPanelCompartir() {
     if (!panel) return;
     const visible = panel.style.display !== 'none';
     panel.style.display = visible ? 'none' : 'block';
+    document.querySelectorAll('[data-action="abrirPanelCompartir"]').forEach(function (btn) {
+        btn.setAttribute('aria-expanded', visible ? 'false' : 'true');
+    });
+}
+
+// Yan 2026-12-23: la hoja de compartir lleva su X para cerrarla sin
+// salir del producto (Atras cierra la ficha entera).
+function cerrarPanelCompartir() {
+    const panel = document.getElementById('panelCompartirRedes');
+    if (!panel) return;
+    panel.style.display = 'none';
+    document.querySelectorAll('[data-action="abrirPanelCompartir"]').forEach(function (btn) {
+        btn.setAttribute('aria-expanded', 'false');
+    });
+    const abrir = document.querySelector('#productDetailModal .detail-share-float');
+    if (abrir) {
+        try { abrir.focus({ preventScroll: true }); } catch (e) { abrir.focus(); }
+    }
 }
 
 function _getShareData() {
