@@ -2736,7 +2736,7 @@
     ],
     "categoria": "LUBRICANTES",
     "subcategoria": "ACEITE DE MOTOR",
-    "stock": 50,
+    "stock": 51,
     "masVendido": false,
     "usado": false,
     "slug": "mannol-ts4-15w40-7104-5l",
@@ -2744,7 +2744,7 @@
     "comisionMoneda": "USD",
     "garantia": "",
     "devolucion": false,
-    "rev": 1797920536655,
+    "rev": 1798036196126,
     "specs": [
       "🛢️ Viscosidad: SAE 15W-40",
       "💧 Contenido: 5 L",
