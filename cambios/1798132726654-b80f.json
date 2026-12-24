@@ -1,0 +1,71 @@
+{
+  "v": 1,
+  "creado": "2026-12-24T17:18:46.654Z",
+  "productos": [
+    {
+      "id": 1778906455757,
+      "nombre": "Cargador de Litio BIEN 72V 5A (Salida 84V)",
+      "precioActual": 35,
+      "precioOriginal": 0,
+      "descuento": 0,
+      "imagen": "https://tiendamax.org/imagenes/img_1797857839828.webp",
+      "imagenes": [
+        "https://tiendamax.org/imagenes/img_1797857839828.webp"
+      ],
+      "categoria": "MOTOS",
+      "subcategoria": "CARGADORES",
+      "stock": 12,
+      "masVendido": false,
+      "usado": false,
+      "slug": "cargador-litio-bien-72v-5a",
+      "comision": 1.75,
+      "comisionMoneda": "USD",
+      "garantia": "",
+      "devolucion": false,
+      "rev": 1798132726654,
+      "specs": [
+        "⚡ Voltajes: 72V / 84V",
+        "⚡ Capacidad / Corriente: 5A"
+      ],
+      "buscar": "BIEN",
+      "descripcion": "Cargador de batería de litio marca BIEN, modelo 72V5A con salida de 84V, conector US Pin. Para baterías de litio de patinetas o bicicletas eléctricas de 72V.",
+      "seoTitle": "Cargador de Litio BIEN 72V 5A (Salida 84V) | TiendaMax",
+      "seoDescription": "Mantén tu moto eléctrica siempre lista para rodar con la máxima seguridad que te ofrece el cargador de baterías de litio de la marca BIEN. Este equipo…"
+    },
+    {
+      "id": 1797522010000,
+      "nombre": "Grasa Mannol High Temperature LC2 Ester 8029",
+      "precioActual": 8,
+      "precioOriginal": 0,
+      "descuento": 0,
+      "imagen": "https://tiendamax.org/imagenes/img_1797522010000_v2.webp",
+      "imagenes": [
+        "https://tiendamax.org/imagenes/img_1797522010000_v2.webp"
+      ],
+      "categoria": "LUBRICANTES",
+      "subcategoria": "GRASAS",
+      "stock": 34,
+      "masVendido": false,
+      "usado": false,
+      "slug": "mannol-grasa-lc2-8029",
+      "fechaAgregado": "2026-12-17",
+      "comision": 0.4,
+      "comisionMoneda": "USD",
+      "almacenId": "alm_1796605239010",
+      "garantia": "",
+      "devolucion": false,
+      "rev": 1798132726654,
+      "specs": [
+        "🌡️ Rango: -35 a +170 °C",
+        "⚙️ Grado: NLGI 2, DIN KP2P-30",
+        "🔩 Rodamientos y cardanes"
+      ],
+      "buscar": "MANNOL High Temperature Grease LC2 Ester 8029",
+      "descripcion": "Grasa NLGI 2 de alta temperatura para rodamientos de buje, cardanes y articulaciones que trabajan con calor y carga. Complejo de litio con ésteres, de -35 a +170 °C según ficha.",
+      "seoTitle": "Grasa Mannol High Temperature LC2 Ester 8029 en Cuba | TiendaMax",
+      "seoDescription": "Grasa Mannol LC2 Ester 8029 de alta temperatura en La Habana. NLGI 2 para rodamientos, bujes y cardanes."
+    }
+  ],
+  "eliminados": [],
+  "posiciones": {}
+}
