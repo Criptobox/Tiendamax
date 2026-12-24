@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-23T17:49:53Z",
+ "actualizado": "2026-12-24T17:38:15Z",
  "origen": "https://axontech92.github.io/AXONTECH/",
  "total": 122,
  "productos": [
@@ -74,7 +74,7 @@
    "nombre": "Base para paneles",
    "precio": 45.0,
    "precioMoneda": "USD",
-   "stock": 7,
+   "stock": 6,
    "categoria": "Energia",
    "comision": 5.0,
    "comisionMoneda": "USD",
@@ -565,7 +565,7 @@
    "nombre": "Gorro de buseo",
    "precio": 10.0,
    "precioMoneda": "USD",
-   "stock": 2,
+   "stock": 1,
    "categoria": "Utiles",
    "comision": 1500.0,
    "comisionMoneda": "MN",
@@ -822,7 +822,7 @@
    "nombre": "Mikrotik SXTsq 5 lite",
    "precio": 130.0,
    "precioMoneda": "USD",
-   "stock": 3,
+   "stock": 1,
    "categoria": "Wifi",
    "comision": 10.0,
    "comisionMoneda": "USD",
@@ -1366,5 +1366,5 @@
   }
  ],
  "reservasDesconocidas": true,
- "origenActualizado": "2026-12-23T14:40:17.861Z"
+ "origenActualizado": "2026-12-24T13:36:59.979Z"
 }
