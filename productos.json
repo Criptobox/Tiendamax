@@ -3957,27 +3957,29 @@
     "nombre": "Gorro de Buceo / Capucha de Neopreno Gianso 3MM",
     "precioActual": 10,
     "precioOriginal": 0,
+    "descuento": 0,
     "imagen": "https://tiendamax.org/imagenes/img_1780887557334_132c6f.webp",
+    "imagenes": [
+      "https://tiendamax.org/imagenes/img_1780887557334_132c6f.webp"
+    ],
     "categoria": "UTILES",
     "subcategoria": "DEPORTES",
-    "stock": 2,
+    "stock": 1,
     "masVendido": false,
     "usado": false,
-    "garantia": "",
-    "devolucion": false,
-    "descuento": 0,
     "slug": "gorro-buceo-gianso-3mm",
     "comision": 1500,
     "comisionMoneda": "MN",
-    "seoTitle": "Gorro de Buceo / Capucha de Neopreno Gianso 3MM | TiendaMax",
-    "seoDescription": "Cabeza, orejas y cuello calientes bajo el agua: capucha de neopreno Gianso de 3mm para buceo e inmersiones, en varias tallas.",
+    "garantia": "",
+    "devolucion": false,
+    "rev": 1798119401520,
     "specs": [
       "📏 Peso: 3 mm",
       "⚙ Tecnología / Tipo: Gorro / Capucha de buceo"
     ],
-    "imagenes": [
-      "https://tiendamax.org/imagenes/img_1780887557334_132c6f.webp"
-    ],
+    "descripcion": "Capucha de buceo Gianso de neopreno de 3mm que cubre cabeza, orejas y cuello y retiene el calor bajo el agua. Flexible y cómoda para inmersiones y deportes acuáticos, en varias tallas. Su diseño ergonómico se ajusta sin apretar y deja moverse con libertad bajo el agua.",
+    "seoTitle": "Gorro de Buceo / Capucha de Neopreno Gianso 3MM | TiendaMax",
+    "seoDescription": "Cabeza, orejas y cuello calientes bajo el agua: capucha de neopreno Gianso de 3mm para buceo e inmersiones, en varias tallas.",
     "ficha": [
       {
         "k": "Marca",
@@ -4011,15 +4013,13 @@
         "d": "Costuras reforzadas diseñadas para soportar el uso frecuente en ambientes marinos exigentes."
       }
     ],
-    "incluye": [
-      "1x Gorro de Buceo / Capucha de Neopreno Gianso 3MM"
-    ],
-    "rev": 1797009775590,
     "idealPara": [
       "Bucear más rato sin que el frío del agua te saque",
       "Esnórquel y deportes acuáticos"
     ],
-    "descripcion": "Capucha de buceo Gianso de neopreno de 3mm que cubre cabeza, orejas y cuello y retiene el calor bajo el agua. Flexible y cómoda para inmersiones y deportes acuáticos, en varias tallas. Su diseño ergonómico se ajusta sin apretar y deja moverse con libertad bajo el agua."
+    "incluye": [
+      "1x Gorro de Buceo / Capucha de Neopreno Gianso 3MM"
+    ]
   },
   {
     "id": 1780887971522,
