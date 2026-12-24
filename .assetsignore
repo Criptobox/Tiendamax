@@ -1,0 +1,6 @@
+.git
+.github
+bot
+tests
+wrangler.toml
+*.md
