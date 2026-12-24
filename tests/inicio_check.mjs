@@ -193,6 +193,82 @@ ok(vacio.alto < 90,
 ok(vacio.masDeja.length < 140 && !/^\s*$/.test(vacio.masDeja),
    `"lo que más te deja" vacío debería ser una frase corta, no un bloque: ${JSON.stringify(vacio.masDeja)}`);
 
+// 10) El inicio móvil cambia periodo y moneda con los datos cargados; los
+// paneles usan las vistas reales y la tasa del panel, sin cifras de muestra.
+const v31 = await pagina.evaluate(() => {
+    const click = s => document.querySelector(s)?.click();
+    const antes = document.querySelectorAll('[data-inicio-periodo],[data-inicio-moneda],#inicio-tab-ventas,#inicio-tab-top,#inicio-tab-grafica,.inicio-v31-bottom button').length;
+    window.inicioPeriodo('today');
+    const hoy = document.getElementById('hi-mes-l').textContent;
+    window.inicioMoneda('MN');
+    const mn = document.getElementById('inicio-v31-summary').innerText;
+    window.inicioPeriodo('month');
+    const tasa = typeof getTasaMN==='function' ? Number(getTasaMN())||0 : 0;
+    window.inicioMoneda('MN');
+    const ventaMN = document.querySelector('#inicio-v31-summary>div:first-child b')?.textContent || '';
+    const ventaMNValor = Number(ventaMN.replace(/[^\d.-]/g,''));
+    window.inicioPanelTab('top');
+    const top = document.getElementById('inicio-v31-panel').innerText;
+    window.inicioPeriodo('month');
+    window.inicioMoneda('USD');
+    window.inicioPanelTab('grafica');
+    const barras = document.querySelectorAll('#inicio-v31-panel .bar').length;
+    const addOpener = document.querySelector('.inicio-v31-icon[aria-label="Agregar"]');
+    addOpener.focus();
+    addOpener.click();
+    const agregar = {
+        visible: !document.getElementById('inicio-v31-sheet-backdrop').hidden,
+        acciones: [...document.querySelectorAll('#inicio-v31-sheet-body button')].map(b => b.textContent),
+        focoDialogo: document.activeElement.classList.contains('inicio-v31-sheet')
+    };
+    document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true}));
+    agregar.escapeCierra = document.getElementById('inicio-v31-sheet-backdrop').hidden;
+    agregar.focoRegresa = document.activeElement===addOpener;
+    window.inicioSheetCerrar();
+    window.inicioBuscadorAbrir();
+    const q = document.getElementById('inicio-v31-search');
+    if(q){ q.value='Router'; q.dispatchEvent(new Event('input',{bubbles:true})); }
+    const resultados = [...document.querySelectorAll('#inicio-v31-search-results button')];
+    resultados.at(-1)?.click();
+    const detalle = {
+        titulo: document.getElementById('inicio-v31-sheet-title').textContent,
+        total: !!document.querySelector('#inicio-v31-sheet-body .inicio-v31-detail-summary'),
+        botones: [...document.querySelectorAll('#inicio-v31-sheet-body .inicio-v31-sheet-actions button')].map(b=>b.textContent)
+    };
+    window.inicioPrivacidad();
+    const privado = document.querySelector('#inicio-v31-sheet-body .priv-money')?.getAttribute('aria-hidden');
+    window.inicioSheetCerrar();
+    window.inicioPrivacidad();
+    window.tmCopilotoTareas = () => [
+        {id:'a',title:'Tarea A',detail:'A',icon:'1',action:'Abrir',tab:'inicio'},
+        {id:'b',title:'Tarea B',detail:'B',icon:'2',action:'Abrir',tab:'inicio'},
+        {id:'c',title:'Tarea C',detail:'C',icon:'3',action:'Abrir',tab:'inicio'}
+    ];
+    window.tmCopilotoListo = () => true;
+    window.tmInicioAgenda();
+    const agenda = document.querySelector('#inicio-agenda .agenda-list');
+    const swipe = agenda ? agenda.scrollWidth > agenda.clientWidth : false;
+    click('#inicio-tab-ventas');
+    return {antes,hoy,mn,tasa,ventaMNValor,top,barras,agregar,detalle,privado,swipe};
+});
+ok(v31.antes >= 10, 'faltan controles de periodo, moneda, tabs o navegación móvil.');
+ok(/hoy/i.test(v31.hoy), `el selector Hoy no actualiza el periodo del hero: ${JSON.stringify(v31.hoy)}`);
+ok(/MN/.test(v31.mn), `la alternancia MN no presenta importes etiquetados: ${JSON.stringify(v31.mn)}`);
+const ventaMNEsperada = Math.round(9000 + 320 * v31.tasa);
+ok(Math.abs(v31.ventaMNValor - ventaMNEsperada) <= 1,
+   `el total equivalente en MN no usa la tasa cargada (${v31.tasa}): ${v31.ventaMNValor} ≠ ${ventaMNEsperada}`);
+ok(/Inversor/i.test(v31.top), `la pestaña Top no usa productos vendidos reales: ${JSON.stringify(v31.top)}`);
+ok(v31.barras === 6, `la gráfica mensual no pinta los seis meses disponibles: ${v31.barras}`);
+ok(v31.agregar.visible && v31.agregar.acciones.some(x=>/Nuevo producto/.test(x)) &&
+   v31.agregar.acciones.some(x=>/Registrar venta/.test(x)) && v31.agregar.focoDialogo &&
+   v31.agregar.escapeCierra && v31.agregar.focoRegresa,
+   `la hoja Agregar no ofrece acciones reales: ${JSON.stringify(v31.agregar)}`);
+ok(/Detalle de venta/.test(v31.detalle.titulo) && v31.detalle.total &&
+   v31.detalle.botones.some(x=>/Editar venta/.test(x)) && v31.detalle.botones.some(x=>/Anular venta/.test(x)),
+   `la hoja de venta no reutiliza sus acciones existentes: ${JSON.stringify(v31.detalle)}`);
+ok(v31.privado === 'true', 'ocultar montos no aplica a los detalles de venta del sheet.');
+ok(v31.swipe, 'las tareas de Hoy no se pueden desplazar en horizontal en móvil.');
+
 ok(erroresJs.length === 0, 'errores de JS en Inicio: ' + erroresJs.join(' | '));
 
 await navegador.close();

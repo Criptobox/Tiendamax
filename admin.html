@@ -1486,6 +1486,113 @@ details.grp .note { font-size:12px; color:var(--muted); line-height:1.5; margin:
 .frev dd{margin:0;overflow-wrap:anywhere}
 details.fdet{margin-top:6px}
 details.fdet>summary{cursor:pointer;font-size:12.5px;color:var(--muted);font-weight:600}
+
+/* Panel Inicio v3.1: composición móvil sobre las fuentes existentes. */
+.inicio-v31-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 10px}
+.inicio-v31-head h2{margin:0;font-size:20px}
+.inicio-v31-actions,.inicio-v31-toggle{display:flex;align-items:center;gap:6px}
+.inicio-v31-toggle button,.inicio-v31-icon{min-height:38px;border:1px solid var(--border);border-radius:11px;
+  background:var(--card);color:var(--muted);font:inherit;font-size:12px;font-weight:800;padding:7px 11px;cursor:pointer}
+.inicio-v31-toggle button[aria-pressed="true"],.inicio-v31-icon[aria-pressed="true"]{color:#fff;border-color:var(--o);background:rgba(var(--o-rgb),.14)}
+.inicio-v31-icon{width:40px;padding:0;font-size:16px}
+.inicio-v31-shortcuts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:0 0 10px}
+.inicio-v31-shortcuts button{min-width:0;min-height:54px;border:1px solid var(--border);border-radius:13px;
+  background:var(--card);color:var(--text);font:inherit;font-size:11px;font-weight:800;cursor:pointer}
+.inicio-v31-shortcuts button span{display:block;font-size:18px;margin-bottom:2px}
+.inicio-v31-period{font-size:11px;color:var(--muted);margin:0 0 8px}
+.inicio-v31-tabs{display:flex;gap:6px;margin:12px 0 8px}
+.inicio-v31-tabs button{flex:1;min-height:40px;border:1px solid var(--border);border-radius:11px;
+  background:var(--card);color:var(--muted);font:inherit;font-size:12px;font-weight:800;cursor:pointer}
+.inicio-v31-tabs button[aria-selected="true"]{background:var(--o);border-color:var(--o);color:var(--o-tinta)}
+.inicio-v31-money{display:flex;align-items:center;gap:5px;margin:0 0 9px}
+.inicio-v31-money button{border:1px solid var(--border);border-radius:999px;background:transparent;color:var(--muted);
+  padding:5px 11px;font:inherit;font-size:11px;font-weight:800;cursor:pointer}
+.inicio-v31-money button[aria-pressed="true"]{background:rgba(var(--o-rgb),.15);border-color:var(--o);color:#fff}
+.inicio-v31-summary{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
+.inicio-v31-summary>div{min-width:0;border:1px solid var(--border);border-radius:12px;background:var(--card);padding:10px}
+.inicio-v31-summary small{display:block;color:var(--muted);font-size:10px;font-weight:700}
+.inicio-v31-summary b{display:block;margin-top:3px;color:#fff;font-size:17px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.inicio-v31-summary .gold b{color:var(--gold)}
+.inicio-v31-note{color:var(--muted);font-size:10.5px;line-height:1.45;margin:4px 1px 9px}
+.inicio-v31-panel{min-height:58px}
+.inicio-v31-row{display:flex;align-items:center;gap:9px;width:100%;padding:9px 10px;margin:0 0 6px;
+  text-align:left;color:inherit;font:inherit;background:rgba(255,255,255,.035);border:1px solid var(--border);border-radius:11px;cursor:pointer}
+.inicio-v31-row .grow{flex:1;min-width:0}
+.inicio-v31-row b,.inicio-v31-row small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.inicio-v31-row small{margin-top:2px;color:var(--muted);font-size:10.5px}
+.inicio-v31-row .amt{flex:none;color:var(--gold);font-size:11px;font-weight:800}
+.inicio-v31-activity{padding:7px 9px;margin-bottom:5px;text-align:left;background:rgba(255,255,255,.03);
+  border:0;border-radius:9px;font-size:12px}
+.inicio-v31-chart{height:142px;display:flex;align-items:flex-end;gap:7px;padding:15px 3px 21px}
+.inicio-v31-chart .bar{position:relative;flex:1;min-width:0;min-height:2px;border-radius:6px 6px 2px 2px;
+  background:linear-gradient(180deg,var(--o),var(--oo))}
+.inicio-v31-chart .bar span{position:absolute;left:50%;bottom:-18px;transform:translateX(-50%);font-size:9px;color:var(--muted)}
+.inicio-v31-chart .bar b{position:absolute;left:50%;top:-15px;transform:translateX(-50%);font-size:9px;white-space:nowrap;color:var(--text)}
+.inicio-v31-swipe{min-width:0}
+.inicio-v31-sheet-backdrop{position:fixed;inset:0;z-index:250000;display:none;align-items:flex-end;
+  justify-content:center;background:rgba(0,0,0,.62);padding:0}
+.inicio-v31-sheet-backdrop.open{display:flex}
+.inicio-v31-sheet{width:min(620px,100%);max-height:min(82dvh,720px);overflow:auto;background:var(--card);
+  border:1px solid var(--border);border-bottom:0;border-radius:20px 20px 0 0;padding:12px 16px calc(18px + env(safe-area-inset-bottom))}
+.inicio-v31-sheet-grab{width:38px;height:4px;border-radius:9px;background:var(--muted);opacity:.55;margin:0 auto 12px}
+.inicio-v31-sheet-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.inicio-v31-sheet-head h3{margin:0;color:#fff;font-size:16px}
+.inicio-v31-sheet-close{width:40px;height:40px;border:1px solid var(--border);border-radius:12px;background:transparent;color:#fff;font-size:18px;cursor:pointer}
+.inicio-v31-sheet-body{min-height:30px}
+.inicio-v31-sheet-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.inicio-v31-sheet-actions .btn{min-height:44px;justify-content:center}
+.inicio-v31-detail>p{font-size:12px;color:var(--muted);margin:0 0 8px}
+.inicio-v31-detail-summary{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+.inicio-v31-detail-summary>div{min-width:0;border:1px solid var(--border);border-radius:12px;background:var(--card);padding:10px}
+.inicio-v31-detail-summary small{display:block;color:var(--muted);font-size:10px;font-weight:700}
+.inicio-v31-detail-summary b{display:block;margin-top:3px;color:#fff;font-size:15px;overflow-wrap:anywhere}
+.inicio-v31-detail-summary .gold b{color:var(--gold)}
+.inicio-v31-search{width:100%;margin-bottom:10px}
+.inicio-v31-bottom{display:none}
+.inicio-v31-head,.inicio-v31-shortcuts,.inicio-v31-period,.inicio-v31-tabs,.inicio-v31-money,
+.inicio-v31-summary,.inicio-v31-note,.inicio-v31-panel{display:none}
+.hero-inv .hi-pie button{padding:0;border:0;background:transparent;color:var(--gold);font:inherit;font-weight:800;cursor:pointer}
+.inicio-privacy .priv-money{filter:blur(7px);user-select:none}
+.inicio-privacy .priv-money:focus{filter:none}
+@media(max-width:700px){
+  #view-inicio .inicio-v31-head,#view-inicio .inicio-v31-tabs,#view-inicio .inicio-v31-money{display:flex}
+  #view-inicio .inicio-v31-shortcuts,#view-inicio .inicio-v31-summary{display:grid}
+  #view-inicio .inicio-v31-period,#view-inicio .inicio-v31-note{display:block}
+  #view-inicio .inicio-v31-panel{display:block}
+  #view-inicio>.ph,#view-inicio>.acc{display:none}
+  #view-inicio .inicio-v31-head{margin:0 0 8px}
+  #view-inicio .hero-inv{padding:14px;border-radius:16px;margin-bottom:8px}
+  #view-inicio .hero-inv .hi-gan{gap:9px}
+  #view-inicio .hero-inv .hi-gan>div+div{padding-left:9px}
+  #view-inicio .hero-inv .hi-gan b{font-size:23px}
+  #view-inicio .hero-inv .hi-pie{margin-top:10px;padding-top:9px}
+  #view-inicio .hero-inv .hi-dif{display:none}
+  #view-inicio .kpis{display:flex;overflow-x:auto;gap:8px;margin:0 -2px 9px;padding:2px 2px 7px;scroll-snap-type:x mandatory}
+  #view-inicio .kpi{flex:0 0 145px;scroll-snap-align:start;padding:10px;border-radius:12px}
+  #view-inicio .kpi .val{font-size:18px}
+  #view-inicio .kpi .lbl{font-size:10px}
+  #view-inicio .kpi .sub{font-size:10px}
+  #view-inicio .inicio-legacy{display:none!important}
+  #view-inicio .agenda{padding:11px;margin-bottom:10px}
+  #view-inicio .agenda-h{margin-bottom:8px}
+  .inicio-v31-swipe .agenda-list{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding:1px 2px 8px;
+    overscroll-behavior-x:contain;scrollbar-width:thin}
+  .inicio-v31-swipe .agenda-t{flex:0 0 min(82%,310px);scroll-snap-align:start;border:1px solid var(--border);
+    border-radius:12px;padding:11px;background:rgba(255,255,255,.025)}
+  .inicio-v31-swipe .agenda-t:first-of-type{padding-top:11px}
+  .content{padding:12px 12px calc(94px + env(safe-area-inset-bottom))}
+  .inicio-v31-bottom{position:fixed;left:0;right:0;bottom:0;z-index:1200;display:grid;grid-template-columns:repeat(5,1fr);
+    padding:6px 6px calc(6px + env(safe-area-inset-bottom));background:rgba(18,18,24,.97);
+    border-top:1px solid var(--border);backdrop-filter:blur(14px)}
+  .inicio-v31-bottom button{min-width:0;min-height:48px;background:transparent;border:0;border-radius:10px;color:var(--muted);
+    font:inherit;font-size:9px;font-weight:700;cursor:pointer}
+  .inicio-v31-bottom button span{display:block;font-size:17px;line-height:1.2}
+  .inicio-v31-bottom button[aria-current="page"]{color:var(--o)}
+  .inicio-v31-sheet-backdrop{padding-bottom:0}
+  #adminPanel:has(.inicio-v31-bottom) .copilot-bubble,#adminPanel:has(.inicio-v31-bottom) #tmCopilotBubble{bottom:calc(78px + env(safe-area-inset-bottom))!important}
+  .inicio-v31-swipe .agenda-t{flex-basis:86%}
+}
+@media(prefers-reduced-motion:reduce){.inicio-v31-sheet-backdrop,.inicio-v31-row{scroll-behavior:auto}}
 </style>
 <style>
 /* 🧾 Historial de ventas en fichas */
@@ -1795,10 +1902,28 @@ details.fdet>summary{cursor:pointer;font-size:12.5px;color:var(--muted);font-wei
 
       <!-- INICIO -->
       <div id="view-inicio" class="view active">
+        <div class="inicio-v31-head">
+          <h2>Inicio</h2>
+          <div class="inicio-v31-actions">
+            <div class="inicio-v31-toggle" role="group" aria-label="Periodo del resumen">
+              <button type="button" data-inicio-periodo="month" aria-pressed="true" onclick="inicioPeriodo('month')">Mes</button>
+              <button type="button" data-inicio-periodo="today" aria-pressed="false" onclick="inicioPeriodo('today')">Hoy</button>
+            </div>
+              <button type="button" class="inicio-v31-icon" aria-label="Agregar" onclick="inicioAgregarAbrir()">＋</button>
+            <button type="button" class="inicio-v31-icon" id="inicio-privacy-btn" aria-label="Ocultar montos" aria-pressed="false" onclick="inicioPrivacidad()" title="Ocultar montos">◉</button>
+          </div>
+        </div>
         <div class="ph">
           <div><h2>🏠 Inicio</h2><p id="inicio-fecha">Vista general de tu tienda</p></div>
           <div class="ph-actions"><button class="btn btn-primary" onclick="go('agregar')">+ Agregar</button></div>
         </div>
+        <div class="inicio-v31-shortcuts" aria-label="Accesos rápidos">
+          <button type="button" onclick="inicioVender()"><span aria-hidden="true">💸</span>Vender</button>
+          <button type="button" onclick="location.href='vale.html'"><span aria-hidden="true">🧾</span>Vale</button>
+          <button type="button" onclick="go('publicar')"><span aria-hidden="true">📣</span>Publicar</button>
+          <button type="button" onclick="go('productos')"><span aria-hidden="true">📦</span>Prod</button>
+        </div>
+        <p class="inicio-v31-period" id="inicio-v31-period-label" aria-live="polite">Comisiones y ventas del mes</p>
         <div class="acc">
           <div class="acc-cab"><span>Accesos rápidos</span><button type="button" onclick="tmMenuAbrir()">Ver todo ›</button></div>
           <div class="mnu-grid" id="inicio-accesos"></div>
@@ -1806,19 +1931,31 @@ details.fdet>summary{cursor:pointer;font-size:12.5px;color:var(--muted);font-wei
         <div class="hero-inv" id="inicio-hero">
           <div class="hi-lbl" id="hi-mes-l">Resumen del mes</div>
           <div class="hi-gan">
-            <div><b id="hi-gan-usd">$0</b><small>Mi ganancia · USD</small><em id="hi-dif-usd"></em></div>
-            <div class="mn"><b id="hi-gan-mn">$0</b><small>Mi ganancia · MN</small><em id="hi-dif-mn"></em></div>
+            <div><b class="priv-money" id="hi-gan-usd">$0</b><small>Mi ganancia · USD</small><em class="hi-dif priv-money" id="hi-dif-usd"></em></div>
+            <div class="mn"><b class="priv-money" id="hi-gan-mn">$0</b><small>Mi ganancia · MN</small><em class="hi-dif priv-money" id="hi-dif-mn"></em></div>
           </div>
           <div class="hi-pie">
-            <div><span>Vendido este mes</span><b id="hi-vendido">—</b></div>
-            <div><span>Ganancia total</span><b id="hi-total">—</b></div>
-            <div id="hi-porcobrar-fila" style="display:none"><span>Por cobrar al dueño</span><b id="hi-porcobrar" style="color:var(--gold);cursor:pointer" onclick="go('ventas')" title="Ver el detalle en Ventas">—</b></div>
+            <div><span>Vendido en el periodo</span><b class="priv-money" id="hi-vendido">—</b></div>
+            <div><span>Ganancia acumulada</span><b class="priv-money" id="hi-total">—</b></div>
+            <div id="hi-porcobrar-fila" style="display:none"><span>Por cobrar al dueño</span><button type="button" class="priv-money" id="hi-porcobrar" onclick="go('ventas')" title="Ver el detalle en Ventas">—</button></div>
           </div>
         </div>
         <div class="kpis" id="inicio-kpis"></div>
-        <div class="agenda" id="inicio-agenda"></div>
-        <div id="inicio-graf"></div>
-        <div class="grid-2">
+        <div class="agenda inicio-v31-swipe" id="inicio-agenda"></div>
+        <div class="inicio-v31-tabs" role="tablist" aria-label="Resumen de actividad">
+          <button type="button" role="tab" id="inicio-tab-ventas" aria-controls="inicio-v31-panel" aria-selected="true" onclick="inicioPanelTab('ventas')">Ventas</button>
+          <button type="button" role="tab" id="inicio-tab-top" aria-controls="inicio-v31-panel" aria-selected="false" onclick="inicioPanelTab('top')">Top</button>
+          <button type="button" role="tab" id="inicio-tab-grafica" aria-controls="inicio-v31-panel" aria-selected="false" onclick="inicioPanelTab('grafica')">Gráfica</button>
+        </div>
+        <div class="inicio-v31-money" role="group" aria-label="Moneda del resumen">
+          <button type="button" data-inicio-moneda="USD" aria-pressed="true" onclick="inicioMoneda('USD')">USD</button>
+          <button type="button" data-inicio-moneda="MN" aria-pressed="false" onclick="inicioMoneda('MN')">MN</button>
+        </div>
+        <div class="inicio-v31-summary" id="inicio-v31-summary" aria-live="polite"></div>
+        <p class="inicio-v31-note" id="inicio-v31-rate-note"></p>
+        <div class="inicio-v31-panel" id="inicio-v31-panel" role="tabpanel" aria-labelledby="inicio-tab-ventas" tabindex="0"></div>
+        <div class="inicio-legacy" id="inicio-graf"></div>
+        <div class="grid-2 inicio-legacy">
           <div class="section"><h3>🏆 Lo que más te deja</h3><div id="inicio-top"></div></div>
           <div class="section"><h3>📦 Últimas ventas</h3><div id="inicio-actividad"></div></div>
         </div>
@@ -2433,6 +2570,22 @@ details.fdet>summary{cursor:pointer;font-size:12.5px;color:var(--muted);font-wei
 
     </main>
   </div>
+  <nav class="inicio-v31-bottom" aria-label="Navegación principal móvil">
+    <button type="button" data-mobile-view="inicio" aria-current="page" onclick="go('inicio')"><span aria-hidden="true">⌂</span>Inicio</button>
+    <button type="button" data-mobile-view="ventas" onclick="inicioVender()"><span aria-hidden="true">＋</span>Vender</button>
+    <button type="button" aria-label="Buscar productos o ventas" onclick="inicioBuscadorAbrir()"><span aria-hidden="true">⌕</span>Buscar</button>
+    <button type="button" data-mobile-view="productos" onclick="go('productos')"><span aria-hidden="true">▦</span>Prod</button>
+    <button type="button" aria-label="Abrir menú de navegación" onclick="tmMenuAbrir()"><span aria-hidden="true">☰</span>Más</button>
+  </nav>
+</div>
+
+<div class="inicio-v31-sheet-backdrop" id="inicio-v31-sheet-backdrop" hidden onclick="if(event.target===this)inicioSheetCerrar()">
+  <section class="inicio-v31-sheet" role="dialog" aria-modal="true" aria-labelledby="inicio-v31-sheet-title" tabindex="-1">
+    <div class="inicio-v31-sheet-grab" aria-hidden="true"></div>
+    <header class="inicio-v31-sheet-head"><h3 id="inicio-v31-sheet-title">Panel</h3>
+      <button type="button" class="inicio-v31-sheet-close" aria-label="Cerrar panel" onclick="inicioSheetCerrar()">×</button></header>
+    <div class="inicio-v31-sheet-body" id="inicio-v31-sheet-body"></div>
+  </section>
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"><div class="t" id="toast-t"></div><div class="b" id="toast-b"></div></div>
@@ -3352,6 +3505,10 @@ function go(view, btn){
   document.querySelectorAll('.side-btn').forEach(b=>b.classList.remove('active'));
   const b = btn || document.querySelector('.side-btn[data-view="'+view+'"]');
   if(b) b.classList.add('active');
+  document.querySelectorAll('[data-mobile-view]').forEach(n=>{
+    if(n.dataset.mobileView===view)n.setAttribute('aria-current','page');
+    else n.removeAttribute('aria-current');
+  });
   window.scrollTo(0,0);
   // El panel de espacio se mide al entrar, no al cargar la página: así el
   // dato es el de ahora y no cuesta nada en el arranque.
@@ -5757,7 +5914,7 @@ function renderAgendaInicio(){
     cuerpo = nota('✅ Nada urgente ahora mismo.');
   } else {
     const ver = tareas.slice(0, AGENDA_N);
-    cuerpo = ver.map(t=>`<div class="agenda-t u${Number(t.urgency)||1}">
+    cuerpo = `<div class="agenda-list" role="list" aria-label="Tareas de hoy">${ver.map(t=>`<div class="agenda-t u${Number(t.urgency)||1}" role="listitem">
       <div class="ic">${esc(t.icon||'•')}</div>
       <div>
         <b>${esc(t.title||'')}</b>
@@ -5767,7 +5924,7 @@ function renderAgendaInicio(){
           <button type="button" class="ok" onclick="agendaHecho('${esc(String(t.id))}')">Hecho</button>
         </div>
       </div>
-    </div>`).join('');
+    </div>`).join('')}</div>`;
     if(todas.length > ver.length){
       cuerpo += `<button type="button" class="agenda-mas" onclick="agendaVerTodas()">Ver las otras ${todas.length-ver.length} en el copiloto →</button>`;
     }
@@ -5902,6 +6059,192 @@ function renderLoQueMasDeja(porProducto){
   }).join('');
 }
 
+let INICIO_V31_PERIODO = (()=>{ try{return localStorage.getItem('tm_inicio_periodo')==='today'?'today':'month';}catch(e){return 'month';} })();
+let INICIO_V31_MONEDA = (()=>{ try{return localStorage.getItem('tm_inicio_moneda')==='MN'?'MN':'USD';}catch(e){return 'USD';} })();
+let INICIO_V31_TAB = 'ventas';
+let INICIO_V31_PRIVADO = (()=>{ try{return localStorage.getItem('tm_inicio_privacidad')==='1';}catch(e){return false;} })();
+let INICIO_V31_FOCO = null;
+function inicioTasa(){
+  const t=typeof getTasaMN==='function'?Number(getTasaMN()):Number(localStorage.getItem('tasaMN'));
+  return isFinite(t)&&t>0?t:0;
+}
+function inicioConvertir(t, moneda){
+  const tasa=inicioTasa(), usd=Number(t&&t.usd)||0, mn=Number(t&&t.mn)||0;
+  if(moneda==='MN') return {valor:mn+(tasa?usd*tasa:0), incompleto:!tasa&&usd!==0};
+  return {valor:usd+(tasa?mn/tasa:0), incompleto:!tasa&&mn!==0};
+}
+function inicioFormato(valor, moneda){ return moneda==='MN'?moneyMN(valor):money(valor); }
+function inicioVentasPeriodo(){
+  if(INICIO_V31_PERIODO==='today'){
+    const hoy=hoyKey();
+    return (VENTAS||[]).filter(v=>{const d=ventaFecha(v);return d&&d.toISOString().slice(0,10)===hoy;});
+  }
+  return ventasDelMes(VENTAS);
+}
+function inicioPrivacidadAplicar(){
+  const root=document.getElementById('view-inicio'); if(!root)return;
+  root.classList.toggle('inicio-privacy',INICIO_V31_PRIVADO);
+  const sheet=document.getElementById('inicio-v31-sheet-backdrop');
+  if(sheet)sheet.classList.toggle('inicio-privacy',INICIO_V31_PRIVADO);
+  [...root.querySelectorAll('.priv-money'),...(sheet?[...sheet.querySelectorAll('.priv-money')]:[])].forEach(e=>{
+    if(INICIO_V31_PRIVADO)e.setAttribute('aria-hidden','true');
+    else e.removeAttribute('aria-hidden');
+  });
+  const b=document.getElementById('inicio-privacy-btn');
+  if(b){b.setAttribute('aria-pressed',String(INICIO_V31_PRIVADO));b.setAttribute('aria-label',INICIO_V31_PRIVADO?'Mostrar montos':'Ocultar montos');b.title=INICIO_V31_PRIVADO?'Mostrar montos':'Ocultar montos';}
+}
+function inicioPrivacidad(){
+  INICIO_V31_PRIVADO=!INICIO_V31_PRIVADO;
+  try{localStorage.setItem('tm_inicio_privacidad',INICIO_V31_PRIVADO?'1':'0');}catch(e){}
+  inicioPrivacidadAplicar();
+}
+function inicioPeriodo(p){
+  if(p!=='today'&&p!=='month')return;
+  INICIO_V31_PERIODO=p;
+  try{localStorage.setItem('tm_inicio_periodo',p);}catch(e){}
+  renderInicio();
+}
+function inicioMoneda(m){
+  if(m!=='USD'&&m!=='MN')return;
+  INICIO_V31_MONEDA=m;
+  try{localStorage.setItem('tm_inicio_moneda',m);}catch(e){}
+  renderInicioV31();
+}
+function inicioPanelTab(tab){
+  if(!['ventas','top','grafica'].includes(tab))return;
+  INICIO_V31_TAB=tab;
+  renderInicioV31();
+}
+function renderInicioV31(){
+  const periodo=document.getElementById('inicio-v31-period-label');
+  if(periodo)periodo.textContent=(INICIO_V31_PERIODO==='today'?'Comisiones y ventas de hoy':'Comisiones y ventas del mes');
+  document.querySelectorAll('[data-inicio-periodo]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.inicioPeriodo===INICIO_V31_PERIODO)));
+  document.querySelectorAll('[data-inicio-moneda]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.inicioMoneda===INICIO_V31_MONEDA)));
+  const tabs={ventas:'inicio-tab-ventas',top:'inicio-tab-top',grafica:'inicio-tab-grafica'};
+  Object.entries(tabs).forEach(([k,id])=>{const b=document.getElementById(id);if(b)b.setAttribute('aria-selected',String(k===INICIO_V31_TAB));});
+  const root=document.getElementById('inicio-v31-panel'), resumen=document.getElementById('inicio-v31-summary'), nota=document.getElementById('inicio-v31-rate-note');
+  if(!root||!resumen||!nota)return;
+  const lista=inicioVentasPeriodo(), bruto=sumaMonedas(lista,ventaTotales), com=gananciasDe(lista);
+  const v=inicioConvertir(bruto,INICIO_V31_MONEDA), g=inicioConvertir({usd:com.usd,mn:com.mn},INICIO_V31_MONEDA);
+  resumen.innerHTML=`<div><small>Vendido · ${INICIO_V31_MONEDA}</small><b class="priv-money">${esc(inicioFormato(v.valor,INICIO_V31_MONEDA))}</b></div>
+    <div class="gold"><small>Comisión · ${INICIO_V31_MONEDA}</small><b class="priv-money">${esc(inicioFormato(g.valor,INICIO_V31_MONEDA))}</b></div>`;
+  const tasa=inicioTasa(), falta=v.incompleto||g.incompleto;
+  nota.textContent=tasa?'Conversión con la tasa real: 1 USD = '+moneyMN(tasa).replace('$','')+'.'+(falta?' Algunos importes no se convierten porque falta una tasa válida.':'')
+    :(falta?'No hay tasa USD/MN disponible; solo se muestran los importes de '+INICIO_V31_MONEDA+'.':'');
+  root.setAttribute('aria-labelledby',tabs[INICIO_V31_TAB]);
+  if(INICIO_V31_TAB==='ventas'){
+    const orden=[...lista].sort((a,b)=>(ventaFecha(b)||0)-(ventaFecha(a)||0)).slice(0,6);
+    root.innerHTML=orden.length?orden.map(x=>{
+      const d=ventaFecha(x), nm=((x.productos||x.items||[]).map(it=>it.producto||it.nombre||it.nm||'').filter(Boolean).join(', '))||x.producto||x.nombre||'Venta';
+      const valor=inicioConvertir(ventaTotales(x),INICIO_V31_MONEDA);
+      return `<button type="button" class="inicio-v31-row" onclick="inicioVentaDetalle('${escJsAttr(String(x.id))}')">
+        <span aria-hidden="true">🧾</span><span class="grow"><b>${esc(nm)}</b><small>${esc(x.cliente||x.nombre||'Sin cliente')}${d?' · '+d.toLocaleDateString('es-CU'):''}</small></span>
+        <span class="amt priv-money">${esc(inicioFormato(valor.valor,INICIO_V31_MONEDA))}</span></button>`;
+    }).join(''):'<div class="empty">No hay ventas registradas en este periodo.</div>';
+  }else if(INICIO_V31_TAB==='top'){
+    const filas=Object.entries(com.porProducto||{}).map(([nombre,c])=>({nombre,c,conv:inicioConvertir(c,INICIO_V31_MONEDA)}))
+      .filter(x=>x.conv.valor>0).sort((a,b)=>b.conv.valor-a.conv.valor).slice(0,8);
+    root.innerHTML=filas.length?filas.map((x,i)=>`<div class="inicio-v31-row" role="group">
+      <span aria-hidden="true">${i===0?'🏆':'📦'}</span><span class="grow"><b>${esc(x.nombre)}</b><small>Comisión del periodo</small></span>
+      <span class="amt priv-money">${esc(inicioFormato(x.conv.valor,INICIO_V31_MONEDA))}</span></div>`).join('')
+      :'<div class="empty">No hay comisiones registradas en este periodo.</div>';
+  }else{
+    const ahora=new Date(), meses=[];
+    for(let i=5;i>=0;i--){
+      const d=new Date(ahora.getFullYear(),ahora.getMonth()-i,1);
+      const vs=ventasDelMes(VENTAS,d.getFullYear(),d.getMonth());
+      const conv=inicioConvertir(sumaMonedas(vs,ventaTotales),INICIO_V31_MONEDA);
+      meses.push({label:d.toLocaleDateString('es-CU',{month:'short'}).replace('.',''),valor:conv.valor,ventas:vs.length});
+    }
+    const max=Math.max(0,...meses.map(x=>x.valor));
+    root.innerHTML=meses.some(x=>x.valor>0)?`<div class="inicio-v31-chart" role="img" aria-label="Ventas mensuales en ${INICIO_V31_MONEDA}">${meses.map(x=>{
+      const alto=max?Math.max(3,Math.round(x.valor/max*100)):3;
+      return `<div class="bar" style="height:${alto}%" title="${esc(x.label)} · ${x.ventas} ventas"><b class="priv-money">${esc(x.valor?inicioFormato(x.valor,INICIO_V31_MONEDA):'')}</b><span>${esc(x.label)}</span></div>`;
+    }).join('')}</div>`:'<div class="empty">Todavía no hay ventas para graficar.</div>';
+  }
+  inicioPrivacidadAplicar();
+}
+function inicioVender(){
+  inicioSheetCerrar();
+  go('ventas');
+  setTimeout(()=>{const q=document.getElementById('venta-q');if(q)q.focus();},0);
+}
+function inicioSheetAbrir(titulo,html){
+  const modal=document.getElementById('inicio-v31-sheet-backdrop'), h=document.getElementById('inicio-v31-sheet-title'), body=document.getElementById('inicio-v31-sheet-body');
+  if(!modal||!body)return;
+  INICIO_V31_FOCO=document.activeElement;
+  h.textContent=titulo;body.innerHTML=html;modal.hidden=false;modal.classList.add('open');
+  modal.classList.toggle('inicio-privacy',INICIO_V31_PRIVADO);
+  const card=modal.querySelector('.inicio-v31-sheet');card.focus();
+}
+function inicioSheetCerrar(){
+  const modal=document.getElementById('inicio-v31-sheet-backdrop');if(!modal||modal.hidden)return;
+  modal.classList.remove('open');modal.hidden=true;
+  if(INICIO_V31_FOCO&&typeof INICIO_V31_FOCO.focus==='function')INICIO_V31_FOCO.focus();
+}
+function inicioAgregarAbrir(){
+  inicioSheetAbrir('Agregar',`<div class="inicio-v31-sheet-actions">
+    <button type="button" class="btn btn-primary" onclick="inicioSheetIr('agregar')">＋ Nuevo producto</button>
+    <button type="button" class="btn btn-ghost" onclick="inicioSheetIr('ventas')">💸 Registrar venta</button>
+    <button type="button" class="btn btn-ghost" onclick="inicioSheetIr('categorias')">🏷️ Categoría</button>
+    <button type="button" class="btn btn-ghost" onclick="inicioSheetIr('vale')">🧾 Crear vale</button></div>`);
+}
+function inicioSheetIr(v){
+  inicioSheetCerrar();
+  if(v==='vale'){location.href='vale.html';return;}
+  if(v==='ventas'){inicioVender();return;}
+  go(v);
+}
+function inicioBuscadorAbrir(){
+  inicioSheetAbrir('Buscar',`<label class="sr-only" for="inicio-v31-search">Buscar productos o ventas</label>
+    <input class="form-input inicio-v31-search" id="inicio-v31-search" type="search" autocomplete="off" placeholder="Producto o cliente…" oninput="inicioBuscar(this.value)">
+    <div id="inicio-v31-search-results" aria-live="polite"><div class="empty">Escribe para buscar en productos y ventas.</div></div>`);
+  setTimeout(()=>document.getElementById('inicio-v31-search')?.focus(),0);
+}
+function inicioBuscar(texto){
+  const out=document.getElementById('inicio-v31-search-results');if(!out)return;
+  const q=typeof norm==='function'?norm(texto):String(texto||'').toLowerCase().trim();
+  if(!q){out.innerHTML='<div class="empty">Escribe para buscar en productos y ventas.</div>';return;}
+  const prods=(PRODUCTOS||[]).filter(p=>(typeof norm==='function'?norm(p.nombre):String(p.nombre||'').toLowerCase()).includes(q)).slice(0,6);
+  const ventas=(VENTAS||[]).filter(v=>{
+    const s=[v.cliente,v.nombre,v.producto,...(v.productos||v.items||[]).map(i=>i.producto||i.nombre||i.nm)].filter(Boolean).join(' ');
+    return (typeof norm==='function'?norm(s):s.toLowerCase()).includes(q);
+  }).sort((a,b)=>(ventaFecha(b)||0)-(ventaFecha(a)||0)).slice(0,6);
+  out.innerHTML=(prods.map(p=>`<button type="button" class="inicio-v31-row" onclick="inicioBuscarProducto('${escJsAttr(String(p.id))}')"><span aria-hidden="true">📦</span><span class="grow"><b>${esc(p.nombre)}</b><small><span class="priv-money">${esc(moneyP(p))}</span> · ${Number(p.stock)||0} disponibles</small></span></button>`).join(''))
+    +(ventas.map(v=>`<button type="button" class="inicio-v31-row" onclick="inicioSheetCerrar();inicioVentaDetalle('${escJsAttr(String(v.id))}')"><span aria-hidden="true">🧾</span><span class="grow"><b>${esc(v.cliente||v.nombre||'Venta')}</b><small>${esc(((v.productos||v.items||[]).map(i=>i.producto||i.nombre||i.nm||'').filter(Boolean).join(', '))||v.producto||'Venta')}</small></span></button>`).join(''))
+    +(!prods.length&&!ventas.length?'<div class="empty">No hay coincidencias en los datos cargados.</div>':'');
+  inicioPrivacidadAplicar();
+}
+function inicioBuscarProducto(id){
+  inicioSheetCerrar();go('productos');
+  const p=(PRODUCTOS||[]).find(x=>String(x.id)===String(id)), q=document.getElementById('prod-buscar');
+  if(q){q.value=p?p.nombre:'';renderProductos();q.focus();}
+}
+function inicioVentaDetalle(id){
+  const v=(VENTAS||[]).find(x=>String(x.id)===String(id));if(!v)return;
+  const d=ventaFecha(v), items=(v.productos||v.items||[]);
+  const lineas=items.length?items.map(it=>`<div class="inicio-v31-row" role="listitem"><span class="grow"><b>${esc(it.producto||it.nombre||it.nm||'Producto')}</b><small>${Number(it.cantidad||it.qty||1)} × <span class="priv-money">${esc(moneyP({moneda:it.moneda||'USD'},Number(it.precio)||0))}</span></small></span></div>`).join('')
+    :`<div class="inicio-v31-row"><span class="grow"><b>${esc(v.producto||v.nombre||'Venta')}</b><small>${Number(v.cantidad)||1} unidades</small></span></div>`;
+  const g=gananciasDe([v]);
+  inicioSheetAbrir('Detalle de venta',`<div class="inicio-v31-detail"><p>${esc(v.cliente||v.nombre||'Sin cliente')}${d?' · '+d.toLocaleString('es-CU'):''}</p>
+    <div role="list">${lineas}</div><div class="inicio-v31-detail-summary"><div><small>Total vendido</small><b class="priv-money">${esc(dosMonedas(ventaTotales(v)))}</b></div>
+    <div class="gold"><small>Tu comisión</small><b class="priv-money">${esc(dosMonedas(g))}</b></div></div>
+    <div class="inicio-v31-sheet-actions"><button type="button" class="btn btn-primary" onclick="inicioSheetCerrar();go('ventas');ventaEditar('${escJsAttr(String(v.id))}')">Editar venta</button>
+    <button type="button" class="btn btn-ghost" onclick="inicioSheetCerrar();ventaAnular('${escJsAttr(String(v.id))}')">Anular venta</button></div></div>`);
+  inicioPrivacidadAplicar();
+}
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape')inicioSheetCerrar();
+  if(e.key==='Tab'){
+    const modal=document.getElementById('inicio-v31-sheet-backdrop');
+    if(!modal||modal.hidden)return;
+    const els=[...modal.querySelectorAll('button:not(:disabled),input:not(:disabled),[tabindex="0"]')].filter(x=>x.offsetParent!==null);
+    if(!els.length)return;
+    if(e.shiftKey&&document.activeElement===els[0]){e.preventDefault();els[els.length-1].focus();}
+    else if(!e.shiftKey&&document.activeElement===els[els.length-1]){e.preventDefault();els[0].focus();}
+  }
+});
+
 function renderInicio(){
   $('#inicio-fecha').textContent = new Date().toLocaleDateString('es-CU',{weekday:'long',day:'numeric',month:'long'}) + ' · vista general';
   const hoy = hoyKey();
@@ -5916,6 +6259,8 @@ function renderInicio(){
   const gTotal = gananciasDe(VENTAS);
   const vMes   = ventasDelMes(VENTAS);
   const gMes   = gananciasDe(vMes);
+  const vPeriodo = inicioVentasPeriodo();
+  const gPeriodo = gananciasDe(vPeriodo);
   const mesNombre = new Date().toLocaleDateString('es-CU',{month:'long'});
   const _mesAnt = new Date(new Date().getFullYear(), new Date().getMonth()-1, 1);
   const gPrev = gananciasDe(ventasDelMes(VENTAS, _mesAnt.getFullYear(), _mesAnt.getMonth()));
@@ -5923,16 +6268,20 @@ function renderInicio(){
   // Lo grande es EL MES, no el acumulado: el total no se mueve con lo que
   // hagas hoy y el mes sí. El acumulado baja al pie, que es donde va lo que
   // se consulta de vez en cuando.
-  $('#hi-mes-l').textContent = mesNombre + ' · ' + (vMes.length
-    ? (vMes.length + ' venta' + (vMes.length!==1?'s':'')) : 'sin ventas todavía');
-  $('#hi-gan-usd').textContent = money(gMes.usd);
-  $('#hi-gan-mn').textContent  = moneyMN(gMes.mn);
+  $('#hi-mes-l').textContent = (INICIO_V31_PERIODO==='today'?'Hoy':mesNombre) + ' · ' + (vPeriodo.length
+    ? (vPeriodo.length + ' venta' + (vPeriodo.length!==1?'s':'')) : 'sin ventas todavía');
+  $('#hi-gan-usd').textContent = money(gPeriodo.usd);
+  $('#hi-gan-mn').textContent  = moneyMN(gPeriodo.mn);
   const _col = (el,v)=>{ const d=el&&el.parentElement; if(d) d.classList.toggle('cero', !v); };
-  _col($('#hi-gan-usd'), gMes.usd);
-  _col($('#hi-gan-mn'),  gMes.mn);
-  _pintarDiferencia($('#hi-dif-usd'), gMes.usd, gPrev.usd, money, mesAntNombre);
-  _pintarDiferencia($('#hi-dif-mn'),  gMes.mn,  gPrev.mn,  moneyMN, mesAntNombre);
-  $('#hi-vendido').textContent = dosMonedas(sumaMonedas(vMes, ventaTotales));
+  _col($('#hi-gan-usd'), gPeriodo.usd);
+  _col($('#hi-gan-mn'),  gPeriodo.mn);
+  if(INICIO_V31_PERIODO==='today'){
+    $('#hi-dif-usd').textContent='';$('#hi-dif-mn').textContent='';
+  }else{
+    _pintarDiferencia($('#hi-dif-usd'), gMes.usd, gPrev.usd, money, mesAntNombre);
+    _pintarDiferencia($('#hi-dif-mn'),  gMes.mn,  gPrev.mn,  moneyMN, mesAntNombre);
+  }
+  $('#hi-vendido').textContent = dosMonedas(sumaMonedas(vPeriodo, ventaTotales));
   $('#hi-total').textContent   = dosMonedas({usd:gTotal.usd, mn:gTotal.mn});
   // Lo que de esa ganancia el dueño aún no ha pagado. Solo sale si hay algo.
   { const _R=comisResumen(), _f=$('#hi-porcobrar-fila');
@@ -5961,11 +6310,12 @@ function renderInicio(){
     ['info','Visitas a la web', '<span id="inicio-visitas">…</span>', '7 días','muted','<span id="inicio-visitas-spark"></span>'],
     ['warn','En oferta', enOferta, 'con precio rebajado','muted',''],
   ];
-  $('#inicio-kpis').innerHTML = k.map(([c,l,v,s,sc,art])=>`<div class="kpi ${c}"><div class="lbl">${l}</div><div class="val">${v}</div><div class="sub ${sc}">${s}</div>${art||''}</div>`).join('');
+  $('#inicio-kpis').innerHTML = k.map(([c,l,v,s,sc,art])=>`<div class="kpi ${c}"><div class="lbl">${l}</div><div class="val${c==='gold'||c==='usd'?' priv-money':''}">${v}</div><div class="sub ${sc}">${s}</div>${art||''}</div>`).join('');
   cargarVisitasWeb();
   renderAgendaInicio();
   renderGananciaMeses();
   renderLoQueMasDeja(gTotal.porProducto);
+  renderInicioV31();
 
   // Actividad = últimas ventas, con la comisión de cada una
   const ult=[...VENTAS].sort((a,b)=>(ventaFecha(b)||0)-(ventaFecha(a)||0)).slice(0, ULTIMAS_N);
@@ -5975,18 +6325,19 @@ function renderInicio(){
     // El importe y la comisión en el mismo renglón: en dos, cinco ventas eran
     // 330 px. El cliente y la fecha van debajo, en gris, que es lo que menos
     // se mira.
-    return `<div style="display:flex;align-items:center;gap:9px;padding:7px 9px;background:rgba(255,255,255,0.03);border-radius:9px;margin-bottom:5px;font-size:12px">
+    return `<button type="button" class="inicio-v31-row inicio-v31-activity" aria-label="Ver detalle de venta de ${escJsAttr(v.cliente||v.nombre||'cliente')}" onclick="inicioVentaDetalle('${escJsAttr(String(v.id))}')">
       <span style="font-size:15px;flex:0 0 auto">💰</span>
       <div style="flex:1;min-width:0">
         <div style="display:flex;align-items:baseline;gap:7px"><b style="color:#fff;white-space:nowrap">${dosMonedas(ventaTotales(v))}</b><span style="color:var(--gold);font-weight:800;font-size:11.5px;white-space:nowrap">tuyo ${esc(tuyo)}</span></div>
         <small style="display:block;color:var(--dim);font-size:10px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(v.cliente||v.nombre||'sin cliente')}${d?' · '+d.toLocaleDateString('es-CU'):''}</small>
-      </div></div>`;
+      </div></button>`;
   }).join('') : `<div style="font-size:12px;color:var(--dim);line-height:1.5">Aún no hay ventas registradas en este dispositivo.</div>`;
   // Badge alertas topbar: pinta primero lo cacheado (para que no quede en
   // blanco) y de inmediato pide el número real a Firebase para corregirlo.
   const _subs = parseInt(localStorage.getItem('tm_subscriber_count')||'0')||0;
   const _sb=$('#tb-subs'); if(_sb) _sb.textContent = _subs;
   _tmRefrescarSubsBadge();
+  inicioPrivacidadAplicar();
 }
 // localStorage.tm_subscriber_count solo se actualiza cuando ESTE navegador
 // se suscribe/desuscribe de push (ver js/analytics.js) — el admin casi nunca
@@ -12026,6 +12377,10 @@ window.tmPonerPiel=tmPonerPiel; window.tmPintarPieles=tmPintarPieles;
 // Los onclick= de la agenda se resuelven contra el ámbito global, y esto vive
 // dentro de un IIFE: sin estos tres, los botones son decorativos.
 window.agendaAbrir=agendaAbrir; window.agendaHecho=agendaHecho; window.agendaVerTodas=agendaVerTodas;
+window.inicioPeriodo=inicioPeriodo; window.inicioPrivacidad=inicioPrivacidad; window.inicioVender=inicioVender;
+window.inicioPanelTab=inicioPanelTab; window.inicioMoneda=inicioMoneda; window.inicioAgregarAbrir=inicioAgregarAbrir;
+window.inicioBuscadorAbrir=inicioBuscadorAbrir; window.inicioSheetCerrar=inicioSheetCerrar; window.inicioSheetIr=inicioSheetIr;
+window.inicioBuscar=inicioBuscar; window.inicioBuscarProducto=inicioBuscarProducto; window.inicioVentaDetalle=inicioVentaDetalle;
 window.go=go; window.irASuscriptores=irASuscriptores; window.cargarDatos=cargarDatos; window.renderProductos=renderProductos; window.syncProductos=syncProductos;
 window.renderQR=renderQR; window.qrRenderProducto=qrRenderProducto; window.qrRenderCategoria=qrRenderCategoria; window.qrImprimir=qrImprimir; window.qrShare=qrShare;
 /* La línea que dice cuándo vence el token, y el botón de «ya lo cambié».
