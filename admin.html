@@ -12638,5 +12638,4 @@ if('serviceWorker' in navigator){
   }, 3000);
 })();
 </script>
-</body>
-</html>
+<script>/* Acceso al admin sin contrasena SOLO en la vista previa de esta rama (feat/panel-inicio-v31). En produccion y en cualquier otro dominio el inicio de sesion sigue siendo obligatorio. */ (function(){ if (location.hostname !== 'feat-panel-inicio-v31-tiendamax.vezden24.workers.dev') return; var intentos = 0; var temporizador = setInterval(function(){ intentos++; var modal = document.getElementById('loginModal'); var loginVisible = modal && !modal.hidden; if (loginVisible && typeof abrirAdminPanel === 'function') { clearInterval(temporizador); try { usuarioAutenticado = true; } catch (e) {} if (typeof cerrarLoginModal === 'function') cerrarLoginModal(); var tarjeta = document.querySelector('.tm2-login'); if (tarjeta) tarjeta.remove(); abrirAdminPanel(); } else if (intentos > 150) { clearInterval(temporizador); } }, 200); })();</script></body></html>
