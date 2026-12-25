@@ -58,7 +58,7 @@ primero('wablink', /Wavlink AC1200/);
 primero('cuanto cuesta el wavlink', /Wavlink AC1200/);
 primero('be230', /Archer BE230/);
 primero('archer be', /Archer BE230/);
-primero('archer c54', /Archer C54/);
+if ((buscar(/Archer C54/i) || {}).stock > 0) primero('archer c54', /Archer C54/); else { const a = una('archer c54'); ok(/Archer C54/.test(a.texto) && /agotado/i.test(a.texto) && !a.nombres.some(n => /Archer C54/.test(n)), '«archer c54» ficha agotada en texto, tarjetas alternativas: ' + a.nombres.join(' | ')); }
 primero('archer ax1450', /Archer AX1450/);
 primero('re705x', /RE705X/);
 primero('repetidor wifi', /RE705X/);
