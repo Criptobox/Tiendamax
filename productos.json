@@ -17762,7 +17762,7 @@
     ],
     "categoria": "LUBRICANTES",
     "subcategoria": "GRASAS",
-    "stock": 34,
+    "stock": 35,
     "masVendido": false,
     "usado": false,
     "slug": "mannol-grasa-lc2-8029",
@@ -17772,7 +17772,7 @@
     "almacenId": "alm_1796605239010",
     "garantia": "",
     "devolucion": false,
-    "rev": 1798132726654,
+    "rev": 1798239635935,
     "specs": [
       "🌡️ Rango: -35 a +170 °C",
       "⚙️ Grado: NLGI 2, DIN KP2P-30",
@@ -19252,6 +19252,18 @@
     "id": 1797869003000,
     "nombre": "Amortiguadores GN125 (pareja)",
     "precioActual": 40,
+    "precioOriginal": 0,
+    "descuento": 0,
+    "imagen": "https://tiendamax.org/imagenes/img_1797869003000.webp",
+    "imagenes": [
+      "https://tiendamax.org/imagenes/img_1797869003000.webp"
+    ],
+    "categoria": "MOTOS",
+    "subcategoria": "ACCESORIOS",
+    "stock": 9,
+    "masVendido": false,
+    "usado": false,
+    "slug": "amortiguadores-gn125-pareja",
     "preciosCantidad": [
       {
         "desde": 1,
@@ -19264,23 +19276,13 @@
         "precio": 35
       }
     ],
-    "precioOriginal": 0,
-    "descuento": 0,
-    "imagen": "https://tiendamax.org/imagenes/img_1797869003000.webp",
-    "imagenes": [
-      "https://tiendamax.org/imagenes/img_1797869003000.webp"
-    ],
-    "categoria": "MOTOS",
-    "subcategoria": "ACCESORIOS",
-    "stock": 10,
-    "masVendido": false,
-    "usado": false,
+    "fechaAgregado": "2026-12-21T19:50:00.000Z",
+    "comision": 2,
+    "comisionMoneda": "USD",
+    "almacenId": "alm_1796605376213",
     "garantia": "",
     "devolucion": false,
-    "slug": "amortiguadores-gn125-pareja",
-    "fechaAgregado": "2026-12-21T19:50:00.000Z",
-    "comision": 2.0,
-    "comisionMoneda": "USD",
+    "rev": 1798239635935,
     "specs": [
       "✨ Pareja de amortiguadores GN125, negro"
     ],
@@ -19295,9 +19297,7 @@
     "incluye": [
       "1x Amortiguadores GN125 (pareja)"
     ],
-    "descripcion": "Pareja de amortiguadores GN125, negro. Pago al recibir.",
-    "almacenId": "alm_1796605376213",
-    "rev": 1797869003000
+    "descripcion": "Pareja de amortiguadores GN125, negro. Pago al recibir."
   },
   {
     "id": 1797869004000,
