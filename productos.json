@@ -2744,7 +2744,7 @@
     "comisionMoneda": "USD",
     "garantia": "",
     "devolucion": false,
-    "rev": 1798036196126,
+    "rev": 1798234640281,
     "specs": [
       "🛢️ Viscosidad: SAE 15W-40",
       "💧 Contenido: 5 L",
@@ -2797,7 +2797,8 @@
     ],
     "incluye": [
       "1x Mannol ts - 4 SHPD 15W - 40 7104. 5L"
-    ]
+    ],
+    "almacenId": "alm_1796605239010"
   },
   {
     "id": 1778547753925,
@@ -2819,7 +2820,7 @@
     "comisionMoneda": "USD",
     "garantia": "",
     "devolucion": false,
-    "rev": 1797827581546,
+    "rev": 1798234640281,
     "specs": [
       "🛢️ Viscosidad: SAE 10W-40",
       "💧 Contenido: 5 L",
@@ -2869,7 +2870,8 @@
     ],
     "incluye": [
       "1x Mannol Defender 10W - 40 7507. 5L"
-    ]
+    ],
+    "almacenId": "alm_1796605239010"
   },
   {
     "id": 1793722641800,
@@ -3205,7 +3207,7 @@
     "comisionMoneda": "USD",
     "garantia": "",
     "devolucion": false,
-    "rev": 1798132726654,
+    "rev": 1798234640281,
     "specs": [
       "⚡ Voltajes: 72V / 84V",
       "⚡ Capacidad / Corriente: 5A"
@@ -3244,7 +3246,8 @@
     ],
     "incluye": [
       "1x Cargador de Batería de Litio BIEN 72V 5A (Salida 84V) | Conector us Pin"
-    ]
+    ],
+    "almacenId": "alm_1796605376213"
   },
   {
     "id": 1778907260915,
@@ -13069,27 +13072,30 @@
   {
     "id": 1793662537113,
     "nombre": "Moto Eléctrica YOAZAKI 707 (GALACTICA 3000W / 48V 50Ah)",
+    "precioActual": 1650,
+    "precioOriginal": 1800,
+    "descuento": 8,
     "imagen": "https://tiendamax.org/imagenes/img_1793662535527.webp",
     "imagenes": [
       "https://tiendamax.org/imagenes/img_1793662535527.webp"
     ],
-    "precioActual": 1650,
-    "precioOriginal": 1800,
-    "descuento": 8,
-    "stock": 0,
-    "comision": 30,
-    "comisionMoneda": "USD",
     "categoria": "MOTOS",
+    "stock": 0,
     "masVendido": true,
     "usado": false,
+    "slug": "moto-707-3000w-48v-50ah",
+    "fechaAgregado": "2026-11-02T23:35:37.114Z",
+    "comision": 30,
+    "comisionMoneda": "USD",
+    "almacenId": "alm_1796605376213",
     "garantia": "15 días",
     "devolucion": true,
+    "rev": 1798234640281,
     "specs": [
       "⚡ Motor 3000W / Controladora VOTOL EM-50",
       "🔋 Batería Litio 48V 50Ah (Hasta 120 km)",
       "🚀 Velocidad Máx. 50 km/h + Audio Bluetooth/USB"
     ],
-    "fechaAgregado": "2026-11-02T23:35:37.114Z",
     "ficha": [
       {
         "k": "Marca",
@@ -13186,11 +13192,8 @@
       "2× Juegos de llaves con controles remotos para alarma y encendido a distancia",
       "🎁 Regalos incluidos: 1× Casco de protección + 1× Malla elástica de agarre para carga"
     ],
-    "slug": "moto-707-3000w-48v-50ah",
-    "rev": 1797921517395,
     "seoTitle": "Moto Eléctrica YOAZAKI 707 (GALACTICA 3000W / 48V 50Ah)",
     "seoDescription": "La scooter eléctrica YOAZAKI 707 (Edición GALACTICA 3000W) es una versión de alto rendimiento optimizada para ofrecer máxima autonomía y potencia en…",
-    "almacenId": "alm_1796605239010",
     "descripcion": "La scooter eléctrica YOAZAKI 707 (Edición GALACTICA 3000W) es una versión de alto rendimiento optimizada para ofrecer máxima autonomía y potencia en recorridos urbanos intensos. Destaca por incorporar una potente controladora programable VOTOL EM-50 combinada con un motor de alta eficiencia de 3000W, logrando una respuesta de aceleración inmediata, entrega de torque suave y una velocidad máxima controlada de 50 km/h."
   },
   {
@@ -14746,7 +14749,7 @@
     "comisionMoneda": "USD",
     "garantia": "",
     "devolucion": false,
-    "rev": 1797371249787,
+    "rev": 1798234640281,
     "specs": [
       "💧 Contenido: 1 L",
       "🛡️ API TC / JASO FB",
@@ -14796,7 +14799,8 @@
         "t": "Uso recomendado",
         "d": "mezclar con la gasolina de tu moto de 2 tiempos"
       }
-    ]
+    ],
+    "almacenId": "alm_1796605239010"
   },
   {
     "id": 1793980583146,
@@ -15218,28 +15222,30 @@
   {
     "id": 1796094189403,
     "nombre": "Sistema de Luces LED RGB para Moto con Control Bluetooth",
+    "precioActual": 15,
+    "precioOriginal": 0,
+    "descuento": 0,
     "imagen": "https://tiendamax.org/imagenes/img_1796094187421.webp",
     "imagenes": [
       "https://tiendamax.org/imagenes/img_1796094187421.webp"
     ],
-    "precioActual": 15,
-    "precioOriginal": 0,
-    "descuento": 0,
-    "stock": 12,
-    "comision": 0.75,
-    "comisionMoneda": "USD",
     "categoria": "MOTOS",
     "subcategoria": "ACCESORIOS",
+    "stock": 12,
     "masVendido": false,
     "usado": false,
+    "slug": "sistema-luces-led-rgb-moto",
+    "fechaAgregado": "2026-12-01T03:03:09.404Z",
+    "comision": 0.75,
+    "comisionMoneda": "USD",
     "garantia": "",
     "devolucion": false,
+    "rev": 1798234640281,
     "specs": [
       "📱 Control por App Bluetooth (QR Integrado)",
       "🎵 Sincronización con Música (Music SYNC) y Luz Multicolor (Colorful Light)",
       "🛡️ Impermeable IP68 + Toallitas Promotoras de Adhesión (Primer)"
     ],
-    "fechaAgregado": "2026-12-01T03:03:09.404Z",
     "ficha": [
       {
         "k": "Tipo de Producto",
@@ -15316,11 +15322,10 @@
       "1× Juego de sobres de promotor de adherencia (Primer Adhesion Promoter)",
       "1× Caja de presentación original"
     ],
-    "slug": "sistema-luces-led-rgb-moto",
-    "rev": 1797009775590,
     "seoTitle": "Sistema de Luces LED RGB para Moto con Control Bluetooth",
     "seoDescription": "La moto que se ve de noche y se nota: kit de luces LED RGB con control Bluetooth, tiras selladas IP68 y música sincronizada.",
-    "descripcion": "Kit de luces LED RGB para moto con control por Bluetooth desde la aplicación, que cambia de color y se sincroniza con la música. Las tiras flexibles selladas IP68 van en el chasis, el motor, los guardabarros y el carenado, para motos de 12V DC, y se fijan con cinta industrial y toallitas promotoras."
+    "descripcion": "Kit de luces LED RGB para moto con control por Bluetooth desde la aplicación, que cambia de color y se sincroniza con la música. Las tiras flexibles selladas IP68 van en el chasis, el motor, los guardabarros y el carenado, para motos de 12V DC, y se fijan con cinta industrial y toallitas promotoras.",
+    "almacenId": "alm_1796605376213"
   },
   {
     "id": 1796094438193,
@@ -15343,7 +15348,7 @@
     "comisionMoneda": "USD",
     "garantia": "",
     "devolucion": false,
-    "rev": 1798214405142,
+    "rev": 1798234640281,
     "specs": [
       "🔩 Construcción en Aleación de Aluminio",
       "🔄 Diseño Abatible / Plegable a 90°",
@@ -15414,7 +15419,8 @@
     ],
     "seoTitle": "Par de Posapiés / Estriberas Abatibles de… | TiendaMax",
     "seoDescription": "Apoyo firme para el pasajero sin resbalar: posapiés de aluminio abatibles a 90 grados, con superficie estriada antideslizante.",
-    "descripcion": "Par de posapiés de aluminio para moto, abatibles a 90 grados, con superficie estriada antideslizante para que el pie no se mueva. De aleación de aluminio ligera y resistente, aguantan el peso y las vibraciones de la conducción diaria y de carretera."
+    "descripcion": "Par de posapiés de aluminio para moto, abatibles a 90 grados, con superficie estriada antideslizante para que el pie no se mueva. De aleación de aluminio ligera y resistente, aguantan el peso y las vibraciones de la conducción diaria y de carretera.",
+    "almacenId": "alm_1796605376213"
   },
   {
     "id": 1796095136377,
