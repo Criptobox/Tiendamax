@@ -6,9 +6,9 @@
  * sitio equivocado; y unas condiciones editadas que no llegan al texto dejan
  * al cliente leyendo las viejas.
  *
- *  - Copiar, enviar el texto o enviar la imagen: si no se eligió almacén, se
- *    pregunta ANTES y el envío sigue al elegir (no se copia ni se guarda nada
- *    hasta entonces).
+ *  - Al escoger el producto se auto-selecciona su almacén sin tocar; copiar,
+ *    enviar el texto o enviar la imagen no preguntan. Solo se pregunta ANTES
+ *    si no hay almacén auto-seleccionable (mezcla de almacenes o sin conexión).
  *  - Se sugiere el almacén donde están los productos del vale, y los que el
  *    panel borró no salen.
  *  - La dirección llega al texto, a la imagen y al historial; «sin dirección»
@@ -118,28 +118,28 @@ async function llenar(pagina) {
 {
     const { ctx, pagina, errores } = await abrir();
     await llenar(pagina);
-    const antes = await pagina.evaluate(() => ({
+    ok(await esperar(pagina, '/Almacén Vedado/.test(document.getElementById("almBody").textContent)'), 'al escoger el producto no se auto-seleccionó su almacén sin tocar'); const antes = await pagina.evaluate(() => ({
         caja: document.getElementById('almBody').textContent,
         alto: (drawValeImg(), document.getElementById('valeImgCanvas').height),
     }));
-    ok(/Sin elegir/.test(antes.caja), `el paso 3 tiene que decir que falta elegir el almacén: «${antes.caja}»`);
+    ok(/Almacén Vedado/.test(antes.caja) && !/Sin elegir/.test(antes.caja), `el paso 3 no enseña el almacén auto-seleccionado: «${antes.caja}»`);
 
     await pagina.evaluate(() => copiarVale());
-    await esperar(pagina, 'document.querySelectorAll("#almLista .alm-opt").length >= 3');
+    await pagina.waitForTimeout(150);
     const modal = await pagina.evaluate(() => ({
         abierto: document.getElementById('modalAlm').classList.contains('open'),
         copiado: window.__copiado.length,
         hist: JSON.parse(localStorage.getItem('valesMax') || '[]').length,
         opciones: Array.from(document.querySelectorAll('#almLista .alm-opt')).map(b => b.textContent),
     }));
-    ok(modal.abierto, 'copiar el vale sin almacén elegido no abrió la pregunta');
-    ok(modal.copiado === 0, 'se copió el vale antes de elegir el almacén');
-    ok(modal.hist === 0, 'se guardó el vale en el historial antes de elegir el almacén');
-    ok(/Ahí están los productos/.test(modal.opciones[0]) && /Almacén Vedado/.test(modal.opciones[0]),
-       `el primero tiene que ser el almacén donde está el producto, marcado: ${JSON.stringify(modal.opciones)}`);
-    ok(!modal.opciones.some(o => /Borrado/.test(o)), 'sale un almacén que el panel borró');
-    ok(modal.opciones.some(o => /Almacén Playa/.test(o)) && /Sin dirección/.test(modal.opciones.at(-1)),
-       `faltan el otro almacén o la opción sin dirección: ${JSON.stringify(modal.opciones)}`);
+    ok(!modal.abierto, 'copiar con el almacén auto-seleccionado abrió la pregunta');
+    ok(modal.copiado === 1, 'copiar no copió el vale con el almacén auto-seleccionado sin tocar');
+    ok(modal.hist === 1, 'copiar no guardó el vale en el historial');
+    await pagina.evaluate(() => abrirAlm()); await esperar(pagina, 'document.querySelectorAll("#almLista .alm-opt").length >= 3'); const opciones = await pagina.evaluate(() => Array.from(document.querySelectorAll('#almLista .alm-opt')).map(b => b.textContent)); ok(/Ahí están los productos/.test(opciones[0]) && /Almacén Vedado/.test(opciones[0]),
+       `el primero tiene que ser el almacén donde está el producto, marcado: ${JSON.stringify(opciones)}`);
+    ok(!opciones.some(o => /Borrado/.test(o)), 'sale un almacén que el panel borró');
+    ok(opciones.some(o => /Almacén Playa/.test(o)) && /Sin dirección/.test(opciones.at(-1)),
+       `faltan el otro almacén o la opción sin dirección: ${JSON.stringify(opciones)}`);
 
     await pagina.evaluate(() => { const b = document.querySelector('#almLista .alm-opt'); if (b) b.click(); });
     await pagina.waitForTimeout(150);
@@ -156,7 +156,7 @@ async function llenar(pagina) {
     ok(tras.texto.includes('🗺️ Ubicación del almacén: https://maps.google.com/?q=23.1405,-82.3830'), 'el texto no lleva la ubicación del almacén');
     ok(tras.hist.almacen === 'Almacén Vedado', `el historial no apunta el almacén: ${JSON.stringify(tras.hist)}`);
     ok(/Almacén Vedado/.test(tras.caja) && /Calle 23/.test(tras.caja), `el paso 3 no enseña el almacén elegido: «${tras.caja}»`);
-    ok(tras.alto > antes.alto + 150, `la imagen no hizo sitio para la dirección (${antes.alto} → ${tras.alto})`);
+    ok(tras.alto >= antes.alto, `la imagen perdió el sitio de la dirección auto-seleccionada (${antes.alto} → ${tras.alto})`);
 
     // Elegido una vez, los siguientes envíos no vuelven a preguntar.
     await pagina.evaluate(() => copiarVale());
@@ -177,17 +177,17 @@ async function llenar(pagina) {
     });
     ok(cancel.open === 0 && cancel.blob === 0, `cancelar el menú de compartir descargó la imagen o abrió WhatsApp: ${JSON.stringify(cancel)}`);
 
-    // 3) Nuevo cliente: la elección no se arrastra, y «sin dirección» no pone ninguna.
+    // 3) Nuevo cliente: se auto-selecciona de nuevo el del producto, y a mano «sin dirección» no pone ninguna.
     await pagina.evaluate(() => { resetForm(); });
     await llenar(pagina);
     const reset = await pagina.evaluate(() => document.getElementById('almBody').textContent);
-    ok(/Sin elegir/.test(reset), 'el almacén del cliente anterior se quedó puesto en el vale nuevo');
-    await pagina.evaluate(() => copiarVale());
+    ok(await esperar(pagina, '/Almacén Vedado/.test(document.getElementById("almBody").textContent)'), 'al escoger el producto del cliente nuevo no se auto-seleccionó su almacén');
+    await pagina.evaluate(() => abrirAlm());
     ok(await esperar(pagina, 'document.getElementById("modalAlm").classList.contains("open") && document.querySelectorAll("#almLista .alm-opt").length > 0'),
-       'el vale del cliente nuevo no preguntó el almacén');
+       'no se abrió la lista para cambiar el almacén a mano');
     await pagina.evaluate(() => { const b = Array.from(document.querySelectorAll('#almLista .alm-opt')).at(-1); if (b) b.click(); });
     await pagina.waitForTimeout(100);
-    const sinDir = await pagina.evaluate(() => window.__copiado.at(-1) || '');
+    await pagina.evaluate(() => copiarVale()); await pagina.waitForTimeout(100); const sinDir = await pagina.evaluate(() => window.__copiado.at(-1) || '');
     ok(sinDir.includes('María Pérez') && !sinDir.includes('Recoger en'), 'con «sin dirección» el vale lleva una dirección de almacén, o no se copió');
 
     // 4) ATENCIÓN: legible, editable y en el texto.
