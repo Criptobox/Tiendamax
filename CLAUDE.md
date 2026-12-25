@@ -295,7 +295,7 @@ The gestor edited a subcategory, came back in, and it was as before. Three cause
 
 `VENTA_ORIGENES` (`js/src/tm-ui.src.js`) is the list of channels a sale can carry; `VENTA_ORIGEN_CHIPS` in `admin.html` renders it as a one-tap, optional row in the sale form. The five online ones are the same keys `/analytics/fuentes` counts, which is the whole point: `cargarFuentes()` puts a channel's visits next to its sales, and a channel with 200 visits and no sales looks identical to one with 20 and three until you have both halves. `conocido` is the sale that came from no published link.
 
-Two rules. **nothing is preselected, and nothing is required** — a default channel stays put on the sales entered in a hurry and attributes sales that aren't its own, which is a false number and worse than the blank. And **the channel never goes into the Firebase order**: `/pedidos/$id` is `".read": true`, that payload is built field-by-field (see the CRM section above), and where the shop sells from is its own business.
+Two rules. **Nothing is preselected and nothing is required** — a default channel stays put on the sales entered in a hurry and attributes sales that aren't its own, which is a false number and worse than the blank. And **the channel never goes into the Firebase order**: `/pedidos/$id` is `".read": true`, that payload is built field-by-field (see the CRM section above), and where the shop sells from is its own business.
 
 ### Comparing against the main store (AXONTECH)
 
