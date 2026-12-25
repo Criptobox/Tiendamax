@@ -1590,7 +1590,7 @@ function _vWrap(ctx, texto, maxW, maxLineas){
    la dirección de recogida depende del producto y aquí nunca se inventa.
    _valeAlm: undefined = aún sin elegir · null = sin dirección · {…} = elegido. */
 let _almacenes = null, _almError = '', _almCargando = false;
-let _valeAlm = undefined, _almPendiente = null;
+let _valeAlm = undefined, _almAuto = false, _almPendiente = null;
 
 async function cargarAlmacenesVale(){
   if(_almCargando) return;
@@ -1707,11 +1707,11 @@ function renderAlmLista(){
     +(_hayMensajeria()?'🛵 Va por mensajería':'Sin dirección')+'</b><span>El vale no lleva dirección de almacén.</span></button>';
   box.innerHTML=h;
 }
-function elegirAlm(id){
+function elegirAlm(id, auto){
   if(id){
     const a=listaAlmacenes().find(x=>x.id===id); if(!a) return;
     _valeAlm={id:a.id, nombre:a.nombre, direccion:a.direccion, ubicacion:a.ubicacion, vendedor:a.vendedor||'', telefonoVendedor:a.telefonoVendedor||'', horarioLV:a.horarioLV||'', horarioSD:a.horarioSD||'', esMoto:!!a.esMoto};
-  } else _valeAlm=null;
+  } else _valeAlm=null;  _almAuto=!!auto && !!_valeAlm;
   const pendiente=_almPendiente; _almPendiente=null;
   document.getElementById('modalAlm').classList.remove('open');
   renderAlm();
@@ -1722,7 +1722,7 @@ function elegirAlm(id){
 }
 /* Todo lo que manda el vale pasa por aquí: si no se eligió dónde recoge,
    primero se pregunta y el envío sigue al elegir. */
-function conAlmacen(fn){
+/* Al escoger producto se auto-selecciona su almacén (almacenId) sin tocar nada: si todos los del vale comparten almacén, ese queda elegido. Una elección a mano manda y no se pisa; si luego se mezcla otro almacén, la auto-selección se retira y se pregunta. */ function autoSeleccionarAlmacenVale(){ if(_valeAlm!==undefined && !_almAuto) return; const modal=document.getElementById('modalAlm'); if(modal && modal.classList.contains('open')) return; const lista=listaAlmacenes(); if(!lista.length){ if(_almacenes===null && !_almCargando) cargarAlmacenesVale().then(autoSeleccionarAlmacenVale); return; } const sug=almacenSugerido(lista); if(!sug){ if(_almAuto){ _valeAlm=undefined; _almAuto=false; renderAlm(); renderAtencion(false); renderTasa(); calcular(); drawValeImg(); } return; } if(_valeAlm && _valeAlm.id===sug) return; elegirAlm(sug,true); } function conAlmacen(fn){ autoSeleccionarAlmacenVale();
   if(_valeAlm!==undefined) return fn();
   _almPendiente=fn;
   document.getElementById('modalAlm').classList.add('open');
@@ -2082,7 +2082,7 @@ function agregarProductoVale(nombre, precio, id){
     renderReservaPanel();
   }
   if(!document.getElementById('modalCatalogo').classList.contains('open')) toast('✅ '+nombre+' agregado'+(qty>1?(' (x'+qty+')'):''));
-  try{ if(document.getElementById('modalCatalogo').classList.contains('open')) renderCatalogo(); }catch(e){}
+  try{ if(document.getElementById('modalCatalogo').classList.contains('open')) renderCatalogo(); }catch(e){} autoSeleccionarAlmacenVale();
 }
 
 // Quita UNA unidad de un producto del catálogo (el «−» de la hoja). A cero, la línea sale.
@@ -2107,7 +2107,7 @@ function quitarUnoProductoVale(nombre, precio, id){
   if(ya){ ya.cantidad=(Number(ya.cantidad)||1)-1; if(ya.cantidad<=0) _valeItems=_valeItems.filter(x=>x!==ya); }
   _valeReservaHecha=null;
   renderReservaPanel();
-  try{ if(document.getElementById('modalCatalogo').classList.contains('open')) renderCatalogo(); }catch(e){}
+  try{ if(document.getElementById('modalCatalogo').classList.contains('open')) renderCatalogo(); }catch(e){} autoSeleccionarAlmacenVale();
 }
 
 /* ── Reserva ──────────────────────────────────────────────────────────────
@@ -2119,7 +2119,7 @@ function quitarItemVale(id){
   _valeItems=_valeItems.filter(x=>String(x.id)!==String(id));
   _valeReservaHecha=null;
   renderReservaPanel();
-  try{ if(document.getElementById('modalCatalogo').classList.contains('open')) renderCatalogo(); }catch(e){}
+  try{ if(document.getElementById('modalCatalogo').classList.contains('open')) renderCatalogo(); }catch(e){} autoSeleccionarAlmacenVale();
 }
 
 function renderReservaPanel(){
