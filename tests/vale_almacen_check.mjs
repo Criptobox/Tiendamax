@@ -6,9 +6,9 @@
  * sitio equivocado; y unas condiciones editadas que no llegan al texto dejan
  * al cliente leyendo las viejas.
  *
- *  - Copiar, enviar el texto o enviar la imagen: si no se eligió almacén, se
- *    pregunta ANTES y el envío sigue al elegir (no se copia ni se guarda nada
- *    hasta entonces).
+ *  - Al escoger el producto se auto-selecciona su almacén sin tocar; copiar,
+ *    enviar el texto o enviar la imagen no preguntan. Solo se pregunta ANTES
+ *    si no hay almacén auto-seleccionable (mezcla de almacenes o sin conexión).
  *  - Se sugiere el almacén donde están los productos del vale, y los que el
  *    panel borró no salen.
  *  - La dirección llega al texto, a la imagen y al historial; «sin dirección»
@@ -122,7 +122,7 @@ async function llenar(pagina) {
         caja: document.getElementById('almBody').textContent,
         alto: (drawValeImg(), document.getElementById('valeImgCanvas').height),
     }));
-    ok(/Almacén Vedado/.test(antes.caja) && !/Sin elegir/.test(antes.caja), `el paso 3 tiene que decir que falta elegir el almacén: «${antes.caja}»`);
+    ok(/Almacén Vedado/.test(antes.caja) && !/Sin elegir/.test(antes.caja), `el paso 3 no enseña el almacén auto-seleccionado: «${antes.caja}»`);
 
     await pagina.evaluate(() => copiarVale());
     await pagina.waitForTimeout(150);
