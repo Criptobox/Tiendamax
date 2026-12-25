@@ -1,0 +1,622 @@
+{
+  "v": 1,
+  "creado": "2026-12-25T21:37:20.281Z",
+  "productos": [
+    {
+      "id": 1778547461235,
+      "nombre": "Mannol ts - 4 SHPD 15W - 40 7104. 5L",
+      "precioActual": 30,
+      "precioOriginal": 0,
+      "descuento": 0,
+      "imagen": "https://tiendamax.org/imagenes/img_1783919083218.webp",
+      "imagenes": [
+        "https://tiendamax.org/imagenes/img_1783919083218.webp"
+      ],
+      "categoria": "LUBRICANTES",
+      "subcategoria": "ACEITE DE MOTOR",
+      "stock": 51,
+      "masVendido": false,
+      "usado": false,
+      "slug": "mannol-ts4-15w40-7104-5l",
+      "comision": 1.5,
+      "comisionMoneda": "USD",
+      "garantia": "",
+      "devolucion": false,
+      "rev": 1798234640281,
+      "specs": [
+        "🛢️ Viscosidad: SAE 15W-40",
+        "💧 Contenido: 5 L",
+        "🛡️ API CI-4 Plus/CH-4/SL / ACEA E7"
+      ],
+      "descripcion": "Para el cambio de aceite protegiendo el motor desde el arranque: Mannol ts - 4 SHPD 15W - 40 7104 5L, 15W-40, 5 L. Cumple API CI-4 Plus/CH-4/SL / ACEA E7; el cambio de aceite de camiones y motores diésel de trabajo.",
+      "seoTitle": "Mannol ts - 4 SHPD 15W - 40 7104. 5L en Cuba | TiendaMax",
+      "seoDescription": "Mannol ts - 4 SHPD 15W - 40 7104 5L 15W-40, 5 L, API CI-4 Plus/CH-4/SL / ACEA E7 en Cuba. El cambio de aceite de camiones y motores diésel.",
+      "slugsAnteriores": [
+        "mannol-ts-4-15w40-7104-5l"
+      ],
+      "ficha": [
+        {
+          "k": "Marca",
+          "v": "MANNOL"
+        },
+        {
+          "k": "Viscosidad (SAE)",
+          "v": "15W-40"
+        },
+        {
+          "k": "Contenido",
+          "v": "5 L"
+        },
+        {
+          "k": "Normas",
+          "v": "API CI-4 Plus/CH-4/SL / ACEA E7"
+        },
+        {
+          "k": "Uso",
+          "v": "El cambio de aceite de camiones"
+        }
+      ],
+      "caracteristicas": [
+        {
+          "t": "Viscosidad 15W-40",
+          "d": "la que pide el manual de tu motor"
+        },
+        {
+          "t": "Normas API CI-4 Plus/CH-4/SL / ACEA E7",
+          "d": "las especificadas para este uso"
+        },
+        {
+          "t": "Envase de 5 L",
+          "d": "para el cambio completo o rellenar"
+        }
+      ],
+      "idealPara": [
+        "El cambio de aceite de camiones y motores diésel de trabajo."
+      ],
+      "incluye": [
+        "1x Mannol ts - 4 SHPD 15W - 40 7104. 5L"
+      ],
+      "almacenId": "alm_1796605239010"
+    },
+    {
+      "id": 1778547753925,
+      "nombre": "Mannol Defender 10W - 40 7507. 5L",
+      "precioActual": 30,
+      "precioOriginal": 0,
+      "descuento": 0,
+      "imagen": "https://tiendamax.org/imagenes/img_1783918493021.webp",
+      "imagenes": [
+        "https://tiendamax.org/imagenes/img_1783918493021.webp"
+      ],
+      "categoria": "LUBRICANTES",
+      "subcategoria": "ACEITE DE MOTOR",
+      "stock": 22,
+      "masVendido": false,
+      "usado": false,
+      "slug": "mannol-10w40-7507-5l",
+      "comision": 1.5,
+      "comisionMoneda": "USD",
+      "garantia": "",
+      "devolucion": false,
+      "rev": 1798234640281,
+      "specs": [
+        "🛢️ Viscosidad: SAE 10W-40",
+        "💧 Contenido: 5 L",
+        "🛡️ API SP / ACEA A3/B4"
+      ],
+      "descripcion": "Para el cambio de aceite protegiendo el motor desde el arranque: Mannol Defender 10W - 40 7507 5L, 10W-40, 5 L. Cumple API SP / ACEA A3/B4, base sintético; el cambio de aceite de carros que piden 10W-40.",
+      "seoTitle": "Mannol Defender 10W - 40 7507. 5L en Cuba | TiendaMax",
+      "seoDescription": "Mannol Defender 10W - 40 7507 5L 10W-40, 5 L, API SP / ACEA A3/B4 en Cuba. El cambio de aceite de carros que piden 10W-40; Motores de gasolina.",
+      "ficha": [
+        {
+          "k": "Marca",
+          "v": "MANNOL"
+        },
+        {
+          "k": "Viscosidad (SAE)",
+          "v": "10W-40"
+        },
+        {
+          "k": "Contenido",
+          "v": "5 L"
+        },
+        {
+          "k": "Normas",
+          "v": "API SP / ACEA A3/B4"
+        },
+        {
+          "k": "Uso",
+          "v": "El cambio de aceite de carros"
+        }
+      ],
+      "caracteristicas": [
+        {
+          "t": "Viscosidad 10W-40",
+          "d": "la que pide el manual de tu motor"
+        },
+        {
+          "t": "Normas API SP / ACEA A3/B4",
+          "d": "las especificadas para este uso"
+        },
+        {
+          "t": "Envase de 5 L",
+          "d": "para el cambio completo o rellenar"
+        }
+      ],
+      "idealPara": [
+        "El cambio de aceite de carros que piden 10W-40."
+      ],
+      "incluye": [
+        "1x Mannol Defender 10W - 40 7507. 5L"
+      ],
+      "almacenId": "alm_1796605239010"
+    },
+    {
+      "id": 1778906455757,
+      "nombre": "Cargador de Litio BIEN 72V 5A (Salida 84V)",
+      "precioActual": 35,
+      "precioOriginal": 0,
+      "descuento": 0,
+      "imagen": "https://tiendamax.org/imagenes/img_1797857839828.webp",
+      "imagenes": [
+        "https://tiendamax.org/imagenes/img_1797857839828.webp"
+      ],
+      "categoria": "MOTOS",
+      "subcategoria": "CARGADORES",
+      "stock": 12,
+      "masVendido": false,
+      "usado": false,
+      "slug": "cargador-litio-bien-72v-5a",
+      "comision": 1.75,
+      "comisionMoneda": "USD",
+      "garantia": "",
+      "devolucion": false,
+      "rev": 1798234640281,
+      "specs": [
+        "⚡ Voltajes: 72V / 84V",
+        "⚡ Capacidad / Corriente: 5A"
+      ],
+      "descripcion": "Cargador de batería de litio marca BIEN, modelo 72V5A con salida de 84V, conector US Pin. Para baterías de litio de patinetas o bicicletas eléctricas de 72V.",
+      "seoTitle": "Cargador de Litio BIEN 72V 5A (Salida 84V) | TiendaMax",
+      "seoDescription": "Mantén tu moto eléctrica siempre lista para rodar con la máxima seguridad que te ofrece el cargador de baterías de litio de la marca BIEN. Este equipo…",
+      "slugsAnteriores": [
+        "cargador-bien-72v-5a-84v"
+      ],
+      "ficha": [
+        {
+          "k": "Marca",
+          "v": "BIEN"
+        },
+        {
+          "k": "Voltajes",
+          "v": "72V / 84V"
+        },
+        {
+          "k": "Capacidad / Corriente",
+          "v": "5A"
+        },
+        {
+          "k": "Potencia",
+          "v": "420W máximo de salida (84V × 5A)",
+          "nota": "Calculado con la salida declarada del cargador: 84V y 5A"
+        },
+        {
+          "k": "Conector",
+          "v": "US Pin"
+        }
+      ],
+      "idealPara": [
+        "Mantenimiento preventivo, recarga y protección de vehículos para prolongar la vida útil del motor y sistema eléctrico."
+      ],
+      "incluye": [
+        "1x Cargador de Batería de Litio BIEN 72V 5A (Salida 84V) | Conector us Pin"
+      ],
+      "almacenId": "alm_1796605376213"
+    },
+    {
+      "id": 1793662537113,
+      "nombre": "Moto Eléctrica YOAZAKI 707 (GALACTICA 3000W / 48V 50Ah)",
+      "precioActual": 1650,
+      "precioOriginal": 1800,
+      "descuento": 8,
+      "imagen": "https://tiendamax.org/imagenes/img_1793662535527.webp",
+      "imagenes": [
+        "https://tiendamax.org/imagenes/img_1793662535527.webp"
+      ],
+      "categoria": "MOTOS",
+      "stock": 0,
+      "masVendido": true,
+      "usado": false,
+      "slug": "moto-707-3000w-48v-50ah",
+      "fechaAgregado": "2026-11-02T23:35:37.114Z",
+      "comision": 30,
+      "comisionMoneda": "USD",
+      "almacenId": "alm_1796605376213",
+      "garantia": "15 días",
+      "devolucion": true,
+      "rev": 1798234640281,
+      "specs": [
+        "⚡ Motor 3000W / Controladora VOTOL EM-50",
+        "🔋 Batería Litio 48V 50Ah (Hasta 120 km)",
+        "🚀 Velocidad Máx. 50 km/h + Audio Bluetooth/USB"
+      ],
+      "ficha": [
+        {
+          "k": "Marca",
+          "v": "YOAZAKI"
+        },
+        {
+          "k": "Modelo / Serie",
+          "v": "707",
+          "nota": "GALACTICA 3000W"
+        },
+        {
+          "k": "Potencia Nominal del Motor",
+          "v": "3000 W",
+          "nota": "Motor DC sin escobillas en masa trasera"
+        },
+        {
+          "k": "Controladora",
+          "v": "VOTOL EM-50",
+          "nota": "control vectorial sinusoidal de alta eficiencia"
+        },
+        {
+          "k": "Batería",
+          "v": "Litio antiexplosiva de ciclo profundo con BMS integrado"
+        },
+        {
+          "k": "Voltaje y Capacidad",
+          "v": "48 V / 50 Ah",
+          "nota": "2400 Wh de energía almacenada"
+        },
+        {
+          "k": "Autonomía Estimada",
+          "v": "Hasta 120 km",
+          "nota": "según modo de manejo, peso del conductor y terreno"
+        },
+        {
+          "k": "Velocidad Máxima",
+          "v": "50 km/h"
+        },
+        {
+          "k": "Sistema de Frenos",
+          "v": "Frenos de disco hidráulicos delantero y trasero sobre rines de aleación"
+        },
+        {
+          "k": "Seguridad",
+          "v": "Tranque/bloqueo mecánico en el timón, alarma sonora antirrobo y encendido remoto keyless"
+        },
+        {
+          "k": "Sistema de Audio",
+          "v": "Bocina/reproductor multimedia integrado con conectividad Bluetooth, puerto USB y ranura Micro SD"
+        },
+        {
+          "k": "Iluminación",
+          "v": "Faro frontal LED principal, luces diurnas, direccionales y luz de freno trasera"
+        },
+        {
+          "k": "Colores Disponibles",
+          "v": "Morado y Negro"
+        }
+      ],
+      "caracteristicas": [
+        {
+          "t": "Gran Autonomía de 120 km",
+          "d": "batería de litio de alta densidad de 50Ah ideal para largas jornadas de trabajo, viajes interurbanos o transporte diario sin cargar a diario."
+        },
+        {
+          "t": "Controladora VOTOL EM-50 Integrada",
+          "d": "electrónica de grado profesional que optimiza la entrega de energía del motor de 3000W, reduciendo el calentamiento y suavizando la marcha."
+        },
+        {
+          "t": "Batería de Litio Antiexplosiva",
+          "d": "celdas con protección BMS avanzada contra cortocircuitos, sobrecargas y desbalances térmicos para máxima seguridad."
+        },
+        {
+          "t": "Sistema Multimedia y Conectividad",
+          "d": "reproduce música o audio desde tu teléfono vía Bluetooth, o directamente mediante memorias USB y tarjetas Micro SD."
+        },
+        {
+          "t": "Encendido a Distancia y Alarma Antirrobo",
+          "d": "arranque cómodo sin llave mediante control remoto y protección perimetral con bloqueo de seguridad en el timón."
+        },
+        {
+          "t": "Paquete de Regalo Completo",
+          "d": "incluye casco de protección, cargador inteligente y malla de carga para equipaje."
+        }
+      ],
+      "idealPara": [
+        "Moverte por la ciudad sin gastar en gasolina: hasta 120 km por carga",
+        "Mensajería y entregas",
+        "Ir al trabajo todos los días"
+      ],
+      "incluye": [
+        "1× Moto eléctrica YOAZAKI 707 (3000W - 48V 50Ah)",
+        "1× Cargador inteligente de alto flujo para batería de litio 48V",
+        "2× Juegos de llaves con controles remotos para alarma y encendido a distancia",
+        "🎁 Regalos incluidos: 1× Casco de protección + 1× Malla elástica de agarre para carga"
+      ],
+      "seoTitle": "Moto Eléctrica YOAZAKI 707 (GALACTICA 3000W / 48V 50Ah)",
+      "seoDescription": "La scooter eléctrica YOAZAKI 707 (Edición GALACTICA 3000W) es una versión de alto rendimiento optimizada para ofrecer máxima autonomía y potencia en…",
+      "descripcion": "La scooter eléctrica YOAZAKI 707 (Edición GALACTICA 3000W) es una versión de alto rendimiento optimizada para ofrecer máxima autonomía y potencia en recorridos urbanos intensos. Destaca por incorporar una potente controladora programable VOTOL EM-50 combinada con un motor de alta eficiencia de 3000W, logrando una respuesta de aceleración inmediata, entrega de torque suave y una velocidad máxima controlada de 50 km/h."
+    },
+    {
+      "id": 1778602314518,
+      "nombre": "Fanfaro 2T 1L",
+      "precioActual": 8,
+      "precioOriginal": 0,
+      "descuento": 0,
+      "imagen": "https://tiendamax.org/imagenes/img_1778602312238.webp",
+      "imagenes": [
+        "https://tiendamax.org/imagenes/img_1778602312238.webp"
+      ],
+      "categoria": "LUBRICANTES",
+      "subcategoria": "ACEITE PARA MOTOS",
+      "stock": 37,
+      "masVendido": false,
+      "usado": false,
+      "slug": "fanfaro-2t-1l",
+      "comision": 0.4,
+      "comisionMoneda": "USD",
+      "garantia": "",
+      "devolucion": false,
+      "rev": 1798234640281,
+      "specs": [
+        "💧 Contenido: 1 L",
+        "🛡️ API TC / JASO FB",
+        "🎯 Mezclar con la gasolina de tu moto"
+      ],
+      "descripcion": "Para mezclar con la gasolina y proteger el motor de 2 tiempos: Fanfaro 2T 1L, 1 L. Cumple API TC / JASO FB; Mezclar con la gasolina de tu moto de 2 tiempos; Motos y equipos de motor de 2 tiempos.",
+      "seoTitle": "Fanfaro 2T 1L en Cuba | TiendaMax",
+      "seoDescription": "Fanfaro 2T 1L 1 L, API TC / JASO FB en Cuba. Mezclar con la gasolina de tu moto de 2 tiempos; Motos y equipos de motor de 2 tiempos.",
+      "ficha": [
+        {
+          "k": "Marca",
+          "v": "FANFARO"
+        },
+        {
+          "k": "Contenido",
+          "v": "1 L"
+        },
+        {
+          "k": "Normas",
+          "v": "API TC / JASO FB"
+        },
+        {
+          "k": "Uso",
+          "v": "Mezclar con la gasolina de tu moto"
+        },
+        {
+          "k": "Subcategoría",
+          "v": "Aceite Para Motos"
+        }
+      ],
+      "idealPara": [
+        "Mezclar con la gasolina de tu moto de 2 tiempos."
+      ],
+      "incluye": [
+        "1x Fanfaro 2T 1L"
+      ],
+      "caracteristicas": [
+        {
+          "t": "Normas API TC / JASO FB",
+          "d": "las especificadas para este uso"
+        },
+        {
+          "t": "Envase de 1 L",
+          "d": "para el cambio completo o rellenar"
+        },
+        {
+          "t": "Uso recomendado",
+          "d": "mezclar con la gasolina de tu moto de 2 tiempos"
+        }
+      ],
+      "almacenId": "alm_1796605239010"
+    },
+    {
+      "id": 1796094189403,
+      "nombre": "Sistema de Luces LED RGB para Moto con Control Bluetooth",
+      "precioActual": 15,
+      "precioOriginal": 0,
+      "descuento": 0,
+      "imagen": "https://tiendamax.org/imagenes/img_1796094187421.webp",
+      "imagenes": [
+        "https://tiendamax.org/imagenes/img_1796094187421.webp"
+      ],
+      "categoria": "MOTOS",
+      "subcategoria": "ACCESORIOS",
+      "stock": 12,
+      "masVendido": false,
+      "usado": false,
+      "slug": "sistema-luces-led-rgb-moto",
+      "fechaAgregado": "2026-12-01T03:03:09.404Z",
+      "comision": 0.75,
+      "comisionMoneda": "USD",
+      "garantia": "",
+      "devolucion": false,
+      "rev": 1798234640281,
+      "specs": [
+        "📱 Control por App Bluetooth (QR Integrado)",
+        "🎵 Sincronización con Música (Music SYNC) y Luz Multicolor (Colorful Light)",
+        "🛡️ Impermeable IP68 + Toallitas Promotoras de Adhesión (Primer)"
+      ],
+      "ficha": [
+        {
+          "k": "Tipo de Producto",
+          "v": "Kit de tiras de luces LED RGB ambientales para motocicleta",
+          "nota": "Motorcycle LED Light Strip Kit"
+        },
+        {
+          "k": "Conectividad y Control",
+          "v": "Módulo controlador Bluetooth mediante App móvil",
+          "nota": "código QR en el controlador"
+        },
+        {
+          "k": "Voltaje de Alimentación",
+          "v": "12V DC",
+          "nota": "batería estándar de motocicleta"
+        },
+        {
+          "k": "Tipo de LED",
+          "v": "Tiras flexibles SMD RGB multicolor de alta intensidad"
+        },
+        {
+          "k": "Funciones de Iluminación",
+          "v": "Selección de colores sólidos (Colorful Light), efectos dinámicos (strobe, fade, jump) y sincronización con audio",
+          "nota": "Music SYNC"
+        },
+        {
+          "k": "Grado de Protección Ambiental",
+          "v": "IP68 Waterproof",
+          "nota": "resistente al agua, lluvia, lavado y polvo"
+        },
+        {
+          "k": "Fijación",
+          "v": "Adhesivo posterior de alta resistencia + sobres de Adhesion Promoter (Primer) incluidos"
+        },
+        {
+          "k": "Cableado",
+          "v": "Mazos de cables largos con conectores rápidos y línea de alimentación DC"
+        },
+        {
+          "k": "Origen",
+          "v": "Hecho en China",
+          "nota": "Made in China"
+        }
+      ],
+      "caracteristicas": [
+        {
+          "t": "Control Inteligente por Bluetooth",
+          "d": "gestiona colores, intensidad, velocidad y patrones luminosos directamente desde el teléfono móvil sin depender de controles remotos físicos."
+        },
+        {
+          "t": "Modo Music SYNC",
+          "d": "sincroniza los destellos y cambios de tonalidad de las tiras LED con el ritmo de la música o el sonido del entorno."
+        },
+        {
+          "t": "Diseño Flexible e Impermeable (IP68)",
+          "d": "tiras delgadas encapsuladas que se adaptan a curvas y rincones del cuadro de la moto, soportando lluvia y salpicaduras sin filtraciones."
+        },
+        {
+          "t": "Instalación Segura y Duradera",
+          "d": "incluye sobres de Primer (promotor de adherencia) para preparar la superficie antes de pegar las tiras, evitando desprendimientos por vibración o calor."
+        },
+        {
+          "t": "Mayor Visibilidad Nocturna",
+          "d": "además de realzar la estética de la motocicleta, incrementa la presencia visual del vehículo en la vía durante la noche."
+        }
+      ],
+      "idealPara": [
+        "Personalización estética (underglow / iluminación de motor y chasis) en motocicletas deportivas, naked, custom/chopper, scooters y cuadriciclos (ATV) de 12V.",
+        "Conducción nocturna y exhibiciones donde se busque iluminación multicolor configurable desde el celular."
+      ],
+      "incluye": [
+        "1× Juego completo de tiras LED flexibles RGB impermeables con adhesivo posterior",
+        "1× Módulo controlador Bluetooth con código QR para App y cableado de distribución",
+        "1× Juego de sobres de promotor de adherencia (Primer Adhesion Promoter)",
+        "1× Caja de presentación original"
+      ],
+      "seoTitle": "Sistema de Luces LED RGB para Moto con Control Bluetooth",
+      "seoDescription": "La moto que se ve de noche y se nota: kit de luces LED RGB con control Bluetooth, tiras selladas IP68 y música sincronizada.",
+      "descripcion": "Kit de luces LED RGB para moto con control por Bluetooth desde la aplicación, que cambia de color y se sincroniza con la música. Las tiras flexibles selladas IP68 van en el chasis, el motor, los guardabarros y el carenado, para motos de 12V DC, y se fijan con cinta industrial y toallitas promotoras.",
+      "almacenId": "alm_1796605376213"
+    },
+    {
+      "id": 1796094438193,
+      "nombre": "Par de Posapiés / Estriberas Abatibles de Aluminio para Moto | Reposapiés Traseros Antideslizantes Plegables a 90°",
+      "precioActual": 7,
+      "precioOriginal": 0,
+      "descuento": 0,
+      "imagen": "https://tiendamax.org/imagenes/img_1796094436470.webp",
+      "imagenes": [
+        "https://tiendamax.org/imagenes/img_1796094436470.webp"
+      ],
+      "categoria": "MOTOS",
+      "subcategoria": "ACCESORIOS",
+      "stock": 21,
+      "masVendido": false,
+      "usado": false,
+      "slug": "par-moto-traseros-90",
+      "fechaAgregado": "2026-12-01T03:07:18.194Z",
+      "comision": 0.35,
+      "comisionMoneda": "USD",
+      "garantia": "",
+      "devolucion": false,
+      "rev": 1798234640281,
+      "specs": [
+        "🔩 Construcción en Aleación de Aluminio",
+        "🔄 Diseño Abatible / Plegable a 90°",
+        "🛡️ Superficie Estriada Antideslizante de Alto Agarre"
+      ],
+      "ficha": [
+        {
+          "k": "Tipo de Producto",
+          "v": "Par de posapiés / estriberas abatibles para motocicleta",
+          "nota": "Folding Footpegs / Footrests"
+        },
+        {
+          "k": "Configuración",
+          "v": "Juego de 2 piezas",
+          "nota": "lado izquierdo y lado derecho"
+        },
+        {
+          "k": "Material",
+          "v": "Aleación de aluminio de alta resistencia"
+        },
+        {
+          "k": "Acabado / Color",
+          "v": "Plateado metálico natural",
+          "nota": "Silver"
+        },
+        {
+          "k": "Mecanismo de Plegado",
+          "v": "Articulación abatible de 90° con base en forma de \"T\" para fijación directa al soporte/chasis"
+        },
+        {
+          "k": "Superficie de Apoyo",
+          "v": "Plana con grabado texturizado antideslizante",
+          "nota": "knurled / grooved grip"
+        },
+        {
+          "k": "Posición de Instalación",
+          "v": "Trasera (pasajero) o delantera según compatibilidad del anclaje de la motocicleta"
+        }
+      ],
+      "caracteristicas": [
+        {
+          "t": "Plegado Práctico a 90°",
+          "d": "se pliegan fácilmente hacia arriba cuando no están en uso, mejorando la aerodinámica y reduciendo el ancho de la moto al estacionar o filtrar entre el tráfico."
+        },
+        {
+          "t": "Agarre Antideslizante Seguro",
+          "d": "el labrado metálico profundo evita que la suela del zapato o bota resbale durante frenadas, aceleraciones o trayectos con lluvia."
+        },
+        {
+          "t": "Alta Durabilidad y Resistencia a la Corrosión",
+          "d": "la aleación de aluminio resiste la oxidación, los impactos y el desgaste mecánico sin deformarse."
+        },
+        {
+          "t": "Base de Anclaje Reforzada",
+          "d": "cabezal superior ancho tipo \"T\" diseñado para acoplarse con firmeza en los soportes de estriberas estándar."
+        },
+        {
+          "t": "Acabado Plateado Clásico",
+          "d": "combina fácilmente con chasis, basculantes y componentes metálicos originales de cualquier estilo de moto."
+        }
+      ],
+      "idealPara": [
+        "Reemplazo de posapiés traseros de pasajero desgastados, doblados o rotos en motocicletas de calle, trabajo, naked, custom y scooters.",
+        "Motocicletas eléctricas, ciclomotores y motos de baja y media cilindrada que utilicen anclajes abatibles de base plana en \"T\"."
+      ],
+      "incluye": [
+        "2× Posapiés / Estriberas abatibles de aluminio plateado (Par izquierdo y derecho)"
+      ],
+      "seoTitle": "Par de Posapiés / Estriberas Abatibles de… | TiendaMax",
+      "seoDescription": "Apoyo firme para el pasajero sin resbalar: posapiés de aluminio abatibles a 90 grados, con superficie estriada antideslizante.",
+      "descripcion": "Par de posapiés de aluminio para moto, abatibles a 90 grados, con superficie estriada antideslizante para que el pie no se mueva. De aleación de aluminio ligera y resistente, aguantan el peso y las vibraciones de la conducción diaria y de carretera.",
+      "almacenId": "alm_1796605376213"
+    }
+  ],
+  "eliminados": [],
+  "posiciones": {}
+}
