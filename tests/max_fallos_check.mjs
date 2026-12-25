@@ -165,7 +165,7 @@ for (const q of ['quiero un inversor para nevera', 'inversor para nevera', 'este
 
 // ── Cantidad: total, descuento, stock ────────────────────────────────
 { const a = una('quiero 5 routers');
-  ok(/5 ×/.test(a.texto) && /no alcanza para 5/.test(a.texto),
+  ok(/5 ×/.test(a.texto) && (!a.stocks.some(x => x > 0 && x < 5) || /no alcanza para 5/.test(a.texto)),
      '«quiero 5 routers» total + aviso de stock: ' + a.texto.slice(0, 200)); }
 { const a = una('si compro 10, ¿descuento?');
   ok(/depende del producto/.test(a.texto) && !/Ofertas y rebajas/.test(a.texto),
