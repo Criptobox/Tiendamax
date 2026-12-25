@@ -44,7 +44,7 @@ CONOCIDAS = {
     # tm-digital la envuelve a propósito (llama a la anterior para todo lo que
     # no es un producto digital): «Pedir» de una tarjeta regalo tiene que
     # abrir la ficha para elegir importe, no ir directo a WhatsApp.
-    "tmComprar",
+    "tmComprar", "volverAlInicio",  # tm-ui envuelve a la de tm-state (decorador)",
 }
 
 
