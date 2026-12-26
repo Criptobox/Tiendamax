@@ -332,7 +332,7 @@ input:focus,textarea:focus{border-color:var(--o)}
     </div>
     <div style="padding:0 14px 14px">
       <canvas id="valeImgCanvas" onclick="enviarValeImagenWA()" title="Toca para enviar por WhatsApp"></canvas>
-      <button class="btn-dl-vale" style="background:linear-gradient(135deg,#25D366,#1da851);border-color:#1da851;color:#fff" onclick="enviarValeImagenWA()">📱 Enviar imagen por WhatsApp</button>
+      <button class="btn-dl-vale" style="background:linear-gradient(135deg,#25D366,#1da851);border-color:#1da851;color:#fff" onclick="enviarValeImagenWA()">📱 Enviar imagen por WhatsApp</button><a id="waTextoLink" class="btn btn-full" style="display:block;text-align:center;text-decoration:none;margin-top:8px;background:#128C4B;color:#fff" href="https://wa.me/" target="_blank" rel="noopener">Abrir WhatsApp con el texto</a>
     </div>
   </div>
 
@@ -1091,7 +1091,7 @@ function fd(){return new Date().toLocaleString('es-ES',{day:'2-digit',month:'2-d
 // ═══════════════════════════════════════════════
 // VALE VISUAL — canvas premium dark
 // ═══════════════════════════════════════════════
-let _valeTimer = null; let _valeImgFile=null,_valeImgTimer=null; function _cacheValeImg(){clearTimeout(_valeImgTimer);_valeImgTimer=setTimeout(()=>{const c=document.getElementById('valeImgCanvas');if(!c||!c.width)return;try{c.toBlob(b=>{if(b)_valeImgFile=new File([b],'vale-tiendamax.png',{type:'image/png'});},'image/png');}catch(e){}},600);}
+let _valeTimer = null; let _valeImgFile=null,_valeImgTimer=null; function _cacheValeImg(){try{const l=document.getElementById('waTextoLink');if(l)l.href='https://wa.me/?text='+encodeURIComponent(construirTextoVale());}catch(e){}clearTimeout(_valeImgTimer);_valeImgTimer=setTimeout(()=>{const c=document.getElementById('valeImgCanvas');if(!c||!c.width)return;try{c.toBlob(b=>{if(b)_valeImgFile=new File([b],'vale-tiendamax.png',{type:'image/png'});},'image/png');}catch(e){}},600);}
 function scheduleDrawVale(){ clearTimeout(_valeTimer); _valeTimer = setTimeout(()=>{drawValeImg();_cacheValeImg();},200); }
 
 function _vRR(ctx, x, y, w, h, r) {
