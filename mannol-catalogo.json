@@ -1,7 +1,7 @@
 {
- "actualizado": "2026-12-26T16:48:46Z",
+ "actualizado": "2026-12-26T20:45:43Z",
  "origen": "https://mannollubricantes21-lang.github.io/Mannol/",
- "total": 47,
+ "total": 46,
  "productos": [
   {
    "id": "mannol:5f2c68e3-e99d-4772-8374-e8189e40894a",
@@ -104,21 +104,11 @@
    "descripcion": ""
   },
   {
-   "id": "mannol:e577df4e-19e6-49bf-a331-b321690038b2",
-   "nombre": "MANNOL 15w40 TS-4 5L",
-   "precio": 30,
-   "precioMoneda": "USD",
-   "stock": 2,
-   "categoria": "Aceites de Motor",
-   "foto": "https://raw.githubusercontent.com/mannollubricantes21-lang/Mannol/main/product-images/1796065607848-ydbqm6-thumb.webp",
-   "descripcion": ""
-  },
-  {
    "id": "mannol:6982d0fe-271b-45e2-a6a4-3d1ace8a651b",
    "nombre": "MANNOL 20w50 5L",
    "precio": 25,
    "precioMoneda": "USD",
-   "stock": 50,
+   "stock": 49,
    "categoria": "Aceites de Motor",
    "foto": "https://raw.githubusercontent.com/mannollubricantes21-lang/Mannol/main/product-images/1796065642513-h4gebt-thumb.webp",
    "descripcion": ""
@@ -128,7 +118,7 @@
    "nombre": "MANNOL 5w30 LF 5L",
    "precio": 40,
    "precioMoneda": "USD",
-   "stock": 2,
+   "stock": 1,
    "categoria": "Aceites de Motor",
    "foto": "https://raw.githubusercontent.com/mannollubricantes21-lang/Mannol/main/product-images/1796066495594-ocvfgg-thumb.webp",
    "descripcion": ""
@@ -228,7 +218,7 @@
    "nombre": "MANNOL G11 5L",
    "precio": 15,
    "precioMoneda": "USD",
-   "stock": 8,
+   "stock": 7,
    "categoria": "Refrigerante",
    "foto": "https://raw.githubusercontent.com/mannollubricantes21-lang/Mannol/main/product-images/1796066157093-8es4bh-thumb.webp",
    "descripcion": ""
