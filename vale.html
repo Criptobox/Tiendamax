@@ -1869,7 +1869,7 @@ async function _enviarValeImagenWA(){
     const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=file.name; a.click();
     setTimeout(()=>URL.revokeObjectURL(a.href),1000);
   }
-  if(!_waWin)window.location.href='https://wa.me/?text='+encodeURIComponent(texto);
+  setTimeout(()=>{if(!_waWin||_waWin.closed)window.location.href='https://wa.me/?text='+encodeURIComponent(texto);},800);
   reservarSiToca(); guardarHist();
   toast('📥 Imagen descargada · adjúntala en WhatsApp');
 }
