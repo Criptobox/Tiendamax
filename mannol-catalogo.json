@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-20T19:56:37Z",
+ "actualizado": "2026-12-26T16:48:46Z",
  "origen": "https://mannollubricantes21-lang.github.io/Mannol/",
  "total": 47,
  "productos": [
@@ -118,7 +118,7 @@
    "nombre": "MANNOL 20w50 5L",
    "precio": 25,
    "precioMoneda": "USD",
-   "stock": 52,
+   "stock": 50,
    "categoria": "Aceites de Motor",
    "foto": "https://raw.githubusercontent.com/mannollubricantes21-lang/Mannol/main/product-images/1796065642513-h4gebt-thumb.webp",
    "descripcion": ""
@@ -228,7 +228,7 @@
    "nombre": "MANNOL G11 5L",
    "precio": 15,
    "precioMoneda": "USD",
-   "stock": 9,
+   "stock": 8,
    "categoria": "Refrigerante",
    "foto": "https://raw.githubusercontent.com/mannollubricantes21-lang/Mannol/main/product-images/1796066157093-8es4bh-thumb.webp",
    "descripcion": ""
