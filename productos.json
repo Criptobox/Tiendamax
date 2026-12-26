@@ -1372,18 +1372,35 @@
     "id": 1778212537706,
     "nombre": "Mannol Antifreeze AG11 (- 40 °c) Longterm 4011. 5L",
     "precioActual": 15,
+    "precioOriginal": 0,
+    "descuento": 0,
     "imagen": "https://tiendamax.org/imagenes/img_1778212537706.webp",
+    "imagenes": [
+      "https://tiendamax.org/imagenes/img_1778212537706.webp"
+    ],
     "categoria": "LUBRICANTES",
     "subcategoria": "REFRIGERANTES",
-    "stock": 24,
+    "stock": 23,
     "masVendido": false,
     "usado": false,
+    "slug": "mannol-ag11-4011-5l",
+    "comision": 0.75,
+    "comisionMoneda": "USD",
+    "almacenId": "alm_1796605239010",
     "garantia": "",
     "devolucion": false,
-    "descuento": 0,
-    "slug": "mannol-ag11-4011-5l",
+    "rev": 1798311448403,
+    "specs": [
+      "💧 Contenido: 5 L",
+      "🌡️ Protege: -40 °C a +125 °C",
+      "✅ Listo para usar, sin diluir"
+    ],
+    "descripcion": "Para que el motor no se caliente: refrigerante Mannol Antifreeze AG11 Longterm 4011 5L azul, listo para usar sin diluir, 5 L. Protege de -40 °C a +125 °C; que el motor no se caliente: refrigerante azul listo para echar, sin mezclar.",
     "seoTitle": "Mannol Antifreeze AG11 (- 40 °c) Longterm 4011. 5L",
     "seoDescription": "Mannol Antifreeze AG11 Longterm 4011 5L 5 L en Cuba. Que el motor no se caliente: refrigerante azul listo para echar, sin mezclar con agua.",
+    "slugsAnteriores": [
+      "mannol-ag11-40-c-4011-5l"
+    ],
     "ficha": [
       {
         "k": "Marca",
@@ -1406,29 +1423,6 @@
         "v": "Refrigerantes"
       }
     ],
-    "idealPara": [
-      "Que el motor no se caliente: refrigerante azul listo para echar, sin mezclar con agua."
-    ],
-    "incluye": [
-      "1x Mannol Antifreeze AG11 ( - 40 °c) Longterm 4011. 5L"
-    ],
-    "slugsAnteriores": [
-      "mannol-ag11-40-c-4011-5l"
-    ],
-    "rev": 1797009775590,
-    "precioOriginal": 0,
-    "comision": 0.75,
-    "comisionMoneda": "USD",
-    "specs": [
-      "💧 Contenido: 5 L",
-      "🌡️ Protege: -40 °C a +125 °C",
-      "✅ Listo para usar, sin diluir"
-    ],
-    "imagenes": [
-      "https://tiendamax.org/imagenes/img_1778212537706.webp"
-    ],
-    "almacenId": "alm_1796605239010",
-    "descripcion": "Para que el motor no se caliente: refrigerante Mannol Antifreeze AG11 Longterm 4011 5L azul, listo para usar sin diluir, 5 L. Protege de -40 °C a +125 °C; que el motor no se caliente: refrigerante azul listo para echar, sin mezclar.",
     "caracteristicas": [
       {
         "t": "Envase de 5 L",
@@ -1442,6 +1436,12 @@
         "t": "Protege -40 °C a +125 °C",
         "d": "contra el frío y el sobrecalentamiento"
       }
+    ],
+    "idealPara": [
+      "Que el motor no se caliente: refrigerante azul listo para echar, sin mezclar con agua."
+    ],
+    "incluye": [
+      "1x Mannol Antifreeze AG11 ( - 40 °c) Longterm 4011. 5L"
     ]
   },
   {
