@@ -6,13 +6,13 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#0a0a0a">
 <title>Vale del Gestor — Tienda Max</title>
-<link rel="manifest" href="/vale-manifest.json">
-<link rel="icon" type="image/png" href="/iconos/vale-icon-192.png">
-<link rel="apple-touch-icon" href="/iconos/vale-icon-192.png">
+<link rel="manifest" href="vale-manifest.json">
+<link rel="icon" type="image/png" href="iconos/vale-icon-192.png">
+<link rel="apple-touch-icon" href="iconos/vale-icon-192.png">
 <!-- Fuentes locales: DM Sans, la misma letra que el panel. -->
-<link rel="preload" href="/fonts/dmsans-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/css/fonts.css?v=8b616cbe" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="/css/fonts.css?v=8b616cbe"></noscript>
+<link rel="preload" href="fonts/dmsans-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="css/fonts.css?v=8b616cbe" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="css/fonts.css?v=8b616cbe"></noscript>
 <script>
 /* Piel del panel (⚙️ Configuración → Estilo del panel): el vale se abre desde
    el panel y tiene que verse como él. Antes de pintar, para que no parpadee. */
@@ -196,7 +196,7 @@ input:focus,textarea:focus{border-color:var(--o)}
 <div class="hdr">
   <div style="display:flex;align-items:center;gap:10px">
     <a href="admin.html" onclick="return valeVolverAdmin()" title="Volver al admin" style="color:var(--text);text-decoration:none;font-size:22px;line-height:1;padding:4px 8px;margin-right:2px;border:1px solid var(--border);border-radius:9px">←</a>
-    <img class="logo" src="/iconos/icon-192.png" alt="TiendaMax" style="object-fit:cover">
+    <img class="logo" src="iconos/icon-192.png" alt="TiendaMax" style="object-fit:cover">
     <div>
       <div style="font-size:16px;font-weight:800">TiendaMax</div>
       <div style="font-size:11px;color:var(--muted)">Vale del gestor</div>
@@ -378,7 +378,7 @@ input:focus,textarea:focus{border-color:var(--o)}
       <div style="font-size:18px">🛍️ Elegir del catálogo</div>
       <button class="btn-act" style="width:auto;margin:0;padding:7px 14px" onclick="cerrarCatalogo()">Listo</button>
     </div>
-    <input type="text" id="catBuscar" placeholder="🔍 Buscar producto" oninput="renderCatalogo()" style="margin-bottom:10px;flex-shrink:0">
+    <input type="text" id="catBuscar" placeholder="🔍 Buscar producto" oninput="clearTimeout(window._catT);window._catT=setTimeout(renderCatalogo,180)" style="margin-bottom:10px;flex-shrink:0">
     <div class="chips" id="catChips" style="margin-bottom:6px;overflow-x:auto;flex-wrap:nowrap;flex-shrink:0;-webkit-overflow-scrolling:touch;padding-bottom:4px"></div>
     <div class="chips" id="catSubChips" style="margin-bottom:6px;overflow-x:auto;flex-wrap:nowrap;flex-shrink:0;-webkit-overflow-scrolling:touch;padding-bottom:4px;display:none"></div>
     <div id="catLista" style="overflow-y:auto;flex:1 1 auto;min-height:120px;margin-top:6px"><div class="hist-empty">Cargando catálogo…</div></div>
@@ -390,11 +390,11 @@ input:focus,textarea:focus{border-color:var(--o)}
 
 <!-- Firebase Auth: la cuenta del dueño. El historial y las reservas se
      guardan en /privado, que solo lee quien entra con ella. -->
-<script src="/js/auth.js?v=4c7b6472"></script>
+<script src="js/auth.js?v=4c7b6472"></script>
 <!-- Reservas: compartido con admin.html. Debe ir ANTES del script de
      la página para que TMReservas exista cuando se dibuja el vale. -->
-<script src="/js/qr-mini.js"></script>
-<script src="/js/reservas.js?v=fa4c9a84"></script>
+<script src="js/qr-mini.js"></script>
+<script src="js/reservas.js?v=fa4c9a84"></script>
 <script>
 let tasa = parseInt(localStorage.getItem('tasaMax')||'0')||0;
 // Margen sobre la tasa elToque (igual que la tienda: getTasaMN = tasaMN + margenMN).
@@ -1845,7 +1845,7 @@ function _precargarLogoVale(){
   _valeLogo = new Image();
   _valeLogo.onload = () => { try{ drawValeImg(); }catch(e){} };
   _valeLogo.onerror = () => { _valeLogo = null; };
-  _valeLogo.src = '/iconos/icon-512.png';
+  _valeLogo.src = 'iconos/icon-512.png';
 }
 
 // Enviar la imagen del vale directo por WhatsApp (el cliente la muestra al llegar).
@@ -1899,7 +1899,7 @@ async function abrirCatalogo(){
     // El lite trae todo lo que el vale usa (nombre, precio, stock,
     // categoría, almacén, comisión, tramos) y pesa la quinta parte que
     // productos.json entero; el detalle de cada ficha no hace falta aquí.
-    const r=await fetch('/productos-lite.json?t='+Date.now(),{signal:ctrl.signal});
+    let r=await fetch('productos-lite.json?t='+Date.now(),{signal:ctrl.signal}).catch(()=>null); if(!r||!r.ok) r=await fetch('https://tiendamax.org/productos-lite.json?t='+Date.now(),{signal:ctrl.signal});
     clearTimeout(t);
     if(!r.ok) throw new Error('http '+r.status);
     const data=await r.json();
@@ -1981,7 +1981,7 @@ function _catControl(p){
     <button class="btn-act" style="${b}" aria-label="Agregar uno más" onclick='catMas(${id})'>+</button></div>`;
 }
 
-function renderCatalogo(arriba){
+function _catRefrescar(id){const p=_catPorId(id);const fila=document.querySelector('[data-cat-id="'+CSS.escape(String(id))+'"]');if(!p||!fila){renderCatalogo();return;}const c=fila.querySelector('[data-cat-control]');if(c)c.innerHTML=_catControl(p);fila.style.borderColor=_catQty(id)?'#FF6B35':'';renderCatPie();} function renderCatalogo(arriba){
   const cont=document.getElementById('catLista');
   const lista=_catFiltrados();
   const scroll=cont.scrollTop;
@@ -1995,11 +1995,11 @@ function renderCatalogo(arriba){
     }
     const precio=Number(p.precioActual||0), disp=Number(p.stock)||0, q=_catQty(p.id);
     const foto=p.imagen?`<img src="${_catEsc(p.imagen)}" alt="" loading="lazy" width="48" height="48" style="width:48px;height:48px;border-radius:8px;object-fit:cover;flex-shrink:0;background:#1a1a1a">`:`<div style="width:48px;height:48px;border-radius:8px;flex-shrink:0;background:#1a1a1a"></div>`;
-    html+=`<div class="hist-item" style="display:flex;align-items:center;gap:10px;${q?'border-color:#FF6B35;':''}">
+    html+=`<div class="hist-item" data-cat-id="${_catEsc(String(p.id))}" style="display:flex;align-items:center;gap:10px;${q?'border-color:#FF6B35;':''}">
       ${foto}
       <div style="flex:1;min-width:0"><div style="font-size:13px;font-weight:600;line-height:1.25;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden">${_catEsc(p.nombre)}</div>
       <div style="font-size:12px;color:var(--green-light)">$${precio.toFixed(2)} USD <span style="color:${disp<=5?'#f5a524':'var(--muted)'}">· ${disp} disp.</span></div></div>
-      ${_catControl(p)}
+      <span data-cat-control>${_catControl(p)}</span>
     </div>`;
   });
   if(lista.length>200) html+=`<div class="hist-empty">Hay ${lista.length} — escribe en el buscador para acotar.</div>`;
@@ -2064,7 +2064,7 @@ function agregarProductoVale(nombre, precio, id){
     renderReservaPanel();
   }
   if(!document.getElementById('modalCatalogo').classList.contains('open')) toast('✅ '+nombre+' agregado'+(qty>1?(' (x'+qty+')'):''));
-  try{ if(document.getElementById('modalCatalogo').classList.contains('open')) renderCatalogo(); }catch(e){} autoSeleccionarAlmacenVale();
+  try{ if(document.getElementById('modalCatalogo').classList.contains('open')) _catRefrescar(id); }catch(e){} autoSeleccionarAlmacenVale();
 }
 
 // Quita UNA unidad de un producto del catálogo (el «−» de la hoja). A cero, la línea sale.
@@ -2089,7 +2089,7 @@ function quitarUnoProductoVale(nombre, precio, id){
   if(ya){ ya.cantidad=(Number(ya.cantidad)||1)-1; if(ya.cantidad<=0) _valeItems=_valeItems.filter(x=>x!==ya); }
   _valeReservaHecha=null;
   renderReservaPanel();
-  try{ if(document.getElementById('modalCatalogo').classList.contains('open')) renderCatalogo(); }catch(e){} autoSeleccionarAlmacenVale();
+  try{ if(document.getElementById('modalCatalogo').classList.contains('open')) _catRefrescar(id); }catch(e){} autoSeleccionarAlmacenVale();
 }
 
 /* ── Reserva ──────────────────────────────────────────────────────────────
@@ -2101,7 +2101,7 @@ function quitarItemVale(id){
   _valeItems=_valeItems.filter(x=>String(x.id)!==String(id));
   _valeReservaHecha=null;
   renderReservaPanel();
-  try{ if(document.getElementById('modalCatalogo').classList.contains('open')) renderCatalogo(); }catch(e){} autoSeleccionarAlmacenVale();
+  try{ if(document.getElementById('modalCatalogo').classList.contains('open')) _catRefrescar(id); }catch(e){} autoSeleccionarAlmacenVale();
 }
 
 function renderReservaPanel(){
