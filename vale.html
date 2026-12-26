@@ -1091,8 +1091,8 @@ function fd(){return new Date().toLocaleString('es-ES',{day:'2-digit',month:'2-d
 // ═══════════════════════════════════════════════
 // VALE VISUAL — canvas premium dark
 // ═══════════════════════════════════════════════
-let _valeTimer = null;
-function scheduleDrawVale(){ clearTimeout(_valeTimer); _valeTimer = setTimeout(drawValeImg, 200); }
+let _valeTimer = null; let _valeImgFile=null,_valeImgTimer=null; function _cacheValeImg(){clearTimeout(_valeImgTimer);_valeImgTimer=setTimeout(()=>{const c=document.getElementById('valeImgCanvas');if(!c||!c.width)return;try{c.toBlob(b=>{if(b)_valeImgFile=new File([b],'vale-tiendamax.png',{type:'image/png'});},'image/png');}catch(e){}},600);}
+function scheduleDrawVale(){ clearTimeout(_valeTimer); _valeTimer = setTimeout(()=>{drawValeImg();_cacheValeImg();},200); }
 
 function _vRR(ctx, x, y, w, h, r) {
   ctx.beginPath();
@@ -1843,7 +1843,7 @@ async function sincronizarAtencion(){
 let _valeLogo = null;
 function _precargarLogoVale(){
   _valeLogo = new Image();
-  _valeLogo.onload = () => { try{ drawValeImg(); }catch(e){} };
+  _valeLogo.onload = () => { try{ drawValeImg(); _cacheValeImg(); }catch(e){} };
   _valeLogo.onerror = () => { _valeLogo = null; };
   _valeLogo.src = 'iconos/icon-512.png';
 }
@@ -1858,7 +1858,7 @@ async function _enviarValeImagenWA(){
   const texto='🧾 Vale TiendaMax'+(cliente?(' — '+cliente):'')+'\n'+(_valeAlm
     ? '📍 Recoge en '+_valeAlm.nombre+(_valeAlm.direccion?': '+_valeAlm.direccion:'')+(_valeAlm.ubicacion?'\n🗺️ '+_valeAlm.ubicacion:'')+'\nMuestra este vale al recoger.'
     : '📍 Muestra este vale al llegar a la tienda.');
-  const blob=await new Promise(res=>c.toBlob(res,'image/png',0.95));
+  const blob=_valeImgFile||await new Promise(res=>c.toBlob(res,'image/png',0.95)); const _puedeCompartir=!!(blob&&navigator.canShare&&navigator.canShare({files:[new File([blob],'vale-tiendamax.png',{type:'image/png'})]})&&navigator.share); const _waWin=_puedeCompartir?null:window.open('https://wa.me/?text='+encodeURIComponent(texto),'_blank');
   if(blob){
     const file=new File([blob],'vale-tiendamax-'+Date.now()+'.png',{type:'image/png'});
     if(navigator.canShare && navigator.canShare({files:[file]}) && navigator.share){
@@ -1869,7 +1869,7 @@ async function _enviarValeImagenWA(){
     const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=file.name; a.click();
     setTimeout(()=>URL.revokeObjectURL(a.href),1000);
   }
-  window.open('https://wa.me/?text='+encodeURIComponent(texto),'_blank','noopener,noreferrer');
+  if(!_waWin)window.location.href='https://wa.me/?text='+encodeURIComponent(texto);
   reservarSiToca(); guardarHist();
   toast('📥 Imagen descargada · adjúntala en WhatsApp');
 }
