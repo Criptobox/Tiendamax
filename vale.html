@@ -760,7 +760,7 @@ function construirTextoVale(){
   L.push('');
   L.push(textoGarantias());
   if(v('vFecha')) L.push('📅 Fecha: '+v('vFecha'));
-  if(_valeVence()) L.push('🔒 Te lo guardamos hasta el '+fmtVence(_valeVence()));
+
   const tj=_valeProgramaTarjeta();
   if(tj){ L.push(''); L.push(tj.texto); }
   L.push('');
@@ -1212,7 +1212,7 @@ function totalValeTexto(){
   const d=_valeDescuento(), tot=_valeTotalMN();
   if(!usd) return cup ? fmtMN(tot)+' MN' : '—';
   return fmtUSD(Math.max(0,usd-d.usd))+' USD'+(d.mn?' − '+fmtMN(d.mn)+' MN de descuento':'')+(mens?' + '+fmtMN(mens)+' MN de mensajería':'')
-    +(cup?' (o '+fmtMN(tot)+' MN todo incluido)':'');
+    +(cup?' · '+fmtMN(tot)+' MN todo incluido':'');
 }
 /* La tasa a la que sale el vale: Yasmany y el mensajero la sacaban a mano
    (39.750 ÷ 75). Sale de los dos precios que ya están escritos, no de
@@ -1267,16 +1267,6 @@ function _pintarGarantiaInfo(gs){
     +(gs.some(x=>!x.enCatalogo)?' · El campo vale para lo escrito a mano.':'');
 }
 
-/* Hasta cuándo se guarda: el de la reserva si ya se hizo, si no el que tendrá. */
-function _valeVence(){
-  if(typeof TMReservas==='undefined') return 0;
-  const r=_reservaDelVale();
-  if(r) return TMReservas.venceDe(r);
-  return (_valeItems.length || _valeEscritosEnCatalogo().length) ? TMReservas.alCierre(Date.now()+TMReservas.horas()*3600000) : 0;
-}
-function fmtVence(ts){
-  try{ return new Date(ts).toLocaleString('es-ES',{weekday:'short',day:'numeric',month:'short',hour:'numeric',minute:'2-digit'}); }catch(e){ return ''; }
-}
 
 /* El nombre entero, achicando la letra y en hasta dos líneas: cortar el final
    es como se pierde el modelo («Loco M…»), lo único que lo separa de su hermano. */
@@ -1327,11 +1317,11 @@ function drawValeImg() {
   const alm = _valeAlm || null;                       // objeto = recoge; null/undefined = domicilio o sin decidir
   const recoge = !!alm;
   const domicilio = !recoge && !!direccion && direccion!=='—';
-  const vence = _valeVence();
+  
   const prog = _valeProgramaTarjeta();
   const tasaV = _valeTasa();
   const at = leerAten();
-  const atLineas = atenLineasHoy(at.lineas);   // el horario de hoy, igual que en WhatsApp
+  const atLineas = atenLineas(at.lineas);   // el horario completo por días, igual que en WhatsApp
   const wa = getNumeroTienda();
   const waTxt = '+'+wa.replace(/^(\d{2})(\d{4})(\d{4})$/,'$1 $2 $3');
 
@@ -1358,16 +1348,16 @@ function drawValeImg() {
   const hHead=200, hCli=132;
   const hProd=58+filas.reduce((a,f)=>a+f.h,0);
   const hayDesc=!!(dsc.mn||dsc.usd);
-  const extraTot=[usd&&dsc.mn, usd&&mens, usd&&totalCup].filter(Boolean).length;
+  const extraTot=[usd&&dsc.mn, usd&&mens].filter(Boolean).length; const mnGrande=!!(usd&&totalCup);
   const filasDesg=(mens||hayDesc) ? 1+(hayDesc?1:0)+(mens?1:0) : 0;
-  const hTot=34+(filasDesg?22+44*(filasDesg-1)+26:0)+(118+extraTot*38)+(tasaV?52:10);
+  const hTot=34+(filasDesg?22+44*(filasDesg-1)+26:0)+(118+extraTot*38+(mnGrande?76:0))+(tasaV?52:10);
   const hLugar=(recoge||domicilio) ? 30 + 54 + 40 + lugarL.length*38 + ((recoge&&alm.ubicacion)||domicilio?38:0) + 30 : 0;
-  const hVence=vence ? 26+76 : 0;
+  
   const hGar=conGar.length ? 26+92 : 0;
   const hTj=prog ? (prog.ya ? 30+262 : 30+246) : 0;
   const hAt=atL.length ? 40+50+atL.length*36 : 0;
   const hPie=34+120;
-  const H = P + 48 + hHead + 26 + hCli + 40 + hProd + hTot + hLugar + hVence + hGar + hTj + hAt + hPie + 48 + P;
+  const H = P + 48 + hHead + 26 + hCli + 40 + hProd + hTot + hLugar + hGar + hTj + hAt + hPie + 48 + P;
   canvas.height=H;
 
   // El alto de arriba es una cota: la tarjeta y el fondo se pintan al final,
@@ -1443,19 +1433,19 @@ function drawValeImg() {
   }
   const tg=ctx.createLinearGradient(M,y,W-M,y);
   tg.addColorStop(0,'rgba(234,88,12,.22)'); tg.addColorStop(.5,'rgba(249,115,22,.15)'); tg.addColorStop(1,'rgba(234,88,12,.10)');
-  // En grande los dólares (como se vende; los MN en grande asustan). La
+  // En grande los dólares y, justo debajo, el total en MN también en grande. La
   // mensajería se cobra en MN y va debajo, sin sumarla a los dólares.
-  const bh = 118 + extraTot*38;
+  const bh=118+extraTot*38+(mnGrande?76:0);
   _vRR(ctx,M,y,IW,bh,30); ctx.fillStyle=tg; ctx.fill(); ctx.strokeStyle='rgba(249,115,22,.45)'; ctx.lineWidth=2; ctx.stroke();
   ctx.textAlign='left'; ctx.fillStyle=C.nar2; ctx.font=F(800,23); ctx.fillText('TOTAL A PAGAR', M+34, y+52);
   ctx.fillStyle='#d4d4d8'; ctx.font=F(500,24); ctx.fillText(recoge?'Pagar al recoger':'Pagar al recibir', M+34, y+86);
   ctx.textAlign='right'; ctx.fillStyle='#fff'; ctx.font=F(800,58);
   ctx.fillText(usd ? fmtUSD(usd)+' USD' : (totalCup ? fmtMN(totalCup)+' MN' : '—'), W-M-34, y+80);
   // Dentro de la caja y legible: quien paga en MN (la mayoría) busca esta cifra.
-  let ly2=y+80;
+  let ly2=y+80; if(mnGrande){ ly2+=72; const mnTxt=fmtMN(totalCup)+' MN'; let mnFs=54; ctx.font=F(800,mnFs); while(mnFs>34&&ctx.measureText(mnTxt).width>IW-68){ mnFs-=2; ctx.font=F(800,mnFs); } const mnW=ctx.measureText(mnTxt).width; ctx.fillStyle=C.nar2; ctx.fillText(mnTxt,W-M-34,ly2); if(mnW<IW-320){ ctx.textAlign='left'; ctx.fillStyle=C.sub; ctx.font=F(600,23); ctx.fillText('todo incluido',M+34,ly2-6); ctx.textAlign='right'; } }
   if(usd && dsc.mn){ ly2+=38; ctx.fillStyle='#6ee7b7'; ctx.font=F(600,26); ctx.fillText('− '+fmtMN(dsc.mn)+' MN de descuento', W-M-34, ly2); }
   if(usd && mens){ ly2+=38; ctx.fillStyle='#fdba74'; ctx.font=F(600,26); ctx.fillText('+ '+fmtMN(mens)+' MN de mensajería', W-M-34, ly2); }
-  if(usd && totalCup){ ly2+=38; ctx.fillStyle='#fff'; ctx.font=F(700,28); ctx.fillText('o '+fmtMN(totalCup)+' MN'+(mens?' todo incluido':''), W-M-34, ly2); }
+  
   y+=bh;
   if(tasaV){ y+=40; ctx.textAlign='right'; ctx.fillStyle=C.sub; ctx.font=F(400,24); ctx.fillText('Tasa del vale: 1 USD = '+fmtMN(tasaV)+' MN', W-M-6, y); y+=12; }
   else y+=10;
@@ -1478,14 +1468,6 @@ function drawValeImg() {
     if(recoge && alm.ubicacion) ctx.fillText(_vWrap(ctx, 'Ubicación: '+alm.ubicacion, IW-140, 1)[0], tx, ly);
     else if(domicilio) ctx.fillText('Te escribimos para confirmar antes de que salga el mensajero', tx, ly);
     y+=h;
-  }
-
-  // ── 6. Hasta cuándo se le guarda ──
-  if(vence){
-    y+=26;
-    _vRR(ctx,M,y,IW,76,24); ctx.fillStyle='rgba(250,204,21,.08)'; ctx.fill(); ctx.strokeStyle='rgba(250,204,21,.30)'; ctx.lineWidth=2; ctx.stroke();
-    ctx.textAlign='left'; ctx.fillStyle='#fde68a'; ctx.font=F(700,25); ctx.fillText('🔒 Te lo guardamos hasta el '+fmtVence(vence), M+30, y+48);
-    y+=76;
   }
 
   // ── 7. Garantía ──
@@ -1774,28 +1756,28 @@ function atenClave(){ return (_valeAlm && _valeAlm.id) ? 'valeAtencion_'+_valeAl
      const ah=f.getHours()*60+f.getMinutes();
      return ah<ini || ah>=fin;
    }
-   function horarioHoy(){
+   function horarioAlmacen(){
       if(!_valeAlm) return '';
-      const d=new Date().getDay();
-      const dias=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
-      const h=(d===0||d===6)?String(_valeAlm.horarioSD||'').trim():String(_valeAlm.horarioLV||'').trim();
-      if(!h) return '';
-      if(_horarioCerrado(h)) return 'Horario de hoy ('+dias[d]+'): Cerrado';
-      return 'Horario de hoy ('+dias[d]+'): '+h;
+      const lineas=[], lv=String(_valeAlm.horarioLV||'').trim(), sd=String(_valeAlm.horarioSD||'').trim();
+      if(lv) lineas.push('Horario del almacén · lunes a viernes: '+lv);
+      if(sd) lineas.push('Horario del almacén · sábado y domingo: '+sd);
+    
+    
+      return lineas;
    }
-   // Las condiciones con el horario de hoy: la línea de horario guardada
-   // (que puede ser vieja, de otro almacén) se quita y se pone la de hoy.
+   // Las condiciones con el horario completo del almacén: la línea guardada
+   // (que puede ser vieja, de otro almacén) se quita y se ponen los dos tramos de días.
    // Es lo mismo que ya hacía textoAtencion() para WhatsApp; ahora la
    // imagen del vale y la vista previa usan la misma lista.
-   function atenLineasHoy(lineas){
-     const hoy=horarioHoy();
-     if(!hoy) return (lineas||[]).slice();
-     const sinHorario=(lineas||[]).filter(l=>!/^(horarios?\s+de\s+atenci[oó]n|horario\s+de\s+hoy)/i.test(String(l).trim()));
-     return [hoy].concat(sinHorario);
+   function atenLineas(lineas){
+     const horario=horarioAlmacen();
+     if(!horario||!horario.length) return (lineas||[]).slice();
+     const sinHorario=(lineas||[]).filter(l=>!/^(horarios?\s+de\s+atenci[oó]n|horario\s+(de\s+hoy|del\s+almacén))/i.test(String(l).trim()));
+     return horario.concat(sinHorario);
    }
       function textoAtencion(){
   const a=leerAten();
-         return (a.titulo?a.titulo+'\n':'')+atenLineasHoy(a.lineas).map(l=>'• '+l).join('\n');
+         return (a.titulo?a.titulo+'\n':'')+atenLineas(a.lineas).map(l=>'• '+l).join('\n');
 }
 function renderAtencion(editando){
   const box=document.getElementById('atencionBox'); if(!box) return;
@@ -1810,7 +1792,7 @@ function renderAtencion(editando){
     return;
   }
   box.innerHTML='<div class="aten-hdr"><div class="aten-tit">'+_escA(a.titulo||'Condiciones')+'</div><button class="aten-edit" onclick="renderAtencion(true)">✏️ Editar</button></div>'
-    +'<ul class="aten-lista">'+atenLineasHoy(a.lineas).map(l=>'<li>'+_escA(l)+'</li>').join('')+'</ul>';
+    +'<ul class="aten-lista">'+atenLineas(a.lineas).map(l=>'<li>'+_escA(l)+'</li>').join('')+'</ul>';
 }
 function _guardarAtenLocal(a){
   try{ localStorage.setItem(atenClave(), JSON.stringify(a)); return true; }
