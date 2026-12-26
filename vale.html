@@ -332,7 +332,7 @@ input:focus,textarea:focus{border-color:var(--o)}
     </div>
     <div style="padding:0 14px 14px">
       <canvas id="valeImgCanvas" onclick="enviarValeImagenWA()" title="Toca para enviar por WhatsApp"></canvas>
-      <button class="btn-dl-vale" style="background:linear-gradient(135deg,#25D366,#1da851);border-color:#1da851;color:#fff" onclick="enviarValeImagenWA()">📱 Enviar imagen por WhatsApp</button><a id="waTextoLink" class="btn btn-full" style="display:block;text-align:center;text-decoration:none;margin-top:8px;background:#128C4B;color:#fff" href="https://wa.me/" target="_blank" rel="noopener">Abrir WhatsApp con el texto</a>
+      <button class="btn-dl-vale" style="background:linear-gradient(135deg,#25D366,#1da851);border-color:#1da851;color:#fff" onclick="enviarValeImagenWA()">📱 Enviar imagen por WhatsApp</button><a id="waTextoLink" class="btn btn-full" style="display:block;text-align:center;text-decoration:none;margin-top:8px;background:#128C4B;color:#fff" href="https://wa.me/" target="_blank" rel="noopener" onclick="try{this.href='https://wa.me/?text='+encodeURIComponent(construirTextoVale());}catch(e){}">Abrir WhatsApp con el texto</a>
     </div>
   </div>
 
