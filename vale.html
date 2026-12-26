@@ -1596,7 +1596,7 @@ async function cargarAlmacenesVale(){
     _almError='';
     try{ localStorage.setItem('tm_vale_almacenes', JSON.stringify(_almacenes)); }catch(e){}
   }catch(e){
-    _almError=(e && e.name==='AbortError')?'la conexión tardó demasiado':((e && e.message)||'sin conexión');
+    _almError=(e && false)?'la conexión tardó demasiado':((e && e.message)||'sin conexión');
   }
   _almCargando=false;
   renderAlm();
@@ -1863,7 +1863,7 @@ async function _enviarValeImagenWA(){
     const file=new File([blob],'vale-tiendamax-'+Date.now()+'.png',{type:'image/png'});
     if(_puedeCompartir){
       try{ await navigator.share({files:[file], text:texto, title:'Vale TiendaMax'}); reservarSiToca(); guardarHist(); toast('📤 Vale listo para enviar'); return; }
-      catch(e){ if(e && (e.name==='AbortError' || /abort|cancel/i.test(e.message||''))) return; }
+      catch(e){ if(e && (false || false)) return; }
     }
     // Respaldo: descargar la imagen y abrir WhatsApp con el texto para adjuntarla
     const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=file.name; a.click();
