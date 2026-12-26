@@ -1,6 +1,6 @@
 {
-  "actualizado": "2026-12-25T17:30:29.596454+00:00",
-  "fecha": "2026-12-25",
+  "actualizado": "2026-12-26T16:47:08.284511+00:00",
+  "fecha": "2026-12-26",
   "fuentes": [
     "revolico",
     "porlalivre",
@@ -10,7 +10,7 @@
   "resumen": {
     "vigilados": 8,
     "encimaMercado": 0,
-    "bajadasComp": 1,
+    "bajadasComp": 2,
     "sinDatos": 0
   },
   "productos": [
@@ -30,12 +30,6 @@
         "texto": "Precio competitivo respecto al mercado"
       },
       "historial": [
-        {
-          "fecha": "2026-12-12",
-          "mediana": 640.0,
-          "min": 600.0,
-          "tu": 565.0
-        },
         {
           "fecha": "2026-12-13",
           "mediana": 640.0,
@@ -110,6 +104,12 @@
         },
         {
           "fecha": "2026-12-25",
+          "mediana": 610.0,
+          "min": 565.0,
+          "tu": 565.0
+        },
+        {
+          "fecha": "2026-12-26",
           "mediana": 610.0,
           "min": 565.0,
           "tu": 565.0
@@ -210,12 +210,6 @@
       },
       "historial": [
         {
-          "fecha": "2026-12-12",
-          "mediana": 115.0,
-          "min": 115.0,
-          "tu": 115.0
-        },
-        {
           "fecha": "2026-12-13",
           "mediana": 115.0,
           "min": 115.0,
@@ -292,6 +286,12 @@
           "mediana": 115.0,
           "min": 115.0,
           "tu": 115.0
+        },
+        {
+          "fecha": "2026-12-26",
+          "mediana": 115.0,
+          "min": 115.0,
+          "tu": 115.0
         }
       ],
       "muestras": [
@@ -328,18 +328,12 @@
         "mediana": 100.0,
         "n": 19
       },
-      "deltaAyerMediana": -20.0,
+      "deltaAyerMediana": 0.0,
       "estado": "competitivo",
       "sugerencia": {
         "texto": "Precio competitivo respecto al mercado"
       },
       "historial": [
-        {
-          "fecha": "2026-12-12",
-          "mediana": 127.5,
-          "min": 51.0,
-          "tu": 75.0
-        },
         {
           "fecha": "2026-12-13",
           "mediana": 125.0,
@@ -414,6 +408,12 @@
         },
         {
           "fecha": "2026-12-25",
+          "mediana": 100.0,
+          "min": 75.0,
+          "tu": 75.0
+        },
+        {
+          "fecha": "2026-12-26",
           "mediana": 100.0,
           "min": 75.0,
           "tu": 75.0
@@ -603,21 +603,15 @@
       "convertidos": 0,
       "mercado": {
         "min": 78.0,
-        "mediana": 115.0,
+        "mediana": 110.0,
         "n": 14
       },
-      "deltaAyerMediana": 0.0,
+      "deltaAyerMediana": -5.0,
       "estado": "competitivo",
       "sugerencia": {
         "texto": "Precio competitivo respecto al mercado"
       },
       "historial": [
-        {
-          "fecha": "2026-12-12",
-          "mediana": 110.0,
-          "min": 78.0,
-          "tu": 105.0
-        },
         {
           "fecha": "2026-12-13",
           "mediana": 110.0,
@@ -695,6 +689,12 @@
           "mediana": 115.0,
           "min": 78.0,
           "tu": 105.0
+        },
+        {
+          "fecha": "2026-12-26",
+          "mediana": 110.0,
+          "min": 78.0,
+          "tu": 105.0
         }
       ],
       "muestras": [
@@ -754,6 +754,15 @@
         },
         {
           "fuente": "revolico",
+          "titulo": "105 USD Cargador vevor 6,12 y 24 v 30 A",
+          "precio": 105.0,
+          "url": "https://www.revolico.com/item/cargador-vevor-612-y-24-v-30-a-58370815",
+          "dias": null,
+          "moneda": "USD",
+          "orig": 105.0
+        },
+        {
+          "fuente": "revolico",
           "titulo": "115 USD Cargador VEVOR 6v, 12v y 24v, 30A Cargador VEVOR 6v, 12v y 24v, 30A. * Potencia de",
           "precio": 115.0,
           "url": "https://www.revolico.com/item/cargador-vevor-6v-12v-y-24v-30a-cargador-vevor-6v-12v-y-24v-30a-potencia-de-carga-de-hasta-30-a-con-corriente-y-58660292",
@@ -766,15 +775,6 @@
           "titulo": "115 USD Cargador VEVOR 6v, 12v y 24v, 30A",
           "precio": 115.0,
           "url": "https://www.revolico.com/item/cargador-vevor-6v-12v-y-24v-30a-57594667",
-          "dias": null,
-          "moneda": "USD",
-          "orig": 115.0
-        },
-        {
-          "fuente": "revolico",
-          "titulo": "115 USD Cargador vevor 6,12 y 24 v 30 A",
-          "precio": 115.0,
-          "url": "https://www.revolico.com/item/cargador-vevor-612-y-24-v-30-a-58370815",
           "dias": null,
           "moneda": "USD",
           "orig": 115.0
@@ -846,12 +846,6 @@
       },
       "historial": [
         {
-          "fecha": "2026-12-12",
-          "mediana": 60.0,
-          "min": 60.0,
-          "tu": 45.0
-        },
-        {
           "fecha": "2026-12-13",
           "mediana": 60.0,
           "min": 60.0,
@@ -925,6 +919,12 @@
         },
         {
           "fecha": "2026-12-25",
+          "mediana": 60.0,
+          "min": 60.0,
+          "tu": 45.0
+        },
+        {
+          "fecha": "2026-12-26",
           "mediana": 60.0,
           "min": 60.0,
           "tu": 45.0
@@ -952,21 +952,15 @@
       "convertidos": 0,
       "mercado": {
         "min": 45.0,
-        "mediana": 67.0,
-        "n": 10
+        "mediana": 65.0,
+        "n": 11
       },
-      "deltaAyerMediana": 0.0,
+      "deltaAyerMediana": -2.0,
       "estado": "competitivo",
       "sugerencia": {
         "texto": "Precio competitivo respecto al mercado"
       },
       "historial": [
-        {
-          "fecha": "2026-12-12",
-          "mediana": 67.0,
-          "min": 45.0,
-          "tu": 65.0
-        },
         {
           "fecha": "2026-12-13",
           "mediana": 67.0,
@@ -1044,6 +1038,12 @@
           "mediana": 67.0,
           "min": 45.0,
           "tu": 65.0
+        },
+        {
+          "fecha": "2026-12-26",
+          "mediana": 65.0,
+          "min": 45.0,
+          "tu": 65.0
         }
       ],
       "muestras": [
@@ -1064,6 +1064,15 @@
           "dias": null,
           "moneda": "USD",
           "orig": 45.0
+        },
+        {
+          "fuente": "revolico",
+          "titulo": "50 USD Interruptor transferencia automática ATS SACO 3 polos 100 A $50 USD",
+          "precio": 50.0,
+          "url": "https://www.revolico.com/item/interruptor-transferencia-automatica-ats-saco-3-polos-100-a-50-usd-59816890",
+          "dias": null,
+          "moneda": "USD",
+          "orig": 50.0
         },
         {
           "fuente": "revolico",
@@ -1159,12 +1168,6 @@
       },
       "historial": [
         {
-          "fecha": "2026-12-12",
-          "mediana": 110.0,
-          "min": 96.96,
-          "tu": 110.0
-        },
-        {
           "fecha": "2026-12-13",
           "mediana": 110.0,
           "min": 96.96,
@@ -1238,6 +1241,12 @@
         },
         {
           "fecha": "2026-12-25",
+          "mediana": 110.0,
+          "min": 96.96,
+          "tu": 110.0
+        },
+        {
+          "fecha": "2026-12-26",
           "mediana": 110.0,
           "min": 96.96,
           "tu": 110.0
@@ -1383,12 +1392,6 @@
       },
       "historial": [
         {
-          "fecha": "2026-12-12",
-          "mediana": 145.0,
-          "min": 115.0,
-          "tu": 120.0
-        },
-        {
           "fecha": "2026-12-13",
           "mediana": 145.0,
           "min": 115.0,
@@ -1462,6 +1465,12 @@
         },
         {
           "fecha": "2026-12-25",
+          "mediana": 120.0,
+          "min": 115.0,
+          "tu": 120.0
+        },
+        {
+          "fecha": "2026-12-26",
           "mediana": 120.0,
           "min": 115.0,
           "tu": 120.0
