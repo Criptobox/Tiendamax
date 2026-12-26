@@ -1858,7 +1858,7 @@ async function _enviarValeImagenWA(){
   const texto='🧾 Vale TiendaMax'+(cliente?(' — '+cliente):'')+'\n'+(_valeAlm
     ? '📍 Recoge en '+_valeAlm.nombre+(_valeAlm.direccion?': '+_valeAlm.direccion:'')+(_valeAlm.ubicacion?'\n🗺️ '+_valeAlm.ubicacion:'')+'\nMuestra este vale al recoger.'
     : '📍 Muestra este vale al llegar a la tienda.');
-  const blob=_valeImgFile||await new Promise(res=>c.toBlob(res,'image/png',0.95)); const _puedeCompartir=!!(/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)&&blob&&navigator.canShare&&navigator.canShare({files:[new File([blob],'vale-tiendamax.png',{type:'image/png'})]})&&navigator.share); const _waWin=_puedeCompartir?null:window.open('https://wa.me/?text='+encodeURIComponent(texto),'_blank');
+  const blob=_valeImgFile||await new Promise(res=>c.toBlob(res,'image/png',0.95)); const _puedeCompartir=!!(/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)&&blob&&navigator.canShare&&navigator.canShare({files:[new File([blob],'vale-tiendamax.png',{type:'image/png'})]})&&navigator.share); const _waWin=_puedeCompartir?null:(function(){const a=document.createElement('a');a.href='https://wa.me/?text='+encodeURIComponent(texto);a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove();return a;})();
   if(blob){
     const file=new File([blob],'vale-tiendamax-'+Date.now()+'.png',{type:'image/png'});
     if(_puedeCompartir){
@@ -1869,7 +1869,7 @@ async function _enviarValeImagenWA(){
     const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=file.name; a.click();
     setTimeout(()=>URL.revokeObjectURL(a.href),1000);
   }
-  setTimeout(()=>{if(!_waWin||_waWin.closed)window.location.href='https://wa.me/?text='+encodeURIComponent(texto);},800);
+  setTimeout(()=>{if(!_waWin||(_waWin.closed!==undefined&&_waWin.closed))window.location.href='https://wa.me/?text='+encodeURIComponent(texto);},800);
   reservarSiToca(); guardarHist();
   toast('📥 Imagen descargada · adjúntala en WhatsApp');
 }
