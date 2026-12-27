@@ -57,29 +57,60 @@ a.mock-back{display:grid;place-items:center;text-decoration:none}
 a.mock-btn{display:inline-flex;align-items:center;text-decoration:none}
 a.mnu-x{display:grid;place-items:center;text-decoration:none}
 #view-inicio .acc-cab a.acc-ver{display:inline-flex;align-items:center;gap:3px;padding:6px 2px;color:#a78bfa;font-size:13px;font-weight:700}
-/* ── El vale, tal cual lo ve el cliente ── */
-.vale-ticket{background:linear-gradient(180deg,#191824,#121119);border:1px solid rgba(255,255,255,.1);border-radius:22px;padding:18px;box-shadow:0 18px 40px -24px #000}
-.vale-cab{display:flex;align-items:center;gap:10px}
-.vale-logo{width:42px;height:42px;border-radius:12px;flex:none;display:grid;place-items:center;background:linear-gradient(135deg,#FFA265,#F05A20);color:#fff;font-weight:900;font-size:17px}
-.vale-marca b{display:block;color:#fff;font-size:14px;letter-spacing:.06em}
-.vale-marca small{display:block;color:var(--muted);font-size:11px;margin-top:1px}
-.vale-chip{margin-left:auto;font-size:10.5px;font-weight:800;color:#ffb08a;background:rgba(255,107,53,.12);border:1px solid rgba(255,107,53,.35);border-radius:999px;padding:4px 9px;white-space:nowrap}
-.vale-meta{font-size:11px;color:var(--muted);letter-spacing:.04em;margin:14px 0 4px}
-.vale-meta b{color:#fff}
-.vale-fila{display:flex;justify-content:space-between;gap:12px;align-items:baseline;padding:9px 0;border-top:1px solid rgba(255,255,255,.06);font-size:12.5px}
-.vale-fila>span{color:var(--muted);font-size:10.5px;font-weight:800;letter-spacing:.08em}
-.vale-fila>b{color:#fff;font-size:13px;text-align:right;flex:none}
-.vale-fila .nom{flex:1;min-width:0}
-.vale-fila .nom{color:#e8e6f0;font-size:12.5px;font-weight:600;letter-spacing:0;text-transform:none}
-.vale-items-h{font-size:10.5px;font-weight:800;letter-spacing:.1em;color:var(--gold);margin:12px 0 2px}
-.vale-total{background:rgba(255,107,53,.09);border:1px solid rgba(255,107,53,.3);border-radius:16px;padding:13px 14px;margin-top:12px}
-.vale-total span{display:block;font-size:10.5px;font-weight:800;letter-spacing:.12em;color:#ffb08a}
-.vale-total b{display:block;font-size:29px;font-weight:900;color:#fff;letter-spacing:-.02em;line-height:1.15;margin-top:2px}
-.vale-total small{display:block;font-size:12px;font-weight:700;color:var(--gold);margin-top:1px}
-.vale-line{font-size:12px;color:var(--muted);margin-top:11px}
-.vale-recoge{font-size:12.5px;font-weight:800;letter-spacing:.06em;color:var(--gold)}
-.vale-cond{font-size:11.5px;line-height:1.5;color:#8b87a0;margin-top:8px}
-.vale-verde{background:rgba(34,197,94,.14);border:1px solid rgba(34,197,94,.32);color:#5ee59b;border-radius:12px;padding:10px 12px;text-align:center;font-size:12.5px;font-weight:800;margin-top:13px}
+/* ── El vale, tal cual lo ve el cliente (tarjetas separadas, foto 2) ── */
+.v-card{background:linear-gradient(180deg,#1a1926,#141320);border:1px solid rgba(255,255,255,.08);border-radius:20px;padding:16px;margin-bottom:12px;position:relative;overflow:hidden}
+.v-cab{display:flex;align-items:center;gap:13px;border-bottom:2px solid rgba(255,107,53,.85);padding:15px 16px}
+.v-logo{flex:none;line-height:0}
+.v-marca b{display:block;color:#fff;font-size:22px;font-weight:800;letter-spacing:.01em;line-height:1.1}
+.v-marca small{display:block;color:#9a97a8;font-size:13.5px;margin-top:2px}
+.v-divv{width:1px;align-self:stretch;background:rgba(255,255,255,.18);margin-left:auto}
+.v-cod{text-align:right;flex:none}
+.v-cod>small{display:block;color:#8f8ba0;font-size:10px;font-weight:700;letter-spacing:.16em}
+.v-cod>b{display:block;color:#fff;font-size:18px;font-weight:800;margin-top:1px}
+.v-fecha{display:flex;gap:5px;align-items:center;justify-content:flex-end;color:#9a97a8;font-size:12px;margin-top:3px}
+.v-dos{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.v-dato{margin-bottom:0;padding:13px 15px}
+.v-lbl{font-size:11px;font-weight:700;letter-spacing:.1em;color:#8f8ba0}
+.v-cliente{font-size:21px;font-weight:800;color:#FF8A3D;margin-top:3px;letter-spacing:.02em}
+.v-atiende{display:flex;gap:11px;align-items:center}
+.v-ico-circ{width:40px;height:40px;border-radius:50%;background:rgba(255,122,26,.16);color:#FF8A3D;display:grid;place-items:center;flex:none}
+.v-nombre{font-size:19px;font-weight:800;color:#fff;margin-top:2px}
+.v-prod-cab{display:flex;align-items:center;gap:9px;color:#a78bfa}
+.v-prod-cab>span{color:#b7b3c6;font-weight:800;letter-spacing:.1em;font-size:12px;flex:1}
+.v-cant{background:linear-gradient(180deg,#7c3aed,#5b21b6);color:#fff;font-weight:800;font-size:13px;border-radius:999px;padding:4px 12px}
+.v-prod{display:flex;gap:14px;align-items:center;background:#0f0e17;border:1px solid rgba(255,255,255,.06);border-radius:16px;padding:12px;margin-top:12px}
+.v-foto{width:62px;height:90px;flex:none;line-height:0}
+.v-prod-nom{flex:1;min-width:0;color:#fff;font-size:17.5px;font-weight:650;line-height:1.3}
+.v-prod-pre{color:#8f8ba0;font-size:13px;margin-top:6px;font-weight:600}
+.v-prod-total{font-size:31px;font-weight:900;color:#fff;flex:none}
+.v-total{display:flex;align-items:center;gap:14px;background:linear-gradient(100deg,#3d1607,#2a0e04 60%,#1d0a03);border:1.5px solid rgba(255,122,26,.75);box-shadow:0 0 26px -8px rgba(255,107,53,.55),inset 0 0 22px rgba(255,107,53,.12);border-radius:20px;padding:16px;margin-bottom:12px;position:relative;overflow:hidden}
+.v-total::after{content:'';position:absolute;right:-46px;top:-56px;width:176px;height:176px;border-radius:50%;background:rgba(255,150,60,.16)}
+.v-total>*{position:relative;z-index:1}
+.v-total-ico{width:46px;height:46px;border-radius:13px;background:linear-gradient(135deg,#FF9A3D,#F05A20);display:grid;place-items:center;flex:none;color:#571f06}
+.v-total-lbl{color:#FF8A3D;font-weight:800;font-size:15.5px;letter-spacing:.04em;white-space:nowrap}
+.v-total-sub{color:#d8c9bd;font-size:13.5px;margin-top:2px;white-space:nowrap}
+.v-total-div{width:1px;align-self:stretch;background:rgba(255,150,80,.4);flex:none}
+.v-total-monto{text-align:right;flex:1;min-width:0}
+.v-total-monto b{font-size:33px;font-weight:900;color:#fff;letter-spacing:-.02em;white-space:nowrap}
+.v-mn{display:inline-block;margin-top:4px;color:#F5B544;font-weight:800;font-size:13.5px;border:1px solid rgba(245,181,68,.45);background:rgba(60,35,5,.55);border-radius:999px;padding:3px 11px}
+.v-tasa-wrap{text-align:center;margin-bottom:12px}
+.v-tasa{display:inline-flex;gap:9px;align-items:center;background:#191824;border:1px solid rgba(255,255,255,.09);border-radius:999px;padding:9px 16px;color:#cfcbdd;font-size:13.5px}
+.v-tasa svg{color:#9a97a8;flex:none}
+.v-recoge{display:flex;gap:13px;align-items:center;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(180deg,#1a1926,#141320);background-size:38px 38px,38px 38px,auto}
+.v-recoge-lbl{font-size:11px;font-weight:700;letter-spacing:.1em;color:#8f8ba0}
+.v-vedado{color:#FF8A3D;font-size:21px;font-weight:800;margin-top:2px}
+.v-dir{color:#9a97a8;font-size:13.5px;margin-top:2px}
+.v-pin-grande{margin-left:auto;flex:none;line-height:0}
+.v-aten-cab{display:flex;gap:10px;align-items:center;color:#FF8A3D;font-weight:800;font-size:13.5px;letter-spacing:.03em}
+.v-info{width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,#FF9A3D,#F05A20);color:#fff;display:grid;place-items:center;font-weight:900;font-style:italic;font-size:15px;flex:none}
+.v-cond{list-style:none;margin-top:10px}
+.v-cond li{position:relative;padding-left:16px;font-size:13.5px;line-height:1.5;color:#d8d5e2;margin-top:6px}
+.v-cond li::before{content:'';position:absolute;left:0;top:8px;width:7px;height:7px;border-radius:50%;background:#FF8A3D}
+.v-verde{display:flex;gap:13px;align-items:center;background:linear-gradient(100deg,#0d3520,#0a2417 65%,#071a10);border:1px solid rgba(46,204,113,.4);border-radius:18px;padding:14px 16px}
+.v-check{width:46px;height:46px;border-radius:50%;background:linear-gradient(160deg,#3ddc84,#159a5c);display:grid;place-items:center;flex:none;color:#fff;box-shadow:0 0 18px -4px rgba(46,220,140,.7)}
+.v-verde b{display:block;color:#7de8ae;font-size:15px;line-height:1.3}
+.v-verde small{display:flex;gap:6px;align-items:center;color:#cfd8d2;font-size:12px;margin-top:3px}
+@media(max-width:430px){.v-marca b{font-size:18px}.v-cod>b{font-size:14.5px}.v-fecha{font-size:10.5px}.v-total-monto b{font-size:26px}.v-prod-nom{font-size:15.5px}.v-foto{width:50px;height:74px}.v-total-lbl{font-size:13.5px}.v-total{gap:10px;padding:13px}}
 
 /* Accesos: rejilla y tarjeta (la v2 pone colores, radios y tamaños) */
 .acc .mnu-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
@@ -615,24 +646,60 @@ a.mnu-x{display:grid;place-items:center;text-decoration:none}
 
       <div class="view pre-view" id="view-vale">
         <div class="mock-cab"><a class="mock-back" href="#view-inicio" aria-label="Volver a Inicio">‹</a><div><div class="mock-tit">Vale</div><div class="mock-desc" style="margin:2px 0 0">Así lo ve el cliente, tal cual sale de tu panel.</div></div></div>
-        <div class="vale-ticket">
-          <div class="vale-cab">
-            <span class="vale-logo" aria-hidden="true">M</span>
-            <div class="vale-marca"><b>TIENDAMAX</b><small>tiendamax.org</small></div>
-            <span class="vale-chip">TM-KMYF6Z</span>
-          </div>
-          <div class="vale-meta">VALE <b>TM-KMYF6Z</b> · 27/12/2026, 10:46 a. m.</div>
-          <div class="vale-fila"><span>CLIENTE</span><b>JORGE</b></div>
-          <div class="vale-fila"><span>TE ATIENDE</span><b>JULIO</b></div>
-          <div class="vale-items-h">TU PEDIDO</div>
-          <div class="vale-fila"><span class="nom">2 × Aceite de Transmisión Optimus 80W-90 GL-5 (946 ml)</span><b>$18</b></div>
-          <div class="vale-total"><span>TOTAL A PAGAR</span><b>$18 USD</b><small>o 17.820 MN</small></div>
-          <div class="vale-line">Tasa del vale: 1 USD = 990 MN</div>
-          <div class="vale-line vale-recoge">RECOGER EN VEDADO</div>
-          <p class="vale-cond">Revisa tu pedido antes de pagar. Pagas al recoger, en USD o en MN a la tasa del vale. Presenta este vale al recoger.</p>
-          <div class="vale-verde">✓ Lo revisas antes de pagar · pagas al recoger</div>
+
+        <div class="v-card v-cab">
+          <span class="v-logo" aria-hidden="true"><svg viewBox="0 0 40 40" width="54" height="54"><defs><linearGradient id="vLogoG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFA265"/><stop offset="1" stop-color="#F05A20"/></linearGradient></defs><rect width="40" height="40" rx="11" fill="url(#vLogoG)"/><path d="M13 17h14l1 11a3 3 0 0 1-3 3.4H15A3 3 0 0 1 12 28z" fill="#fff" opacity=".95"/><path d="M16.5 17v-2.2a3.5 3.5 0 0 1 7 0V17" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/><text x="20" y="27.5" text-anchor="middle" font-size="9" font-weight="900" fill="#E8501C">M</text></svg></span>
+          <div class="v-marca"><b>TIENDAMAX</b><small>tiendamax.org</small></div>
+          <span class="v-divv" aria-hidden="true"></span>
+          <div class="v-cod"><small>VALE</small><b>TM-KMYF6Z</b><span class="v-fecha"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>27/12/2026, 10:46</span></div>
         </div>
-        <div class="mock-fila" style="margin-top:12px"><b>Este es el diseño del vale<small>El mismo que ve el cliente en su teléfono</small></b><a class="mock-btn" href="#view-inicio">Volver a Inicio</a></div>
+
+        <div class="v-dos">
+          <div class="v-card v-dato"><div class="v-lbl">CLIENTE</div><div class="v-cliente">JORGE</div></div>
+          <div class="v-card v-dato v-atiende"><span class="v-ico-circ" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18M7.5 14.5h2M11 14.5h2M14.5 14.5h2"/></svg></span><div><div class="v-lbl">TE ATIENDE</div><div class="v-nombre">JULIO</div></div></div>
+        </div>
+
+        <div class="v-card">
+          <div class="v-prod-cab"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3l8 4.4v9.2L12 21l-8-4.4V7.4z"/><path d="M4 7.4l8 4.4 8-4.4M12 11.8V21"/></svg><span>PRODUCTOS</span><span class="v-cant">2x</span></div>
+          <div class="v-prod">
+            <span class="v-foto" aria-hidden="true"><svg viewBox="0 0 80 110" width="62" height="90"><defs><linearGradient id="vBotG" x1="0" x2="1"><stop offset="0" stop-color="#9aa0a8"/><stop offset=".35" stop-color="#dde1e6"/><stop offset=".62" stop-color="#8f959d"/><stop offset="1" stop-color="#c9ced4"/></linearGradient></defs><rect x="32" y="3" width="16" height="11" rx="2" fill="#1c1c22"/><path d="M34 14h12l3.5 9C58 26 62 31 62 40v57a8 8 0 0 1-8 8H26a8 8 0 0 1-8-8V40c0-9 4-14 12.5-17z" fill="url(#vBotG)" stroke="#6d7278" stroke-width="1.5"/><rect x="25" y="44" width="30" height="50" rx="6" fill="#131318"/><text x="40" y="59" text-anchor="middle" font-size="8" font-weight="800" fill="#fff">OPTIMUS</text><text x="40" y="71" text-anchor="middle" font-size="9" font-weight="800" fill="#fff">80W-90</text><text x="34" y="84" text-anchor="middle" font-size="9" font-weight="800" fill="#F5A623">GL-5</text><circle cx="48" cy="82" r="4" fill="none" stroke="#F5A623" stroke-width="1.6"/><rect x="23" y="22" width="5" height="68" rx="2.5" fill="#fff" opacity=".28"/></svg></span>
+            <div class="v-prod-nom">Aceite de Transmisión Optimus 80W-90 GL-5 (946 ml)<div class="v-prod-pre">$9 c/u</div></div>
+            <div class="v-prod-total">$18</div>
+          </div>
+        </div>
+
+        <div class="v-total">
+          <span class="v-total-ico" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M7 15h4"/></svg></span>
+          <div><div class="v-total-lbl">TOTAL A PAGAR</div><div class="v-total-sub">Pagar al recoger</div></div>
+          <span class="v-total-div" aria-hidden="true"></span>
+          <div class="v-total-monto"><b>$18 USD</b><br><span class="v-mn">o 17.820 MN</span></div>
+        </div>
+
+        <div class="v-tasa-wrap"><span class="v-tasa"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="6" y="3" width="12" height="18" rx="2.5"/><path d="M9 7.5h6"/><circle cx="9" cy="12" r="1" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1" fill="currentColor" stroke="none"/><circle cx="15" cy="12" r="1" fill="currentColor" stroke="none"/><circle cx="9" cy="15.5" r="1" fill="currentColor" stroke="none"/><circle cx="12" cy="15.5" r="1" fill="currentColor" stroke="none"/><circle cx="15" cy="15.5" r="1" fill="currentColor" stroke="none"/></svg>Tasa del vale: 1 USD = 990 MN</span></div>
+
+        <div class="v-card v-recoge">
+          <span class="v-ico-circ" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 21s-6.5-5.4-6.5-10.5a6.5 6.5 0 0 1 13 0C18.5 15.6 12 21 12 21z"/><circle cx="12" cy="10.5" r="2.4" fill="currentColor" stroke="none"/></svg></span>
+          <div><div class="v-recoge-lbl">RECOGER EN</div><div class="v-vedado">VEDADO</div><div class="v-dir">Calle 21 / 14 y 16</div></div>
+          <span class="v-pin-grande" aria-hidden="true"><svg width="42" height="52" viewBox="0 0 48 56"><ellipse cx="24" cy="50" rx="14" ry="4.5" fill="#FF8A3D" opacity=".35"/><path d="M24 4a12 12 0 0 0-12 12c0 9 12 21 12 21s12-12 12-21A12 12 0 0 0 24 4z" fill="#FF8A3D"/><circle cx="24" cy="16.5" r="4.5" fill="#2a1408"/></svg></span>
+        </div>
+
+        <div class="v-card">
+          <div class="v-aten-cab"><span class="v-info" aria-hidden="true">i</span>ATENCIÓN · CONDICIONES DE PAGO</div>
+          <ul class="v-cond">
+            <li>Horario de hoy (domingo): 10 AM a 3 PM</li>
+            <li>Solo aceptamos hasta cinco billetes de 1 USD por compra</li>
+            <li>Pagos en CUP con denominación de 50 en adelante</li>
+            <li>Solo billetes en buen estado (ni rotos ni manchados)</li>
+          </ul>
+        </div>
+
+        <div class="v-verde">
+          <span class="v-check" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg></span>
+          <div>
+            <b>Lo revisas antes de pagar · pagas al recoger</b>
+            <small><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5s.8 1.9.8 2c.1.1.1.3 0 .5l-.4.6c-.1.2-.3.4-.1.7.1.3.7 1.2 1.6 2 1.1 1 2 1.3 2.3 1.4.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l2 .9c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3z"/></svg>¿Dudas o garantía? WhatsApp +53 5432 0170 · vale TM-KMYF6Z</small>
+          </div>
+        </div>
       </div>
 
       <div class="view pre-view" id="view-vender">

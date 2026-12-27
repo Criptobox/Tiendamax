@@ -221,8 +221,11 @@ class VistaPreviaEstaticaTest(unittest.TestCase):
         """«Vale» tiene que enseñar el vale que ve el cliente, no una lista."""
         self.assertIn('href="#view-vale"', self.prev)
         vale = self.prev.split('id="view-vale"', 1)[-1].split('id="view-vender"', 1)[0]
-        for pieza in ("TM-KMYF6Z", "TOTAL A PAGAR", "$18 USD", "17.820 MN",
-                      "Tasa del vale: 1 USD = 990 MN", "RECOGER EN VEDADO",
+        for pieza in ("TM-KMYF6Z", "TOTAL A PAGAR", "Pagar al recoger",
+                      "$18 USD", "17.820 MN", "$9 c/u",
+                      "Tasa del vale: 1 USD = 990 MN", "RECOGER EN", "VEDADO",
+                      "Calle 21 / 14 y 16", "CONDICIONES DE PAGO",
+                      "10 AM a 3 PM", "+53 5432 0170",
                       "Lo revisas antes de pagar"):
             self.assertIn(pieza, vale, f"al vale de la previa le falta: {pieza}")
 
