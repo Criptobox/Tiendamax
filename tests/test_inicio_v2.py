@@ -308,6 +308,38 @@ class VistaPreviaEstaticaTest(unittest.TestCase):
         self.assertIn("Importar / Exportar CSV", prev)
         self.assertIn("sin inventar nada", prev)
 
+    def test_la_v5_es_el_redisenio_completo_desde_el_original(self):
+        """La v5 rediseña TODOS los apartados del admin original (el adjunto
+        del dueño: mismas 18 vistas + herramientas) con sus campos y botones
+        reales, y ya no inventa secciones: ni Vender ni Avisos como vistas
+        propias — en el original Vender es el formulario de Ventas y los
+        avisos viven en Clientes. El menu replica GRUPOS tal cual (19)."""
+        v5 = ROOT / "preview-panel-v5.html"
+        self.assertTrue(v5.exists(), "falta preview-panel-v5.html")
+        prev = v5.read_text(encoding="utf-8")
+        self.assertIn("Vista previa v5", prev)
+        self.assertNotIn('id="view-vender"', prev)
+        self.assertNotIn('id="view-avisos"', prev)
+        self.assertNotIn('href="#view-vender"', prev)
+        self.assertNotIn('href="#view-avisos"', prev)
+        reales = ["agregar", "almacen", "analytics", "categorias", "clientes",
+                  "combos", "comparar", "config", "herramientas", "inicio",
+                  "max", "productos", "publicar", "qr", "radar", "reservas",
+                  "soon", "tarjetas", "vale", "ventas"]
+        for v in reales:
+            self.assertIn(f'id="view-{v}"', prev, f"a la v5 le falta el apartado {v}")
+        self.assertEqual(prev.count('class="mnu-t2"'), 19,
+                         "el menu de la v5 debe ser el GRUPOS del original (19)")
+        # Campos/botones fieles al original, uno por apartado
+        for txt in ("Plan de hoy", "Por contactar hoy", "Fuentes",
+                    "Encender y ordenar", "Se guarda: 24 horas",
+                    "Oferta del día", "Toda la tienda", "si les sirvió",
+                    "Guardar y buscar precios", "Tasa MN (base elTOQUE)",
+                    "Guardar y publicar producto", "Comparar con la principal",
+                    "Importar / Exportar CSV", "sin inventar nada",
+                    "Registrar venta", "Utilidades"):
+            self.assertIn(txt, prev, f"falta en la v5: {txt}")
+
     def test_la_previa_no_trae_bienvenida(self):
         self.assertNotIn("hx-hola", self.prev)
         self.assertNotIn("inicio-bienvenida", self.prev)
