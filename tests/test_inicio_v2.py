@@ -27,8 +27,6 @@ HOJA = ROOT / "css" / "admin-panel-v2.css"
 # Todo lo que renderInicio() escribe por id. Si alguna de estas líneas se cae,
 # el bloque se queda vacío o en cero y el panel sigue funcionando como si tal.
 IDS_DE_INICIO = [
-    # Bienvenida
-    "inicio-bienvenida", "inicio-fecha",
     # La tarjeta del mes
     "inicio-hero", "hi-mes-l", "hi-mes-chip", "hi-gan-usd", "hi-gan-mn",
     "hi-dif-usd", "hi-dif-mn", "hi-vendido", "hi-total",
@@ -144,10 +142,20 @@ class MarcadoDeInicioTest(unittest.TestCase):
         self.assertIn("Mi ganancia · MN", hero)
         self.assertNotIn("inventario", hero.lower())
 
-    def test_la_bienvenida_no_es_una_cabecera_mas(self):
-        """La pantalla se abre con la fecha y el saludo, no con «🏠 Inicio»."""
-        self.assertIn('class="hx-hola"', self.vista)
-        self.assertNotIn('class="ph"', self.vista.split('id="inicio-bienvenida"', 1)[0])
+    def test_sin_tarjeta_de_bienvenida(self):
+        """El dueño la quitó (27/12): Inicio abre directo en Accesos rápidos.
+
+        Y renderInicio() ya no escribe la fecha en ningún sitio: si quedara
+        el `$('#inicio-fecha').textContent`, sería un TypeError en cada
+        apertura porque el elemento ya no existe.
+        """
+        self.assertNotIn('hx-hola', self.vista)
+        self.assertNotIn('id="inicio-bienvenida"', self.vista)
+        self.assertNotIn('id="inicio-fecha"', self.vista)
+        m = re.search(r"<!-- 1 · Accesos rápidos -->", self.vista)
+        self.assertIsNotNone(m, "Inicio ya no abre en Accesos rápidos")
+        self.assertNotIn('class="ph"', self.vista[:m.start()])
+        self.assertNotIn("inicio-fecha", self.html)
 
 
 class VistaPreviaEstaticaTest(unittest.TestCase):
@@ -193,11 +201,34 @@ class VistaPreviaEstaticaTest(unittest.TestCase):
                          self.hoja)
 
     def test_la_previa_navega(self):
-        self.assertGreaterEqual(self.prev.count("data-go="), 10,
-                                "la vista previa perdió destinos: botones muertos otra vez")
-        self.assertGreaterEqual(self.prev.count("data-act="), 3)
-        for pieza in ('id="tb-menu"', 'id="btn-ver-todo"', 'id="drawer"', "view-mock"):
-            self.assertIn(pieza, self.prev, f"la vista previa perdió {pieza}")
+        """La navegación va por anclas (:target), no solo por JS.
+
+        El 27/12 el dueño tocó los botones donde se abre la previa y no
+        funcionó ninguno: si el visor no corre el script, un botón con
+        onclick no hace nada. Un <a href="#view-vale"> funciona igual,
+        porque lo muestra el CSS. El JS queda solo para lo que es estado
+        (la agenda), nunca para llegar a una pantalla.
+        """
+        self.assertGreaterEqual(self.prev.count('href="#view-'), 12,
+                                "la previa perdió enlaces a pantallas: botones muertos otra vez")
+        self.assertIn(":target", self.prev)
+        self.assertIn('id="view-vale"', self.prev)
+        self.assertIn('id="menu-todo"', self.prev)
+        for pieza in ('id="tb-menu"', 'id="btn-ver-todo"'):
+            self.assertIn(pieza, self.prev, f"la previa perdió {pieza}")
+
+    def test_el_boton_vale_abre_el_diseno_del_vale(self):
+        """«Vale» tiene que enseñar el vale que ve el cliente, no una lista."""
+        self.assertIn('href="#view-vale"', self.prev)
+        vale = self.prev.split('id="view-vale"', 1)[-1].split('id="view-vender"', 1)[0]
+        for pieza in ("TM-KMYF6Z", "TOTAL A PAGAR", "$18 USD", "17.820 MN",
+                      "Tasa del vale: 1 USD = 990 MN", "RECOGER EN VEDADO",
+                      "Lo revisas antes de pagar"):
+            self.assertIn(pieza, vale, f"al vale de la previa le falta: {pieza}")
+
+    def test_la_previa_no_trae_bienvenida(self):
+        self.assertNotIn("hx-hola", self.prev)
+        self.assertNotIn("inicio-bienvenida", self.prev)
 
     def test_la_previa_es_un_solo_archivo(self):
         self.assertNotIn('<link rel="stylesheet" href="css/', self.prev,
