@@ -1291,7 +1291,7 @@ function _vNombre(ctx, nombre, maxW){
   return {f:24, lineas:_vWrap(ctx, nombre, maxW, 2)};
 }
 
-const _valeFotos={}; function _valeFoto(src){ if(!src) return null; if(_valeFotos[src]) return _valeFotos[src]; const im=new Image(); im.onload=()=>{try{drawValeImg();}catch(e){}}; im.src=src; _valeFotos[src]=im; return im; } function drawValeImg() {
+const _valeFotos={}; function _valeFotoDe(nombre){ const n=String(nombre||'').trim().toLowerCase(); const buscar=arr=>(arr||[]).find(p=>String(p.nombre||'').trim().toLowerCase()===n); let p=buscar(typeof _valeItems!=='undefined'?_valeItems:[])||buscar(typeof _catProductos!=='undefined'?_catProductos:[]); if(!p||!p.imagen){ try{ p=buscar(JSON.parse(localStorage.getItem('productos')||'[]')); }catch(e){} } return _valeFoto(p&&p.imagen?p.imagen:''); } function _valeFoto(src){ if(!src) return null; if(_valeFotos[src]) return _valeFotos[src]; const im=new Image(); im.onload=()=>{try{drawValeImg();}catch(e){}}; im.src=src; _valeFotos[src]=im; return im; } function drawValeImg() {
   const canvas = document.getElementById('valeImgCanvas');
   if (!canvas) return;
   const ctx = canvas.getContext('2d');
@@ -1331,7 +1331,7 @@ const _valeFotos={}; function _valeFoto(src){ if(!src) return null; if(_valeFoto
   const prog = _valeProgramaTarjeta();
   const tasaV = _valeTasa();
   const at = leerAten();
-  const atLineas = at.lineas;   // el horario de hoy, igual que en WhatsApp
+  const atLineas = horarioCompleto(at.lineas);   // el horario de hoy, igual que en WhatsApp
   const wa = getNumeroTienda();
   const waTxt = '+'+wa.replace(/^(\d{2})(\d{4})(\d{4})$/,'$1 $2 $3');
 
@@ -1343,9 +1343,9 @@ const _valeFotos={}; function _valeFoto(src){ if(!src) return null; if(_valeFoto
     if(it.qty==='') return {it, h:76};
     ctx.font=F(700,28,'ui-monospace,Menlo,monospace'); const qw=Math.max(64, ctx.measureText(it.qty+'x').width+28);
     ctx.font=F(700,30,'ui-monospace,Menlo,monospace'); const pw=it.precio!=null ? ctx.measureText(fmtUSD(it.precio*it.qty)).width+28 : 0;
-    const nm=_vNombre(ctx, String(it.nombre||''), IW-qw-22-pw);
+    it.foto=_valeFotoDe(it.nombre); const nm=_vNombre(ctx, String(it.nombre||''), IW-qw-118-pw);
     const sub = it.precio!=null && it.qty>1;
-    return {it, qw, nm, sub, h: nm.lineas.length*(nm.f+10) + (sub?34:0) + (it.garantia?34:0) + 30};
+    return {it, qw, nm, sub, h: Math.max(112, nm.lineas.length*(nm.f+10) + (sub?34:0) + (it.garantia?34:0) + 30)};
   });
   let lugarL=[];
   if(recoge || domicilio){
@@ -1450,7 +1450,7 @@ const _valeFotos={}; function _valeFoto(src){ if(!src) return null; if(_valeFoto
   ctx.textAlign='left'; ctx.fillStyle=C.nar2; ctx.font=F(800,23); ctx.fillText('TOTAL A PAGAR', M+34, y+52);
   ctx.fillStyle='#d4d4d8'; ctx.font=F(500,24); ctx.fillText(recoge?'Pagar al recoger':'Pagar al recibir', M+34, y+86);
   ctx.textAlign='right'; ctx.fillStyle='#fff'; ctx.font=F(800,58);
-  ctx.fillText(usd ? fmtUSD(usd)+' USD' : (totalCup ? fmtMN(totalCup)+' MN' : '—'), W-M-34, y+80);
+  ctx.fillText(totalCup ? fmtMN(totalCup)+' MN' : (usd ? fmtUSD(usd)+' USD' : '—'), W-M-34, y+80);
   // Dentro de la caja y legible: quien paga en MN (la mayoría) busca esta cifra.
   let ly2=y+80;
   if(usd && dsc.mn){ ly2+=38; ctx.fillStyle='#6ee7b7'; ctx.font=F(600,26); ctx.fillText('− '+fmtMN(dsc.mn)+' MN de descuento', W-M-34, ly2); }
@@ -1787,7 +1787,7 @@ function atenClave(){ return (_valeAlm && _valeAlm.id) ? 'valeAtencion_'+_valeAl
    // (que puede ser vieja, de otro almacén) se quita y se pone la de hoy.
    // Es lo mismo que ya hacía textoAtencion() para WhatsApp; ahora la
    // imagen del vale y la vista previa usan la misma lista.
-   function atenLineasHoy(lineas){
+   function horarioCompleto(lineas){ const alm=_valeAlm(); const h=[]; if(alm&&alm.horarioLV) h.push('🕐 Horario lunes a viernes: '+alm.horarioLV); if(alm&&alm.horarioSD) h.push('🕐 Horario sábado y domingo: '+alm.horarioSD); const resto=(lineas||[]).filter(l=>!/^🕐\s*Horarios?/i.test(String(l||'').trim())); return h.length?h.concat(resto):(lineas||[]); } function atenLineasHoy(lineas){
      const hoy=horarioHoy();
      if(!hoy) return (lineas||[]).slice();
      const sinHorario=(lineas||[]).filter(l=>!/^(horarios?\s+de\s+atenci[oó]n|horario\s+de\s+hoy)/i.test(String(l).trim()));
@@ -1795,7 +1795,7 @@ function atenClave(){ return (_valeAlm && _valeAlm.id) ? 'valeAtencion_'+_valeAl
    }
       function textoAtencion(){
   const a=leerAten();
-         return (a.titulo?a.titulo+'\n':'')+atenLineasHoy(a.lineas).map(l=>'• '+l).join('\n');
+         return (a.titulo?a.titulo+'\n':'')+horarioCompleto(a.lineas).map(l=>'• '+l).join('\n');
 }
 function renderAtencion(editando){
   const box=document.getElementById('atencionBox'); if(!box) return;
@@ -1810,7 +1810,7 @@ function renderAtencion(editando){
     return;
   }
   box.innerHTML='<div class="aten-hdr"><div class="aten-tit">'+_escA(a.titulo||'Condiciones')+'</div><button class="aten-edit" onclick="renderAtencion(true)">✏️ Editar</button></div>'
-    +'<ul class="aten-lista">'+atenLineasHoy(a.lineas).map(l=>'<li>'+_escA(l)+'</li>').join('')+'</ul>';
+    +'<ul class="aten-lista">'+horarioCompleto(a.lineas).map(l=>'<li>'+_escA(l)+'</li>').join('')+'</ul>';
 }
 function _guardarAtenLocal(a){
   try{ localStorage.setItem(atenClave(), JSON.stringify(a)); return true; }
