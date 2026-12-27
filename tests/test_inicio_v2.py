@@ -286,6 +286,28 @@ class VistaPreviaEstaticaTest(unittest.TestCase):
         self.assertIn("#view-productos .pcard", hoja)
         self.assertIn("#view-ventas .vh-item", hoja)
 
+    def test_la_v4_trae_todos_los_apartados_del_original(self):
+        """La v4 replica el menu «Todo el panel» del original (grupos Dia a
+        dia / Catalogo / Clientes y pedidos / Mercado / Ajustes / Mas) y trae
+        las vistas que faltaban: Herramientas (ensureTab la crea en el panel
+        real) y Sin datos todavia (view-soon). Cada apartado real tiene su
+        vista para poder ir redisennandolo."""
+        v4 = ROOT / "preview-panel-v4.html"
+        self.assertTrue(v4.exists(), "falta preview-panel-v4.html")
+        prev = v4.read_text(encoding="utf-8")
+        self.assertIn("Vista previa v4", prev)
+        reales = ["agregar", "almacen", "analytics", "categorias", "clientes",
+                  "combos", "comparar", "config", "herramientas", "inicio",
+                  "max", "productos", "publicar", "qr", "radar", "reservas",
+                  "soon", "tarjetas", "ventas"]
+        for v in reales:
+            self.assertIn(f'id="view-{v}"', prev, f"a la v4 le falta el apartado {v}")
+        for grupo in ("Día a día", "Catálogo", "Clientes y pedidos", "Mercado", "Ajustes", "Más"):
+            self.assertIn(grupo, prev, f"al menu de la v4 le falta el grupo {grupo}")
+        self.assertGreaterEqual(prev.count('class="mnu-t2"'), 22)
+        self.assertIn("Importar / Exportar CSV", prev)
+        self.assertIn("sin inventar nada", prev)
+
     def test_la_previa_no_trae_bienvenida(self):
         self.assertNotIn("hx-hola", self.prev)
         self.assertNotIn("inicio-bienvenida", self.prev)
