@@ -340,6 +340,37 @@ class VistaPreviaEstaticaTest(unittest.TestCase):
                     "Registrar venta", "Utilidades"):
             self.assertIn(txt, prev, f"falta en la v5: {txt}")
 
+    def test_la_v6_pule_publicar_y_agregar_y_arregla_la_bulkbar(self):
+        """Pulido uno por uno (orden del menu): Publicar por dentro con el
+        plan de hoy por canal, Se ven y nadie los pide, Fuentes, grupos de
+        Facebook, compartir por producto, asistente 3 redes, plantillas,
+        historial (21 dias) y banners. Agregar con foto/IA, vista del
+        cliente, precio/stock, comision y tramos. La barra de seleccion
+        masiva va en Productos, no en Publicar (error de la v5)."""
+        v6 = ROOT / "preview-panel-v6.html"
+        self.assertTrue(v6.exists(), "falta preview-panel-v6.html")
+        prev = v6.read_text(encoding="utf-8")
+        self.assertIn("Vista previa v6", prev)
+        ini_p = prev.index('id="view-publicar"')
+        ini_prod = prev.index('id="view-productos"')
+        seg_pub = prev[ini_p:ini_prod]
+        seg_prod = prev[ini_prod:prev.index('id="view-ventas"')]
+        self.assertNotIn("0 seleccionados", seg_pub, "la bulkbar no va en Publicar")
+        self.assertIn("0 seleccionados", seg_prod, "la bulkbar va en Productos")
+        for txt in ("Hoy toca publicar", "Falta en Facebook y Revolico",
+                    "No está en ningún canal", "Se ven y nadie los pide",
+                    "Qué canal te trae ventas", "Mis grupos de Facebook",
+                    "Compartir por producto", "Publicar en 3 redes",
+                    "Tú pegas", "Plantillas de texto",
+                    "Llevan 21 días o más sin publicar",
+                    "Banners de la portada", "Oferta del día",
+                    "Así lo va a ver el cliente", "Precios por cantidad",
+                    "Sugerir con IA", "Analizar foto y completar",
+                    "Guardar y publicar producto", "Suelta la foto aquí"):
+            self.assertIn(txt, prev, f"falta en la v6: {txt}")
+        self.assertGreaterEqual(prev.count('class="pub-card"'), 5)
+        self.assertGreaterEqual(prev.count("pub-chan "), 10)
+
     def test_la_previa_no_trae_bienvenida(self):
         self.assertNotIn("hx-hola", self.prev)
         self.assertNotIn("inicio-bienvenida", self.prev)
