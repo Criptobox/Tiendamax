@@ -132,6 +132,21 @@ class MarcadoDeInicioTest(unittest.TestCase):
             self.assertIn(pieza, bloque,
                           f"las tarjetas de Inicio perdieron {pieza}")
 
+    def test_todos_los_botones_llevan_a_un_apartado_real(self):
+        """Cada go('x') y cada pestaña data-view apunta a un #view-x que existe.
+
+        Un destino que no existe no falla: simplemente no hace nada al tocarlo
+        — el mismo silencio que el de la hoja sin enlazar. «herramientas» es
+        la única excepción: ensureTab() la crea al arrancar.
+        """
+        codigo = re.sub(r"/\*.*?\*/", "", self.html, flags=re.S)
+        codigo = "\n".join(re.sub(r"//.*$", "", l) for l in codigo.splitlines())
+        destinos = (set(re.findall(r"go\('([\w-]+)'\)", codigo))
+                    | set(re.findall(r'data-view="([\w-]+)"', codigo)))
+        vistas = set(re.findall(r'id="view-([\w-]+)"', self.html))
+        faltan = sorted(destinos - vistas - {"herramientas"})
+        self.assertEqual(faltan, [], f"botones que no llevan a ningún apartado: {faltan}")
+
     def test_la_tarjeta_del_mes_sigue_hablando_de_la_ganancia(self):
         """Quien usa el panel es el gestor: lo grande es SU comisión.
 
@@ -228,6 +243,28 @@ class VistaPreviaEstaticaTest(unittest.TestCase):
                       "10 AM a 3 PM", "+53 5432 0170",
                       "Lo revisas antes de pagar"):
             self.assertIn(pieza, vale, f"al vale de la previa le falta: {pieza}")
+
+    def test_todos_los_apartados_reales_estan_en_la_previa(self):
+        """Conectar los botones a sus apartados: cada vista real del panel
+        (salvo «soon», el cajón de «próximamente») tiene su vista en la previa,
+        con cabecera .ph2 —icono en caja, titulo y acciones que enlazan—."""
+        reales = ["agregar", "almacen", "analytics", "categorias", "clientes",
+                  "combos", "comparar", "config", "inicio", "max", "productos",
+                  "publicar", "qr", "radar", "reservas", "tarjetas", "ventas"]
+        for v in reales:
+            self.assertIn(f'id="view-{v}"', self.prev, f"la previa no tiene el apartado {v}")
+        self.assertGreaterEqual(self.prev.count('class="ph2"'), 19,
+                                "algún apartado perdió su cabecera .ph2")
+
+    def test_los_bloques_de_abajo_no_se_truncan(self):
+        """«Estación de…» era el nombre cortado: ahora envuelve en dos renglones
+        (.hx-top-*) y la comisión de Actividad va en pastilla (.hx-act-*)."""
+        admin = ADMIN.read_text(encoding="utf-8")
+        for pieza in ('class="hx-top-fila"', 'class="hx-act-fila"', 'class="graf-tag'):
+            self.assertIn(pieza, admin)
+            self.assertIn(pieza, self.prev)
+        self.assertIn("Estación de carga portátil BLUETTI AC180", self.prev)
+        self.assertEqual(self.prev.count('class="hx-act-fila"'), 3)
 
     def test_la_previa_no_trae_bienvenida(self):
         self.assertNotIn("hx-hola", self.prev)
