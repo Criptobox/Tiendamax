@@ -44,6 +44,12 @@ ORDEN = [
 # sin tocar el orden de la cascada. Sigue siendo una hoja fuente más de css/.
 APARTE = [
     "tema-estacional.css",
+    # Rediseño v2 del PANEL (Inicio + barra de arriba). No va en bundle.css
+    # porque la tienda no lo usa: colgarlo del bundle serían ~14 KB en cada
+    # visita del catálogo desde un teléfono en Cuba para no pintar nada.
+    # admin.html la enlaza ella sola, la última del <head> (gana por orden de
+    # cascada) y bump_versions.py le mantiene el ?v=.
+    "admin-panel-v2.css",
 ]
 
 def main():
