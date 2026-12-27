@@ -1414,7 +1414,7 @@ const _valeFotos={}; function _valeFotoDe(nombre){ const n=String(nombre||'').tr
     const it=f.it;
     if(it.qty===''){ ctx.fillStyle='rgba(255,255,255,.22)'; ctx.font=F(400,28); ctx.textAlign='center'; ctx.fillText(it.nombre, W/2, y+30); y+=f.h; return; }
     const base=y+f.nm.f;
-    _vRR(ctx,M,y-4,84,84,16);ctx.fillStyle='#fff';ctx.fill();ctx.strokeStyle=C.borde;ctx.lineWidth=2;ctx.stroke();if(it.foto&&it.foto.complete&&it.foto.naturalWidth){ctx.save();_vRR(ctx,M+4,y,76,76,12);ctx.clip();const _s=Math.min(76/it.foto.naturalWidth,76/it.foto.naturalHeight);const _w=it.foto.naturalWidth*_s,_h=it.foto.naturalHeight*_s;ctx.drawImage(it.foto,M+4+(76-_w)/2,y+(76-_h)/2,_w,_h);ctx.restore();}else{ctx.fillStyle='#a1a1aa';ctx.font=F(400,36);ctx.textAlign='center';ctx.fillText('📦',M+42,y+56);} _vRR(ctx,M+96,y-4,f.qw,46,14); ctx.fillStyle=C.chip; ctx.fill(); ctx.strokeStyle=C.borde; ctx.lineWidth=2; ctx.stroke();
+    _vRR(ctx,M,y-4,84,84,16);ctx.fillStyle='#fff';ctx.fill();ctx.strokeStyle=C.borde;ctx.lineWidth=2;ctx.stroke();if(it.foto&&it.foto.complete&&it.foto.naturalWidth){ctx.save();_vRR(ctx,M+4,y,76,76,12);ctx.clip();const _s=Math.min(76/it.foto.naturalWidth,76/it.foto.naturalHeight);const _w=it.foto.naturalWidth*_s,_h=it.foto.naturalHeight*_s;ctx.drawImage(it.foto,M+4+(76-_w)/2,y+(76-_h)/2,_w,_h);ctx.restore();}else{ctx.fillStyle='#a1a1aa';ctx.font=F(400,36);ctx.textAlign='center';ctx.fillText('📦',M+42,y+56);} _vRR(ctx,M+96,y-4,f.qw,46,14);ctx.fillStyle=C.chip;ctx.fill();ctx.strokeStyle=C.borde;ctx.lineWidth=2;ctx.stroke(); ctx.fillStyle=C.chip; ctx.fill(); ctx.strokeStyle=C.borde; ctx.lineWidth=2; ctx.stroke();
     ctx.fillStyle='#e4e4e7'; ctx.font=F(700,26,'ui-monospace,Menlo,monospace'); ctx.textAlign='center'; ctx.fillText(it.qty+'x', M+96+f.qw/2, y+28);
     ctx.textAlign='left'; ctx.fillStyle=C.txt; ctx.font=F(500,f.nm.f);
     f.nm.lineas.forEach((l,k)=>ctx.fillText(l, M+96+f.qw+22, base+k*(f.nm.f+10)));
@@ -1787,7 +1787,7 @@ function atenClave(){ return (_valeAlm && _valeAlm.id) ? 'valeAtencion_'+_valeAl
    // (que puede ser vieja, de otro almacén) se quita y se pone la de hoy.
    // Es lo mismo que ya hacía textoAtencion() para WhatsApp; ahora la
    // imagen del vale y la vista previa usan la misma lista.
-   function horarioCompleto(lineas){ const alm=_valeAlm(); const h=[]; if(alm&&alm.horarioLV) h.push('🕐 Horario lunes a viernes: '+alm.horarioLV); if(alm&&alm.horarioSD) h.push('🕐 Horario sábado y domingo: '+alm.horarioSD); const resto=(lineas||[]).filter(l=>!/^🕐\s*Horarios?/i.test(String(l||'').trim())); return h.length?h.concat(resto):(lineas||[]); } function atenLineasHoy(lineas){
+   function horarioCompleto(lineas){ const alm=(typeof _valeAlm!=='undefined'?_valeAlm:null); const h=[]; if(alm&&alm.horarioLV) h.push('🕐 Horario lunes a viernes: '+alm.horarioLV); if(alm&&alm.horarioSD) h.push('🕐 Horario sábado y domingo: '+alm.horarioSD); const resto=(lineas||[]).filter(l=>!/^🕐\s*Horarios?/i.test(String(l||'').trim())); return h.length?h.concat(resto):(lineas||[]); } function atenLineasHoy(lineas){
      const hoy=horarioHoy();
      if(!hoy) return (lineas||[]).slice();
      const sinHorario=(lineas||[]).filter(l=>!/^(horarios?\s+de\s+atenci[oó]n|horario\s+de\s+hoy)/i.test(String(l).trim()));
