@@ -1,57 +1,61 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Previa del ticket — TiendaMax</title><style>
-*{box-sizing:border-box}body{margin:0;background:#09090b;font-family:Inter,system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;color:#f4f4f5}
-.bar{max-width:540px;margin:0 auto;padding:14px 16px 4px;display:flex;gap:10px;align-items:center}.bar label{font-size:12px;letter-spacing:.12em;color:#a1a1aa;font-weight:700}.bar select{flex:1;min-width:0;background:#18181c;color:#f4f4f5;border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:10px;font-size:14px}
-.wrap{width:min(540px,100vw);margin:0 auto;container-type:inline-size;--u:calc(100cqw/1080)}
-.ticket{background:#121215;border:1px solid rgba(255,255,255,.06);border-radius:calc(var(--u)*52);margin:calc(var(--u)*56);padding:calc(var(--u)*48) calc(var(--u)*40)}
-.head{display:flex;align-items:center;gap:calc(var(--u)*26)}.logo{width:calc(var(--u)*96);height:calc(var(--u)*96);border-radius:calc(var(--u)*26);object-fit:cover;flex:none}
-.brand{font-size:calc(var(--u)*46);font-weight:800;line-height:1.05}.site{font-size:calc(var(--u)*25);color:#b5b5bd;margin-top:calc(var(--u)*6)}
-.vale{margin-left:auto;text-align:right}.vale .l{font-size:calc(var(--u)*21);letter-spacing:.16em;color:#a1a1aa}.vale .c{font:700 calc(var(--u)*30) ui-monospace,Menlo,monospace;margin:calc(var(--u)*4) 0}.vale .f{font-size:calc(var(--u)*23);color:#a1a1aa}
-.line{height:calc(var(--u)*3);background:rgba(249,115,22,.8);margin:calc(var(--u)*46) 0 calc(var(--u)*26)}
-.card{background:#18181c;border:1px solid rgba(255,255,255,.06);border-radius:calc(var(--u)*30);padding:calc(var(--u)*26) calc(var(--u)*34);display:flex;justify-content:space-between;align-items:center}
-.lab{font-size:calc(var(--u)*21);letter-spacing:.14em;color:#a1a1aa}.cli{font-size:calc(var(--u)*32);font-weight:800;color:#fb923c;margin-top:calc(var(--u)*8);text-transform:uppercase}.atiende{text-align:right}.atiende .n{font-size:calc(var(--u)*30);font-weight:700;margin-top:calc(var(--u)*8);text-transform:uppercase}
-.prod-lab{font-size:calc(var(--u)*21);letter-spacing:.14em;color:#a1a1aa;margin:calc(var(--u)*40) 0 calc(var(--u)*26)}
-.row{display:flex;align-items:center;gap:calc(var(--u)*18)}
-.foto{width:calc(var(--u)*84);height:calc(var(--u)*84);background:#fff;border-radius:calc(var(--u)*16);object-fit:contain;padding:calc(var(--u)*6);flex:none}
-.chip{background:#202026;border:1px solid rgba(255,255,255,.07);border-radius:calc(var(--u)*14);font:700 calc(var(--u)*26) ui-monospace,Menlo,monospace;color:#fb923c;padding:calc(var(--u)*10) calc(var(--u)*16);flex:none}
-.nombre{font-size:calc(var(--u)*32);font-weight:500;line-height:1.25;flex:1;min-width:0}.importe{font:700 calc(var(--u)*30) ui-monospace,Menlo,monospace;text-align:right;flex:none}
-.dash{border-top:calc(var(--u)*2) dashed rgba(255,255,255,.14);margin:calc(var(--u)*34) 0}
-.total{background:linear-gradient(135deg,rgba(249,115,22,.30),rgba(249,115,22,.10));border:calc(var(--u)*2) solid rgba(249,115,22,.55);border-radius:calc(var(--u)*30);padding:calc(var(--u)*30) calc(var(--u)*34);display:flex;justify-content:space-between;align-items:center;gap:calc(var(--u)*20)}
-.total .t{font-size:calc(var(--u)*23);font-weight:800;letter-spacing:.1em;color:#fb923c}.total .s{font-size:calc(var(--u)*24);color:#d4d4d8;margin-top:calc(var(--u)*10)}
-.total .r{text-align:right}.mn{font-size:calc(var(--u)*58);font-weight:800;line-height:1.05;white-space:nowrap}.usd{font-size:calc(var(--u)*28);color:#d4d4d8;margin-top:calc(var(--u)*8)}
-.tasa{text-align:right;font-size:calc(var(--u)*24);color:#a1a1aa;margin-top:calc(var(--u)*18)}
-.cond{border-top:calc(var(--u)*2) solid rgba(255,255,255,.08);margin-top:calc(var(--u)*34);padding-top:calc(var(--u)*30)}
-.cond h2{font-size:calc(var(--u)*22);letter-spacing:.08em;color:#fb923c;margin:0 0 calc(var(--u)*18)}
-.cond ul{list-style:none;margin:0;padding:0}.cond li{font-size:calc(var(--u)*25);line-height:calc(var(--u)*36);color:#d4d4d8;padding-left:calc(var(--u)*26);position:relative;margin-bottom:calc(var(--u)*6)}
-.cond li::before{content:'•';color:#f97316;position:absolute;left:calc(var(--u)*4)}
-.pie{margin-top:calc(var(--u)*34);background:rgba(6,78,59,.30);border:calc(var(--u)*2) solid rgba(16,185,129,.35);border-radius:calc(var(--u)*28);padding:calc(var(--u)*24) calc(var(--u)*28);display:flex;gap:calc(var(--u)*20);align-items:center}
-.check{width:calc(var(--u)*52);height:calc(var(--u)*52);border-radius:50%;background:rgba(16,185,129,.22);color:#34d399;display:flex;align-items:center;justify-content:center;font-size:calc(var(--u)*30);font-weight:800;flex:none}
-.pie .a{font-size:calc(var(--u)*25);font-weight:700;color:#6ee7b7}.pie .b{font-size:calc(var(--u)*23);color:#a7f3d0;margin-top:calc(var(--u)*6)}
-.wa{display:block;max-width:540px;margin:4px auto 28px;width:calc(100% - 32px);text-align:center;background:#16a34a;color:#fff;text-decoration:none;font-weight:800;border-radius:14px;padding:15px;font-size:16px}
-</style></head><body>
-<div class="bar"><label for="sel">PRODUCTO</label><select id="sel"><option>Cargando catálogo…</option></select></div>
-<div class="wrap"><div class="ticket">
-<div class="head"><img class="logo" src="https://tiendamax.org/logo.webp" alt="TiendaMax"><div><div class="brand">TIENDAMAX</div><div class="site">tiendamax.org</div></div><div class="vale"><div class="l">VALE</div><div class="c" id="codigo">TM-PREVIA</div><div class="f" id="fecha"></div></div></div>
-<div class="line"></div>
-<div class="card"><div><div class="lab">CLIENTE</div><div class="cli">Yan</div></div><div class="atiende"><div class="lab">TE ATIENDE</div><div class="n">Julio</div></div></div>
-<div class="prod-lab">PRODUCTOS</div>
-<div class="row"><img class="foto" id="foto" alt=""><span class="chip">1x</span><div class="nombre" id="nombre">Cargando…</div><div class="importe" id="importe">—</div></div>
-<div class="dash"></div>
-<div class="total"><div><div class="t">TOTAL A PAGAR</div><div class="s">Pagar al recibir</div></div><div class="r"><div class="mn" id="mn">—</div><div class="usd" id="usd">—</div></div></div>
-<div class="tasa" id="tasa"></div>
-<div class="cond"><h2>ATENCIÓN · CONDICIONES DE PAGO</h2><ul>
-<li>Horarios de atención: lunes a viernes 8:00am — 8:00pm · sábado y domingo 8:00am — 4:00pm</li>
-<li>Solo aceptamos hasta cinco billetes de 1 USD por compra</li>
-<li>Pagos en CUP con denominación de 50 en adelante</li>
-<li>Solo billetes en buen estado (ni rotos ni manchados)</li>
-</ul></div>
-<div class="pie"><div class="check">✓</div><div><div class="a">Lo revisas antes de pagar · pagas al recibir</div><div class="b">¿Dudas o garantía? WhatsApp +53 5432 0170 · vale <span id="codigo2">TM-PREVIA</span></div></div></div>
-</div></div>
-<a class="wa" id="wa" href="#" target="_blank" rel="noopener">Enviar por WhatsApp</a>
-<script>
-const $=id=>document.getElementById(id);let productos=[],tasa=970;
-const fmtMN=v=>(Math.round(v/5)*5).toLocaleString('es')+' MN';
-const fmtUSD=v=>'$'+v.toFixed(2)+' USD';
-function fecha(){const d=new Date(),p=n=>String(n).padStart(2,'0');return d.getDate()+'/'+(d.getMonth()+1)+'/'+d.getFullYear()+', '+p(d.getHours())+':'+p(d.getMinutes())}
-function pintar(p){if(!p)return;$('nombre').textContent=p.nombre;$('foto').src=p.imagen||'';$('foto').alt=p.nombre;const precio=+p.precioActual||0;$('importe').textContent=fmtUSD(precio);$('mn').textContent=fmtMN(precio*tasa);$('usd').textContent='o '+fmtUSD(precio);$('tasa').textContent='Tasa del día: 1 USD = '+tasa+' MN';$('fecha').textContent=fecha();const msg='Hola, quiero este producto: '+p.nombre+' — '+fmtUSD(precio)+' ('+fmtMN(precio*tasa)+')';$('wa').href='https://wa.me/5354320170?text='+encodeURIComponent(msg)}
-Promise.all([fetch('https://tiendamax.org/config.json').then(r=>r.json()).catch(()=>({})),fetch('https://tiendamax.org/productos-lite.json').then(r=>r.json())]).then(([cfg,lista])=>{tasa=+cfg.tasaMN||tasa;productos=lista.filter(p=>+p.precioActual>0);const sel=$('sel');sel.innerHTML=productos.map((p,i)=>'<option value="'+i+'">'+p.nombre.replace(/</g,'&lt;')+'</option>').join('');let i=productos.findIndex(p=>/switch gigabit/i.test(p.nombre));if(i<0)i=0;sel.value=i;pintar(productos[i]);sel.onchange=()=>pintar(productos[+sel.value])}).catch(()=>{$('nombre').textContent='No se pudo cargar el catálogo'});
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Previa del ticket — TiendaMax</title><style>body{margin:0;background:#000;display:flex;flex-direction:column;align-items:center}canvas{width:min(540px,100vw);height:auto;display:block}.wa{display:block;width:min(508px,calc(100vw - 32px));text-align:center;background:#16a34a;color:#fff;text-decoration:none;font:800 16px Inter,system-ui,sans-serif;border-radius:14px;padding:15px;margin:14px 0 28px}</style></head><body><canvas id="cv" width="1080" height="1700" aria-label="Ticket TiendaMax"></canvas><a class="wa" href="https://wa.me/5354320170?text=Hola%2C%20quiero%202%20Aceite%20Transmisi%C3%B3n%20Optimus%2080W-90%20GL-5%20946ml%20%E2%80%94%20%2418%20USD%20(o%2017.820%20MN)" target="_blank" rel="noopener">Enviar por WhatsApp</a><script>
+const cv=document.getElementById('cv'),x=cv.getContext('2d');
+const W=1080,P=56,M=96,IW=W-2*M,bg='#121215',card='#18181c',chip='#202026',txt='#f4f4f5',sub='#b5b5bd',dim='#a1a1aa',nar='#f97316',nar2='#fb923c',ver='#34d399',borde='rgba(255,255,255,.06)';
+const F=(w,s)=>w+' '+s+'px Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif';
+function RR(a,b,w,h,r){x.beginPath();x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+h,r);x.arcTo(a+w,b+h,a,b+h,r);x.arcTo(a,b+h,a,b,r);x.arcTo(a,b,a+w,b,r);x.closePath()}
+function T(t,a,b,f,c,al){x.font=f;x.fillStyle=c;x.textAlign=al||'left';x.textBaseline='alphabetic';x.fillText(t,a,b)}
+function wrap(t,f,max){x.font=f;const out=[];let cur='';for(const w of t.split(' ')){const p=cur?cur+' '+w:w;if(x.measureText(p).width>max&&cur){out.push(cur);cur=w}else cur=p}if(cur)out.push(cur);return out}
+function img(src){return new Promise(r=>{const i=new Image();i.crossOrigin='anonymous';i.onload=()=>r(i);i.onerror=()=>r(null);i.src=src})}
+async function fotoProducto(){try{const l=await(await fetch('https://tiendamax.org/productos-lite.json')).json();const p=l.find(p=>/optimus/i.test(p.nombre)&&/80w-90/i.test(p.nombre))||l.find(p=>/optimus/i.test(p.nombre));return p?p.imagen:null}catch(e){return null}}
+async function dibujar(){
+const cond=['Horario: lunes a viernes 10 AM a 6 PM · sábado y domingo 10 AM a 3 PM','Solo aceptamos hasta cinco billetes de 1 USD por compra','Pagos en CUP con denominación de 50 en adelante','Solo billetes en buen estado (ni rotos ni manchados)'];
+const lineas=[];cond.forEach(c=>wrap(c,F(400,25),IW-64).forEach((l,i)=>lineas.push({l,b:i===0})));
+const altoCond=lineas.length*36+54;
+const H=P+48+142+26+106+40+58+112+34+156+40+156+34+30+altoCond+34+112+48+P;
+cv.height=H;
+x.fillStyle='#000';x.fillRect(0,0,W,H);
+RR(P,P,W-2*P,H-2*P,52);x.fillStyle=bg;x.fill();x.strokeStyle=borde;x.lineWidth=2;x.stroke();
+let y=P+48;
+const logo=await img('https://tiendamax.org/iconos/icon-192.png');
+if(logo){x.save();RR(M,y,96,96,26);x.clip();x.drawImage(logo,M,y,96,96);x.restore()}
+T('TIENDAMAX',M+122,y+52,F(800,46),txt);T('tiendamax.org',M+122,y+86,F(400,25),sub);
+T('VALE',W-M,y+30,F(400,21),dim,'right');T('TM-KMYF6Z',W-M,y+66,F(700,30),txt,'right');T('27/12/2026, 10:46',W-M,y+98,F(400,23),dim,'right');
+y+=142;x.fillStyle='rgba(249,115,22,.8)';x.fillRect(M,y,IW,3);y+=26;
+RR(M,y,IW,106,30);x.fillStyle=card;x.fill();x.strokeStyle=borde;x.lineWidth=2;x.stroke();
+T('CLIENTE',M+34,y+42,F(400,21),dim);T('JORGE',M+34,y+82,F(800,32),nar2);
+T('TE ATIENDE',W-M-34,y+42,F(400,21),dim,'right');T('JULIO',W-M-34,y+82,F(700,30),txt,'right');
+y+=106+40;T('PRODUCTOS',M,y,F(400,21),dim);T('IMPORTE',W-M,y,F(400,21),dim,'right');y+=58;
+RR(M,y,84,84,16);x.fillStyle='#fff';x.fill();
+const src=await fotoProducto();const foto=src?await img(src):null;
+if(foto){const s=Math.min(72/foto.width,72/foto.height),w=foto.width*s,h=foto.height*s;x.drawImage(foto,M+(84-w)/2,y+(84-h)/2,w,h)}
+x.font=F(700,26);const qw=x.measureText('2x').width+32;RR(M+100,y+18,qw,48,14);x.fillStyle=chip;x.fill();x.strokeStyle='rgba(255,255,255,.07)';x.lineWidth=2;x.stroke();T('2x',M+100+qw/2,y+52,F(700,26),nar2,'center');
+const nx=M+100+qw+20,nw=W-M-190-nx;
+const nom=wrap('Aceite Transmisión Optimus 80W-90 GL-5 946ml',F(500,32),nw);
+nom.slice(0,2).forEach((l,i)=>T(l,nx,y+34+i*38,F(500,32),txt));
+T('$9 USD c/u',nx,y+34+Math.min(nom.length,2)*38,F(400,24),sub);
+T('$18 USD',W-M,y+42,F(700,30),txt,'right');
+y+=112;x.strokeStyle='rgba(255,255,255,.14)';x.lineWidth=2;x.setLineDash([8,8]);x.beginPath();x.moveTo(M,y);x.lineTo(W-M,y);x.stroke();x.setLineDash([]);y+=34;
+const g=x.createLinearGradient(M,y,W-M,y+156);g.addColorStop(0,'rgba(249,115,22,.30)');g.addColorStop(1,'rgba(249,115,22,.10)');
+RR(M,y,IW,156,30);x.fillStyle=g;x.fill();x.strokeStyle='rgba(249,115,22,.55)';x.lineWidth=3;x.stroke();
+T('TOTAL A PAGAR',M+34,y+52,F(800,23),nar2);T('Pagar al recoger',M+34,y+92,F(400,24),'#d4d4d8');
+T('$18 USD',W-M-34,y+78,F(800,58),txt,'right');
+const pill='o 17.820 MN';x.font=F(700,28);const pw=x.measureText(pill).width+44;
+RR(W-M-34-pw,y+96,pw,44,22);x.fillStyle='rgba(0,0,0,.35)';x.fill();x.strokeStyle='rgba(249,115,22,.55)';x.lineWidth=2;x.stroke();
+T(pill,W-M-34-pw/2,y+126,F(700,28),nar2,'center');
+y+=156;T('Tasa del vale: 1 USD = 990 MN',W-M,y+34,F(400,24),dim,'right');y+=40;
+RR(M,y,IW,156,30);x.fillStyle=card;x.fill();x.strokeStyle=borde;x.lineWidth=2;x.stroke();
+RR(M+28,y+28,64,64,18);x.fillStyle='rgba(249,115,22,.16)';x.fill();
+x.strokeStyle=nar;x.lineWidth=5;x.beginPath();x.arc(M+60,y+54,17,Math.PI*.85,Math.PI*2.15);x.stroke();x.beginPath();x.moveTo(M+45,y+66);x.lineTo(M+60,y+88);x.lineTo(M+75,y+66);x.stroke();x.fillStyle=nar;x.beginPath();x.arc(M+60,y+54,6,0,7);x.fill();
+T('RECOGER EN',M+116,y+48,F(400,21),dim);T('VEDADO',M+116,y+88,F(800,30),nar2);
+T('Calle 21 / 14 y 16',M+116,y+122,F(500,26),txt);
+T('maps.me/link/ge0/0mBG8NS2UN',W-M-28,y+122,F(400,22),dim,'right');
+y+=156+34;x.strokeStyle='rgba(255,255,255,.08)';x.lineWidth=2;x.beginPath();x.moveTo(M,y);x.lineTo(W-M,y);x.stroke();y+=30;
+T('ATENCIÓN · CONDICIONES DE PAGO',M,y,F(700,22),nar2);y+=18;
+lineas.forEach(o=>{y+=36;if(o.b){x.fillStyle=nar;x.beginPath();x.arc(M+8,y-8,5,0,7);x.fill()}T(o.l,M+30,y,F(400,25),'#d4d4d8')});
+y+=34;RR(M,y,IW,112,28);x.fillStyle='rgba(6,78,59,.30)';x.fill();x.strokeStyle='rgba(16,185,129,.35)';x.lineWidth=3;x.stroke();
+x.fillStyle='rgba(16,185,129,.22)';x.beginPath();x.arc(M+54,y+56,26,0,7);x.fill();T('✓',M+54,y+67,F(800,30),ver,'center');
+T('Lo revisas antes de pagar · pagas al recoger',M+104,y+48,F(700,25),'#6ee7b7');
+T('¿Dudas o garantía? WhatsApp +53 5432 0170 · vale TM-KMYF6Z',M+104,y+84,F(400,23),'#a7f3d0');
+}
+dibujar();
 </script></body></html>
