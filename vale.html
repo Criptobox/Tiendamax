@@ -760,7 +760,7 @@ function construirTextoVale(){
   L.push('');
   L.push(textoGarantias());
   if(v('vFecha')) L.push('📅 Fecha: '+v('vFecha'));
-  if(_valeVence()) L.push('🔒 Te lo guardamos hasta el '+fmtVence(_valeVence()));
+  /* sin guardado en el ticket (maqueta de Yan) */
   const tj=_valeProgramaTarjeta();
   if(tj){ L.push(''); L.push(tj.texto); }
   L.push('');
@@ -1291,7 +1291,7 @@ function _vNombre(ctx, nombre, maxW){
   return {f:24, lineas:_vWrap(ctx, nombre, maxW, 2)};
 }
 
-function drawValeImg() {
+const _valeFotos={}; function _valeFoto(src){ if(!src) return null; if(_valeFotos[src]) return _valeFotos[src]; const im=new Image(); im.onload=()=>{try{drawValeImg();}catch(e){}}; im.src=src; _valeFotos[src]=im; return im; } function drawValeImg() {
   const canvas = document.getElementById('valeImgCanvas');
   if (!canvas) return;
   const ctx = canvas.getContext('2d');
@@ -1327,11 +1327,11 @@ function drawValeImg() {
   const alm = _valeAlm || null;                       // objeto = recoge; null/undefined = domicilio o sin decidir
   const recoge = !!alm;
   const domicilio = !recoge && !!direccion && direccion!=='—';
-  const vence = _valeVence();
+  const vence = null; // sin guardado en el ticket (maqueta de Yan)
   const prog = _valeProgramaTarjeta();
   const tasaV = _valeTasa();
   const at = leerAten();
-  const atLineas = atenLineasHoy(at.lineas);   // el horario de hoy, igual que en WhatsApp
+  const atLineas = at.lineas;   // el horario de hoy, igual que en WhatsApp
   const wa = getNumeroTienda();
   const waTxt = '+'+wa.replace(/^(\d{2})(\d{4})(\d{4})$/,'$1 $2 $3');
 
@@ -1414,13 +1414,13 @@ function drawValeImg() {
     const it=f.it;
     if(it.qty===''){ ctx.fillStyle='rgba(255,255,255,.22)'; ctx.font=F(400,28); ctx.textAlign='center'; ctx.fillText(it.nombre, W/2, y+30); y+=f.h; return; }
     const base=y+f.nm.f;
-    _vRR(ctx,M,y-4,f.qw,46,14); ctx.fillStyle=C.chip; ctx.fill(); ctx.strokeStyle=C.borde; ctx.lineWidth=2; ctx.stroke();
-    ctx.fillStyle='#e4e4e7'; ctx.font=F(700,26,'ui-monospace,Menlo,monospace'); ctx.textAlign='center'; ctx.fillText(it.qty+'x', M+f.qw/2, y+28);
+    _vRR(ctx,M,y-4,84,84,16);ctx.fillStyle='#fff';ctx.fill();ctx.strokeStyle=C.borde;ctx.lineWidth=2;ctx.stroke();if(it.foto&&it.foto.complete&&it.foto.naturalWidth){ctx.save();_vRR(ctx,M+4,y,76,76,12);ctx.clip();const _s=Math.min(76/it.foto.naturalWidth,76/it.foto.naturalHeight);const _w=it.foto.naturalWidth*_s,_h=it.foto.naturalHeight*_s;ctx.drawImage(it.foto,M+4+(76-_w)/2,y+(76-_h)/2,_w,_h);ctx.restore();}else{ctx.fillStyle='#a1a1aa';ctx.font=F(400,36);ctx.textAlign='center';ctx.fillText('📦',M+42,y+56);} _vRR(ctx,M+96,y-4,f.qw,46,14); ctx.fillStyle=C.chip; ctx.fill(); ctx.strokeStyle=C.borde; ctx.lineWidth=2; ctx.stroke();
+    ctx.fillStyle='#e4e4e7'; ctx.font=F(700,26,'ui-monospace,Menlo,monospace'); ctx.textAlign='center'; ctx.fillText(it.qty+'x', M+96+f.qw/2, y+28);
     ctx.textAlign='left'; ctx.fillStyle=C.txt; ctx.font=F(500,f.nm.f);
-    f.nm.lineas.forEach((l,k)=>ctx.fillText(l, M+f.qw+22, base+k*(f.nm.f+10)));
+    f.nm.lineas.forEach((l,k)=>ctx.fillText(l, M+96+f.qw+22, base+k*(f.nm.f+10)));
     let ey=base+f.nm.lineas.length*(f.nm.f+10)+6;
-    if(f.sub){ ctx.fillStyle=C.sub; ctx.font=F(400,22); ctx.fillText(fmtUSD(it.precio)+' c/u', M+f.qw+22, ey); ey+=34; }
-    if(it.garantia){ ctx.fillStyle='#6ee7b7'; ctx.font=F(500,22); ctx.fillText('🛡️ Garantía: '+it.garantia, M+f.qw+22, ey); }
+    if(f.sub){ ctx.fillStyle=C.sub; ctx.font=F(400,22); ctx.fillText(fmtUSD(it.precio)+' c/u', M+96+f.qw+22, ey); ey+=34; }
+    if(it.garantia){ ctx.fillStyle='#6ee7b7'; ctx.font=F(500,22); ctx.fillText('🛡️ Garantía: '+it.garantia, M+96+f.qw+22, ey); }
     if(it.precio!=null){ ctx.textAlign='right'; ctx.fillStyle=C.txt; ctx.font=F(700,30,'ui-monospace,Menlo,monospace'); ctx.fillText(fmtUSD(it.precio*it.qty), W-M, y+28); }
     y+=f.h;
   });
@@ -1455,7 +1455,7 @@ function drawValeImg() {
   let ly2=y+80;
   if(usd && dsc.mn){ ly2+=38; ctx.fillStyle='#6ee7b7'; ctx.font=F(600,26); ctx.fillText('− '+fmtMN(dsc.mn)+' MN de descuento', W-M-34, ly2); }
   if(usd && mens){ ly2+=38; ctx.fillStyle='#fdba74'; ctx.font=F(600,26); ctx.fillText('+ '+fmtMN(mens)+' MN de mensajería', W-M-34, ly2); }
-  if(usd && totalCup){ ly2+=38; ctx.fillStyle='#fff'; ctx.font=F(700,28); ctx.fillText('o '+fmtMN(totalCup)+' MN'+(mens?' todo incluido':''), W-M-34, ly2); }
+  if(usd && totalCup){ ly2+=38; ctx.fillStyle='#fff'; ctx.font=F(700,28); ctx.fillText('o '+fmtUSD(usd)+' USD'+(mens?' todo incluido':''), W-M-34, ly2); }
   y+=bh;
   if(tasaV){ y+=40; ctx.textAlign='right'; ctx.fillStyle=C.sub; ctx.font=F(400,24); ctx.fillText('Tasa del vale: 1 USD = '+fmtMN(tasaV)+' MN', W-M-6, y); y+=12; }
   else y+=10;
