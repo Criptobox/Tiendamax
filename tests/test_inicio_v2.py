@@ -266,6 +266,26 @@ class VistaPreviaEstaticaTest(unittest.TestCase):
         self.assertIn("Estación de carga portátil BLUETTI AC180", self.prev)
         self.assertEqual(self.prev.count('class="hx-act-fila"'), 3)
 
+    def test_la_v3_pule_productos_y_ventas(self):
+        """La v3 es un archivo NUEVO a proposito: si el dueno dice «sigue todo
+        igual», casi siempre es la cache del enlace anterior. Ruta nueva,
+        version visible en el aviso, y dentro: Productos con tarjetas y
+        Ventas con resumen, filtros e historial."""
+        v3 = ROOT / "preview-panel-v3.html"
+        self.assertTrue(v3.exists(), "falta preview-panel-v3.html")
+        prev = v3.read_text(encoding="utf-8")
+        self.assertIn("Vista previa v3", prev)
+        self.assertGreaterEqual(prev.count('class="pv-prod"'), 4)
+        self.assertIn("Estación de carga portátil BLUETTI AC180", prev)
+        self.assertIn("Agotado", prev)
+        ventas = prev.split('id="view-ventas"', 1)[-1].split('id="view-clientes"', 1)[0]
+        for pieza in ("TU GANANCIA", "POR COBRAR AL DUEÑO", "Ver vale", "Pagada", "Por cobrar"):
+            self.assertIn(pieza, ventas, f"a Ventas (v3) le falta: {pieza}")
+        # Y la hoja v2 pule las tarjetas reales de ambos apartados.
+        hoja = HOJA.read_text(encoding="utf-8")
+        self.assertIn("#view-productos .pcard", hoja)
+        self.assertIn("#view-ventas .vh-item", hoja)
+
     def test_la_previa_no_trae_bienvenida(self):
         self.assertNotIn("hx-hola", self.prev)
         self.assertNotIn("inicio-bienvenida", self.prev)

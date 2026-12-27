@@ -404,6 +404,49 @@
 #view-inicio .grid-2 { gap: 11px; }
 
 
+/* ── Productos y Ventas por dentro ────────────────────────────────────────
+   Mismo aire que Inicio, sin tocar rejillas ni formularios: la tarjeta de
+   producto con su foto, precio y comision en pastilla; la ficha de venta
+   del historial con el total protagonista. Los botones hacen lo mismo de
+   siempre (stock, editar, favoritar, anular): aqui solo cambia la caja. */
+#view-productos .pcard {
+  background: linear-gradient(165deg, #17161f, #121119) !important;
+  border: 1px solid rgba(255,255,255,.07) !important;
+  border-radius: 20px !important;
+  padding: 13px;
+  box-shadow: 0 14px 26px -22px #000;
+}
+#view-productos .pcard-thumb { border-radius: 13px; border: 1px solid rgba(255,255,255,.08); }
+#view-productos .pcard-meta { color: #cfcbdd; }
+#view-productos .pcard-comm b {
+  background: rgba(46,204,113,.12); border: 1px solid rgba(46,204,113,.28);
+  border-radius: 999px; padding: 1px 8px;
+}
+#view-productos .pcard-comm.mn b { background: rgba(201,169,110,.13); border-color: rgba(201,169,110,.32); }
+#view-productos .st-val {
+  font-size: 13px; min-width: 64px;
+  background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.08);
+  border-radius: 999px; padding: 6px 10px;
+}
+#view-productos .st-val.ok { color: #5ee59b; }
+#view-productos .st-val.low { color: #f5d76e; }
+#view-productos .st-val.out { color: #fca5a5; }
+#view-productos .pico { border-radius: 12px; }
+#view-productos #prod-bulkprecio { border-radius: 16px !important; }
+#view-ventas .vh-item {
+  background: linear-gradient(165deg, #17161f, #121119);
+  border: 1px solid rgba(255,255,255,.07); border-radius: 18px;
+  padding: 13px 14px; box-shadow: 0 14px 26px -22px #000;
+}
+#view-ventas .vh-top b { font-size: 14.5px; }
+#view-ventas .vh-prod { color: #a9a5b8; }
+#view-ventas .vh-tot { color: #fff; font-size: 15px; }
+#view-ventas .vh-edit, #view-ventas .vh-del { border-radius: 10px; }
+#view-ventas .vp-card { border-radius: 16px; }
+#view-ventas .vp-cat { font-weight: 700; }
+#view-ventas #venta-registrar-btn { border-radius: 14px; font-size: 15px; padding-top: 13px; padding-bottom: 13px; }
+#view-ventas #ventas-top > div, #view-ventas #ventas-comis > div { border-radius: 12px !important; padding: 10px 12px !important; }
+
 /* ── 6. Agenda, grafica y bloques de abajo ──────────────────────────────── */
 #view-inicio .agenda-t { gap: 12px; padding: 12px 0; }
 #view-inicio .agenda-t .ic { width: 38px; height: 38px; border-radius: 13px; font-size: 17px; }
