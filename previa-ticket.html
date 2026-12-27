@@ -11,7 +11,7 @@ async function dibujar(){
 const cond=['Horario: lunes a viernes 10 AM a 6 PM · sábado y domingo 10 AM a 3 PM','Solo aceptamos hasta cinco billetes de 1 USD por compra','Pagos en CUP con denominación de 50 en adelante','Solo billetes en buen estado (ni rotos ni manchados)'];
 const lineas=[];cond.forEach(c=>wrap(c,F(400,25),IW-64).forEach((l,i)=>lineas.push({l,b:i===0})));
 const altoCond=lineas.length*36+54;
-const H=P+48+142+26+106+40+58+112+34+156+40+156+34+30+altoCond+34+112+48+P;
+const H=P+48+142+26+106+40+58+128+34+156+40+156+34+30+altoCond+34+112+48+P;
 cv.height=H;
 x.fillStyle='#000';x.fillRect(0,0,W,H);
 RR(P,P,W-2*P,H-2*P,52);x.fillStyle=bg;x.fill();x.strokeStyle=borde;x.lineWidth=2;x.stroke();
@@ -34,7 +34,7 @@ const nom=wrap('Aceite Transmisión Optimus 80W-90 GL-5 946ml',F(500,32),nw);
 nom.slice(0,2).forEach((l,i)=>T(l,nx,y+34+i*38,F(500,32),txt));
 T('$9 USD c/u',nx,y+34+Math.min(nom.length,2)*38,F(400,24),sub);
 T('$18 USD',W-M,y+42,F(700,30),txt,'right');
-y+=112;x.strokeStyle='rgba(255,255,255,.14)';x.lineWidth=2;x.setLineDash([8,8]);x.beginPath();x.moveTo(M,y);x.lineTo(W-M,y);x.stroke();x.setLineDash([]);y+=34;
+y+=128;x.strokeStyle='rgba(255,255,255,.14)';x.lineWidth=2;x.setLineDash([8,8]);x.beginPath();x.moveTo(M,y);x.lineTo(W-M,y);x.stroke();x.setLineDash([]);y+=34;
 const g=x.createLinearGradient(M,y,W-M,y+156);g.addColorStop(0,'rgba(249,115,22,.30)');g.addColorStop(1,'rgba(249,115,22,.10)');
 RR(M,y,IW,156,30);x.fillStyle=g;x.fill();x.strokeStyle='rgba(249,115,22,.55)';x.lineWidth=3;x.stroke();
 T('TOTAL A PAGAR',M+34,y+52,F(800,23),nar2);T('Pagar al recoger',M+34,y+92,F(400,24),'#d4d4d8');
