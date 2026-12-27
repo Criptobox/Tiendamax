@@ -17392,7 +17392,7 @@
     ],
     "categoria": "LUBRICANTES",
     "subcategoria": "ACEITE DE TRANSMISIÓN",
-    "stock": 15,
+    "stock": 13,
     "masVendido": false,
     "usado": false,
     "slug": "optimus-80w90-gl5",
@@ -17402,12 +17402,13 @@
     "almacenId": "alm_1796605239010",
     "garantia": "",
     "devolucion": false,
-    "rev": 1797863329136,
+    "rev": 1798384905188,
     "specs": [
       "💧 Contenido: 946 ml",
       "⚙️ Norma: API GL-5",
       "🚗 Diferencial y caja manual"
     ],
+    "descripcion": "Aceite de engranes 80W-90 API GL-5 de 946 ml para diferenciales y transmisiones manuales que piden GL-5. Para completar o cambiar sin comprar garrafa grande; confirma tu norma.",
     "seoTitle": "Aceite de Transmisión Optimus 80W-90 GL-5 (946 ml) en Cuba | TiendaMax",
     "seoDescription": "Aceite Optimus 80W-90 GL-5 de 946 ml en La Habana. Para diferencial y transmisión manual, pago al recibir.",
     "ficha": [
@@ -17451,8 +17452,7 @@
     ],
     "incluye": [
       "1x Aceite de Transmisión Optimus 80W-90 GL-5 (946 ml)"
-    ],
-    "descripcion": "Aceite de engranes 80W-90 API GL-5 de 946 ml para diferenciales y transmisiones manuales que piden GL-5. Para completar o cambiar sin comprar garrafa grande; confirma tu norma."
+    ]
   },
   {
     "id": 1797522006000,
