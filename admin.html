@@ -1534,7 +1534,7 @@ details.fdet>summary{cursor:pointer;font-size:12.5px;color:var(--muted);font-wei
      verlos (ver APARTE en scripts/build_css.py). Va la ÚLTIMA del <head> a
      propósito: es una capa visual que gana por orden de cascada a los estilos
      anteriores, sin necesidad de !important en todo. -->
-<link rel="stylesheet" href="css/admin-panel-v2.css?v=e5dcee11">
+<link rel="stylesheet" href="css/admin-panel-v2.css?v=c851b6cd">
 </head>
 <body>
 
@@ -1759,7 +1759,7 @@ details.fdet>summary{cursor:pointer;font-size:12.5px;color:var(--muted);font-wei
   <div class="topbar">
     <button class="icon-btn" type="button" title="Todo el panel" aria-label="Todo el panel" aria-haspopup="dialog" onclick="tmMenuAbrir()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
     <img class="logo" src="/iconos/icon-192.png?v=a8c6a6b9" alt="" width="36" height="36" decoding="async">
-    <h1>TiendaMax<small>Panel de control</small></h1>
+    <h1>Tienda<span class="hx-max">Max</span><small>Panel de control</small></h1>
     <div class="tb-actions">
       <button class="icon-btn" title="Suscriptores push" onclick="irASuscriptores()">🔔<span class="dot" id="tb-subs">0</span></button>
       <button class="icon-btn" title="Recargar datos" onclick="cargarDatos(true)">🔄</button>
@@ -6011,7 +6011,7 @@ function renderInicio(){
   // Lo grande es EL MES, no el acumulado: el total no se mueve con lo que
   // hagas hoy y el mes sí. El acumulado baja al pie, que es donde va lo que
   // se consulta de vez en cuando.
-  $('#hi-mes-l').textContent = mesNombre + ' · ' + (vMes.length
+  $('#hi-mes-l').textContent = mesNombre.charAt(0).toUpperCase() + mesNombre.slice(1) + ' · ' + (vMes.length
     ? (vMes.length + ' venta' + (vMes.length!==1?'s':'')) : 'sin ventas todavía');
   $('#hi-gan-usd').textContent = money(gMes.usd);
   $('#hi-gan-mn').textContent  = moneyMN(gMes.mn);

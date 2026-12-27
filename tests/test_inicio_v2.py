@@ -150,5 +150,60 @@ class MarcadoDeInicioTest(unittest.TestCase):
         self.assertNotIn('class="ph"', self.vista.split('id="inicio-bienvenida"', 1)[0])
 
 
+class VistaPreviaEstaticaTest(unittest.TestCase):
+    """La vista que el dueño abre desde GitHub, sin cuenta ni servidor.
+
+    El 27/12 enseñó dos fallos que aquí se cierran:
+
+    1. Los iconos `.tit-ico` salían GIGANTES: la maqueta copió la hoja v2 pero
+       no la regla base que les da tamaño (vive en el <style> de admin.html),
+       así que el SVG ocupaba su tamaño por defecto. La hoja v2 ahora trae el
+       tamaño ella misma —no depende de que otra hoja se acuerde— y la maqueta
+       también.
+    2. Ningún botón hacía nada: la maqueta no traía ni una línea de JS. El
+       dueño tocaba accesos y tarjetas y «no dejaba hacer nada». Cada botón
+       lleva ahora un destino (`data-go`) o una acción (`data-act`), y hay
+       un menú «Todo el panel» para navegar como en el panel de verdad.
+
+    Y autocontenida: sin <link> a css/fonts.css, porque si el archivo se
+    descarga solo y se abre en el teléfono, ese enlace se rompe y la vista
+    sale con otra tipografía sin avisar.
+    """
+
+    PREVIA = ROOT / "preview-panel-estatico.html"
+
+    def setUp(self):
+        self.prev = self.PREVIA.read_text(encoding="utf-8")
+        self.hoja = HOJA.read_text(encoding="utf-8")
+
+    def test_los_iconos_de_titulo_tienen_tamano_en_la_hoja_v2(self):
+        self.assertRegex(
+            self.hoja,
+            r"#view-inicio \.tit-ico\s*\{\s*width:\s*18px",
+            "la hoja v2 no fija el tamaño de .tit-ico: si la regla base de "
+            "admin.html se pierde o no se copia, los iconos salen gigantes.",
+        )
+        self.assertRegex(self.prev, r"\.tit-ico\{width:18px")
+
+    def test_tarjetas_de_a_dos_como_en_la_foto(self):
+        """En la foto del dueño las tarjetas de dato van de 2 en 2; a 6 en
+        fila el texto se truncaba con «…» ($86.7 + $1,...)."""
+        self.assertIn("grid-template-columns: repeat(2, minmax(0, 1fr))", self.hoja)
+        self.assertNotIn("text-overflow: ellipsis; white-space: nowrap;\n}\n#view-inicio .kpi .sub {",
+                         self.hoja)
+
+    def test_la_previa_navega(self):
+        self.assertGreaterEqual(self.prev.count("data-go="), 10,
+                                "la vista previa perdió destinos: botones muertos otra vez")
+        self.assertGreaterEqual(self.prev.count("data-act="), 3)
+        for pieza in ('id="tb-menu"', 'id="btn-ver-todo"', 'id="drawer"', "view-mock"):
+            self.assertIn(pieza, self.prev, f"la vista previa perdió {pieza}")
+
+    def test_la_previa_es_un_solo_archivo(self):
+        self.assertNotIn('<link rel="stylesheet" href="css/', self.prev,
+                         "la vista previa depende de otro archivo: al bajarla sola se rompe")
+        self.assertIn("<script>", self.prev)
+
+
 if __name__ == "__main__":
     unittest.main()
