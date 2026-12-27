@@ -332,7 +332,7 @@ input:focus,textarea:focus{border-color:var(--o)}
     </div>
     <div style="padding:0 14px 14px">
       <canvas id="valeImgCanvas" onclick="enviarValeImagenWA()" title="Toca para enviar por WhatsApp"></canvas>
-      <button class="btn-dl-vale" style="background:linear-gradient(135deg,#25D366,#1da851);border-color:#1da851;color:#fff" onclick="enviarValeImagenWA()">📱 Enviar imagen por WhatsApp</button><a id="waTextoLink" class="btn btn-full" style="display:block;text-align:center;text-decoration:none;margin-top:8px;background:#128C4B;color:#fff" href="https://wa.me/" target="_blank" rel="noopener" onclick="try{this.href='https://wa.me/?text='+encodeURIComponent(construirTextoVale());}catch(e){}">Abrir WhatsApp con el texto</a>
+      <button class="btn-dl-vale" style="background:linear-gradient(135deg,#25D366,#1da851);border-color:#1da851;color:#fff" onclick="enviarValeImagenWA()">📱 Enviar imagen por WhatsApp</button><a id="waTextoLink" class="btn btn-full" style="display:block;text-align:center;text-decoration:none;margin-top:8px;background:#128C4B;color:#fff" href="https://wa.me/" target="_blank" rel="noopener" onclick="try{this.href='https://api.whatsapp.com/send?text='+encodeURIComponent(construirTextoVale());}catch(e){}">Abrir WhatsApp con el texto</a>
     </div>
   </div>
 
@@ -705,11 +705,11 @@ function mensajeFormulario(url){
 }
 function enviarFormularioCliente(){
   const url = construirUrlFormulario();
-  const waUrl = 'https://wa.me/?text=' + encodeURIComponent(mensajeFormulario(url));
+  const waUrl = 'https://api.whatsapp.com/send?text=' + encodeURIComponent(mensajeFormulario(url));
   // Abrir WhatsApp directo, dentro del gesto del usuario (fiable en móvil)
   try{
     const a=document.createElement('a');
-    a.href=waUrl; a.target='_blank'; a.rel='noopener';
+    a.href=waUrl;
     document.body.appendChild(a); a.click(); document.body.removeChild(a);
   }catch(e){ location.href = waUrl; }
 }
@@ -899,10 +899,10 @@ function enviarValeWA(){
   conAlmacen(_enviarValeWA);
 }
 function _enviarValeWA(){
-  const waUrl='https://wa.me/?text='+encodeURIComponent(construirTextoVale());
+  const waUrl='https://api.whatsapp.com/send?text='+encodeURIComponent(construirTextoVale());
   try{
     const a=document.createElement('a');
-    a.href=waUrl; a.target='_blank'; a.rel='noopener';
+    a.href=waUrl;
     document.body.appendChild(a); a.click(); document.body.removeChild(a);
   }catch(e){ location.href=waUrl; }
   reservarSiToca();
@@ -1091,7 +1091,7 @@ function fd(){return new Date().toLocaleString('es-ES',{day:'2-digit',month:'2-d
 // ═══════════════════════════════════════════════
 // VALE VISUAL — canvas premium dark
 // ═══════════════════════════════════════════════
-let _valeTimer = null; let _valeImgFile=null,_valeImgTimer=null; function _cacheValeImg(){try{const l=document.getElementById('waTextoLink');if(l)l.href='https://wa.me/?text='+encodeURIComponent(construirTextoVale());}catch(e){}clearTimeout(_valeImgTimer);_valeImgTimer=setTimeout(()=>{const c=document.getElementById('valeImgCanvas');if(!c||!c.width)return;try{c.toBlob(b=>{if(b)_valeImgFile=new File([b],'vale-tiendamax.png',{type:'image/png'});},'image/png');}catch(e){}},600);}
+let _valeTimer = null; let _valeImgFile=null,_valeImgTimer=null; function _cacheValeImg(){_valeImgFile=null;try{const l=document.getElementById('waTextoLink');if(l)l.href='https://api.whatsapp.com/send?text='+encodeURIComponent(construirTextoVale());}catch(e){}clearTimeout(_valeImgTimer);_valeImgTimer=setTimeout(()=>{const c=document.getElementById('valeImgCanvas');if(!c||!c.width)return;try{c.toBlob(b=>{if(b)_valeImgFile=new File([b],'vale-tiendamax.png',{type:'image/png'});},'image/png');}catch(e){}},600);}
 function scheduleDrawVale(){ clearTimeout(_valeTimer); _valeTimer = setTimeout(()=>{drawValeImg();_cacheValeImg();},200); }
 
 function _vRR(ctx, x, y, w, h, r) {
@@ -1850,7 +1850,7 @@ function _precargarLogoVale(){
 
 // Enviar la imagen del vale directo por WhatsApp (el cliente la muestra al llegar).
 function enviarValeImagenWA(){ conAlmacen(_enviarValeImagenWA); }
-async function _enviarValeImagenWA(){
+function _enviarValeImagenWA(){ /* Síncrono a propósito: en el móvil de Yan, cualquier await antes de navigator.share pierde el gesto y WhatsApp no aparece. */
   const c=document.getElementById('valeImgCanvas');
   if(!c) return;
   drawValeImg(); // datos finales
@@ -1858,18 +1858,18 @@ async function _enviarValeImagenWA(){
   const texto='🧾 Vale TiendaMax'+(cliente?(' — '+cliente):'')+'\n'+(_valeAlm
     ? '📍 Recoge en '+_valeAlm.nombre+(_valeAlm.direccion?': '+_valeAlm.direccion:'')+(_valeAlm.ubicacion?'\n🗺️ '+_valeAlm.ubicacion:'')+'\nMuestra este vale al recoger.'
     : '📍 Muestra este vale al llegar a la tienda.');
-  const blob=_valeImgFile||await new Promise(res=>c.toBlob(res,'image/png',0.95)); const _puedeCompartir=!!(/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)&&blob&&navigator.canShare&&navigator.canShare({files:[new File([blob],'vale-tiendamax.png',{type:'image/png'})]})&&navigator.share); const _waWin=_puedeCompartir?null:(function(){const a=document.createElement('a');a.href='https://wa.me/?text='+encodeURIComponent(texto);a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove();return a;})();
+  let blob=null;if(!blob){try{const _u=c.toDataURL('image/png');const _bin=atob(_u.slice(_u.indexOf(',')+1));const _arr=new Uint8Array(_bin.length);for(let _i=0;_i<_bin.length;_i++)_arr[_i]=_bin.charCodeAt(_i);blob=new File([_arr],'vale-tiendamax.png',{type:'image/png'});_valeImgFile=blob;}catch(e){}} const _puedeCompartir=!!(blob&&navigator.canShare&&navigator.canShare({files:[new File([blob],'vale-tiendamax.png',{type:'image/png'})]})&&navigator.share); const _waWin=_puedeCompartir?null:(function(){const a=document.createElement('a');a.href='https://api.whatsapp.com/send?text='+encodeURIComponent(texto);a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove();return a;})();
   if(blob){
     const file=new File([blob],'vale-tiendamax-'+Date.now()+'.png',{type:'image/png'});
     if(_puedeCompartir){
-      try{ await navigator.share({files:[file], text:texto, title:'Vale TiendaMax'}); reservarSiToca(); guardarHist(); toast('📤 Vale listo para enviar'); return; }
-      catch(e){ if(e && (false || false)) return; }
+      try{ navigator.share({files:[file]}).then(()=>{reservarSiToca();guardarHist();}).catch(e=>{if(e&&e.name==='AbortError')return;toast('No se pudo abrir compartir: descarga la imagen y adjúntala en WhatsApp');});return; reservarSiToca(); guardarHist(); toast('📤 Vale listo para enviar'); return; }
+      catch(e){ if(e && e.name==='AbortError') return; }
     }
     // Respaldo: descargar la imagen y abrir WhatsApp con el texto para adjuntarla
     const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=file.name; a.click();
     setTimeout(()=>URL.revokeObjectURL(a.href),1000);
   }
-  setTimeout(()=>{if(!_waWin||(_waWin.closed!==undefined&&_waWin.closed))window.location.href='https://wa.me/?text='+encodeURIComponent(texto);},800);
+  setTimeout(()=>{if(!_waWin||(_waWin.closed!==undefined&&_waWin.closed))window.location.href='https://api.whatsapp.com/send?text='+encodeURIComponent(texto);},800);
   reservarSiToca(); guardarHist();
   toast('📥 Imagen descargada · adjúntala en WhatsApp');
 }
