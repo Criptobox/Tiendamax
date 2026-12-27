@@ -1534,7 +1534,7 @@ details.fdet>summary{cursor:pointer;font-size:12.5px;color:var(--muted);font-wei
      verlos (ver APARTE en scripts/build_css.py). Va la ÚLTIMA del <head> a
      propósito: es una capa visual que gana por orden de cascada a los estilos
      anteriores, sin necesidad de !important en todo. -->
-<link rel="stylesheet" href="css/admin-panel-v2.css?v=086b4094">
+<link rel="stylesheet" href="css/admin-panel-v2.css?v=d9088d1b">
 </head>
 <body>
 
@@ -1836,7 +1836,7 @@ details.fdet>summary{cursor:pointer;font-size:12.5px;color:var(--muted);font-wei
               </div>
             </div>
             <div class="hi-col mn">
-              <span class="hi-aro" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><ellipse cx="12" cy="6.4" rx="7.2" ry="2.9"/><path d="M4.8 6.4v5.1c0 1.6 3.2 2.9 7.2 2.9s7.2-1.3 7.2-2.9V6.4"/><path d="M4.8 11.5v5.1c0 1.6 3.2 2.9 7.2 2.9s7.2-1.3 7.2-2.9v-5.1"/></svg></span>
+              <span class="hi-aro" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="17.2" rx="7.4" ry="3" fill="#C9963C"/><path d="M4.6 14.4v2.8c0 1.7 3.3 3 7.4 3s7.4-1.3 7.4-3v-2.8c-1.7 1.4-4.4 2.2-7.4 2.2s-5.7-.8-7.4-2.2z" fill="#E8B86B"/><ellipse cx="12" cy="14.2" rx="7.4" ry="3" fill="#C9963C"/><path d="M4.6 11.2v3c0 1.7 3.3 3 7.4 3s7.4-1.3 7.4-3v-3c-1.7 1.4-4.4 2.2-7.4 2.2s-5.7-.8-7.4-2.2z" fill="#E8B86B"/><ellipse cx="12" cy="11" rx="7.4" ry="3" fill="#C9963C"/><path d="M4.6 8.2v2.8c0 1.7 3.3 3 7.4 3s7.4-1.3 7.4-3V8.2c-1.7 1.4-4.4 2.2-7.4 2.2s-5.7-.8-7.4-2.2z" fill="#E8B86B"/><ellipse cx="12" cy="7.8" rx="7.4" ry="3" fill="#F2CD8A"/></svg></span>
               <div class="hi-txt">
                 <b id="hi-gan-mn">$0</b>
                 <small>Mi ganancia · MN</small>
@@ -5959,6 +5959,15 @@ const ICO_KPI = {
   etiqueta: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 13.3l-7.2 7.2a2 2 0 0 1-2.8 0l-7-7A2 2 0 0 1 3 12V5a2 2 0 0 1 2-2h7a2 2 0 0 1 1.4.6l7.1 7.1a2 2 0 0 1 0 2.6z"/><circle cx="8" cy="8" r="1.4"/></svg>'
 };
 
+/* Marcas de agua de las tarjetas de dato: el dibujo grande y apagado del
+   rincón inferior derecho, como en la foto. Es adorno (.art con opacity en
+   la hoja v2): el dato va escrito en .val/.sub y la marca no se lee. */
+const ICO_WM = {
+  barras: '<svg class="art wm" viewBox="0 0 96 64" aria-hidden="true" fill="#8b5cf6"><rect x="4" y="34" width="18" height="26" rx="3"/><rect x="28" y="20" width="18" height="40" rx="3"/><rect x="52" y="6" width="18" height="54" rx="3"/><rect x="76" y="28" width="16" height="32" rx="3"/></svg>',
+  gente:  '<svg class="art wm" viewBox="0 0 96 64" aria-hidden="true" fill="#7c8aa5"><circle cx="34" cy="22" r="11"/><path d="M12 58c2-12 11-19 22-19s20 7 22 19z"/><circle cx="69" cy="26" r="9"/><path d="M53 56c1.6-9 8-14 16-14s14 5 16 14z"/></svg>',
+  bolsa:  '<svg class="art wm" viewBox="0 0 96 64" aria-hidden="true" fill="none" stroke="#9a97a8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M28 22h40l-3 32a8 8 0 0 1-8 7H39a8 8 0 0 1-8-7z"/><path d="M38 22v-4a10 10 0 0 1 20 0v4"/></svg>'
+};
+
 function renderInicio(){
   const hoy = hoyKey();
   let ventasHoy={usd:0,mn:0}, nHoy=0;
@@ -6029,10 +6038,10 @@ function renderInicio(){
   const IR = { ganancia: 'ventas', porContactar: 'clientes', ventasHoy: 'ventas',
                aLaVenta: 'productos', visitas: 'analytics', oferta: 'productos' };
   const k = [
-    ['gold','trofeo','Ganancia '+anterior.toLocaleDateString('es-CU',{month:'long'}), dosMonedas({usd:gAnt.usd, mn:gAnt.mn}), vAnt.length+' venta'+(vAnt.length!==1?'s':''), IR.ganancia],
+    ['gold','trofeo','Ganancia '+anterior.toLocaleDateString('es-CU',{month:'long'}), dosMonedas({usd:gAnt.usd, mn:gAnt.mn}), vAnt.length+' venta'+(vAnt.length!==1?'s':''), IR.ganancia, ICO_WM.barras],
     // «Vendido este mes» ya está en el bloque grande (#hi-vendido): aquí iba repetido.
-    ['success','gente','Por contactar hoy', (typeof tmSeguimientosPendientes==='function'?tmSeguimientosPendientes(VENTAS).length:0), 'seguimientos en Clientes', IR.porContactar],
-    ['usd','ojo','Ventas hoy', dosMonedas(ventasHoy), nHoy+' venta'+(nHoy!==1?'s':''), IR.ventasHoy],
+    ['success','gente','Por contactar hoy', (typeof tmSeguimientosPendientes==='function'?tmSeguimientosPendientes(VENTAS).length:0), 'seguimientos en Clientes', IR.porContactar, ICO_WM.gente],
+    ['usd','ojo','Ventas hoy', dosMonedas(ventasHoy), nHoy+' venta'+(nHoy!==1?'s':''), IR.ventasHoy, ICO_WM.bolsa],
     ['','caja','A la venta', conStock, 'de '+PRODUCTOS.length+' productos', IR.aLaVenta, _anilloSVG(pctVenta,'#FF6B35')],
     ['info','web','Visitas a la web', '<span id="inicio-visitas">…</span>', '7 días', IR.visitas, '<span id="inicio-visitas-spark"></span>'],
     ['warn','etiqueta','En oferta', enOferta, 'con precio rebajado', IR.oferta],
