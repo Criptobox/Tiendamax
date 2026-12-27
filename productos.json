@@ -15339,16 +15339,17 @@
     ],
     "categoria": "MOTOS",
     "subcategoria": "ACCESORIOS",
-    "stock": 21,
+    "stock": 22,
     "masVendido": false,
     "usado": false,
     "slug": "par-moto-traseros-90",
     "fechaAgregado": "2026-12-01T03:07:18.194Z",
     "comision": 0.35,
     "comisionMoneda": "USD",
+    "almacenId": "alm_1796605376213",
     "garantia": "",
     "devolucion": false,
-    "rev": 1798234640281,
+    "rev": 1798391298429,
     "specs": [
       "🔩 Construcción en Aleación de Aluminio",
       "🔄 Diseño Abatible / Plegable a 90°",
@@ -15419,8 +15420,7 @@
     ],
     "seoTitle": "Par de Posapiés / Estriberas Abatibles de… | TiendaMax",
     "seoDescription": "Apoyo firme para el pasajero sin resbalar: posapiés de aluminio abatibles a 90 grados, con superficie estriada antideslizante.",
-    "descripcion": "Par de posapiés de aluminio para moto, abatibles a 90 grados, con superficie estriada antideslizante para que el pie no se mueva. De aleación de aluminio ligera y resistente, aguantan el peso y las vibraciones de la conducción diaria y de carretera.",
-    "almacenId": "alm_1796605376213"
+    "descripcion": "Par de posapiés de aluminio para moto, abatibles a 90 grados, con superficie estriada antideslizante para que el pie no se mueva. De aleación de aluminio ligera y resistente, aguantan el peso y las vibraciones de la conducción diaria y de carretera."
   },
   {
     "id": 1796095136377,
