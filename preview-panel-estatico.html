@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Inicio del panel · rediseño (vista estática)</title>
+<!-- ════════════════════════════════════════════════════════════════════════
+     VISTA ESTÁTICA DEL REDISEÑO — un solo archivo, sin servidor y sin cuenta.
+     ------------------------------------------------------------------------
+     Es el respaldo de preview-panel.html: aquel carga admin.html de verdad en
+     un marco (y por eso enseña también el redimensionado, la agenda en vivo y
+     el resto del panel), pero depende de que el servidor de la sesión esté
+     arriba. Este archivo no depende de nada: se abre y se ve.
+
+     El CSS del rediseño es el DE VERDAD — está incrustado desde
+     css/admin-panel-v2.css, no reescrito a mano. Solo se copian aquí, tal cual,
+     las reglas base del panel que en admin.html viven en su <style> (rejilla,
+     tarjetas, tipografía): son estables y valen para entender la pantalla.
+
+     Los números son los de la propuesta aprobada. Ningún dato real.
+     ════════════════════════════════════════════════════════════════════════ -->
+<link rel="preload" href="fonts/dmsans-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/fonts.css?v=8b616cbe">
+<style>
+/* ── Base del panel (espejo de admin.html: tokens, rejilla, tarjetas) ────── */
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#0a0a12;--card:#15151f;--card2:#1a1a25;--border:rgba(255,255,255,0.07);
+  --text:#e0e0e8;--muted:#888;--dim:#555;--line:rgba(255,255,255,0.04);
+  --o:#FF6B35;--oo:#e0521a;--gold:#C9A96E;
+  --o-rgb:255,107,53;--gold-rgb:201,169,110;--o-tinta:#2A0F04;
+  --green:#2ecc71;--red:#e74c3c;--yellow:#f1c40f;--purple:#8b5cf6;--blue:#3498db;
+}
+body{background:var(--bg);color:var(--text);min-height:100vh;
+  font-family:'DM Sans',system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
+.layout{display:grid;grid-template-rows:auto 1fr;min-height:100vh}
+.topbar{background:rgba(10,10,18,0.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);
+  padding:14px 18px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:50}
+.logo{width:36px;height:36px;border-radius:9px;flex-shrink:0;display:block;
+  object-fit:cover;background:var(--card2);box-shadow:0 4px 12px rgba(0,0,0,0.45)}
+.topbar h1{font-size:16px;font-weight:800;color:#fff;flex:1}
+.topbar h1 small{display:block;font-size:11px;color:var(--muted);font-weight:500}
+.tb-actions{display:flex;gap:8px}
+.icon-btn{width:36px;height:36px;border-radius:9px;background:rgba(255,255,255,0.05);
+  border:1px solid var(--border);display:flex;align-items:center;justify-content:center;
+  font-size:15px;color:#ccc;position:relative;transition:all .15s}
+.icon-btn .dot{position:absolute;top:-3px;right:-3px;background:var(--red);color:#fff;
+  border-radius:10px;min-width:18px;height:18px;font-size:10px;font-weight:900;padding:0 5px;
+  display:flex;align-items:center;justify-content:center;border:2px solid var(--bg)}
+.content{padding:18px 24px 110px;max-width:1200px;margin:0 auto;width:100%}
+.view{display:none}.view.active{display:block}
+
+/* Accesos: rejilla y tarjeta (la v2 pone colores, radios y tamaños) */
+.acc .mnu-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.mnu-t{position:relative;text-align:left;display:flex;flex-direction:column;gap:10px;
+  padding:14px 12px 13px;border-radius:20px;background:var(--card);
+  border:1px solid rgba(255,255,255,.07);color:var(--text);min-width:0;font-family:inherit;cursor:pointer}
+.mnu-ico{width:46px;height:46px;border-radius:15px;display:flex;align-items:center;justify-content:center;
+  background:rgba(var(--c),.15);color:rgb(var(--c));font-size:22px}
+.mnu-ico svg{width:24px;height:24px}
+.mnu-t b{display:block;font-size:15.5px;font-weight:700;line-height:1.15}
+.mnu-t small{display:block;font-size:12.5px;color:var(--muted);line-height:1.25;margin-top:3px}
+
+/* Tarjetas de dato */
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:16px}
+.kpi{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:14px;
+  position:relative;overflow:hidden;min-width:0}
+.kpi .val{font-size:24px;font-weight:900;color:#fff;line-height:1;position:relative;z-index:1}
+.kpi .sub{font-size:11px;color:var(--muted);margin-top:5px;position:relative;z-index:1}
+
+/* Bloques de abajo y agenda */
+.section{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:18px;margin-bottom:14px}
+.section h3{font-size:13px;font-weight:800;color:var(--gold);text-transform:uppercase;
+  letter-spacing:.6px;margin-bottom:14px;display:flex;align-items:center;gap:8px;justify-content:space-between}
+.grid-2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.agenda{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:13px 14px;margin-bottom:14px}
+.agenda-h{display:flex;align-items:center;gap:8px;font-size:11.5px;font-weight:800;color:#fff;
+  letter-spacing:.05em;text-transform:uppercase;margin-bottom:11px}
+.agenda-h .cu{background:rgba(var(--o-rgb),.16);color:var(--o);border-radius:6px;padding:2px 7px;font-size:10px}
+.agenda-t{display:grid;grid-template-columns:auto minmax(0,1fr);gap:11px;padding:11px 0;border-top:1px solid var(--border)}
+.agenda-t:first-of-type{border-top:0;padding-top:0}
+.agenda-t .ic{width:30px;height:30px;border-radius:10px;background:rgba(255,255,255,.05);
+  display:flex;align-items:center;justify-content:center;font-size:15px}
+.agenda-t b{display:block;font-size:13.5px;font-weight:800;color:#fff;line-height:1.3}
+.agenda-t small{display:block;font-size:11.5px;color:var(--muted);line-height:1.45;margin-top:3px}
+.agenda-t .ac{display:flex;gap:7px;margin-top:9px;flex-wrap:wrap}
+.agenda-t .ac button{border:none;border-radius:8px;padding:7px 12px;font-size:11.5px;font-weight:800;
+  cursor:pointer;font-family:inherit}
+.agenda-t .ac .go{background:var(--o);color:var(--o-tinta)}
+.agenda-t .ac .ok{background:transparent;border:1px solid var(--border);color:var(--muted)}
+.agenda-pie{font-size:11.5px;color:var(--dim);border-top:1px solid var(--border);margin-top:10px;padding-top:10px;line-height:1.5}
+
+/* Barras de «mi ganancia por mes» */
+.bar-chart{display:flex;align-items:flex-end;gap:5px;height:74px;padding:0 4px}
+.bar-chart .bar{flex:1;border-radius:5px 5px 0 0;position:relative;min-height:2px}
+.bar-chart .bar .lbl{position:absolute;bottom:-20px;left:0;right:0;text-align:center;font-size:10px;color:var(--muted)}
+.bar-chart .bar .v{position:absolute;top:-18px;left:0;right:0;text-align:center;font-size:10px;font-weight:700;color:#fff}
+.bar-chart-wrap{padding:17px 4px 21px}
+
+@media (max-width:760px){
+  .content{padding:14px 12px 40px}
+  .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .grid-2{grid-template-columns:minmax(0,1fr)}
+  .topbar h1 small{display:none}
+}
+/* ── Marco de la maqueta (no es parte del panel) ────────────────────────── */
+.aviso{max-width:1100px;margin:0 auto;padding:10px 16px 0;display:flex;align-items:center;
+  gap:10px;font-size:12px;color:#8b87a0;flex-wrap:wrap}
+.aviso b{color:#cfcbdd}
+@media (min-width:761px){ .marco{max-width:1100px;margin:14px auto 0;border:1px solid rgba(255,255,255,.09);
+  border-radius:18px;overflow:hidden;box-shadow:0 30px 70px -40px #000} }
+</style>
+<!-- ↑ base del panel. Ahora el CSS del rediseño, TAL CUAL desde
+     css/admin-panel-v2.css (lo pega el script que genera este archivo). -->
+<style id="css-rediseno">
+/* ============================================================================
+   PANEL DEL DUEÑO · capa visual v2 — solo admin.html
+   ----------------------------------------------------------------------------
+   Va APARTE de bundle.css (ver APARTE en scripts/build_css.py) porque no la
+   usa ningún cliente: la tienda son ~300 KB de CSS, y colar aquí dentro el
+   rediseño del panel sería peso muerto en cada visita del catálogo desde un
+   teléfono en Cuba.
+
+   Qué hace: sube Inicio y la barra de arriba al lenguaje de las dos piezas que
+   el dueño señaló como buenas — el vale que ve el cliente (tarjetas oscuras,
+   cifra grande, pastilla de estado) y la portada del panel. La regla es la
+   misma que ya traía la capa «LÍNEA ÚNICA»: el color no adorna, informa —
+   verde = sube, rojo = baja, oro = MN, violeta = ganancia del gestor.
+
+   Todo va con prefijo .hx-* (elementos nuevos) o bajo #view-inicio / .topbar,
+   así que ninguna otra pantalla cambia. Ninguna regla de aquí altera QUÉ se
+   muestra, solo cómo: los datos los sigue pintando renderInicio().
+   ========================================================================== */
+
+/* ── Barra de arriba ─────────────────────────────────────────────────────── */
+.topbar {
+  gap: 10px;
+  padding: 12px 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, .06);
+  background: linear-gradient(180deg, rgba(14, 13, 22, .96), rgba(10, 10, 18, .90));
+}
+.topbar .logo { width: 38px; height: 38px; border-radius: 12px; }
+.topbar h1 { font-size: 16.5px; letter-spacing: -.01em; }
+.topbar h1 small { font-size: 11.5px; color: #8b8b9c; }
+.topbar .icon-btn {
+  width: 38px; height: 38px; border-radius: 50%;
+  background: rgba(255, 255, 255, .05);
+  border: 1px solid rgba(255, 255, 255, .09);
+}
+/* El botón de menú es la puerta a «Todo el panel»: va con más peso que el
+   resto de la barra, no como un icono gris más. */
+.topbar > .icon-btn:first-child {
+  border-radius: 13px;
+  background: rgba(139, 92, 246, .16);
+  border-color: rgba(139, 92, 246, .38);
+  color: #c4b5fd;
+}
+.topbar .icon-btn .dot {
+  background: var(--o);
+  color: #2a0f04;
+  border-color: #0a0a12;
+}
+
+/* ── Inicio: ritmo vertical ──────────────────────────────────────────────────
+   Cada bloque se separa con el mismo aire; antes cada uno traía su margen y
+   el resultado eran huecos de 10 y de 16 px alternados. */
+#view-inicio > * { margin-bottom: 14px; }
+#view-inicio > *:last-child { margin-bottom: 0; }
+#view-inicio .acc { margin: 0 0 14px; }
+
+/* ── 1. Bienvenida ─────────────────────────────────────────────────────────── */
+.hx-hola {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 18px;
+  border-radius: 24px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, .09);
+  background:
+    radial-gradient(120% 130% at 88% 8%, rgba(255, 107, 53, .30) 0%, rgba(255, 107, 53, 0) 58%),
+    radial-gradient(110% 120% at 6% 96%, rgba(124, 58, 237, .38) 0%, rgba(124, 58, 237, 0) 62%),
+    linear-gradient(104deg, #241a3a 0%, #2e1c3d 42%, #3d2130 72%, #482315 100%);
+  box-shadow: 0 22px 46px -34px #000, inset 0 1px 0 rgba(255, 255, 255, .06);
+}
+/* Velo del texto: sin esto, la cifra de la fecha se perdía sobre el violeta. */
+.hx-hola::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(94deg, rgba(10, 8, 16, .34) 0%, rgba(10, 8, 16, 0) 62%);
+  pointer-events: none;
+}
+.hx-hola-txt { position: relative; z-index: 1; flex: 1; min-width: 0; }
+.hx-hola-fecha {
+  display: flex; align-items: center; gap: 9px;
+  margin-bottom: 12px;
+}
+.hx-hola-fecha .hx-ico {
+  flex: none; width: 36px; height: 36px; border-radius: 12px;
+  display: grid; place-items: center;
+  background: rgba(167, 139, 250, .22);
+  border: 1px solid rgba(196, 181, 253, .34);
+  color: #ddd6fe;
+}
+.hx-hola-fecha .hx-ico svg { width: 19px; height: 19px; }
+.hx-hola-fecha b {
+  display: block;
+  font-size: 13px; font-weight: 700; color: #f4f1ff;
+  letter-spacing: -.005em;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+/* «Vista general» con su punto verde: es el estado, no una segunda fecha. */
+.hx-hola-vista {
+  display: flex; align-items: center; gap: 5px;
+  margin-top: 2px;
+  font-size: 11px; font-weight: 600; font-style: normal; color: #b9b4c9;
+}
+.hx-hola-vista i {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: #4ade80;
+  box-shadow: 0 0 0 3px rgba(74, 222, 128, .18);
+}
+.hx-hola h2 {
+  font-size: 25px; font-weight: 900; line-height: 1.05;
+  letter-spacing: -.025em; color: #fff;
+}
+.hx-hola p {
+  margin-top: 5px;
+  font-size: 12.5px; line-height: 1.35; font-weight: 500;
+  color: rgba(255, 255, 255, .68);
+}
+.hx-hola-arte {
+  position: relative; z-index: 1;
+  flex: none; width: 104px; height: 96px;
+  display: grid; place-items: center;
+}
+.hx-hola-arte svg { width: 100%; height: 100%; display: block; }
+
+/* ── 2. Accesos rápidos ────────────────────────────────────────────────────── */
+#view-inicio .acc-cab {
+  align-items: center;
+  margin: 0 2px 10px;
+}
+#view-inicio .acc-cab span.acc-tit {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: 13.5px; font-weight: 800; letter-spacing: -.005em;
+  text-transform: none; color: #efeef6;
+}
+/* Cuadro de cuatro puntos: el mismo gesto que el icono del menú «Todo el
+   panel», para que se lea como «aquí está todo lo demás». */
+.hx-cuadros { width: 16px; height: 16px; color: #a78bfa; flex: none; }
+#view-inicio .acc-cab button.acc-ver {
+  display: inline-flex; align-items: center; gap: 3px;
+  padding: 6px 10px; border-radius: 999px;
+  background: rgba(255, 255, 255, .05);
+  border: 1px solid rgba(255, 255, 255, .09);
+  color: #cfcbdd; font-size: 12px; font-weight: 700;
+}
+#view-inicio .acc-cab button.acc-ver:hover { color: #fff; border-color: rgba(255, 255, 255, .2); }
+#view-inicio .acc .mnu-grid { gap: 10px; }
+#view-inicio .acc .mnu-t {
+  padding: 13px 6px 12px;
+  border-radius: 20px;
+  background: linear-gradient(165deg, #17161f, #121119);
+  border: 1px solid rgba(255, 255, 255, .07);
+  box-shadow: 0 14px 26px -22px #000;
+  gap: 9px;
+}
+#view-inicio .acc .mnu-t:hover {
+  background: linear-gradient(165deg, #1c1b26, #15141d);
+  border-color: rgba(255, 255, 255, .16);
+}
+#view-inicio .acc .mnu-ico {
+  width: 46px; height: 46px; border-radius: 15px;
+  background: rgba(var(--c, 255, 107, 53), .14);
+  color: rgb(var(--c, 255, 107, 53));
+}
+#view-inicio .acc .mnu-t b { font-size: 12.5px; font-weight: 700; color: #f1f0f7; }
+
+/* ── 3. La tarjeta del mes (mi ganancia) ───────────────────────────────────── */
+#view-inicio #inicio-hero {
+  position: relative;
+  overflow: hidden;
+  padding: 16px 16px 4px;
+  border-radius: 24px;
+  border: 1px solid rgba(139, 92, 246, .26) !important;
+  background:
+    radial-gradient(120% 90% at 8% 0%, rgba(124, 58, 237, .22) 0%, rgba(124, 58, 237, 0) 60%),
+    linear-gradient(180deg, #17142a 0%, #141220 55%, #111018 100%) !important;
+  box-shadow: 0 24px 50px -34px #7c3aed !important;
+}
+/* Cabecera: el mes con su cifra de ventas y la variación, en una pastilla. */
+#inicio-hero .hi-cab {
+  display: flex; align-items: center; gap: 9px;
+  margin-bottom: 15px;
+}
+#inicio-hero .hi-cab .hi-ico {
+  flex: none; width: 26px; height: 26px; border-radius: 9px;
+  display: grid; place-items: center;
+  background: rgba(167, 139, 250, .18); color: #c4b5fd;
+}
+#inicio-hero .hi-cab .hi-ico svg { width: 15px; height: 15px; }
+#inicio-hero .hi-cab #hi-mes-l {
+  flex: 1; min-width: 0;
+  font-size: 13px; font-weight: 700; color: #e9e5f6;
+  letter-spacing: -.005em;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+#inicio-hero .hi-pildora {
+  flex: none;
+  display: none;
+  padding: 4px 9px; border-radius: 999px;
+  font-size: 11.5px; font-weight: 800;
+  letter-spacing: 0;
+}
+#inicio-hero .hi-pildora.sube {
+  display: block;
+  background: rgba(34, 197, 94, .16); color: #5ee59b;
+  border: 1px solid rgba(34, 197, 94, .30);
+}
+#inicio-hero .hi-pildora.baja {
+  display: block;
+  background: rgba(239, 68, 68, .16); color: #fca5a5;
+  border: 1px solid rgba(239, 68, 68, .30);
+}
+#inicio-hero .hi-pildora.igual {
+  display: block;
+  background: rgba(255, 255, 255, .07); color: #b8b4c6;
+  border: 1px solid rgba(255, 255, 255, .11);
+}
+
+/* Las dos monedas, cada una con su círculo. Nunca se suman. */
+#inicio-hero .hi-gan {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 0;
+}
+#inicio-hero .hi-gan > .hi-col {
+  display: flex; align-items: flex-start; gap: 10px;
+  min-width: 0;
+}
+#inicio-hero .hi-gan > .hi-col + .hi-col {
+  border-left: 1px solid rgba(255, 255, 255, .08);
+  padding-left: 12px;
+}
+#inicio-hero .hi-aro {
+  flex: none;
+  width: 50px; height: 50px; border-radius: 50%;
+  display: grid; place-items: center;
+  font-size: 22px; font-weight: 900;
+  color: #ddd6fe;
+  background: radial-gradient(circle at 50% 40%, rgba(139, 92, 246, .34), rgba(139, 92, 246, .05) 70%);
+  border: 2px solid rgba(167, 139, 250, .55);
+  box-shadow: 0 0 26px -6px rgba(139, 92, 246, .8), inset 0 0 14px rgba(139, 92, 246, .18);
+}
+#inicio-hero .hi-aro svg { width: 24px; height: 24px; }
+#inicio-hero .hi-col.mn .hi-aro {
+  color: #f6d9a2;
+  background: radial-gradient(circle at 50% 40%, rgba(201, 169, 110, .34), rgba(201, 169, 110, .05) 70%);
+  border-color: rgba(224, 177, 92, .55);
+  box-shadow: 0 0 26px -6px rgba(224, 177, 92, .7), inset 0 0 14px rgba(201, 169, 110, .16);
+}
+#inicio-hero .hi-txt { min-width: 0; flex: 1; }
+#inicio-hero .hi-gan b {
+  display: block;
+  font-size: 26px; font-weight: 900; line-height: 1.05;
+  letter-spacing: -.03em; color: #fff;
+  font-variant-numeric: tabular-nums;
+  text-shadow: none;
+}
+#inicio-hero .hi-col.mn .hi-gan b,
+#inicio-hero .hi-col.mn b { color: #e8b86b; }
+#inicio-hero .hi-gan small {
+  display: block; margin-top: 3px;
+  font-size: 10px; font-weight: 700; letter-spacing: .01em;
+  color: #8f8ba0; text-transform: none;
+}
+#inicio-hero .hi-gan em {
+  display: inline-block;
+  margin-top: 7px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-size: 10.5px; font-style: normal; font-weight: 800;
+  letter-spacing: 0; white-space: nowrap;
+  max-width: 100%; overflow: hidden; text-overflow: ellipsis;
+}
+#inicio-hero .hi-gan em.sube {
+  background: rgba(34, 197, 94, .15); color: #5ee59b;
+  border: 1px solid rgba(34, 197, 94, .28);
+}
+#inicio-hero .hi-gan em.baja {
+  background: rgba(239, 68, 68, .15); color: #fca5a5;
+  border: 1px solid rgba(239, 68, 68, .28);
+}
+#inicio-hero .hi-gan em.igual,
+#inicio-hero .hi-gan em:not([class]) {
+  background: rgba(255, 255, 255, .06); color: #a9a5b8;
+  border: 1px solid rgba(255, 255, 255, .10);
+}
+/* Sin comisiones todavía: la cifra baja de tono, no desaparece. */
+#inicio-hero .hi-gan .cero b { color: #55525f; }
+
+/* Pie: vendido, acumulado y lo que el dueño aún debe. */
+#inicio-hero .hi-pie {
+  margin-top: 16px;
+  padding-top: 4px;
+  border-top: 1px solid rgba(255, 255, 255, .07);
+  gap: 0;
+}
+#inicio-hero .hi-pie > div {
+  display: flex; align-items: center; gap: 9px;
+  padding: 9px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, .05);
+}
+#inicio-hero .hi-pie > div:last-child { border-bottom: 0; }
+#inicio-hero .hi-pie .hi-fila-ico {
+  flex: none; width: 22px; height: 22px;
+  display: grid; place-items: center; color: #8b87a0;
+}
+#inicio-hero .hi-pie .hi-fila-ico svg { width: 17px; height: 17px; }
+#inicio-hero .hi-pie span {
+  flex: 1; min-width: 0;
+  font-size: 12px; font-weight: 600; color: #a9a5b8;
+  letter-spacing: 0;
+}
+#inicio-hero .hi-pie b {
+  font-size: 13px; font-weight: 800; color: #f1f0f7;
+  font-variant-numeric: tabular-nums; text-align: right;
+}
+#inicio-hero .hi-pie #hi-porcobrar { color: #e8b86b; }
+
+@media (max-width: 430px) {
+  #inicio-hero .hi-gan b { font-size: 22px; }
+  #inicio-hero .hi-aro { width: 42px; height: 42px; font-size: 19px; }
+  #inicio-hero .hi-aro svg { width: 20px; height: 20px; }
+  #inicio-hero .hi-gan > .hi-col + .hi-col { padding-left: 10px; }
+}
+
+/* ── 4. Tarjetas de dato (los KPI) ─────────────────────────────────────────── */
+#view-inicio .kpis { gap: 11px; }
+#view-inicio .kpi {
+  position: relative;
+  min-height: 108px;
+  padding: 12px 13px 13px;
+  border-radius: 20px !important;
+  border: 1px solid rgba(255, 255, 255, .07) !important;
+  background: linear-gradient(165deg, #17161f, #121119) !important;
+  box-shadow: 0 14px 26px -22px #000 !important;
+  cursor: pointer;
+  transition: border-color .15s, background .15s;
+}
+#view-inicio .kpi:hover {
+  border-color: rgba(255, 255, 255, .16) !important;
+  background: linear-gradient(165deg, #1c1b26, #15141d) !important;
+}
+#view-inicio .kpi:focus-visible { outline: 2px solid var(--o); outline-offset: 2px; }
+#view-inicio .kpi-cab {
+  display: flex; align-items: center; gap: 8px;
+  margin-bottom: 10px;
+}
+/* El icono de línea de cada tarjeta, en su cuadro teñido: es el mismo recurso
+   que los accesos rápidos, para que la pantalla hable un solo idioma. */
+#view-inicio .kpi-ico {
+  flex: none; width: 30px; height: 30px; border-radius: 10px;
+  display: grid; place-items: center;
+  background: rgba(var(--kc, 255, 107, 53), .16);
+  color: rgb(var(--kc, 255, 107, 53));
+}
+#view-inicio .kpi-ico svg { width: 17px; height: 17px; }
+#view-inicio .kpi.gold  { --kc: 201, 169, 110; }
+#view-inicio .kpi.success { --kc: 46, 204, 113; }
+#view-inicio .kpi.usd   { --kc: 96, 165, 250; }
+#view-inicio .kpi.info  { --kc: 167, 139, 250; }
+#view-inicio .kpi.warn  { --kc: 241, 196, 15; }
+#view-inicio .kpi.danger { --kc: 231, 76, 60; }
+/* La etiqueta ya no lleva punto de color: el punto lo pone el icono. */
+#view-inicio .kpi .lbl {
+  flex: 1; min-width: 0;
+  margin: 0 !important;
+  font-size: 12px !important; font-weight: 700 !important;
+  letter-spacing: -.005em !important; text-transform: none !important;
+  color: #cfcbdd !important;
+  line-height: 1.2;
+  display: block !important;
+}
+#view-inicio .kpi .lbl::before { display: none !important; content: none !important; }
+#view-inicio .kpi-flecha {
+  flex: none; width: 22px; height: 22px; border-radius: 50%;
+  display: grid; place-items: center;
+  border: 1px solid rgba(255, 255, 255, .12);
+  color: #8b87a0;
+  font-size: 12px; line-height: 1;
+}
+#view-inicio .kpi .val {
+  font-size: 25px; font-weight: 900; line-height: 1.05;
+  letter-spacing: -.03em;
+  font-variant-numeric: tabular-nums;
+  position: relative; z-index: 1;
+  max-width: 100%;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+#view-inicio .kpi .sub {
+  margin-top: 4px;
+  font-size: 11px; font-weight: 600; color: #7c7889;
+  position: relative; z-index: 1;
+  max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+/* El dibujo (anillo, chispa) va dentro de la tarjeta, abajo a la derecha, y
+   nunca por debajo del texto: es adorno, el dato va escrito. */
+#view-inicio .kpi .art {
+  position: absolute;
+  right: 11px; bottom: 9px;
+  opacity: .95;
+  pointer-events: none;
+}
+/* El subtexto (la última línea) se recorta antes de llegar al anillo del
+   rincón: sin esto, «de 242 productos» pasaba por debajo del dibujo y las dos
+   cosas se leían como una sola mancha. */
+#view-inicio .kpi .sub { max-width: calc(100% - 42px); }
+@media (max-width: 430px) {
+  #view-inicio .kpi .val { font-size: 22px; }
+  #view-inicio .kpi-ico { width: 27px; height: 27px; }
+}
+
+/* ── 5. Agenda (Hoy) y bloques de abajo ───────────────────────────────────── */
+#view-inicio .agenda,
+#view-inicio .section {
+  background: linear-gradient(165deg, #17161f, #121119) !important;
+  border: 1px solid rgba(255, 255, 255, .07) !important;
+  border-radius: 22px !important;
+  box-shadow: 0 14px 26px -22px #000 !important;
+}
+#view-inicio .agenda { padding: 14px 14px 12px; }
+#view-inicio .agenda-h {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 13px !important; font-weight: 800 !important;
+  letter-spacing: -.005em !important; text-transform: none !important;
+  color: #efeef6 !important;
+  margin-bottom: 10px;
+}
+#view-inicio .agenda-h .cu {
+  background: rgba(255, 107, 53, .18);
+  color: #ffb08a;
+  border: 1px solid rgba(255, 107, 53, .34);
+}
+#view-inicio .section { padding: 14px; }
+#view-inicio .section h3 {
+  display: flex; align-items: center; gap: 8px;
+  margin-bottom: 10px !important;
+  font-size: 13px !important; font-weight: 800 !important;
+  color: #efeef6 !important;
+}
+#view-inicio .section h3 .tit-ico,
+#view-inicio .agenda-h .tit-ico { color: #a78bfa; }
+/* «Ver más» dentro del título: pastilla discreta, no un botón de acción. */
+#view-inicio .section h3 .hx-ver {
+  margin-left: auto;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .05);
+  border: 1px solid rgba(255, 255, 255, .09);
+  color: #cfcbdd;
+  font-size: 11.5px; font-weight: 700;
+  white-space: nowrap;
+}
+#view-inicio .section h3 .hx-ver:hover { color: #fff; border-color: rgba(255, 255, 255, .2); }
+#view-inicio #inicio-graf .section > span:first-child,
+#view-inicio #inicio-graf .section h3 { color: #cfcbdd !important; }
+#view-inicio .grid-2 { gap: 11px; }
+
+/* ── 6. Móvil ──────────────────────────────────────────────────────────────── */
+@media (max-width: 760px) {
+  .hx-hola { padding: 15px 15px; border-radius: 22px; gap: 8px; }
+  .hx-hola h2 { font-size: 23px; }
+  .hx-hola-arte { width: 84px; height: 80px; }
+  #view-inicio .acc .mnu-t { border-radius: 18px; padding: 11px 4px 10px; }
+  #view-inicio .acc .mnu-ico { width: 42px; height: 42px; border-radius: 14px; }
+  #view-inicio .kpis { gap: 9px; }
+}
+@media (max-width: 360px) {
+  .hx-hola-arte { display: none; }
+}
+
+/* Sin movimiento si el teléfono lo pide (el panel ya respeta esto en el resto
+   de la casa; aquí solo hay transiciones de color, pero se apagan igual). */
+@media (prefers-reduced-motion: reduce) {
+  #view-inicio .kpi, #view-inicio .acc .mnu-t { transition: none !important; }
+}
+
+</style>
+</head>
+<body>
+
+<div class="marco">
+  <div class="layout">
+    <div class="topbar">
+      <button class="icon-btn" type="button" aria-label="Todo el panel"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+      <span class="logo" aria-hidden="true">
+        <svg viewBox="0 0 40 40" width="36" height="36"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFA265"/><stop offset="1" stop-color="#F05A20"/></linearGradient></defs><rect width="40" height="40" rx="11" fill="url(#lg)"/><path d="M14 16h12a1.6 1.6 0 0 1 1.6 1.5l.9 10.4A3 3 0 0 1 25.5 31h-11a3 3 0 0 1-3-3.1l.9-10.4A1.6 1.6 0 0 1 14 16z" fill="#fff" opacity=".92"/><path d="M16.5 16v-2a3.5 3.5 0 0 1 7 0v2" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/><text x="20" y="26.5" text-anchor="middle" font-size="8.5" font-weight="900" fill="#E8501C" font-family="inherit">M</text></svg>
+      </span>
+      <h1>TiendaMax<small>Panel de control</small></h1>
+      <div class="tb-actions">
+        <button class="icon-btn" type="button" aria-label="Suscriptores push"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 1 0-12 0c0 6-2 7-2 7h16s-2-1-2-7"/><path d="M10.5 20a2 2 0 0 0 3 0"/></svg><span class="dot">30</span></button>
+        <button class="icon-btn" type="button" aria-label="Recargar datos"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.3 6"/><path d="M20 4v7h-7"/></svg></button>
+        <button class="icon-btn" type="button" aria-label="Traer el catálogo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="M8 11l4 4 4-4"/><path d="M4 19h16"/></svg></button>
+      </div>
+    </div>
+
+    <div class="content">
+      <div id="view-inicio" class="view active">
+
+        <!-- 1 · Bienvenida -->
+        <section class="hx-hola" id="inicio-bienvenida">
+          <div class="hx-hola-txt">
+            <div class="hx-hola-fecha">
+              <span class="hx-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/><path d="M8.5 14.5h2M13.5 14.5h2M8.5 18h2"/></svg></span>
+              <span style="min-width:0">
+                <b id="inicio-fecha">Domingo, 27 de diciembre</b>
+                <span class="hx-hola-vista"><i></i>Vista general</span>
+              </span>
+            </div>
+            <h2>¡Bienvenido!</h2>
+            <p>Gestiona tu tienda de forma fácil y rápida</p>
+          </div>
+          <div class="hx-hola-arte" aria-hidden="true">
+            <svg viewBox="0 0 96 96" role="presentation">
+              <defs><linearGradient id="hxBolsaG" x1="24" y1="26" x2="78" y2="88" gradientUnits="userSpaceOnUse">
+                <stop offset="0" stop-color="#FFA56A"/><stop offset=".55" stop-color="#FB6B2F"/><stop offset="1" stop-color="#D93B12"/>
+              </linearGradient></defs>
+              <ellipse cx="48" cy="60" rx="44" ry="14" fill="none" stroke="rgba(255,186,130,.34)" stroke-width="2" transform="rotate(-9 48 60)"/>
+              <path d="M30 34h36a5 5 0 0 1 5 4.6l3.2 39A9 9 0 0 1 65.2 87H30.8a9 9 0 0 1-9-9.4l3.2-39A5 5 0 0 1 30 34z" fill="url(#hxBolsaG)"/>
+              <path d="M36 34v-5a12 12 0 0 1 24 0v5" fill="none" stroke="#FFD9C4" stroke-width="4.5" stroke-linecap="round"/>
+              <text x="49" y="71" text-anchor="middle" font-size="30" font-weight="900" fill="#fff" font-family="inherit">M</text>
+            </svg>
+          </div>
+        </section>
+
+        <!-- 2 · Accesos rápidos -->
+        <div class="acc">
+          <div class="acc-cab">
+            <span class="acc-tit"><svg class="hx-cuadros" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2.6"/><rect x="13" y="3" width="8" height="8" rx="2.6"/><rect x="3" y="13" width="8" height="8" rx="2.6"/><rect x="13" y="13" width="8" height="8" rx="2.6"/></svg>Accesos rápidos</span>
+            <button type="button" class="acc-ver">Ver todo ›</button>
+          </div>
+          <div class="mnu-grid" id="inicio-accesos">
+            <button type="button" class="mnu-t" style="--c:46,204,113"><span class="mnu-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16l-1.6 12.2A2 2 0 0 1 16.4 21H7.6a2 2 0 0 1-2-1.8z"/><path d="M8.5 7V5.5a3.5 3.5 0 0 1 7 0V7"/></svg></span><span><b>Vender</b><small></small></span></button>
+            <button type="button" class="mnu-t" style="--c:201,169,110"><span class="mnu-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg></span><span><b>Vale</b><small></small></span></button>
+            <button type="button" class="mnu-t" style="--c:236,72,153"><span class="mnu-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v5l12 5V4z"/><path d="M16 9h2.5a2.5 2.5 0 0 1 0 5H16"/><path d="M7 14v4a2 2 0 0 0 4 0v-2"/></svg></span><span><b>Publicar</b><small></small></span></button>
+            <button type="button" class="mnu-t" style="--c:96,165,250"><span class="mnu-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.4v9.2L12 21l-8-4.4V7.4z"/><path d="M4 7.4l8 4.4 8-4.4M12 11.8V21"/></svg></span><span><b>Productos</b><small></small></span></button>
+          </div>
+        </div>
+
+        <!-- 3 · La tarjeta del mes -->
+        <div class="hero-inv" id="inicio-hero">
+          <div class="hi-cab">
+            <span class="hi-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg></span>
+            <b id="hi-mes-l">diciembre · 32 ventas</b>
+            <span class="hi-pildora sube" id="hi-mes-chip">↗ +94%</span>
+          </div>
+          <div class="hi-gan">
+            <div class="hi-col">
+              <span class="hi-aro" aria-hidden="true">$</span>
+              <div class="hi-txt">
+                <b id="hi-gan-usd">$168.5</b>
+                <small>Mi ganancia · USD</small>
+                <em id="hi-dif-usd" class="sube">↗ $81.8 (94%) vs noviembre</em>
+              </div>
+            </div>
+            <div class="hi-col mn">
+              <span class="hi-aro" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><ellipse cx="12" cy="6.4" rx="7.2" ry="2.9"/><path d="M4.8 6.4v5.1c0 1.6 3.2 2.9 7.2 2.9s7.2-1.3 7.2-2.9V6.4"/><path d="M4.8 11.5v5.1c0 1.6 3.2 2.9 7.2 2.9s7.2-1.3 7.2-2.9v-5.1"/></svg></span>
+              <div class="hi-txt">
+                <b id="hi-gan-mn">$1,500</b>
+                <small>Mi ganancia · MN</small>
+                <em id="hi-dif-mn" class="igual">igual que noviembre</em>
+              </div>
+            </div>
+          </div>
+          <div class="hi-pie">
+            <div><span class="hi-fila-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.4 11.2a2 2 0 0 0 2 1.6h7.9a2 2 0 0 0 2-1.6L21 8H6"/></svg></span><span>Vendido este mes</span><b id="hi-vendido">$2,310</b></div>
+            <div><span class="hi-fila-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l5.5-5.5 3.5 3.5L21 6"/><path d="M15 6h6v6"/></svg></span><span>Ganancia total</span><b id="hi-total">$900.6 + $12,600 MN</b></div>
+            <div><span class="hi-fila-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7.5 3v6c0 4.4-3.1 7.6-7.5 9-4.4-1.4-7.5-4.6-7.5-9V6z"/><path d="M9 12l2.2 2.2L15.5 10"/></svg></span><span>Por cobrar al dueño</span><b id="hi-porcobrar">$148.5 + $1,500 MN</b></div>
+          </div>
+        </div>
+
+        <!-- 4 · Tarjetas de dato -->
+        <div class="kpis" id="inicio-kpis">
+          <div class="kpi gold" role="button" tabindex="0">
+            <div class="kpi-cab"><span class="kpi-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 5H5v2a3 3 0 0 0 3 3M16 5h3v2a3 3 0 0 1-3 3"/><path d="M12 13v3M9 20h6M10 16h4l.6 4h-5.2z"/></svg></span><span class="lbl">Ganancia noviembre</span><span class="kpi-flecha" aria-hidden="true">›</span></div>
+            <div class="val">$86.7 + $1,500 MN</div><div class="sub">23 ventas</div>
+          </div>
+          <div class="kpi success" role="button" tabindex="0">
+            <div class="kpi-cab"><span class="kpi-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.1 2.7-5.4 6-5.4s6 2.3 6 5.4"/><path d="M16 5.2a3.2 3.2 0 0 1 0 6M18 14.6c2.1.6 3.5 2.4 3.5 4.6"/></svg></span><span class="lbl">Por contactar hoy</span><span class="kpi-flecha" aria-hidden="true">›</span></div>
+            <div class="val">17</div><div class="sub">seguimientos en Clientes</div>
+          </div>
+          <div class="kpi usd" role="button" tabindex="0">
+            <div class="kpi-cab"><span class="kpi-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-6.4 10-6.4S22 12 22 12s-3.6 6.4-10 6.4S2 12 2 12z"/><circle cx="12" cy="12" r="2.8"/></svg></span><span class="lbl">Ventas hoy</span><span class="kpi-flecha" aria-hidden="true">›</span></div>
+            <div class="val">$0</div><div class="sub">0 ventas</div>
+          </div>
+          <div class="kpi" role="button" tabindex="0">
+            <div class="kpi-cab"><span class="kpi-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.4v9.2L12 21l-8-4.4V7.4z"/><path d="M4 7.4l8 4.4 8-4.4M12 11.8V21"/></svg></span><span class="lbl">A la venta</span><span class="kpi-flecha" aria-hidden="true">›</span></div>
+            <div class="val">135</div><div class="sub">de 242 productos</div>
+            <svg class="art" width="40" height="40" viewBox="0 0 42 42" aria-hidden="true"><circle cx="21" cy="21" r="16" fill="none" stroke="rgba(255,255,255,0.09)" stroke-width="5"/><circle cx="21" cy="21" r="16" fill="none" stroke="#FF6B35" stroke-width="5" stroke-linecap="round" stroke-dasharray="56.3 100.5" transform="rotate(-90 21 21)"/><text x="21" y="22" text-anchor="middle" dominant-baseline="middle" fill="#fff" font-size="11" font-weight="800" font-family="inherit">56%</text></svg>
+          </div>
+          <div class="kpi info" role="button" tabindex="0">
+            <div class="kpi-cab"><span class="kpi-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.4 3.9 5.5 3.9 9S14.6 19.6 12 21c-2.6-1.4-3.9-5.5-3.9-9S9.4 5.4 12 3z"/></svg></span><span class="lbl">Visitas a la web</span><span class="kpi-flecha" aria-hidden="true">›</span></div>
+            <div class="val">128</div><div class="sub">7 días</div>
+          </div>
+          <div class="kpi warn" role="button" tabindex="0">
+            <div class="kpi-cab"><span class="kpi-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 13.3l-7.2 7.2a2 2 0 0 1-2.8 0l-7-7A2 2 0 0 1 3 12V5a2 2 0 0 1 2-2h7a2 2 0 0 1 1.4.6l7.1 7.1a2 2 0 0 1 0 2.6z"/><circle cx="8" cy="8" r="1.4"/></svg></span><span class="lbl">En oferta</span><span class="kpi-flecha" aria-hidden="true">›</span></div>
+            <div class="val">12</div><div class="sub">con precio rebajado</div>
+          </div>
+        </div>
+
+        <!-- 5 · Agenda -->
+        <div class="agenda" id="inicio-agenda">
+          <div class="agenda-h">
+            <svg class="tit-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:18px;height:18px"><rect x="4" y="7" width="16" height="12" rx="3"/><circle cx="9.5" cy="13" r="1.2" fill="currentColor" stroke="none"/><circle cx="14.5" cy="13" r="1.2" fill="currentColor" stroke="none"/><path d="M12 3v4"/></svg>
+            Hoy<span class="cu">2</span>
+          </div>
+          <div class="agenda-t u2">
+            <div class="ic">🏷️</div>
+            <div><b>3 cambios sin publicar</b><small>Actualiza la tienda para que los clientes vean lo que cambiaste.</small>
+              <div class="ac"><button type="button" class="go">Publicar</button><button type="button" class="ok">Hecho</button></div></div>
+          </div>
+          <div class="agenda-t u1">
+            <div class="ic">👥</div>
+            <div><b>17 clientes por contactar</b><small>Seguimientos pendientes en Clientes.</small>
+              <div class="ac"><button type="button" class="go">Abrir</button><button type="button" class="ok">Hecho</button></div></div>
+          </div>
+          <div class="agenda-pie">135 de 242 productos a la venta · $2,310 + $24,300 MN vendidos en 32 ventas</div>
+        </div>
+
+        <!-- 6 · Ganancia por mes -->
+        <div id="inicio-graf">
+          <div class="section">
+            <h3><span class="tit"><svg class="tit-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg>Mi ganancia por mes</span></h3>
+            <div style="font-size:10px;font-weight:800;letter-spacing:.1em;color:var(--muted);margin:2px 0 0 4px">EN USD</div>
+            <div class="bar-chart-wrap"><div class="bar-chart">
+              <div class="bar" style="height:37%;background:linear-gradient(180deg,var(--o),var(--oo))"><span class="v">$78.5</span><span class="lbl">jun</span></div>
+              <div class="bar" style="height:57%;background:linear-gradient(180deg,var(--o),var(--oo))"><span class="v">$120</span><span class="lbl">jul</span></div>
+              <div class="bar" style="height:100%;background:linear-gradient(180deg,var(--o),var(--oo))"><span class="v">$210</span><span class="lbl">ago</span></div>
+              <div class="bar" style="height:46%;background:linear-gradient(180deg,var(--o),var(--oo))"><span class="v">$96</span><span class="lbl">sep</span></div>
+              <div class="bar" style="height:67%;background:linear-gradient(180deg,var(--o),var(--oo))"><span class="v">$140</span><span class="lbl">oct</span></div>
+              <div class="bar" style="height:41%;background:linear-gradient(180deg,var(--o),var(--oo))"><span class="v">$87</span><span class="lbl">nov</span></div>
+              <div class="bar" style="height:80%;background:linear-gradient(180deg,var(--o),var(--oo))"><span class="v">$169</span><span class="lbl">dic</span></div>
+            </div></div>
+            <div style="font-size:10px;font-weight:800;letter-spacing:.1em;color:var(--gold);margin:2px 0 0 4px">EN MN</div>
+            <div class="bar-chart-wrap"><div class="bar-chart">
+              <div class="bar" style="height:100%;background:linear-gradient(180deg,var(--gold),#8a6d3a)"><span class="v">2100</span><span class="lbl">jun</span></div>
+              <div class="bar" style="height:100%;background:linear-gradient(180deg,var(--gold),#8a6d3a)"><span class="v">2100</span><span class="lbl">jul</span></div>
+              <div class="bar" style="height:100%;background:linear-gradient(180deg,var(--gold),#8a6d3a)"><span class="v">2100</span><span class="lbl">ago</span></div>
+              <div class="bar" style="height:71%;background:linear-gradient(180deg,var(--gold),#8a6d3a)"><span class="v">1500</span><span class="lbl">sep</span></div>
+              <div class="bar" style="height:86%;background:linear-gradient(180deg,var(--gold),#8a6d3a)"><span class="v">1800</span><span class="lbl">oct</span></div>
+              <div class="bar" style="height:71%;background:linear-gradient(180deg,var(--gold),#8a6d3a)"><span class="v">1500</span><span class="lbl">nov</span></div>
+              <div class="bar" style="height:71%;background:linear-gradient(180deg,var(--gold),#8a6d3a)"><span class="v">1500</span><span class="lbl">dic</span></div>
+            </div></div>
+          </div>
+        </div>
+
+        <!-- 7 · Dos bloques -->
+        <div class="grid-2">
+          <div class="section">
+            <h3><span class="tit"><svg class="tit-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 5H5v2a3 3 0 0 0 3 3M16 5h3v2a3 3 0 0 1-3 3"/><path d="M12 13v3M9 20h6M10 16h4l.6 4h-5.2z"/></svg>Lo que más te deja</span></h3>
+            <div id="inicio-top">
+              <div style="display:flex;align-items:center;gap:9px;padding:6px 9px;background:rgba(255,255,255,.03);border-radius:10px;margin-bottom:5px">
+                <span style="font-size:16px;flex:0 0 auto">🥇</span>
+                <b style="flex:1;min-width:0;color:#fff;font-size:12px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">Estación de carga portátil BLUETTI AC180</b>
+                <span style="font-size:12px;font-weight:800;color:var(--gold);white-space:nowrap;flex:0 0 auto">$64 + 600 MN</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:9px;padding:6px 9px;background:rgba(255,255,255,.03);border-radius:10px;margin-bottom:5px">
+                <span style="font-size:16px;flex:0 0 auto">💰</span>
+                <b style="flex:1;min-width:0;color:#fff;font-size:12px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">Inversor de corriente onda senoidal 1000W</b>
+                <span style="font-size:12px;font-weight:800;color:var(--gold);white-space:nowrap;flex:0 0 auto">$42</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:9px;padding:6px 9px;background:rgba(255,255,255,.03);border-radius:10px">
+                <span style="font-size:16px;flex:0 0 auto">💰</span>
+                <b style="flex:1;min-width:0;color:#fff;font-size:12px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">Aceite de Transmisión Optimus 80W-90</b>
+                <span style="font-size:12px;font-weight:800;color:var(--gold);white-space:nowrap;flex:0 0 auto">$31.5 + 450 MN</span>
+              </div>
+            </div>
+          </div>
+          <div class="section">
+            <h3><span class="tit"><svg class="tit-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3 2"/></svg>Actividad reciente</span><button type="button" class="hx-ver">Ver más ›</button></h3>
+            <div id="inicio-actividad">
+              <div style="display:flex;align-items:center;gap:9px;padding:7px 9px;background:rgba(255,255,255,.03);border-radius:9px;margin-bottom:5px;font-size:12px">
+                <span style="font-size:15px;flex:0 0 auto">💰</span>
+                <div style="flex:1;min-width:0">
+                  <div style="display:flex;align-items:baseline;gap:7px"><b style="color:#fff;white-space:nowrap">$96</b><span style="color:var(--gold);font-weight:800;font-size:11.5px;white-space:nowrap">tuyo $12</span></div>
+                  <small style="display:block;color:var(--dim);font-size:10px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">Jorge · 26/12/2026</small>
+                </div>
+              </div>
+              <div style="display:flex;align-items:center;gap:9px;padding:7px 9px;background:rgba(255,255,255,.03);border-radius:9px;margin-bottom:5px;font-size:12px">
+                <span style="font-size:15px;flex:0 0 auto">💰</span>
+                <div style="flex:1;min-width:0">
+                  <div style="display:flex;align-items:baseline;gap:7px"><b style="color:#fff;white-space:nowrap">$45</b><span style="color:var(--gold);font-weight:800;font-size:11.5px;white-space:nowrap">tuyo $9.5</span></div>
+                  <small style="display:block;color:var(--dim);font-size:10px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">Marta · 25/12/2026</small>
+                </div>
+              </div>
+              <div style="display:flex;align-items:center;gap:9px;padding:7px 9px;background:rgba(255,255,255,.03);border-radius:9px;font-size:12px">
+                <span style="font-size:15px;flex:0 0 auto">💰</span>
+                <div style="flex:1;min-width:0">
+                  <div style="display:flex;align-items:baseline;gap:7px"><b style="color:#fff;white-space:nowrap">18,000 MN</b><span style="color:var(--gold);font-weight:800;font-size:11.5px;white-space:nowrap">tuyo 1,500 MN</span></div>
+                  <small style="display:block;color:var(--dim);font-size:10px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">Yunior · 24/12/2026</small>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
