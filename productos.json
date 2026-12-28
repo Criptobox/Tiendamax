@@ -2812,15 +2812,16 @@
     ],
     "categoria": "LUBRICANTES",
     "subcategoria": "ACEITE DE MOTOR",
-    "stock": 22,
+    "stock": 21,
     "masVendido": false,
     "usado": false,
     "slug": "mannol-10w40-7507-5l",
     "comision": 1.5,
     "comisionMoneda": "USD",
+    "almacenId": "alm_1796605239010",
     "garantia": "",
     "devolucion": false,
-    "rev": 1798234640281,
+    "rev": 1798483652438,
     "specs": [
       "🛢️ Viscosidad: SAE 10W-40",
       "💧 Contenido: 5 L",
@@ -2870,8 +2871,7 @@
     ],
     "incluye": [
       "1x Mannol Defender 10W - 40 7507. 5L"
-    ],
-    "almacenId": "alm_1796605239010"
+    ]
   },
   {
     "id": 1793722641800,
