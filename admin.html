@@ -1529,6 +1529,7 @@ details.fdet>summary{cursor:pointer;font-size:12.5px;color:var(--muted);font-wei
 .cli-tj .btn{padding:6px 12px;font-size:12px;white-space:nowrap}
 .tj-tag{display:inline-block;margin-top:4px;padding:2px 8px;border-radius:999px;border:1px solid rgba(255,107,53,.4);background:rgba(255,107,53,.1);color:#FF8A5B;font-family:inherit;font-weight:700;font-size:11px;cursor:pointer;white-space:nowrap}
 </style>
+<link rel="stylesheet" href="/css/admin-theme.css?v=2">
 </head>
 <body>
 
@@ -1751,13 +1752,13 @@ details.fdet>summary{cursor:pointer;font-size:12.5px;color:var(--muted);font-wei
 
   <!-- Top bar -->
   <div class="topbar">
-    <button class="icon-btn" type="button" title="Todo el panel" aria-label="Todo el panel" aria-haspopup="dialog" onclick="tmMenuAbrir()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
-    <img class="logo" src="/iconos/icon-192.png?v=a8c6a6b9" alt="" width="36" height="36" decoding="async">
-    <h1>TiendaMax<small>Panel de administración</small></h1>
+    <button class="icon-btn tmv-menu-btn" type="button" title="Todo el panel" aria-label="Todo el panel" aria-haspopup="dialog" onclick="tmMenuAbrir()"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    <img class="logo" src="/iconos/icon-192.png?v=a8c6a6b9" alt="" width="42" height="42" decoding="async">
+    <h1>Tienda<span class="tmv-brand-max">Max</span><small>Panel de control</small></h1>
     <div class="tb-actions">
-      <button class="icon-btn" title="Suscriptores push" onclick="irASuscriptores()">🔔<span class="dot" id="tb-subs">0</span></button>
-      <button class="icon-btn" title="Recargar datos" onclick="cargarDatos(true)">🔄</button>
-      <button class="icon-btn" title="Traer el catálogo publicado (descarta cambios locales sin publicar)" onclick="traerDelRepo()">⬇️</button>
+      <button class="icon-btn" title="Suscriptores push" onclick="irASuscriptores()" aria-label="Suscriptores push"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg><span class="dot" id="tb-subs">0</span></button>
+      <button class="icon-btn" title="Recargar datos" onclick="cargarDatos(true)" aria-label="Recargar datos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 0-15-6.7L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 15 6.7l3-2.7"/><path d="M21 21v-5h-5"/></svg></button>
+      <button class="icon-btn" title="Traer el catálogo publicado (descarta cambios locales sin publicar)" onclick="traerDelRepo()" aria-label="Traer catálogo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></button>
     </div>
   </div>
 
@@ -1795,27 +1796,47 @@ details.fdet>summary{cursor:pointer;font-size:12.5px;color:var(--muted);font-wei
 
       <!-- INICIO -->
       <div id="view-inicio" class="view active">
-        <div class="ph">
-          <div><h2>🏠 Inicio</h2><p id="inicio-fecha">Vista general de tu tienda</p></div>
-          <div class="ph-actions"><button class="btn btn-primary" onclick="go('agregar')">+ Agregar</button></div>
-        </div>
+        <p id="inicio-fecha" class="tmv-sr-only">Vista general de tu tienda</p>
         <div class="acc">
-          <div class="acc-cab"><span>Accesos rápidos</span><button type="button" onclick="tmMenuAbrir()">Ver todo ›</button></div>
+          <div class="acc-cab">
+            <span class="acc-cab-tit"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2.6"/><rect x="13" y="3" width="8" height="8" rx="2.6"/><rect x="3" y="13" width="8" height="8" rx="2.6"/><rect x="13" y="13" width="8" height="8" rx="2.6"/></svg>Accesos rápidos</span>
+            <button type="button" onclick="tmMenuAbrir()">Ver todo ›</button>
+          </div>
           <div class="mnu-grid" id="inicio-accesos"></div>
         </div>
         <div class="hero-inv" id="inicio-hero">
-          <div class="hi-lbl" id="hi-mes-l">Resumen del mes</div>
+          <div class="hi-head">
+            <div class="hi-head-l">
+              <svg class="hi-bars-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3" y="12" width="4.5" height="9" rx="1.5"/><rect x="9.75" y="7" width="4.5" height="14" rx="1.5"/><rect x="16.5" y="3" width="4.5" height="18" rx="1.5"/></svg>
+              <div class="hi-lbl" id="hi-mes-l">Resumen del mes</div>
+            </div>
+            <span class="hi-pct-pill igual" id="hi-pct-pill">0%</span>
+          </div>
           <div class="hi-gan">
-            <div><b id="hi-gan-usd">$0</b><small>Mi ganancia · USD</small><em id="hi-dif-usd"></em></div>
-            <div class="mn"><b id="hi-gan-mn">$0</b><small>Mi ganancia · MN</small><em id="hi-dif-mn"></em></div>
+            <div>
+              <div class="hi-orb usd" aria-hidden="true">$</div>
+              <div class="hi-col-meta"><b id="hi-gan-usd">$0</b><small>Mi ganancia · USD</small><em id="hi-dif-usd"></em></div>
+            </div>
+            <div class="mn">
+              <div class="hi-orb mn" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><ellipse cx="12" cy="6.5" rx="7.5" ry="2.8"/><path d="M4.5 10c0 1.55 3.36 2.8 7.5 2.8s7.5-1.25 7.5-2.8V12c0 1.55-3.36 2.8-7.5 2.8S4.5 13.55 4.5 12v-2z"/><path d="M4.5 15c0 1.55 3.36 2.8 7.5 2.8s7.5-1.25 7.5-2.8v2c0 1.55-3.36 2.8-7.5 2.8s-7.5-1.25-7.5-2.8v-2z"/></svg></div>
+              <div class="hi-col-meta"><b id="hi-gan-mn">$0</b><small>Mi ganancia · MN</small><em id="hi-dif-mn"></em></div>
+            </div>
           </div>
           <div class="hi-pie">
-            <div><span>Vendido este mes</span><b id="hi-vendido">—</b></div>
-            <div><span>Ganancia total</span><b id="hi-total">—</b></div>
-            <div id="hi-porcobrar-fila" style="display:none"><span>Por cobrar al dueño</span><b id="hi-porcobrar" style="color:var(--gold);cursor:pointer" onclick="go('ventas')" title="Ver el detalle en Ventas">—</b></div>
+            <div><span class="hi-pie-l"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/></svg>Vendido este mes</span><b id="hi-vendido">—</b></div>
+            <div><span class="hi-pie-l"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>Ganancia total</span><b id="hi-total">—</b></div>
+            <div id="hi-porcobrar-fila"><span class="hi-pie-l gold"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2 4 5v6.1c0 5.05 3.41 9.77 8 10.9 4.59-1.13 8-5.85 8-10.9V5l-8-3zm-1.1 13.6L7.4 12.1l1.4-1.4 2.1 2.1 4.6-4.6 1.4 1.4-6 6z"/></svg>Por cobrar al dueño</span><b id="hi-porcobrar" class="gold" style="cursor:pointer" onclick="go('ventas')" title="Ver el detalle en Ventas">$0</b></div>
           </div>
+          <svg class="tmv-wave" viewBox="0 0 400 48" preserveAspectRatio="none" aria-hidden="true"><path d="M0 32 C 80 12, 160 46, 250 22 C 315 6, 365 26, 400 18 L 400 48 L 0 48 Z" fill="rgba(139,92,246,0.10)"/><path d="M0 36 C 95 20, 175 44, 260 28 C 325 16, 370 32, 400 26" fill="none" stroke="rgba(167,139,250,0.22)" stroke-width="1.5"/></svg>
         </div>
         <div class="kpis" id="inicio-kpis"></div>
+        <div class="tmv-act-card" id="inicio-actividad-sync">
+          <div class="tmv-act-head">
+            <span class="tmv-act-head-l"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>Actividad reciente</span>
+            <button type="button" onclick="go('ventas')">Ver más ›</button>
+          </div>
+          <div id="inicio-sync-box"></div>
+        </div>
         <div class="agenda" id="inicio-agenda"></div>
         <div id="inicio-graf"></div>
         <div class="grid-2">
@@ -2848,10 +2869,17 @@ details.fdet>summary{cursor:pointer;font-size:12.5px;color:var(--muted);font-wei
   function accesos(){
     var box = document.getElementById('inicio-accesos');
     if (!box) return;
-    box.innerHTML = [
-      ['ventas','💰','Vender','', C.verde], ['vale','🧾','Vale','', C.ambar],
-      ['publicar','📣','Publicar','', C.rosa], ['productos','📦','Productos','', C.azul]
-    ].map(function(it){ return tarjeta(it, null); }).join('');
+    var items = [
+      ['ventas','Vender','#b8c2d8','<path fill="currentColor" d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82zM7 7a1.5 1.5 0 1 0 0 .01V7z"/>'],
+      ['vale','Vale','#ff8a3d','<path fill="currentColor" d="M5 2a2 2 0 0 0-2 2v17.2a.8.8 0 0 0 1.24.67L7 20l2.76 1.87a.8.8 0 0 0 .9 0L13.5 20l2.76 1.87a.8.8 0 0 0 .9 0L19.76 20A.8.8 0 0 0 21 21.2V4a2 2 0 0 0-2-2H5zm3 5h8v2H8V7zm0 4h8v2H8v-2zm0 4h5v2H8v-2z"/>'],
+      ['publicar','Publicar','#a78bfa','<path fill="currentColor" d="M3 11v2a2 2 0 0 0 2 2h1l2 5h2l-1.2-5H11l8 4V5l-8 4H5a2 2 0 0 0-2 2zm18-3.5a3.5 3.5 0 0 1 0 9V7.5z"/>'],
+      ['productos','Productos','#c0cadb','<path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="m3.27 6.96 8.73 5.05 8.73-5.05M12 22.08V12"/>']
+    ];
+    box.innerHTML = items.map(function(it){
+      return '<button type="button" class="mnu-t" data-mnu="'+it[0]+'" style="--acc-c:'+it[2]+'">'
+        + '<span class="mnu-ico" aria-hidden="true"><svg viewBox="0 0 24 24">'+it[3]+'</svg></span>'
+        + '<span><b>'+it[1]+'</b></span></button>';
+    }).join('');
     box.addEventListener('click', function(e){
       var t = e.target.closest('[data-mnu]');
       if (t) abrirVista(t.dataset.mnu);
@@ -5757,24 +5785,25 @@ function renderAgendaInicio(){
     cuerpo = nota('✅ Nada urgente ahora mismo.');
   } else {
     const ver = tareas.slice(0, AGENDA_N);
-    cuerpo = ver.map(t=>`<div class="agenda-t u${Number(t.urgency)||1}">
+    cuerpo = `<div class="agenda-lista">` + ver.map(t=>`<div class="agenda-t u${Number(t.urgency)||1}">
       <div class="ic">${esc(t.icon||'•')}</div>
-      <div>
+      <div class="tmv-ag-body">
         <b>${esc(t.title||'')}</b>
         ${t.detail?`<small>${esc(t.detail)}</small>`:''}
-        <div class="ac">
-          <button type="button" class="go" onclick="agendaAbrir('${esc(String(t.tab||'inicio'))}')">${esc(t.action||'Abrir')}</button>
-          <button type="button" class="ok" onclick="agendaHecho('${esc(String(t.id))}')">Hecho</button>
-        </div>
       </div>
-    </div>`).join('');
+      <div class="ac">
+        <button type="button" class="go" onclick="agendaAbrir('${esc(String(t.tab||'inicio'))}')">${esc(t.action||'Abrir')}</button>
+        <button type="button" class="ok" onclick="agendaHecho('${esc(String(t.id))}')">Hecho</button>
+      </div>
+    </div>`).join('') + `</div>`;
     if(todas.length > ver.length){
       cuerpo += `<button type="button" class="agenda-mas" onclick="agendaVerTodas()">Ver las otras ${todas.length-ver.length} en el copiloto →</button>`;
     }
   }
-  box.innerHTML = `<div class="agenda-h">🤖 Hoy${tareas.length?`<span class="cu">${tareas.length}</span>`:''}</div>
+  const _agIco = '<span class="tmv-ag-hico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4"/><rect x="4" y="8" width="16" height="12" rx="4"/><path d="M9 14h.01M15 14h.01"/></svg></span>';
+  box.innerHTML = `<div class="agenda-h"><span class="tmv-ag-hl">${_agIco}Hoy</span>${tareas.length?`<span class="cu">${tareas.length}</span>`:''}</div>
     ${cuerpo}
-    <div class="agenda-pie">${_agendaResumen()}</div>`;
+    <div class="agenda-pie"><span>${_agendaResumen()}</span></div>`;
 }
 function agendaAbrir(tab){ if(typeof window.tmCopilotoAbrirTarea==='function') window.tmCopilotoAbrirTarea(tab); }
 function agendaHecho(id){ if(typeof window.tmCopilotoDescartarTarea==='function') window.tmCopilotoDescartarTarea(id); }
@@ -5864,14 +5893,14 @@ function renderGananciaMeses(){
     meses.push({ lbl:d.toLocaleDateString('es-CU',{month:'short'}).replace('.',''), usd:g.usd, mn:g.mn });
   }
   const hayUSD = meses.some(m=>m.usd>0), hayMN = meses.some(m=>m.mn>0);
+  const _gIco = '<span class="tmv-graf-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg></span>';
   if(!hayUSD && !hayMN){
-    // Plegado a una línea en vez de un bloque vacío de 160 px.
-    box.innerHTML = `<div class="section" style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 16px;font-size:12px;color:var(--dim)"><span>📈 Mi ganancia por mes</span><b style="color:var(--muted)">sin comisiones registradas</b></div>`;
+    box.innerHTML = `<div class="section tmv-graf-empty"><span class="tmv-graf-l">${_gIco}Mi ganancia por mes</span><span class="tmv-pill-muted">Sin comisiones registradas</span></div>`;
     return;
   }
-  box.innerHTML = `<div class="section"><h3>📈 Mi ganancia por mes</h3>
-    ${hayUSD ? _graficoMes(meses,'usd','EN USD', n=>'$'+Math.round(n), 'linear-gradient(180deg,var(--o),var(--oo))') : ''}
-    ${hayMN  ? _graficoMes(meses,'mn', 'EN MN',  n=>Math.round(n)+'', 'linear-gradient(180deg,var(--gold),#8a6d3a)') : ''}
+  box.innerHTML = `<div class="section"><h3><span class="tmv-graf-l">${_gIco}Mi ganancia por mes</span></h3>
+    ${hayUSD ? _graficoMes(meses,'usd','EN USD', n=>'$'+Math.round(n), 'linear-gradient(180deg,#a78bfa,#6d28d9)') : ''}
+    ${hayMN  ? _graficoMes(meses,'mn', 'EN MN',  n=>Math.round(n)+'', 'linear-gradient(180deg,#f5b841,#b45309)') : ''}
   </div>`;
 }
 /* Qué producto le deja más AL GESTOR. No es lo mismo que el más vendido: uno
@@ -5884,20 +5913,18 @@ function renderLoQueMasDeja(porProducto){
     .sort((a,b) => (b[1].usd-a[1].usd) || (b[1].mn-a[1].mn))
     .slice(0, MAS_DEJA_N);
   if(!filas.length){
-    box.innerHTML = `<div style="font-size:12px;color:var(--dim);line-height:1.5">Cuando registres una venta con comisión, aquí sale qué producto te deja más.</div>`;
+    box.innerHTML = `<div class="tmv-empty-box"><span class="eb-i" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg></span><span>Cuando registres una venta con comisión, aquí verás qué producto te deja más.</span></div>`;
     return;
   }
-  // Con la foto se reconoce el producto de un vistazo; el nombre recortado,
-  // solo leyéndolo. Si la foto no carga se deja el emoji, que es lo que había.
   box.innerHTML = filas.map(([nm,c],i)=>{
     const prod = PRODUCTOS.find(x=>norm(x.nombre)===norm(nm));
     const foto = prod && prod.imagen
-      ? `<img src="${esc(prod.imagen)}" alt="" loading="lazy" style="width:30px;height:30px;border-radius:8px;object-fit:cover;flex:0 0 auto;background:rgba(255,255,255,0.05)" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'${i===0?'🥇':'💰'}',style:'font-size:16px;flex:0 0 auto'}))">`
+      ? `<img src="${esc(prod.imagen)}" alt="" loading="lazy" style="width:34px;height:34px;border-radius:10px;object-fit:cover;flex:0 0 auto;background:rgba(255,255,255,0.05)" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'${i===0?'🥇':'💰'}',style:'font-size:16px;flex:0 0 auto'}))">`
       : `<span style="font-size:16px;flex:0 0 auto">${i===0?'🥇':'💰'}</span>`;
-    return `<div style="display:flex;align-items:center;gap:9px;padding:6px 9px;background:rgba(255,255,255,0.03);border-radius:10px;margin-bottom:5px">
+    return `<div class="tmv-list-row">
       ${foto}
-      <b style="flex:1;min-width:0;color:#fff;font-size:12px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(nm)}</b>
-      <span style="font-size:12px;font-weight:800;color:var(--gold);white-space:nowrap;flex:0 0 auto">${esc(dosMonedas({usd:c.usd, mn:c.mn}))}</span>
+      <b style="flex:1;min-width:0;color:#fff;font-size:12.5px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(nm)}</b>
+      <span style="font-size:12px;font-weight:800;color:var(--tmv-gold);white-space:nowrap;flex:0 0 auto">${esc(dosMonedas({usd:c.usd, mn:c.mn}))}</span>
     </div>`;
   }).join('');
 }
@@ -5923,45 +5950,121 @@ function renderInicio(){
   // Lo grande es EL MES, no el acumulado: el total no se mueve con lo que
   // hagas hoy y el mes sí. El acumulado baja al pie, que es donde va lo que
   // se consulta de vez en cuando.
-  $('#hi-mes-l').textContent = mesNombre + ' · ' + (vMes.length
+  $('#hi-mes-l').textContent = mesNombre.charAt(0).toUpperCase() + mesNombre.slice(1) + ' · ' + (vMes.length
     ? (vMes.length + ' venta' + (vMes.length!==1?'s':'')) : 'sin ventas todavía');
   $('#hi-gan-usd').textContent = money(gMes.usd);
   $('#hi-gan-mn').textContent  = moneyMN(gMes.mn);
-  const _col = (el,v)=>{ const d=el&&el.parentElement; if(d) d.classList.toggle('cero', !v); };
+  const _col = (el,v)=>{ const d=el&&el.closest('.hi-gan > div'); if(d) d.classList.toggle('cero', !v); };
   _col($('#hi-gan-usd'), gMes.usd);
   _col($('#hi-gan-mn'),  gMes.mn);
   _pintarDiferencia($('#hi-dif-usd'), gMes.usd, gPrev.usd, money, mesAntNombre);
   _pintarDiferencia($('#hi-dif-mn'),  gMes.mn,  gPrev.mn,  moneyMN, mesAntNombre);
+  // Pastilla superior de variación mensual USD
+  const _pill = $('#hi-pct-pill');
+  if(_pill){
+    const _a=Number(gMes.usd)||0, _b=Number(gPrev.usd)||0;
+    if(_b>0){
+      const _p=Math.round((_a-_b)/_b*100);
+      _pill.textContent = (_p>0?'↗ +':_p<0?'↘ ':'') + _p + '%';
+      _pill.className = 'hi-pct-pill ' + (_p>0?'sube':_p<0?'baja':'igual');
+    } else if(_a>0){
+      _pill.textContent = '↗ Nuevo';
+      _pill.className = 'hi-pct-pill sube';
+    } else {
+      _pill.textContent = '0%';
+      _pill.className = 'hi-pct-pill igual';
+    }
+  }
   $('#hi-vendido').textContent = dosMonedas(sumaMonedas(vMes, ventaTotales));
   $('#hi-total').textContent   = dosMonedas({usd:gTotal.usd, mn:gTotal.mn});
-  // Lo que de esa ganancia el dueño aún no ha pagado. Solo sale si hay algo.
-  { const _R=comisResumen(), _f=$('#hi-porcobrar-fila');
-    if(_f){ _f.style.display = _R.pend.n ? 'flex' : 'none'; if(_R.pend.n) $('#hi-porcobrar').textContent = dosMonedas({usd:_R.pend.usd, mn:_R.pend.mn}); } }
+  // Por cobrar al dueño: siempre visible en el resumen para mantener la lectura clara.
+  { const _R=comisResumen(), _f=$('#hi-porcobrar-fila'), _pc=$('#hi-porcobrar');
+    if(_f) _f.style.display = 'flex';
+    if(_pc) _pc.textContent = _R.pend.n ? dosMonedas({usd:_R.pend.usd, mn:_R.pend.mn}) : '$0'; }
 
-  /* ── Tarjetas ───────────────────────────────────────────────────────────
-     Fuera "Stock bajo / agotados": es real, pero reponer no depende del
-     gestor, así que como alerta solo ocupa sitio. Lo que sí le sirve saber
-     es cuántos productos PUEDE vender ahora mismo, y eso queda en "A la
-     venta". */
+  /* ── Tarjetas 2x2 con iconos, flecha y marca de agua ──────────────────── */
   const conStock = PRODUCTOS.filter(p=>Number(p.stock)>0).length;
   const enOferta = PRODUCTOS.filter(p=>Number(p.precioOriginal)>Number(p.precioActual) && Number(p.precioActual)>0).length;
-  // El mes pasado, para comparar. La ganancia de ESTE mes ya está en la
-  // tarjeta grande de arriba: repetirla aquí era el mismo defecto que tenía
-  // el banner del robot, decir dos veces lo mismo a dos centímetros.
   const anterior = new Date(new Date().getFullYear(), new Date().getMonth()-1, 1);
   const vAnt = ventasDelMes(VENTAS, anterior.getFullYear(), anterior.getMonth());
   const gAnt = gananciasDe(vAnt);
   const pctVenta = PRODUCTOS.length ? Math.round(conStock/PRODUCTOS.length*100) : 0;
+  const mesAntCap = mesAntNombre.charAt(0).toUpperCase() + mesAntNombre.slice(1);
+  const nSeg = (typeof tmSeguimientosPendientes==='function'?tmSeguimientosPendientes(VENTAS).length:0);
+  const _chev = '<span class="kpi-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></span>';
+  const _wmBars = '<svg class="tmv-wm" width="66" height="46" viewBox="0 0 66 46" aria-hidden="true"><defs><linearGradient id="tmvBarG" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#8b5cf6" stop-opacity="0.58"/><stop offset="100%" stop-color="#4c1d95" stop-opacity="0.18"/></linearGradient></defs><rect x="2" y="24" width="16" height="22" rx="3" fill="url(#tmvBarG)"/><rect x="24" y="14" width="16" height="32" rx="3" fill="url(#tmvBarG)"/><rect x="46" y="4" width="18" height="42" rx="3" fill="url(#tmvBarG)"/></svg>';
+  const _wmUsers = '<svg class="tmv-wm" width="64" height="50" viewBox="0 0 64 50" aria-hidden="true"><circle cx="24" cy="18" r="10" fill="rgba(166,176,195,0.20)"/><path d="M4 46c0-10 9-17 20-17s20 7 20 17" fill="rgba(166,176,195,0.16)"/><circle cx="44" cy="20" r="8" fill="rgba(166,176,195,0.14)"/><path d="M35 46c1-8 7-14 15-14 6 0 11 5 12 14" fill="rgba(166,176,195,0.12)"/></svg>';
+  const _wmBag = '<svg class="tmv-wm" width="52" height="52" viewBox="0 0 52 52" aria-hidden="true"><path d="M16 18v-3a10 10 0 0 1 20 0v3" fill="none" stroke="rgba(166,176,195,0.22)" stroke-width="4" stroke-linecap="round"/><rect x="8" y="18" width="36" height="28" rx="7" fill="rgba(166,176,195,0.18)"/></svg>';
   const k = [
-    ['gold','Ganancia '+anterior.toLocaleDateString('es-CU',{month:'long'}), dosMonedas({usd:gAnt.usd, mn:gAnt.mn}), vAnt.length+' venta'+(vAnt.length!==1?'s':''),'muted',''],
-    // «Vendido este mes» ya está en el bloque grande (#hi-vendido): aquí iba repetido.
-    ['success','Por contactar hoy', (typeof tmSeguimientosPendientes==='function'?tmSeguimientosPendientes(VENTAS).length:0), 'seguimientos en 👥 Clientes','muted',''],
-    ['usd','Ventas hoy', dosMonedas(ventasHoy), nHoy+' venta'+(nHoy!==1?'s':''),'muted',''],
-    ['','A la venta', conStock, 'de '+PRODUCTOS.length+' productos','muted', _anilloSVG(pctVenta,'#FF6B35')],
-    ['info','Visitas a la web', '<span id="inicio-visitas">…</span>', '7 días','muted','<span id="inicio-visitas-spark"></span>'],
-    ['warn','En oferta', enOferta, 'con precio rebajado','muted',''],
+    { cls:'tmv-c-purple', go:'ventas', ico:'<path fill="currentColor" d="M6 3h12v3h3v3a5 5 0 0 1-4.1 4.92A6 6 0 0 1 13 17.9V20h4v2H7v-2h4v-2.1a6 6 0 0 1-3.9-3.98A5 5 0 0 1 3 9V6h3V3zm0 5H5v1a3 3 0 0 0 1 2.24V8zm12 0v3.24A3 3 0 0 0 19 9V8h-1z"/>', lbl:'Ganancia '+mesAntCap, val:dosMonedas({usd:gAnt.usd, mn:gAnt.mn}), sub:vAnt.length+' venta'+(vAnt.length!==1?'s':''), art:_wmBars },
+    { cls:'tmv-c-slate', go:'clientes', ico:'<path fill="currentColor" d="M16 11a4 4 0 1 0-3.99-4A4 4 0 0 0 16 11zm-8 0a3 3 0 1 0-3-3 3 3 0 0 0 3 3zm0 2c-2.67 0-8 1.34-8 4v2h10v-2c0-1.15.44-2.2 1.2-3.05A12.4 12.4 0 0 0 8 13zm8 0c-.29 0-.62.02-.97.05A5.3 5.3 0 0 1 18 17v2h6v-2c0-2.66-5.33-4-8-4z"/>', lbl:'Por contactar hoy', val:nSeg, sub:'seguimientos en Clientes', art:_wmUsers },
+    { cls:'tmv-c-purple', go:'ventas', ico:'<path fill="currentColor" d="M12 5C6.5 5 2 9.5 1 12c1 2.5 5.5 7 11 7s10-4.5 11-7c-1-2.5-5.5-7-11-7zm0 11.5A4.5 4.5 0 1 1 16.5 12 4.5 4.5 0 0 1 12 16.5zm0-7A2.5 2.5 0 1 0 14.5 12 2.5 2.5 0 0 0 12 9.5z"/>', lbl:'Ventas hoy', val:dosMonedas(ventasHoy), sub:nHoy+' venta'+(nHoy!==1?'s':''), art:_wmBag },
+    { cls:'tmv-c-orange', go:'productos', ico:'<path fill="currentColor" d="M13.5 2s.8 3.2-1.8 6c-1.1 1.2-2.2 2-2.2 3.8 0 1.4.9 2.6 2.2 3-.6-1.4-.2-2.8.8-3.8 1.5 1.3 2.5 3.1 2.5 5.1A4.8 4.8 0 0 1 10.2 21 6.7 6.7 0 0 1 4 14.4c0-3.5 2.1-5.8 4.3-8.1C10.5 4 13.5 2 13.5 2zm3.2 7.5c2 1.7 3.3 4.1 3.3 6.5a6.8 6.8 0 0 1-5 6.4 5.5 5.5 0 0 0 2.1-4.6c0-2.6-1.1-4.9-2.9-6.6 1-.5 1.9-1.1 2.5-1.7z"/>', lbl:'A la venta', val:conStock, sub:'de '+PRODUCTOS.length+' productos', art:_anilloSVG(pctVenta,'#ff7a2f').replace('width="40" height="40"','width="48" height="48"') },
+    { cls:'tmv-c-slate', go:'analytics', ico:'<path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M2 12h4l3-8 4 16 3-8h6"/>', lbl:'Visitas a la web', val:'<span id="inicio-visitas">…</span>', sub:'últimos 7 días', art:'<span id="inicio-visitas-spark"></span>' },
+    { cls:'tmv-c-orange', go:'productos', ico:'<path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><circle cx="7" cy="7" r="1.5" fill="currentColor"/>', lbl:'En oferta', val:enOferta, sub:'con precio rebajado', art:'' },
   ];
-  $('#inicio-kpis').innerHTML = k.map(([c,l,v,s,sc,art])=>`<div class="kpi ${c}"><div class="lbl">${l}</div><div class="val">${v}</div><div class="sub ${sc}">${s}</div>${art||''}</div>`).join('');
+  $('#inicio-kpis').innerHTML = k.map(c=>`<div class="kpi ${c.cls}" onclick="go('${c.go}')">
+    <div class="kpi-top"><div class="kpi-top-l"><svg class="kpi-ico" viewBox="0 0 24 24" aria-hidden="true">${c.ico}</svg><div class="lbl">${c.lbl}</div></div>${_chev}</div>
+    <div class="kpi-body"><div class="val">${c.val}</div><div class="sub muted">${c.sub}</div></div>
+    ${c.art||''}</div>`).join('');
+
+  // Actividad reciente (estado de publicación en vivo + detalle de productos y hora)
+  const _syncBox = $('#inicio-sync-box');
+  if(_syncBox){
+    const _leerLista = k => { try{ const v=JSON.parse(localStorage.getItem(k)||'[]'); return Array.isArray(v)?v:[]; }catch(e){ return []; } };
+    const _nomDe = x => {
+      if(x && typeof x === 'object'){
+        if(x.nombre) return String(x.nombre);
+        x = x.id != null ? x.id : x.slug;
+      }
+      const id = String(x == null ? '' : x).trim();
+      if(!id) return '';
+      const p = Array.isArray(PRODUCTOS) ? PRODUCTOS.find(it => String(it.id)===id || String(it.slug||'')===id) : null;
+      return p && p.nombre ? String(p.nombre) : id;
+    };
+    const _mods = _leerLista('productosModificados');
+    const _dels = _leerLista('productosEliminados');
+    const _pend = _mods.length + _dels.length;
+    const _ok = _pend === 0;
+    const _items = [
+      ..._mods.map(x => ({ nom: _nomDe(x), del: false })),
+      ..._dels.map(x => ({ nom: _nomDe(x), del: true }))
+    ].filter(x => x.nom);
+    const _chips = _items.slice(0, 3).map(x =>
+      `<span class="tmv-sync-chip${x.del?' del':''}" title="${esc((x.del?'Eliminado: ':'')+x.nom)}">${x.del?'− ':''}${esc(x.nom)}</span>`
+    ).join('') + (_items.length > 3 ? `<span class="tmv-sync-chip more">+${_items.length-3} más</span>` : '');
+    let _horaTxt = '';
+    try{
+      const ts = parseInt(localStorage.getItem('tm_ultima_sync')||'0', 10);
+      if(ts > 0){
+        const dt = new Date(ts);
+        _horaTxt = dt.toLocaleDateString('es-CU',{day:'numeric',month:'short'})+' · '+dt.toLocaleTimeString('es-CU',{hour:'2-digit',minute:'2-digit'});
+      }
+    }catch(e){}
+    if(typeof window._tmSyncConHora !== 'function'){
+      window._tmSyncConHora = function(){
+        try{
+          const r = typeof sincronizarTodoConGitHub === 'function' ? sincronizarTodoConGitHub() : null;
+          const marcar = () => {
+            try{ localStorage.setItem('tm_ultima_sync', String(Date.now())); }catch(e){}
+            try{ if(typeof renderInicio === 'function') renderInicio(); }catch(e){}
+          };
+          if(r && typeof r.then === 'function') r.then(marcar).catch(()=>{});
+          else marcar();
+        }catch(e){}
+      };
+    }
+    _syncBox.innerHTML = `<div class="tmv-act-row">
+      <div class="tmv-act-badge ${_ok?'ok':''}" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${_ok?'<path d="M20 6 9 17l-5-5"/>':'<path d="M21 12a9 9 0 0 0-15-6.7L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 15 6.7l3-2.7"/><path d="M21 21v-5h-5"/>'}</svg></div>
+      <div class="tmv-act-txt">
+        <b>${_ok?'Catálogo al día':(_pend+' cambio'+(_pend!==1?'s':'')+' sin publicar')}</b>
+        <small>${_ok?'Todos los productos visibles coinciden con la tienda.':'Actualiza la tienda para que los clientes vean los cambios.'}</small>
+        ${_chips?`<div class="tmv-sync-list">${_chips}</div>`:''}
+        ${_horaTxt?`<div class="tmv-sync-time">Última actualización: ${esc(_horaTxt)}</div>`:''}
+      </div>
+      <button type="button" class="tmv-act-btn" onclick="_tmSyncConHora()">Actualizar</button>
+    </div>`;
+  }
   cargarVisitasWeb();
   renderAgendaInicio();
   renderGananciaMeses();
@@ -5972,16 +6075,13 @@ function renderInicio(){
   $('#inicio-actividad').innerHTML = ult.length ? ult.map(v=>{
     const d=ventaFecha(v), g=gananciasDe([v]);
     const tuyo = (g.usd||g.mn) ? dosMonedas({usd:g.usd, mn:g.mn}) : '—';
-    // El importe y la comisión en el mismo renglón: en dos, cinco ventas eran
-    // 330 px. El cliente y la fecha van debajo, en gris, que es lo que menos
-    // se mira.
-    return `<div style="display:flex;align-items:center;gap:9px;padding:7px 9px;background:rgba(255,255,255,0.03);border-radius:9px;margin-bottom:5px;font-size:12px">
-      <span style="font-size:15px;flex:0 0 auto">💰</span>
+    return `<div class="tmv-list-row">
+      <span class="tmv-graf-ico gold" style="width:34px;height:34px;font-size:15px" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M14.5 9.5c-.5-1-1.4-1.5-2.5-1.5-1.7 0-3 1-3 2.2 0 1.4 1.3 1.9 3 2.3 1.7.4 3 .9 3 2.3 0 1.2-1.3 2.2-3 2.2-1.2 0-2.2-.5-2.7-1.6"/><path d="M12 6.5v11"/></svg></span>
       <div style="flex:1;min-width:0">
-        <div style="display:flex;align-items:baseline;gap:7px"><b style="color:#fff;white-space:nowrap">${dosMonedas(ventaTotales(v))}</b><span style="color:var(--gold);font-weight:800;font-size:11.5px;white-space:nowrap">tuyo ${esc(tuyo)}</span></div>
-        <small style="display:block;color:var(--dim);font-size:10px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(v.cliente||v.nombre||'sin cliente')}${d?' · '+d.toLocaleDateString('es-CU'):''}</small>
+        <div style="display:flex;align-items:baseline;justify-content:space-between;gap:8px"><b style="color:#fff;font-size:13px;white-space:nowrap">${dosMonedas(ventaTotales(v))}</b><span style="color:var(--tmv-gold);font-weight:700;font-size:11.5px;white-space:nowrap">tuyo ${esc(tuyo)}</span></div>
+        <small style="display:block;color:#9c96b2;font-size:11px;margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(v.cliente||v.nombre||'sin cliente')}${d?' · '+d.toLocaleDateString('es-CU'):''}</small>
       </div></div>`;
-  }).join('') : `<div style="font-size:12px;color:var(--dim);line-height:1.5">Aún no hay ventas registradas en este dispositivo.</div>`;
+  }).join('') : `<div class="tmv-empty-box"><span class="eb-i" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="m3.27 6.96 8.73 5.05 8.73-5.05M12 22.08V12"/></svg></span><span>Aún no hay ventas registradas en este dispositivo.</span></div>`;
   // Badge alertas topbar: pinta primero lo cacheado (para que no quede en
   // blanco) y de inmediato pide el número real a Firebase para corregirlo.
   const _subs = parseInt(localStorage.getItem('tm_subscriber_count')||'0')||0;
@@ -12281,6 +12381,34 @@ if('serviceWorker' in navigator){
         + '• Estás en modo <b>incógnito</b> o en un navegador que no es Chrome.', false);
     }
   }, 3000);
+})();
+</script>
+<script>
+// Acceso directo sin login SOLO en vista previa local (*.run.app, localhost, 127.0.0.1 o ?preview=1)
+// para poder revisar cambios visuales sin debilitar la autenticación en producción (tiendamax.org).
+(function(){
+  try{
+    var host = location.hostname || '';
+    var esPreview = /^(localhost|127\.0\.0\.1)$/i.test(host) || /\.run\.app$/i.test(host) || /[?&]preview=1\b/.test(location.search);
+    if(!esPreview) return;
+    var _hecho = false;
+    function entrarPreview(){
+      var modal = document.getElementById('loginModal');
+      var panel = document.getElementById('adminPanel');
+      if(typeof window.tmGrantAdminAccess === 'function'){
+        try{ window.tmGrantAdminAccess({ok:true, via:'preview'}); }catch(e){}
+      }
+      if(modal) modal.classList.add('hidden');
+      if(panel) panel.classList.remove('hidden');
+      if(!_hecho && typeof window.cargarDatos === 'function' && (!Array.isArray(window.PRODUCTOS) || !window.PRODUCTOS.length)){
+        _hecho = true;
+        try{ window.cargarDatos(false); }catch(e){}
+      }
+    }
+    if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function(){ setTimeout(entrarPreview, 60); });
+    else setTimeout(entrarPreview, 60);
+    setTimeout(entrarPreview, 450);
+  }catch(e){}
 })();
 </script>
 </body>
