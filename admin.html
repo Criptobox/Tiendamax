@@ -1529,7 +1529,7 @@ details.fdet>summary{cursor:pointer;font-size:12.5px;color:var(--muted);font-wei
 .cli-tj .btn{padding:6px 12px;font-size:12px;white-space:nowrap}
 .tj-tag{display:inline-block;margin-top:4px;padding:2px 8px;border-radius:999px;border:1px solid rgba(255,107,53,.4);background:rgba(255,107,53,.1);color:#FF8A5B;font-family:inherit;font-weight:700;font-size:11px;cursor:pointer;white-space:nowrap}
 </style>
-<link rel="stylesheet" href="/css/admin-theme.css?v=c9bf9a3f">
+<link rel="stylesheet" href="/css/admin-theme.css?v=46c01576">
 </head>
 <body>
 
@@ -2223,6 +2223,54 @@ details.fdet>summary{cursor:pointer;font-size:12.5px;color:var(--muted);font-wei
           </div>
         </div>
 
+        <!-- Acciones rápidas y formulario al inicio de Ventas -->
+        <div class="tmv-v-subbar">
+          <button type="button" class="btn btn-primary tmv-v-reg-btn" id="ventas-reg-cta" onclick="tmVentasToggleForm()">⚡ Registrar venta</button>
+          <button type="button" class="btn btn-ghost tmv-v-res-btn" onclick="go('reservas')" title="Vales apartados que aún no son venta">🔒 Reservas<span id="ventas-res-n"></span></button>
+        </div>
+
+        <details class="section tmv-v-acc" id="ventas-form-acc">
+          <summary><h3 id="venta-form-titulo">⚡ Registrar venta</h3><span class="tmv-v-acc-hint">Tocar para abrir</span></summary>
+          <div class="tmv-v-acc-body">
+          <div id="venta-editando-aviso" style="display:none;margin-top:8px;padding:8px 10px;background:rgba(var(--o-rgb),0.08);border:1px solid rgba(var(--o-rgb),0.3);border-radius:8px;font-size:12.5px;color:#fff"></div>
+          <!-- Elegir el producto con un toque, sin escribir el nombre: la tira de
+               arriba filtra por categoría y abajo salen las tarjetas con su foto,
+               precio y stock. Tocar una la agrega a la venta. -->
+          <div class="form-group">
+            <label class="form-label">Producto</label>
+            <input class="form-input" id="venta-q" placeholder="🔍 Buscar producto…" style="margin-bottom:8px" oninput="ventaRenderPicker()">
+            <div class="vp-cats" id="venta-cats"></div>
+            <div class="vp-lista" id="venta-lista"></div>
+            <!-- Un producto digital (💳) se vende por importe: al tocarlo sale
+                 esto para elegir cuál, con lo que se gana en cada uno. -->
+            <div class="tar-imps-venta" id="venta-imps" hidden></div>
+          </div>
+          <div id="venta-cart" style="margin-top:12px"></div>
+          <div id="venta-total" style="margin-top:8px"></div>
+          <!-- Cliente: opcional, pero es lo que llena el tab Clientes y lo que
+               dispara el seguimiento post-venta. Sin el WhatsApp no hay a quién
+               escribirle a los 3/30/90 días. Queda solo en este navegador. -->
+          <div class="grid-2" style="margin-top:10px;gap:8px">
+            <div class="form-group" style="margin:0"><label class="form-label" for="venta-cliente">Cliente <span style="color:var(--gray);font-weight:600">— opcional</span></label><input class="form-input" id="venta-cliente" placeholder="Nombre" autocomplete="off"></div>
+            <div class="form-group" style="margin:0"><label class="form-label" for="venta-tel">WhatsApp <span style="color:var(--gray);font-weight:600">— para el seguimiento</span></label><input class="form-input" id="venta-tel" placeholder="5355551234" inputmode="tel" autocomplete="off"></div>
+          </div>
+          <!-- 🎁 Tarjeta de cliente: si este WhatsApp tiene una con descuentos
+               pendientes, aquí sale para aplicarla (js/tarjeta-cliente.js). -->
+          <div id="venta-tarjeta"></div>
+          <!-- ¿De dónde salió esta venta? Un toque, y opcional. Es la otra
+               mitad del contador de /analytics/fuentes: ese dice cuánta gente
+               trae cada canal, y esto cuántos de esos compran. Sin él, un
+               canal con 200 visitas y cero ventas se ve igual que uno con 20
+               visitas y tres. Se puede volver a tocar para quitarlo. -->
+          <div class="form-group" style="margin:10px 0 0">
+            <label class="form-label">¿Por dónde llegó? <span style="color:var(--gray);font-weight:600">— opcional, un toque</span></label>
+            <div class="vo-chips" id="venta-origen" role="group" aria-label="Canal de la venta"></div>
+          </div>
+          <button class="btn btn-primary" id="venta-registrar-btn" style="width:100%;margin-top:12px;display:none" onclick="ventaRegistrar()">✅ Registrar venta</button>
+          <button class="btn btn-ghost" id="venta-editar-cancelar" style="width:100%;margin-top:8px;display:none" onclick="ventaCancelarEdicion()">Cancelar edición</button>
+          </div>
+        </details>
+
         <!-- Barra de búsqueda + Filtros -->
         <div class="tmv-v-toolbar">
           <div class="tmv-v-search">
@@ -2268,53 +2316,6 @@ details.fdet>summary{cursor:pointer;font-size:12.5px;color:var(--muted);font-wei
         <div id="ventas-periodo-tot"></div>
         <div id="ventas-lista"></div>
 
-        <!-- Accesos rápidos debajo del historial -->
-        <div class="tmv-v-subbar">
-          <button type="button" class="btn btn-primary" onclick="var d=document.getElementById('ventas-form-acc');if(d){d.open=true;}var t=document.getElementById('venta-form-titulo');if(t)t.scrollIntoView({behavior:'smooth',block:'start'});">⚡ Registrar venta</button>
-          <button type="button" class="btn btn-ghost" onclick="go('reservas')" title="Vales apartados que aún no son venta">🔒 Reservas<span id="ventas-res-n"></span></button>
-        </div>
-
-        <details class="section tmv-v-acc" id="ventas-form-acc">
-          <summary><h3 id="venta-form-titulo">⚡ Registrar venta</h3><span class="tmv-v-acc-hint">Tocar para abrir</span></summary>
-          <div class="tmv-v-acc-body">
-          <div id="venta-editando-aviso" style="display:none;margin-top:8px;padding:8px 10px;background:rgba(var(--o-rgb),0.08);border:1px solid rgba(var(--o-rgb),0.3);border-radius:8px;font-size:12.5px;color:#fff"></div>
-          <!-- Elegir el producto con un toque, sin escribir el nombre: la tira de
-               arriba filtra por categoría y abajo salen las tarjetas con su foto,
-               precio y stock. Tocar una la agrega a la venta. -->
-          <div class="form-group">
-            <label class="form-label">Producto</label>
-            <input class="form-input" id="venta-q" placeholder="🔍 Buscar producto…" style="margin-bottom:8px" oninput="ventaRenderPicker()">
-            <div class="vp-cats" id="venta-cats"></div>
-            <div class="vp-lista" id="venta-lista"></div>
-            <!-- Un producto digital (💳) se vende por importe: al tocarlo sale
-                 esto para elegir cuál, con lo que se gana en cada uno. -->
-            <div class="tar-imps-venta" id="venta-imps" hidden></div>
-          </div>
-          <div id="venta-cart" style="margin-top:12px"></div>
-          <div id="venta-total" style="margin-top:8px"></div>
-          <!-- Cliente: opcional, pero es lo que llena el tab Clientes y lo que
-               dispara el seguimiento post-venta. Sin el WhatsApp no hay a quién
-               escribirle a los 3/30/90 días. Queda solo en este navegador. -->
-          <div class="grid-2" style="margin-top:10px;gap:8px">
-            <div class="form-group" style="margin:0"><label class="form-label" for="venta-cliente">Cliente <span style="color:var(--gray);font-weight:600">— opcional</span></label><input class="form-input" id="venta-cliente" placeholder="Nombre" autocomplete="off"></div>
-            <div class="form-group" style="margin:0"><label class="form-label" for="venta-tel">WhatsApp <span style="color:var(--gray);font-weight:600">— para el seguimiento</span></label><input class="form-input" id="venta-tel" placeholder="5355551234" inputmode="tel" autocomplete="off"></div>
-          </div>
-          <!-- 🎁 Tarjeta de cliente: si este WhatsApp tiene una con descuentos
-               pendientes, aquí sale para aplicarla (js/tarjeta-cliente.js). -->
-          <div id="venta-tarjeta"></div>
-          <!-- ¿De dónde salió esta venta? Un toque, y opcional. Es la otra
-               mitad del contador de /analytics/fuentes: ese dice cuánta gente
-               trae cada canal, y esto cuántos de esos compran. Sin él, un
-               canal con 200 visitas y cero ventas se ve igual que uno con 20
-               visitas y tres. Se puede volver a tocar para quitarlo. -->
-          <div class="form-group" style="margin:10px 0 0">
-            <label class="form-label">¿Por dónde llegó? <span style="color:var(--gray);font-weight:600">— opcional, un toque</span></label>
-            <div class="vo-chips" id="venta-origen" role="group" aria-label="Canal de la venta"></div>
-          </div>
-          <button class="btn btn-primary" id="venta-registrar-btn" style="width:100%;margin-top:12px;display:none" onclick="ventaRegistrar()">✅ Registrar venta</button>
-          <button class="btn btn-ghost" id="venta-editar-cancelar" style="width:100%;margin-top:8px;display:none" onclick="ventaCancelarEdicion()">Cancelar edición</button>
-          </div>
-        </details>
         <div id="comis-box"></div>
         <details class="section tmv-v-acc">
           <summary><h3>📅 Reporte de ganancias y rankings</h3><span class="tmv-v-acc-hint">Mensual · Top · Comisiones</span></summary>
@@ -3624,7 +3625,7 @@ window.tmCargarHtml2Canvas = function(){
 </script>
 <!-- Reservas: mismo archivo que usa vale.html -->
 <script src="js/reservas.js?v=fa4c9a84"></script>
-<script src="js/admin-copilot.js?v=0aac74e4"></script>
+<script src="js/admin-copilot.js?v=a6761e07"></script>
 <script src="js/max-panel.js?v=e078d97f"></script>
 <!-- 🎁 Tarjeta de cliente: generador de QR propio (sin red) y el módulo -->
 <script src="js/qr-mini.js?v=f43cbef0"></script>
@@ -6917,8 +6918,11 @@ function renderProductos(){
     // ninguno», que es justo lo contrario. Son dos estados, no uno.
     grid.innerHTML = sinMotor
       ? `<div class="empty"><div class="ico">🤖</div>No cargó el Copiloto, así que no puedo decirte cuáles van sin comisión.<br>Recarga la página.</div>`
-      : (_apFiltroCom ? `<div class="empty"><div class="ico">✅</div>Todo lo que está a la venta tiene su comisión puesta.</div>`
-                      : `<div class="empty"><div class="ico">🔍</div>Sin resultados.</div>`);
+      : (_apFiltroCom
+          ? ((q || catF || _apFiltroFav)
+              ? `<div class="empty"><div class="ico">🔍</div>Ningún producto sin comisión coincide con estos filtros.<br><button type="button" class="btn btn-ghost" style="margin-top:10px" onclick="apFiltrarSinComision()">Ver todos sin comisión</button></div>`
+              : `<div class="empty"><div class="ico">✅</div>Todo lo que está a la venta tiene su comisión puesta.</div>`)
+          : `<div class="empty"><div class="ico">🔍</div>Sin resultados.</div>`);
     return;
   }
   // En-stock arriba (agrupado por categoría/subcategoría, alfabético) y TODOS
@@ -9591,6 +9595,18 @@ function _tmVSincronizarFiltrosUI(){
   if(badge) badge.textContent = n ? String(n) : '';
   const btn = $('#ventas-filtros-btn');
   if(btn) btn.classList.toggle('active', n > 0);
+}
+function tmVentasToggleForm(){
+  const d = $('#ventas-form-acc');
+  if(!d) return;
+  d.open = !d.open;
+  if(d.open){
+    setTimeout(()=>{
+      const q = $('#venta-q');
+      if(q) q.focus({ preventScroll: true });
+      d.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }, 60);
+  }
 }
 function tmVentasToggleFiltros(ev){
   if(ev) ev.stopPropagation();
@@ -13049,7 +13065,7 @@ window.catRenombrar=catRenombrar; window.catApToggle=catApToggle; window.catApSu
 window.almAgregar=almAgregar; window.almBorrar=almBorrar; window.almRenombrar=almRenombrar; window.almProductoToggle=almProductoToggle; window.almToggleOpen=almToggleOpen; window.almCerrarLista=almCerrarLista; window.almCompartir=almCompartir;
 window.ofertaFinActivar=ofertaFinActivar; window.ofertaFinCancelar=ofertaFinCancelar;
 window.apDuplicar=apDuplicar; window.bulkPrecio=bulkPrecio; window.renderVentas=renderVentas;
-window.tmVentasToggleFiltros=tmVentasToggleFiltros; window.tmVentasSetFiltro=tmVentasSetFiltro; window.tmVentasLimpiarFiltros=tmVentasLimpiarFiltros;
+window.tmVentasToggleForm=tmVentasToggleForm; window.tmVentasToggleFiltros=tmVentasToggleFiltros; window.tmVentasSetFiltro=tmVentasSetFiltro; window.tmVentasLimpiarFiltros=tmVentasLimpiarFiltros;
 window.tmVentasAbrirDetalle=tmVentasAbrirDetalle; window.tmVentasCerrarDetalle=tmVentasCerrarDetalle;
 (function(){
   const _tmDecorarChipPend = function(){

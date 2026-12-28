@@ -375,7 +375,7 @@ window.tmTemaCSS = function(){
     <!-- CSS unido + minificado (generado por scripts/build_css.py vía GitHub Action).
          Para editar estilos, edita los CSS fuente en /css y la Action regenera este bundle. -->
 
-    <link rel="stylesheet" href="css/bundle.css?v=79976b8e">
+    <link rel="stylesheet" href="css/bundle.css?v=73283539">
     <script>if (document.documentElement.getAttribute('data-tema')) tmTemaCSS();</script>
 
     <!-- Styles moved to bundle.css -->
@@ -1271,6 +1271,13 @@ html body #productDetailModal .tm-gift>span{min-width:0!important;white-space:no
                             <div class="nd-stat"><strong>100%</strong><span>Pago al recibir</span></div>
                             <div class="nd-stat"><strong>10am–6pm</strong><span>Atención</span></div>
                         </div>
+                        <div class="tm-bono-strip" aria-label="Bono de descuento por compra y referidos">
+                            <span class="tm-bono-item"><span class="tm-bono-ico" aria-hidden="true">🎁</span><span>Desde <b>$25</b> → <strong>500 MN</strong> de rebaja</span></span>
+                            <span class="tm-bono-sep" aria-hidden="true">·</span>
+                            <span class="tm-bono-item"><span>Desde <b>$45</b> → <strong>1,000 MN</strong></span></span>
+                            <span class="tm-bono-sep" aria-hidden="true">·</span>
+                            <span class="tm-bono-item"><span>Refiere un amigo y gana <b>otra rebaja</b></span></span>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -1421,18 +1428,25 @@ html body #productDetailModal .tm-gift>span{min-width:0!important;white-space:no
         <section class="nd-deal-section" id="combosSection" style="display:none;">
             <style>
               #combosSection .combos-head{max-width:1180px;margin:0 auto 18px;padding:0 18px}
-              #combosSection .combos-head h2{font-size:clamp(1.4rem,4vw,2rem);color:#fff;margin:0 0 4px;display:flex;align-items:center;gap:10px}
-              #combosSection .combos-head p{color:#9b9b9b;font-size:.9rem;margin:0}
-              #combosGrid{max-width:1180px;margin:0 auto;padding:0 18px;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
-              #combosSection .combo-card{background:#181818;border:1px solid rgba(255,255,255,.09);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:10px}
-              #combosSection .combo-card .cnm{font-size:1.05rem;font-weight:800;color:#fff}
-              #combosSection .combo-card .citems{font-size:.82rem;color:#cfcfd6;line-height:1.5}
+              #combosSection .combos-head h2{font-size:clamp(1.4rem,4vw,2rem);color:#fff;margin:0 0 4px;display:flex;align-items:center;gap:10px;letter-spacing:-.02em}
+              #combosSection .combos-head p{color:#a8a2bc;font-size:.92rem;margin:0}
+              #combosGrid{max-width:1180px;margin:0 auto;padding:0 18px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:16px}
+              #combosSection .combo-card{position:relative;overflow:hidden;background:radial-gradient(240px 120px at 10% 0%,rgba(255,107,53,.14),transparent 72%),linear-gradient(180deg,rgba(28,25,38,.96) 0%,rgba(16,14,22,.98) 100%);border:1px solid rgba(255,255,255,.11);border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:10px;box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 16px 34px -22px rgba(0,0,0,.92);transition:transform .16s ease,border-color .16s ease}
+              #combosSection .combo-card:hover{transform:translateY(-2px);border-color:rgba(255,122,47,.42)}
+              #combosSection .combo-card .cnm{font-size:1.08rem;font-weight:800;color:#fff;line-height:1.25}
+              #combosSection .combo-card .citems{font-size:.84rem;color:#cfcbd9;line-height:1.5}
               #combosSection .combo-card .cprice-row{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap;margin-top:2px}
-              #combosSection .combo-card .cprice{font-size:1.5rem;font-weight:900;color:#FF6B35}
-              #combosSection .combo-card .cold{font-size:.9rem;color:#888;text-decoration:line-through}
-              #combosSection .combo-card .csave{font-size:.72rem;font-weight:800;color:#2ecc71;background:rgba(46,204,113,.12);padding:3px 9px;border-radius:20px}
-              #combosSection .combo-card .cbtn{margin-top:auto;display:inline-flex;align-items:center;justify-content:center;gap:8px;background:#25D366;color:#fff;border:none;border-radius:10px;padding:11px 14px;font-size:.9rem;font-weight:800;text-decoration:none;cursor:pointer}
-              #combosSection .combo-card .cbtn:hover{background:#1fb457}
+              #combosSection .combo-card .cprice{font-size:1.55rem;font-weight:900;color:#ff7a2f;letter-spacing:-.02em}
+              #combosSection .combo-card .cold{font-size:.9rem;color:#8e889f;text-decoration:line-through}
+              #combosSection .combo-card .csave{font-size:.73rem;font-weight:800;color:#6ee7b7;background:rgba(16,185,129,.16);border:1px solid rgba(52,211,153,.36);padding:3px 10px;border-radius:999px}
+              #combosSection .combo-card .cbtn{margin-top:auto;display:inline-flex;align-items:center;justify-content:center;gap:8px;background:linear-gradient(135deg,#25D366,#1da851);color:#fff;border:none;border-radius:12px;padding:11px 14px;font-size:.9rem;font-weight:800;text-decoration:none;cursor:pointer;transition:filter .15s ease,transform .12s ease}
+              #combosSection .combo-card .cbtn:hover{filter:brightness(1.07)}
+              #combosSection .combo-card .cbtn-cart{border-radius:12px !important}
+              html body.light-mode #combosSection .combos-head h2{color:#18181b}
+              html body.light-mode #combosSection .combos-head p{color:#52525b}
+              html body.light-mode #combosSection .combo-card{background:#fff;border-color:rgba(0,0,0,.09);box-shadow:0 12px 26px -18px rgba(0,0,0,.2)}
+              html body.light-mode #combosSection .combo-card .cnm{color:#18181b}
+              html body.light-mode #combosSection .combo-card .citems{color:#52525b}
             </style>
             <div class="combos-head">
                 <h2>🎁 Combos</h2>
@@ -1889,6 +1903,12 @@ html body #productDetailModal .tm-gift>span{min-width:0!important;white-space:no
                             <span class="btn-pedir-wa-text">Pedir</span>
                         </button>
                                                 </div>
+                        </div>
+
+                        <!-- Aviso real de tarjeta de descuento y referidos -->
+                        <div class="tm-bono-nudge" role="note">
+                            <span aria-hidden="true">🎁</span>
+                            <span><strong>Bono TiendaMax:</strong> desde <b>$25</b> recibes <b>500 MN</b> de rebaja · desde <b>$45</b> recibes <b>1,000 MN</b> · refiere a un amigo y suma otra rebaja.</span>
                         </div>
 
                         <!-- Personas viendo -->
