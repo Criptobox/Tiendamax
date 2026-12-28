@@ -24,8 +24,7 @@ await p.addInitScript(v => { localStorage.setItem('tm_ventas', JSON.stringify(v)
 await p.goto('file://' + join(root, 'admin.html'));
 await p.waitForTimeout(1500);
 const r = await p.evaluate(vs => {
-  ALMACENES.length = 0;
-  ALMACENES.push({ id: 'alm_vedado', nombre: 'Vedado' }, { id: 'alm_piezas', nombre: 'Piezas', esMoto: true });
+  ALMACENES = { alm_vedado: { nombre: 'Vedado' }, alm_piezas: { nombre: 'Piezas', esMoto: true } }; // forma real: objeto por id, no arreglo
   PRODUCTOS.length = 0;
   PRODUCTOS.push(
     { id: 'p1', nombre: 'Aceite Vedado', almacenId: 'alm_vedado', comision: 2 },
