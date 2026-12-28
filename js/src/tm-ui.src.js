@@ -237,20 +237,6 @@ if (typeof mostrarVistaCategoria === 'function') {
         if (document.body && document.body.classList.contains('cart-open')) return;
         if (typeof volverAlInicio === 'function') volverAlInicio();
     });
-    // «Inicio» tocado a mano desde la categoria: la entrada empujada se
-    // marca inicial, para que el siguiente Atras salga de verdad y no
-    // consuma un toque sin cambiar nada.
-    if (typeof volverAlInicio === 'function') {
-        const _origVolverAlInicio = volverAlInicio;
-        volverAlInicio = function () {
-            try {
-                if (history.state && history.state.vistaCategoria) {
-                    history.replaceState({ initial: true }, '');
-                }
-            } catch (e) {}
-            _origVolverAlInicio();
-        };
-    }
 }
 
 // ═══════════════════════════════════════════════════════

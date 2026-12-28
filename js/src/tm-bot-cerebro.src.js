@@ -5475,14 +5475,27 @@ ${notasHTML}
     } else if(mentions.length >= 2){
       // Si hay múltiples menciones (ej: "háblame del router Tenda" → varios modelos Tenda),
       // listarlos y preguntar cuál quiere ver
+      const _baseTitulo = x => {
+        const titulo = String(x.nombre || '').split(' | ')[0];
+        return {
+          base: cleanForMatch(titulo.replace(/\s*\([^)]*\)/g, ' ')),
+          variante: /\([^)]*\)/.test(titulo)
+        };
+      };
+      const _titulos = mentions.map(_baseTitulo);
+      const _mismoTituloConVariantes = _titulos.every(x => x.variante)
+        && _titulos.every(x => x.base === _titulos[0].base);
       let disponibles = mentions.filter(x => x.stock > 0);
       { const _f = _filtrarApellido(text, disponibles);
         if(_f.aps.length && disponibles.length && !_f.lista.length)
           return _sinApellido(text, _f.aps, disponibles, null);
         if(_f.aps.length) disponibles = _f.lista; }
-      const lista = disponibles.length > 0 ? disponibles : mentions;
+      // Si el título base es idéntico y lo que distingue a los productos está
+      // entre paréntesis (memoria, color, etc.), no se elige por el cliente:
+      // también se enseña la variante agotada con su stock explícito.
+      const lista = _mismoTituloConVariantes ? mentions : (disponibles.length > 0 ? disponibles : mentions);
       // Uno solo con stock entre los que casan: es ese, no «1 producto que coinciden».
-      if(disponibles.length === 1) return buildDetalle(disponibles[0], text);
+      if(disponibles.length === 1 && !_mismoTituloConVariantes) return buildDetalle(disponibles[0], text);
       // Ninguno con stock: decirlo claro. «Encontré 6 productos que coinciden» con seis «Agotado» debajo
       // parece una oferta y no lo es; lo útil es el aviso de cuando lleguen.
       if(disponibles.length === 0){

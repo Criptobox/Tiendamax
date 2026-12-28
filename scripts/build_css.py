@@ -41,9 +41,11 @@ ORDEN = [
 # Halloween, 59 KB minificado = 9 KB comprimido) cuelga entero de html[data-tema],
 # así que fuera de temporada no hace nada y sería peso muerto en cada visita. El
 # <head> de index.html la añade DESPUÉS del bundle solo cuando hay tema (tmTemaCSS),
-# sin tocar el orden de la cascada. Sigue siendo una hoja fuente más de css/.
+# sin tocar el orden de la cascada. admin-theme.css también se carga por separado
+# desde admin.html: sus reglas son solo para el panel, no para la tienda pública.
 APARTE = [
     "tema-estacional.css",
+    "admin-theme.css",
 ]
 
 def main():

@@ -1738,17 +1738,6 @@ function _pintarGarantiaInfo(gs){
     +(gs.some(x=>!x.enCatalogo)?' · El campo vale para lo escrito a mano.':'');
 }
 
-/* Hasta cuándo se guarda: el de la reserva si ya se hizo, si no el que tendrá. */
-function _valeVence(){
-  if(typeof TMReservas==='undefined') return 0;
-  const r=_reservaDelVale();
-  if(r) return TMReservas.venceDe(r);
-  return (_valeItems.length || _valeEscritosEnCatalogo().length) ? TMReservas.alCierre(Date.now()+TMReservas.horas()*3600000) : 0;
-}
-function fmtVence(ts){
-  try{ return new Date(ts).toLocaleString('es-ES',{weekday:'short',day:'numeric',month:'short',hour:'numeric',minute:'2-digit'}); }catch(e){ return ''; }
-}
-
 /* El nombre entero, achicando la letra y en hasta dos líneas: cortar el final
    es como se pierde el modelo («Loco M…»), lo único que lo separa de su hermano. */
 function _vNombre(ctx, nombre, maxW){

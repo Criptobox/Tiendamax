@@ -164,9 +164,16 @@ for (const q of ['quiero un inversor para nevera', 'inversor para nevera', 'este
   ok(/no vendo/.test(a.texto), '«gomas de moto» dice que no hay: ' + a.texto.slice(0, 100)); }
 
 // ── Cantidad: total, descuento, stock ────────────────────────────────
-{ const a = una('quiero 5 routers');
-  ok(/5 ×/.test(a.texto) && /no alcanza para 5/.test(a.texto),
-     '«quiero 5 routers» total + aviso de stock: ' + a.texto.slice(0, 200)); }
+{ const a = una('quiero 5 routers en total');
+  ok(/5 ×/.test(a.texto) && a.nombres.length,
+     '«quiero 5 routers en total» calcula el importe por modelo: ' + a.texto.slice(0, 200));
+  // En este catálogo los tres routers disponibles tienen 5 o más unidades;
+  // solo corresponde avisar de falta si el stock del modelo queda por debajo.
+  const falta = a.stocks.some(stock => stock < 5);
+  ok(falta ? /no alcanza para 5/.test(a.texto)
+           : a.stocks.every(stock => stock >= 5) && /en stock/.test(a.texto)
+             && !/no alcanza para 5/.test(a.texto),
+     '«quiero 5 routers en total» refleja el stock real: ' + a.texto.slice(0, 200)); }
 { const a = una('si compro 10, ¿descuento?');
   ok(/depende del producto/.test(a.texto) && !/Ofertas y rebajas/.test(a.texto),
      '«si compro 10, ¿descuento?» no lista ofertas: ' + a.texto.slice(0, 140)); }
