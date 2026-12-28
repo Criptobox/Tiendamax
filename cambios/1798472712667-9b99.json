@@ -1,0 +1,40 @@
+{
+  "v": 1,
+  "creado": "2026-12-28T15:45:12.667Z",
+  "productos": [
+    {
+      "id": 1778602314518,
+      "nombre": "Fanfaro 2T 1L",
+      "precioActual": 8,
+      "precioOriginal": 0,
+      "descuento": 0,
+      "imagen": "https://tiendamax.org/imagenes/img_1778602312238.webp",
+      "imagenes": [
+        "https://tiendamax.org/imagenes/img_1778602312238.webp"
+      ],
+      "categoria": "LUBRICANTES",
+      "subcategoria": "ACEITE PARA MOTOS",
+      "stock": 36,
+      "masVendido": false,
+      "usado": false,
+      "slug": "fanfaro-2t-1l",
+      "comision": 0.4,
+      "comisionMoneda": "USD",
+      "almacenId": "alm_1796605239010",
+      "garantia": "",
+      "devolucion": false,
+      "rev": 1798472712667,
+      "specs": [
+        "💧 Contenido: 1 L",
+        "🛡️ API TC / JASO FB",
+        "🎯 Mezclar con la gasolina de tu moto"
+      ],
+      "buscar": "FANFARO",
+      "descripcion": "Para mezclar con la gasolina y proteger el motor de 2 tiempos: Fanfaro 2T 1L, 1 L. Cumple API TC / JASO FB; Mezclar con la gasolina de tu moto de 2 tiempos; Motos y equipos de motor de 2 tiempos.",
+      "seoTitle": "Fanfaro 2T 1L en Cuba | TiendaMax",
+      "seoDescription": "Fanfaro 2T 1L 1 L, API TC / JASO FB en Cuba. Mezclar con la gasolina de tu moto de 2 tiempos; Motos y equipos de motor de 2 tiempos."
+    }
+  ],
+  "eliminados": [],
+  "posiciones": {}
+}
