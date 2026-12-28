@@ -3149,4 +3149,71 @@ html body.light-mode .mobile-menu-overlay .mobile-action-ayuda:hover {
 }/* ── Los botones Telegram/Ayuda solo están en el menú hamburguesa (mobile-menu-actions) ── */
 /* La barra flotante tm-bottom-bar fue eliminada — las pills solo en el side menu */
 /* Agent bubble: posición normal (sin barra inferior) */
-
+/* ── Franja visible de bonos por compra y referidos (hero y modal) ── */
+.tm-bono-strip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  max-width: min(760px, calc(100% - 8px));
+  margin: 14px auto 0;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, rgba(255,122,47,0.14) 0%, rgba(245,184,65,0.10) 100%);
+  border: 1px solid rgba(255,168,88,0.34);
+  box-shadow: inset 0 1px 0 rgba(255,235,210,0.14), 0 10px 26px -18px rgba(255,107,53,0.45);
+  color: #f4efe8;
+  font-size: 12.5px;
+  line-height: 1.35;
+  text-align: center;
+  box-sizing: border-box;
+}
+.tm-bono-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+}
+.tm-bono-ico { font-size: 14px; line-height: 1; }
+.tm-bono-strip b { color: #ffd4a8; font-weight: 800; }
+.tm-bono-strip strong { color: #ff8f45; font-weight: 900; }
+.tm-bono-sep { color: rgba(255,255,255,0.32); }
+.tm-bono-nudge {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 10px 0 6px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, rgba(255,122,47,0.12) 0%, rgba(245,184,65,0.08) 100%);
+  border: 1px solid rgba(255,168,88,0.30);
+  color: #f3ece4;
+  font-size: 12px;
+  line-height: 1.45;
+  box-sizing: border-box;
+}
+.tm-bono-nudge strong { color: #ffb37a; font-weight: 800; }
+.tm-bono-nudge b { color: #ffe0bd; font-weight: 800; }
+html body.light-mode .tm-bono-strip,
+html body.light-mode .tm-bono-nudge {
+  background: linear-gradient(135deg, rgba(255,107,53,0.10) 0%, rgba(245,158,11,0.09) 100%);
+  border-color: rgba(234,88,12,0.28);
+  color: #2c1e16;
+  box-shadow: none;
+}
+html body.light-mode .tm-bono-strip b,
+html body.light-mode .tm-bono-nudge b { color: #9a3412; }
+html body.light-mode .tm-bono-strip strong,
+html body.light-mode .tm-bono-nudge strong { color: #c2410c; }
+html body.light-mode .tm-bono-sep { color: rgba(0,0,0,0.25); }
+@media (max-width: 600px) {
+  .tm-bono-strip {
+    border-radius: 16px;
+    padding: 9px 12px;
+    font-size: 11.5px;
+    gap: 4px 8px;
+  }
+  .tm-bono-sep { display: none; }
+  .tm-bono-item { white-space: normal; }
+}

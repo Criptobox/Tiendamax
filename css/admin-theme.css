@@ -773,6 +773,20 @@ details.grp[open] > summary {
   transition: transform .13s ease, filter .13s ease, border-color .13s ease, background .13s ease !important;
 }
 .btn:active { transform: scale(0.98); }
+.btn:disabled, .btn[disabled] {
+  opacity: 0.46 !important;
+  cursor: not-allowed !important;
+  filter: none !important;
+  transform: none !important;
+  box-shadow: none !important;
+}
+.btn:focus-visible,
+.tmv-comis-row-btn:focus-visible,
+.tmv-vc-chev:focus-visible,
+.tmv-v-filt-btn:focus-visible {
+  outline: 2px solid rgba(167,139,250,0.85) !important;
+  outline-offset: 2px !important;
+}
 .btn-primary {
   background: linear-gradient(135deg, #ff7a2f 0%, #e04d0a 100%) !important;
   color: #fff !important;
@@ -1781,18 +1795,45 @@ td { border-bottom: 1px solid rgba(255,255,255,0.05) !important; }
   color: #fff;
 }
 
-/* Barra compacta de acciones secundarias debajo del historial */
+/* Barra principal de acciones rápidas al inicio de Ventas */
 .tmv-v-subbar {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
   flex-wrap: wrap;
-  margin: 16px 0 14px;
+  margin: 0 0 12px;
 }
 .tmv-v-subbar .btn {
   border-radius: 999px !important;
-  font-size: 12.5px !important;
-  padding: 9px 15px !important;
+  font-size: 13px !important;
+  padding: 11px 18px !important;
+  min-height: 44px;
+  justify-content: center;
+}
+.tmv-v-subbar .tmv-v-reg-btn {
+  flex: 1 1 190px;
+}
+.tmv-v-subbar .tmv-v-res-btn {
+  flex: 0 1 auto;
+  white-space: nowrap;
+}
+#ventas-form-acc[open] {
+  border-color: rgba(255,140,66,0.44) !important;
+  box-shadow: 0 14px 34px -20px rgba(255,107,53,0.45), inset 0 1px 0 rgba(255,200,160,0.14) !important;
+}
+#ventas-form-acc > summary {
+  position: relative;
+}
+#ventas-form-acc .tmv-v-acc-hint {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.10);
+}
+#ventas-form-acc[open] .tmv-v-acc-hint {
+  background: rgba(255,107,53,0.16);
+  border-color: rgba(255,140,66,0.38);
+  color: #ffd8bd;
 }
 
 /* Modal de detalle de venta */
