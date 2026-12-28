@@ -375,7 +375,7 @@ window.tmTemaCSS = function(){
     <!-- CSS unido + minificado (generado por scripts/build_css.py vía GitHub Action).
          Para editar estilos, edita los CSS fuente en /css y la Action regenera este bundle. -->
 
-    <link rel="stylesheet" href="css/bundle.css?v=077f7fa8">
+    <link rel="stylesheet" href="css/bundle.css?v=14d7b9d0">
     <script>if (document.documentElement.getAttribute('data-tema')) tmTemaCSS();</script>
 
     <!-- Styles moved to bundle.css -->
@@ -748,12 +748,15 @@ html body #productDetailModal .tm-gift>span{min-width:0!important;white-space:no
                 <button type="button" id="pwa-install-dismiss" class="pwa-dismiss-btn" aria-label="Cerrar">&times;</button>
             </div>
             <div class="pwa-vista-instalar">
-                <strong class="pwa-banner-title">Hazte asociado y gana hasta 1000 MN</strong>
-                <span class="pwa-banner-text">Instala TiendaMax y activa las notificaciones para crear tu tarjeta digital al instante — descuento solo en Vedado.</span>
-                <span class="pwa-banner-chip">Compra desde $25 → <b>+500 MN</b></span>
-                <span class="pwa-banner-chip">Compra desde $45 → <b>+1000 MN</b></span>
+                <strong class="pwa-banner-title">Hazte asociado y ahorra hasta <em>1,000 MN</em></strong>
+                <span class="pwa-banner-text">Instala TiendaMax y activa las notificaciones para crear tu tarjeta digital al instante.</span>
+                <div class="pwa-banner-chips">
+                    <div class="pwa-banner-chip"><small>Desde $25</small><b>+500 MN</b></div>
+                    <div class="pwa-banner-chip is-top"><small>Desde $45</small><b>+1,000 MN</b></div>
+                </div>
+                <span class="pwa-banner-ref">🎁 Además, refiere a un amigo y gana <b>otra rebaja</b></span>
                 <button type="button" id="pwa-install-btn" class="pwa-install-btn">Instalar y activar tarjeta</button>
-                <span class="pwa-banner-note">Solo tu nombre y WhatsApp, sin registro ni contraseña</span>
+                <span class="pwa-banner-note">Solo tu nombre y WhatsApp · sin registro ni contraseña</span>
                 <span class="pwa-banner-note">Solo en Vedado · válido en tus 3 primeras compras</span>
             </div>
             <form id="pwa-tarjeta-form" class="pwa-tarjeta-form" novalidate>
@@ -765,10 +768,10 @@ html body #productDetailModal .tm-gift>span{min-width:0!important;white-space:no
                     </div>
                 </div>
                 <div class="pwa-form-beneficios">
-                    <span class="pwa-form-beneficio"><b>500 MN</b> de descuento desde $25</span>
-                    <span class="pwa-form-beneficio"><b>1.000 MN</b> de descuento desde $45</span>
+                    <span class="pwa-form-beneficio"><b>500 MN</b>de rebaja desde $25</span>
+                    <span class="pwa-form-beneficio is-top"><b>1,000 MN</b>de rebaja desde $45</span>
                 </div>
-                <span class="pwa-form-beneficios-linea">En tus 3 primeras compras en el Vedado · Vence a los 90 días</span>
+                <span class="pwa-form-beneficios-linea">En tus 3 primeras compras en el Vedado · + otra rebaja si refieres · vence a los 90 días</span>
                 <div class="pwa-form-previa" aria-hidden="true">
                     <div class="pwa-previa-tarjeta">
                         <div class="pwa-previa-arriba"><span>TARJETA TIENDAMAX</span><span>VEDADO</span></div>
@@ -1270,13 +1273,6 @@ html body #productDetailModal .tm-gift>span{min-width:0!important;white-space:no
                             <div class="nd-stat"><strong id="ndStatRating">4.7<i>★</i></strong><span id="ndStatRatingN">Reseñas</span></div>
                             <div class="nd-stat"><strong>100%</strong><span>Pago al recibir</span></div>
                             <div class="nd-stat"><strong>10am–6pm</strong><span>Atención</span></div>
-                        </div>
-                        <div class="tm-bono-strip" aria-label="Bono de descuento por compra y referidos">
-                            <span class="tm-bono-item"><span class="tm-bono-ico" aria-hidden="true">🎁</span><span>Desde <b>$25</b> → <strong>500 MN</strong> de rebaja</span></span>
-                            <span class="tm-bono-sep" aria-hidden="true">·</span>
-                            <span class="tm-bono-item"><span>Desde <b>$45</b> → <strong>1,000 MN</strong></span></span>
-                            <span class="tm-bono-sep" aria-hidden="true">·</span>
-                            <span class="tm-bono-item"><span>Refiere un amigo y gana <b>otra rebaja</b></span></span>
                         </div>
                     </div>
                 </div>
@@ -1903,12 +1899,6 @@ html body #productDetailModal .tm-gift>span{min-width:0!important;white-space:no
                             <span class="btn-pedir-wa-text">Pedir</span>
                         </button>
                                                 </div>
-                        </div>
-
-                        <!-- Aviso real de tarjeta de descuento y referidos -->
-                        <div class="tm-bono-nudge" role="note">
-                            <span aria-hidden="true">🎁</span>
-                            <span><strong>Bono TiendaMax:</strong> desde <b>$25</b> recibes <b>500 MN</b> de rebaja · desde <b>$45</b> recibes <b>1,000 MN</b> · refiere a un amigo y suma otra rebaja.</span>
                         </div>
 
                         <!-- Personas viendo -->
