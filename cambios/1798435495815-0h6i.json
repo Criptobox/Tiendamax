@@ -1,0 +1,139 @@
+{
+  "v": 1,
+  "creado": "2026-12-28T05:24:55.815Z",
+  "productos": [
+    {
+      "id": 1789065257613,
+      "nombre": "Anker Soundcore Select 3",
+      "precioActual": 55,
+      "precioOriginal": 0,
+      "descuento": 0,
+      "imagen": "https://tiendamax.org/imagenes/img_1789065256344.webp",
+      "imagenes": [
+        "https://tiendamax.org/imagenes/img_1789065256344.webp",
+        "https://tiendamax.org/imagenes/img_1791320779912.webp"
+      ],
+      "categoria": "AUDIO",
+      "subcategoria": "AUDIO",
+      "stock": 3,
+      "masVendido": false,
+      "usado": false,
+      "slug": "anker-soundcore-select-3",
+      "fechaAgregado": "2026-09-10T18:34:17.613Z",
+      "comision": 5,
+      "comisionMoneda": "USD",
+      "almacenId": "alm_1796605239010",
+      "garantia": "",
+      "devolucion": false,
+      "rev": 1798435495815,
+      "specs": [
+        "​🔊 16W Sonido Estéreo",
+        "🔋 Batería hasta 20 Horas",
+        "💧 Protección IPX7 Impermeable"
+      ],
+      "descripcion": "Altavoz Bluetooth portátil Anker Soundcore Select 3, con sonido estéreo de 16W y graves con pegada gracias a la tecnología BassUp. Su batería dura hasta 20 horas y su protección IPX7 lo hace impermeable, para la playa, el patio o un fin de semana entero sin cargar.",
+      "seoTitle": "Anker Soundcore Select 3 en Cuba | TiendaMax",
+      "seoDescription": "Música todo el día sin enchufe: altavoz Anker Soundcore Select 3 de 16W con 20 horas de batería y protección IPX7 impermeable."
+    },
+    {
+      "id": 1793391707181,
+      "nombre": "Cámara de reversa",
+      "precioActual": 30,
+      "precioOriginal": 0,
+      "descuento": 0,
+      "imagen": "https://tiendamax.org/imagenes/img_1793391690324.webp",
+      "imagenes": [
+        "https://tiendamax.org/imagenes/img_1793391690324.webp"
+      ],
+      "categoria": "CARROS",
+      "subcategoria": "ACCESORIOS",
+      "stock": 2,
+      "masVendido": false,
+      "usado": false,
+      "slug": "camara-reversa",
+      "fechaAgregado": "2026-10-30T20:21:47.185Z",
+      "comision": 1500,
+      "comisionMoneda": "MN",
+      "almacenId": "alm_1796605239010",
+      "garantia": "",
+      "devolucion": false,
+      "rev": 1798435495815,
+      "specs": [
+        "📺 Monitor LCD TFT de 4.3\"",
+        "🔌 Consumo máx. 3W (Alimentación 12V DC)",
+        "💡 Cámara Impermeable IP68 con 8 LEDs"
+      ],
+      "descripcion": "Camara de reversa con luces led  para automóvil;  con \nPantalla LCD de 4.3 pulgadas y  guia de estacionamiento para facilitar la maniobra al parquear o retroceder.\nLa pantalla posee soporte ajustable para colocarla en el tablero del vehículo.\nConexión de video RCA para transmitir la imagen de la cámara a la pantalla.\nCableado de conexión incluido para facilitar la instalación.\nAlimentación mediante toma de 12 V.\nDiseño compacto y práctico que ocupa poco espacio en el tablero.",
+      "seoTitle": "Cámara de reversa en Cuba | TiendaMax",
+      "seoDescription": "Camara de reversa con luces led para automóvil; con Pantalla LCD de 4.3 pulgadas y guia de estacionamiento para facilitar la maniobra al parquear o…"
+    },
+    {
+      "id": 1793733652655,
+      "nombre": "Smartphone itel A100C (64GB ROM / Hasta 8GB RAM Extendida)",
+      "precioActual": 110,
+      "precioOriginal": 0,
+      "descuento": 0,
+      "imagen": "https://tiendamax.org/imagenes/img_1793733649543.webp",
+      "imagenes": [
+        "https://tiendamax.org/imagenes/img_1793733649543.webp"
+      ],
+      "categoria": "CELULARES",
+      "subcategoria": "",
+      "stock": 7,
+      "masVendido": false,
+      "usado": false,
+      "slug": "smartphone-a100c-64gb-8gb",
+      "fechaAgregado": "2026-11-03T19:20:52.657Z",
+      "comision": 5,
+      "comisionMoneda": "USD",
+      "almacenId": "alm_1796605239010",
+      "garantia": "",
+      "devolucion": false,
+      "rev": 1798435495815,
+      "specs": [
+        "📱 Pantalla HD+ 6.6\" 90Hz Waterdrop",
+        "⚡ Procesador Octa-Core + 8GB RAM (Extendida)",
+        "🔋 Batería de Larga Duración con Carga Segura + Audio DTS"
+      ],
+      "buscar": "itel A100C",
+      "descripcion": "Smartphone itel A100C de gama de entrada, con pantalla HD+ de 6.6 pulgadas a 90Hz para ver redes y videos con fluidez. Trae 64GB de almacenamiento, hasta 8GB de RAM extendida y procesador octa-core, con batería de larga duración y audio DTS.",
+      "seoTitle": "Smartphone itel A100C (64GB ROM / Hasta 8GB RAM Extendida)",
+      "seoDescription": "Teléfono barato que rinde para el día a día: itel A100C de 64GB con pantalla HD+ de 6.6 pulgadas a 90Hz, 8GB de RAM y audio DTS."
+    },
+    {
+      "id": 1793733803341,
+      "nombre": "Smartphone itel A100C (128GB ROM / 8GB RAM 3+5GB)",
+      "precioActual": 120,
+      "precioOriginal": 0,
+      "descuento": 0,
+      "imagen": "https://tiendamax.org/imagenes/img_1793733798030.webp",
+      "imagenes": [
+        "https://tiendamax.org/imagenes/img_1793733798030.webp"
+      ],
+      "categoria": "CELULARES",
+      "subcategoria": "",
+      "stock": 7,
+      "masVendido": false,
+      "usado": false,
+      "slug": "smartphone-itel-a100c",
+      "fechaAgregado": "2026-11-03T19:23:23.341Z",
+      "comision": 5,
+      "comisionMoneda": "USD",
+      "almacenId": "alm_1796605239010",
+      "garantia": "",
+      "devolucion": false,
+      "rev": 1798435495815,
+      "specs": [
+        "📱 Pantalla HD+ 6.6\" 90Hz Super Clear",
+        "⚡ 8GB RAM (3GB + 5GB Extendida) + 128GB ROM",
+        "🛡️ Certificación Resistente MIL-STD 810H + Emisor IR y Audio DTS"
+      ],
+      "buscar": "itel A100C",
+      "descripcion": "Smartphone itel A100C de 128GB, que guarda miles de fotos, videos y aplicaciones pesadas sin quedarse sin memoria. Su RAM llega a 8GB en total, 3GB físicos más 5GB extendidos, para andar fluido en multitarea, con pantalla HD+ de 6.6 pulgadas a 90Hz y certificación MIL-STD 810H.",
+      "seoTitle": "Smartphone itel A100C (128GB ROM / 8GB RAM 3+5GB)",
+      "seoDescription": "Más memoria para fotos, videos y aplicaciones: itel A100C de 128GB con 8GB de RAM, pantalla de 6.6 pulgadas a 90Hz y MIL-STD 810H."
+    }
+  ],
+  "eliminados": [],
+  "posiciones": {}
+}
