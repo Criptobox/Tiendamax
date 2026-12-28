@@ -14741,15 +14741,16 @@
     ],
     "categoria": "LUBRICANTES",
     "subcategoria": "ACEITE PARA MOTOS",
-    "stock": 37,
+    "stock": 36,
     "masVendido": false,
     "usado": false,
     "slug": "fanfaro-2t-1l",
     "comision": 0.4,
     "comisionMoneda": "USD",
+    "almacenId": "alm_1796605239010",
     "garantia": "",
     "devolucion": false,
-    "rev": 1798234640281,
+    "rev": 1798472712667,
     "specs": [
       "💧 Contenido: 1 L",
       "🛡️ API TC / JASO FB",
@@ -14780,12 +14781,6 @@
         "v": "Aceite Para Motos"
       }
     ],
-    "idealPara": [
-      "Mezclar con la gasolina de tu moto de 2 tiempos."
-    ],
-    "incluye": [
-      "1x Fanfaro 2T 1L"
-    ],
     "caracteristicas": [
       {
         "t": "Normas API TC / JASO FB",
@@ -14800,7 +14795,12 @@
         "d": "mezclar con la gasolina de tu moto de 2 tiempos"
       }
     ],
-    "almacenId": "alm_1796605239010"
+    "idealPara": [
+      "Mezclar con la gasolina de tu moto de 2 tiempos."
+    ],
+    "incluye": [
+      "1x Fanfaro 2T 1L"
+    ]
   },
   {
     "id": 1793980583146,
