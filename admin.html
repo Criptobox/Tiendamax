@@ -1529,7 +1529,7 @@ details.fdet>summary{cursor:pointer;font-size:12.5px;color:var(--muted);font-wei
 .cli-tj .btn{padding:6px 12px;font-size:12px;white-space:nowrap}
 .tj-tag{display:inline-block;margin-top:4px;padding:2px 8px;border-radius:999px;border:1px solid rgba(255,107,53,.4);background:rgba(255,107,53,.1);color:#FF8A5B;font-family:inherit;font-weight:700;font-size:11px;cursor:pointer;white-space:nowrap}
 </style>
-<link rel="stylesheet" href="/css/admin-theme.css?v=17b9ea5d">
+<link rel="stylesheet" href="/css/admin-theme.css?v=8070d8ea">
 </head>
 <body>
 
@@ -1847,18 +1847,96 @@ details.fdet>summary{cursor:pointer;font-size:12.5px;color:var(--muted);font-wei
 
       <!-- PRODUCTOS -->
       <div id="view-productos" class="view">
-        <div class="ph">
-          <div><h2>📦 Productos</h2><p id="prod-count">—</p></div>
-          <div class="ph-actions"><input class="btn btn-ghost" id="prod-buscar" placeholder="🔍 Buscar…" style="min-width:150px" oninput="renderProductos()"><select class="btn btn-ghost" id="prod-cat-filtro" style="min-width:150px" onchange="renderProductos()"><option value="">Todas las categorías</option></select><button class="btn btn-ghost" id="prod-filtro-fav" onclick="apToggleFiltroFav()" title="Ver solo destacados">⭐ Favoritos</button><button class="btn btn-ghost" id="prod-filtro-com" onclick="apToggleFiltroComision()" title="Ver los que vendes sin comisión declarada">❓ Sin comisión</button><button class="btn btn-ghost" onclick="sincronizarTodoConGitHub()" title="Publicar en la tienda lo que cambiaste">🔄 Actualizar tienda</button><button class="btn btn-ghost" onclick="go('almacen')" title="Dónde está el stock">🏭 Almacenes</button><button class="btn btn-ghost" onclick="go('herramientas')" title="CSV, duplicar, repetidos e historial de cambios">🧰 Utilidades</button><button class="btn btn-primary" onclick="go('agregar')">+ Agregar</button></div>
+        <div class="tmv-v-head">
+          <div class="tmv-v-title-wrap">
+            <div class="tmv-v-hero-ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+                <polyline points="3.27 6.96 12 12.01 20.73 6.96"/>
+                <line x1="12" y1="22.08" x2="12" y2="12"/>
+              </svg>
+            </div>
+            <div class="tmv-v-title-txt">
+              <h2>Productos</h2>
+              <p id="prod-count">—</p>
+            </div>
+          </div>
+          <div class="tmv-v-head-actions">
+            <button class="btn btn-primary" onclick="go('agregar')">+ Agregar</button>
+          </div>
         </div>
-        <div id="prod-bulkbar" style="display:none;position:sticky;top:64px;z-index:60;background:rgba(20,16,10,0.97);border:1px solid var(--o);border-radius:11px;padding:9px 12px;margin-bottom:10px;display:none;align-items:center;gap:8px;flex-wrap:wrap">
+
+        <div class="tmv-v-kpis">
+          <div class="tmv-vk tmv-vk-purple is-compact">
+            <div class="tmv-vk-ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+              </svg>
+            </div>
+            <div class="tmv-vk-meta">
+              <div class="tmv-vk-val" id="prod-kpi-total">—</div>
+              <div class="tmv-vk-lbl">En catálogo</div>
+            </div>
+          </div>
+          <div class="tmv-vk tmv-vk-emerald is-compact">
+            <div class="tmv-vk-ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#065f46" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9"/>
+                <path d="m9 12 2 2 4-4"/>
+              </svg>
+            </div>
+            <div class="tmv-vk-meta">
+              <div class="tmv-vk-val" id="prod-kpi-stock">—</div>
+              <div class="tmv-vk-lbl">Disponibles</div>
+            </div>
+          </div>
+          <div class="tmv-vk tmv-vk-rose is-compact">
+            <div class="tmv-vk-ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9"/>
+                <line x1="9" y1="9" x2="15" y2="15"/>
+                <line x1="15" y1="9" x2="9" y2="15"/>
+              </svg>
+            </div>
+            <div class="tmv-vk-meta">
+              <div class="tmv-vk-val" id="prod-kpi-agot">—</div>
+              <div class="tmv-vk-lbl">Agotados</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tmv-p-toolbar">
+          <div class="tmv-p-search">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="7.5"/>
+              <line x1="20" y1="20" x2="16.5" y2="16.5"/>
+            </svg>
+            <input class="form-input" id="prod-buscar" placeholder="Buscar producto o categoría…" oninput="renderProductos()" autocomplete="off">
+          </div>
+          <div class="tmv-p-select-wrap">
+            <select class="form-select" id="prod-cat-filtro" aria-label="Filtrar por categoría" onchange="renderProductos()"><option value="">Todas las categorías</option></select>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"/>
+            </svg>
+          </div>
+        </div>
+
+        <div class="tmv-p-actions">
+          <button class="btn btn-ghost" id="prod-filtro-fav" onclick="apToggleFiltroFav()" title="Ver solo destacados">⭐ Favoritos</button>
+          <button class="btn btn-ghost" id="prod-filtro-com" onclick="apToggleFiltroComision()" title="Ver los que vendes sin comisión declarada">❓ Sin comisión</button>
+          <button class="btn btn-ghost" onclick="sincronizarTodoConGitHub()" title="Publicar en la tienda lo que cambiaste">🔄 Actualizar tienda</button>
+          <button class="btn btn-ghost" onclick="go('almacen')" title="Dónde está el stock">🏭 Almacenes</button>
+          <button class="btn btn-ghost" onclick="go('herramientas')" title="CSV, duplicar, repetidos e historial de cambios">🧰 Utilidades</button>
+        </div>
+
+        <div id="prod-bulkbar" style="display:none">
           <b id="prod-bulk-count" style="color:var(--o);font-size:13px">0 seleccionados</b>
           <button class="btn btn-ghost" style="padding:5px 11px;font-size:12px" onclick="apBulkZero()">→0 Agotar</button>
           <button class="btn btn-ghost" style="padding:5px 11px;font-size:12px;color:var(--red)" onclick="apBulkDel()">🗑 Borrar</button>
           <button class="btn btn-ghost" style="padding:5px 11px;font-size:12px;margin-left:auto" onclick="apSelClear()">✕ Limpiar</button>
         </div>
-        <details id="prod-bulkprecio" style="background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:12px;padding:0 14px;margin-bottom:12px">
-          <summary style="cursor:pointer;padding:12px 0;font-weight:800;color:#fff;font-size:14px;list-style:none">💲 Ajuste masivo de precios <span style="font-size:11px;color:var(--muted);font-weight:600">— sube o baja toda una categoría de golpe</span></summary>
+        <details id="prod-bulkprecio">
+          <summary style="cursor:pointer;padding:12px 0;font-weight:800;color:#fff;font-size:14px;list-style:none"><span>💲 Ajuste masivo de precios</span><span style="font-size:11.5px;color:#9e97b6;font-weight:600">sube o baja una categoría de golpe ▾</span></summary>
           <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;padding-bottom:14px">
             <div class="form-group" style="flex:1;min-width:140px"><label class="form-label" for="bp-cat">Categoría</label><select class="form-select" id="bp-cat"><option value="">Todas</option></select></div>
             <div class="form-group" style="width:120px"><label class="form-label" for="bp-pct">Cambio %</label><input class="form-input" id="bp-pct" type="number" step="1" placeholder="10"></div>
@@ -1872,13 +1950,23 @@ details.fdet>summary{cursor:pointer;font-size:12.5px;color:var(--muted);font-wei
 
       <!-- CATEGORIAS + SUBCATEGORIAS (combinado) -->
       <div id="view-categorias" class="view">
-        <div class="ph"><div><h2>🏷️ Categorías y subcategorías</h2><p id="cat-count">—</p></div></div>
+        <div class="tmv-v-head">
+          <div class="tmv-v-title-wrap">
+            <div class="tmv-v-hero-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><circle cx="7.5" cy="7.5" r="1.5" fill="currentColor" stroke="none"/></svg></div>
+            <div class="tmv-v-title-txt"><h2>Categorías y subcategorías</h2><p id="cat-count">—</p></div>
+          </div>
+        </div>
         <div class="section"><h3>Categorías y subcategorías</h3><div id="cat-list"></div></div>
       </div>
 
       <!-- ALMACENES -->
       <div id="view-almacen" class="view">
-        <div class="ph"><div><h2>🏭 Almacenes</h2><p id="alm-count">—</p></div></div>
+        <div class="tmv-v-head">
+          <div class="tmv-v-title-wrap">
+            <div class="tmv-v-hero-ico is-amber" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V9l6-4 6 4v12"/><path d="M15 21V11l6-3v13"/><path d="M3 21h18"/><path d="M7 15h4v6H7z"/></svg></div>
+            <div class="tmv-v-title-txt"><h2>Almacenes</h2><p id="alm-count">—</p></div>
+          </div>
+        </div>
         <div class="section">
           <h3>➕ Agregar almacén</h3>
           <p style="font-size:12px;color:var(--muted);margin:-4px 0 10px">Esto es solo para organizarte tú — no se publica en la tienda ni es visible para clientes.</p>
@@ -1899,7 +1987,12 @@ details.fdet>summary{cursor:pointer;font-size:12.5px;color:var(--muted);font-wei
 
       <!-- RADAR -->
       <div id="view-radar" class="view">
-        <div class="ph"><div><h2>📡 Radar de precios</h2><p id="radar-sub">Precios reales de la competencia</p></div></div>
+        <div class="tmv-v-head">
+          <div class="tmv-v-title-wrap">
+            <div class="tmv-v-hero-ico is-slate" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2" fill="currentColor" stroke="none"/><path d="M16.24 7.76a6 6 0 0 1 0 8.49m-8.48-.01a6 6 0 0 1 0-8.49m11.31-2.82a10 10 0 0 1 0 14.14m-14.14 0a10 10 0 0 1 0-14.14"/></svg></div>
+            <div class="tmv-v-title-txt"><h2>Radar de precios</h2><p id="radar-sub">Precios reales de la competencia</p></div>
+          </div>
+        </div>
         <details class="section radar-elegir" id="radar-elegir">
           <summary><b>🎯 Qué vigilar</b> <span id="radar-elegir-n" class="radar-n"></span></summary>
           <p class="radar-ayuda">Elige los productos que quieres comparar con Revolico, Porlalivre y lelespc (máximo 40). Los agotados no se buscan hasta que vuelvan a tener stock.</p>
@@ -1925,7 +2018,12 @@ details.fdet>summary{cursor:pointer;font-size:12.5px;color:var(--muted);font-wei
 
       <!-- CÓDIGO QR -->
       <div id="view-qr" class="view">
-        <div class="ph"><div><h2>🔳 Código QR</h2><p>Imprime y pega — que te encuentren sin escribir la dirección</p></div></div>
+        <div class="tmv-v-head">
+          <div class="tmv-v-title-wrap">
+            <div class="tmv-v-hero-ico is-emerald" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v3M14 20h6"/></svg></div>
+            <div class="tmv-v-title-txt"><h2>Código QR</h2><p>Imprime y pega — que te encuentren sin escribir la dirección</p></div>
+          </div>
+        </div>
         <div class="grid-2">
           <div class="section" style="text-align:center">
             <h3>🏪 Toda la tienda</h3>
@@ -1957,25 +2055,227 @@ details.fdet>summary{cursor:pointer;font-size:12.5px;color:var(--muted);font-wei
            venderías dos veces la misma unidad. -->
       <!-- MAX: lo que preguntan los clientes, cómo les fue y qué enseñarle (js/max-panel.js) -->
       <div id="view-max" class="view">
-        <div class="ph"><div><h2>🤖 Max</h2><p>Lo que preguntan tus clientes, si les sirvió y qué enseñarle</p></div></div>
+        <div class="tmv-v-head">
+          <div class="tmv-v-title-wrap">
+            <div class="tmv-v-hero-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="16" height="11" rx="3"/><path d="M12 4v4M9 13h.01M15 13h.01M9.5 16.5h5"/></svg></div>
+            <div class="tmv-v-title-txt"><h2>Max</h2><p>Lo que preguntan tus clientes, si les sirvió y qué enseñarle</p></div>
+          </div>
+        </div>
         <div class="section"><div id="max-cont"></div></div>
       </div>
 
       <div id="view-reservas" class="view">
-        <div class="ph"><div><h2>🔒 Reservas</h2><p id="reservas-sub">Vales enviados que aún no son venta</p></div>
-          <div class="ph-actions"><label style="font-size:12.5px;color:var(--muted);display:flex;align-items:center;gap:6px">Se guarda
-            <select id="reservas-plazo" onchange="reservaPlazo(this.value)" style="background:var(--card2);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:5px 6px;font-size:13px">
-              <option value="24">24 horas</option><option value="48">48 horas</option><option value="72">3 días</option><option value="168">1 semana</option>
-            </select></label></div></div>
-        <div class="section"><div id="reservasContenido"></div></div>
+        <div class="tmv-v-head">
+          <div class="tmv-v-title-wrap">
+            <div class="tmv-v-hero-ico is-amber" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="4" y="11" width="16" height="10" rx="2.5"/>
+                <path d="M8 11V7a4 4 0 0 1 8 0v4"/>
+              </svg>
+            </div>
+            <div class="tmv-v-title-txt">
+              <h2>Reservas</h2>
+              <p id="reservas-sub">Vales enviados que aún no son venta</p>
+            </div>
+          </div>
+          <div class="tmv-v-head-actions">
+            <label class="tmv-v-period-label">Se guarda
+              <span class="tmv-v-period">
+                <svg class="tmv-v-period-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9"/>
+                  <polyline points="12 7 12 12 15 14"/>
+                </svg>
+                <select id="reservas-plazo" onchange="reservaPlazo(this.value)">
+                  <option value="24">24 horas</option><option value="48">48 horas</option><option value="72">3 días</option><option value="168">1 semana</option>
+                </select>
+                <svg class="tmv-v-period-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="6 9 12 15 18 9"/>
+                </svg>
+              </span>
+            </label>
+          </div>
+        </div>
+
+        <div class="tmv-v-kpis">
+          <div class="tmv-vk tmv-vk-purple is-compact">
+            <div class="tmv-vk-ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="4" y="11" width="16" height="10" rx="2"/>
+                <path d="M8 11V7a4 4 0 0 1 8 0v4"/>
+              </svg>
+            </div>
+            <div class="tmv-vk-meta">
+              <div class="tmv-vk-val" id="res-kpi-activas">0</div>
+              <div class="tmv-vk-lbl">Activas</div>
+            </div>
+          </div>
+          <div class="tmv-vk tmv-vk-rose is-compact">
+            <div class="tmv-vk-ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9"/>
+                <polyline points="12 7 12 12 15 14"/>
+              </svg>
+            </div>
+            <div class="tmv-vk-meta">
+              <div class="tmv-vk-val" id="res-kpi-viejas">0</div>
+              <div class="tmv-vk-lbl">Vencidas</div>
+            </div>
+          </div>
+          <div class="tmv-vk tmv-vk-amber is-compact">
+            <div class="tmv-vk-ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="5" width="20" height="14" rx="2.5"/>
+                <line x1="2" y1="10" x2="22" y2="10"/>
+              </svg>
+            </div>
+            <div class="tmv-vk-meta">
+              <div class="tmv-vk-val" id="res-kpi-tj">0</div>
+              <div class="tmv-vk-lbl">Con tarjeta</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section tmv-res-shell"><div id="reservasContenido"></div></div>
       </div>
 
       <!-- VENTAS -->
       <div id="view-ventas" class="view">
-        <div class="ph"><div><h2>💰 Ventas</h2><p id="ventas-sub">Registro real</p></div><div class="ph-actions"><button class="btn btn-ghost" onclick="go('reservas')" title="Vales apartados que aún no son venta">🔒 Reservas<span id="ventas-res-n"></span></button></div></div>
+        <div class="tmv-v-head">
+          <div class="tmv-v-title-wrap">
+            <div class="tmv-v-hero-ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="4" y="14" width="3.5" height="6" rx="1" fill="currentColor" stroke="none"/>
+                <rect x="10.25" y="11" width="3.5" height="9" rx="1" fill="currentColor" stroke="none"/>
+                <rect x="16.5" y="8" width="3.5" height="12" rx="1" fill="currentColor" stroke="none"/>
+                <path d="M4.5 10.5 10.5 6.5 14 8.5 19.5 3.5"/>
+                <path d="M16 3.5h3.5V7"/>
+              </svg>
+            </div>
+            <div class="tmv-v-title-txt">
+              <h2>Ventas</h2>
+              <p id="ventas-sub">Historial y resumen de tus ventas</p>
+            </div>
+          </div>
+          <div class="tmv-v-head-actions">
+            <div class="tmv-v-period">
+              <svg class="tmv-v-period-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="18" rx="3"/>
+                <line x1="16" y1="2" x2="16" y2="6"/>
+                <line x1="8" y1="2" x2="8" y2="6"/>
+                <line x1="3" y1="10" x2="21" y2="10"/>
+              </svg>
+              <select class="form-select" id="ventas-periodo" aria-label="Periodo de ventas" onchange="renderVentas()">
+                <option value="mes" selected>Últimos 30 días</option>
+                <option value="all">Todo el tiempo</option>
+                <option value="semana">Últimos 7 días</option>
+                <option value="hoy">Hoy</option>
+              </select>
+              <svg class="tmv-v-period-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+
         <div id="ventas-pendientes"></div>
-        <div class="section">
-          <h3 id="venta-form-titulo">⚡ Registrar venta</h3>
+
+        <!-- 3 tarjetas KPI con sparklines reales -->
+        <div class="tmv-v-kpis" id="ventas-kpis">
+          <div class="tmv-vk tmv-vk-purple">
+            <div class="tmv-vk-ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="9" cy="20" r="1.5" fill="currentColor" stroke="none"/>
+                <circle cx="18" cy="20" r="1.5" fill="currentColor" stroke="none"/>
+                <path d="M2.5 4h3l2.2 10.2a1.8 1.8 0 0 0 1.8 1.4h8.2a1.8 1.8 0 0 0 1.7-1.3L21 7H6.2"/>
+              </svg>
+            </div>
+            <div class="tmv-vk-meta">
+              <div class="tmv-vk-val" id="ventas-kpi-count">0</div>
+              <div class="tmv-vk-lbl">Ventas totales</div>
+            </div>
+            <div class="tmv-vk-spark" id="ventas-kpi-spark-count" aria-hidden="true"></div>
+          </div>
+
+          <div class="tmv-vk tmv-vk-emerald">
+            <div class="tmv-vk-ico" aria-hidden="true">$</div>
+            <div class="tmv-vk-meta">
+              <div class="tmv-vk-val" id="ventas-kpi-total">$0</div>
+              <div class="tmv-vk-lbl">Total vendido</div>
+              <div class="tmv-vk-sub" id="ventas-kpi-total-mn"></div>
+            </div>
+            <div class="tmv-vk-spark" id="ventas-kpi-spark-total" aria-hidden="true"></div>
+          </div>
+
+          <div class="tmv-vk tmv-vk-amber">
+            <div class="tmv-vk-ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/>
+                <polyline points="16 7 22 7 22 13"/>
+              </svg>
+            </div>
+            <div class="tmv-vk-meta">
+              <div class="tmv-vk-val" id="ventas-kpi-avg">$0</div>
+              <div class="tmv-vk-lbl">Promedio por venta</div>
+              <div class="tmv-vk-sub" id="ventas-kpi-avg-mn"></div>
+            </div>
+            <div class="tmv-vk-spark" id="ventas-kpi-spark-avg" aria-hidden="true"></div>
+          </div>
+        </div>
+
+        <!-- Barra de búsqueda + Filtros -->
+        <div class="tmv-v-toolbar">
+          <div class="tmv-v-search">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="7.5"/>
+              <line x1="20" y1="20" x2="16.5" y2="16.5"/>
+            </svg>
+            <input class="form-input" id="ventas-q" placeholder="Buscar por producto, cliente o ID..." oninput="renderVentas()" autocomplete="off">
+          </div>
+          <button type="button" class="tmv-v-filt-btn" id="ventas-filtros-btn" aria-expanded="false" aria-controls="ventas-filtros-pop" onclick="tmVentasToggleFiltros(event)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/>
+            </svg>
+            <span>Filtros</span>
+            <span class="tmv-v-filt-badge" id="ventas-filtros-badge"></span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:14px;height:14px">
+              <polyline points="6 9 12 15 18 9"/>
+            </svg>
+          </button>
+          <div class="tmv-v-filt-pop" id="ventas-filtros-pop" hidden role="dialog" aria-label="Filtrar ventas">
+            <div class="tmv-v-filt-sec">
+              <div class="tmv-v-filt-lbl">Estado</div>
+              <div class="tmv-v-filt-chips">
+                <button type="button" class="tmv-vf-chip active" data-vf-estado="todas" onclick="tmVentasSetFiltro('estado','todas')">Todas</button>
+                <button type="button" class="tmv-vf-chip" data-vf-estado="ok" onclick="tmVentasSetFiltro('estado','ok')">Completadas</button>
+                <button type="button" class="tmv-vf-chip" data-vf-estado="pend" onclick="tmVentasSetFiltro('estado','pend')">Pendientes</button>
+              </div>
+            </div>
+            <div class="tmv-v-filt-sec">
+              <div class="tmv-v-filt-lbl">Detalle</div>
+              <div class="tmv-v-filt-chips">
+                <button type="button" class="tmv-vf-chip active" data-vf-extra="todas" onclick="tmVentasSetFiltro('extra','todas')">Todas</button>
+                <button type="button" class="tmv-vf-chip" data-vf-extra="tarjeta" onclick="tmVentasSetFiltro('extra','tarjeta')">Con tarjeta</button>
+                <button type="button" class="tmv-vf-chip" data-vf-extra="wa" onclick="tmVentasSetFiltro('extra','wa')">Con WhatsApp</button>
+                <button type="button" class="tmv-vf-chip" data-vf-extra="usd" onclick="tmVentasSetFiltro('extra','usd')">USD</button>
+                <button type="button" class="tmv-vf-chip" data-vf-extra="mn" onclick="tmVentasSetFiltro('extra','mn')">MN</button>
+              </div>
+            </div>
+            <button type="button" class="tmv-v-filt-clear" onclick="tmVentasLimpiarFiltros()">Limpiar filtros</button>
+          </div>
+        </div>
+
+        <div id="ventas-periodo-tot"></div>
+        <div id="ventas-lista"></div>
+
+        <!-- Accesos rápidos debajo del historial -->
+        <div class="tmv-v-subbar">
+          <button type="button" class="btn btn-primary" onclick="var d=document.getElementById('ventas-form-acc');if(d){d.open=true;}var t=document.getElementById('venta-form-titulo');if(t)t.scrollIntoView({behavior:'smooth',block:'start'});">⚡ Registrar venta</button>
+          <button type="button" class="btn btn-ghost" onclick="go('reservas')" title="Vales apartados que aún no son venta">🔒 Reservas<span id="ventas-res-n"></span></button>
+        </div>
+
+        <details class="section tmv-v-acc" id="ventas-form-acc">
+          <summary><h3 id="venta-form-titulo">⚡ Registrar venta</h3><span class="tmv-v-acc-hint">Tocar para abrir</span></summary>
+          <div class="tmv-v-acc-body">
           <div id="venta-editando-aviso" style="display:none;margin-top:8px;padding:8px 10px;background:rgba(var(--o-rgb),0.08);border:1px solid rgba(var(--o-rgb),0.3);border-radius:8px;font-size:12.5px;color:#fff"></div>
           <!-- Elegir el producto con un toque, sin escribir el nombre: la tira de
                arriba filtra por categoría y abajo salen las tarjetas con su foto,
@@ -2012,39 +2312,38 @@ details.fdet>summary{cursor:pointer;font-size:12.5px;color:var(--muted);font-wei
           </div>
           <button class="btn btn-primary" id="venta-registrar-btn" style="width:100%;margin-top:12px;display:none" onclick="ventaRegistrar()">✅ Registrar venta</button>
           <button class="btn btn-ghost" id="venta-editar-cancelar" style="width:100%;margin-top:8px;display:none" onclick="ventaCancelarEdicion()">Cancelar edición</button>
-        </div>
+          </div>
+        </details>
         <div id="comis-box"></div>
-        <div class="section">
-          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px">
-            <h3 style="margin:0">📅 Reporte de ganancias</h3>
-            <select class="form-select" id="rep-mes" style="min-width:150px;margin-left:auto" onchange="renderReporteMensual()"></select>
-            <button class="btn btn-ghost" onclick="reporteCopiar()">📋 Copiar</button>
+        <details class="section tmv-v-acc">
+          <summary><h3>📅 Reporte de ganancias y rankings</h3><span class="tmv-v-acc-hint">Mensual · Top · Comisiones</span></summary>
+          <div class="tmv-v-acc-body">
+            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px">
+              <select class="form-select" id="rep-mes" style="min-width:150px" onchange="renderReporteMensual()"></select>
+              <button class="btn btn-ghost" onclick="reporteCopiar()">📋 Copiar</button>
+            </div>
+            <div id="rep-mensual"></div>
+            <div class="grid-2" style="margin-top:14px">
+              <div class="section" style="margin-bottom:0"><h3>🏆 Productos más vendidos</h3><div id="ventas-top"></div></div>
+              <div class="section" style="margin-bottom:0"><h3>💵 Comisiones ganadas</h3><div id="ventas-comis"></div></div>
+            </div>
           </div>
-          <div id="rep-mensual"></div>
-        </div>
-        <div class="grid-2">
-          <div class="section"><h3>🏆 Productos más vendidos</h3><div id="ventas-top"></div></div>
-          <div class="section"><h3>💵 Comisiones ganadas</h3><div id="ventas-comis"></div></div>
-        </div>
-        <div class="section">
-          <h3>🧾 Historial de ventas</h3>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px">
-            <input class="form-input" id="ventas-q" placeholder="🔍 Buscar por producto o cliente…" style="flex:1;min-width:150px" oninput="renderVentas()">
-            <select class="form-select" id="ventas-periodo" style="min-width:150px" onchange="renderVentas()">
-              <option value="all">Todo el tiempo</option>
-              <option value="hoy">Hoy</option>
-              <option value="semana">Últimos 7 días</option>
-              <option value="mes">Últimos 30 días</option>
-            </select>
-          </div>
-          <div id="ventas-periodo-tot" style="font-size:12px;color:var(--muted);margin-bottom:8px"></div>
-          <div id="ventas-lista"></div>
+        </details>
+
+        <!-- Modal de detalle y acciones de una venta -->
+        <div class="tmv-vm-back" id="tmv-venta-modal" hidden role="dialog" aria-modal="true" aria-label="Detalle de la venta" onclick="tmVentasCerrarDetalle(event)">
+          <div class="tmv-vm-card" id="tmv-venta-modal-body" onclick="event.stopPropagation()"></div>
         </div>
       </div>
 
       <!-- TARJETAS DIGITALES: coste privado → precio y ganancia (ver tarRender) -->
       <div id="view-tarjetas" class="view">
-        <div class="ph"><div><h2>💳 Tarjetas digitales</h2><p id="tar-sub">Coste, precio y lo que ganas</p></div></div>
+        <div class="tmv-v-head">
+          <div class="tmv-v-title-wrap">
+            <div class="tmv-v-hero-ico is-emerald" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2.5"/><line x1="2" y1="10" x2="22" y2="10"/></svg></div>
+            <div class="tmv-v-title-txt"><h2>Tarjetas digitales</h2><p id="tar-sub">Coste, precio y lo que ganas</p></div>
+          </div>
+        </div>
         <style>
           .tar-nota{font-size:13px;color:var(--muted);margin:0 0 6px;line-height:1.5}
           .tar-nota b{color:#fff}
@@ -2083,7 +2382,12 @@ details.fdet>summary{cursor:pointer;font-size:12.5px;color:var(--muted);font-wei
 
       <!-- COMBOS (creador) -->
       <div id="view-combos" class="view">
-        <div class="ph"><div><h2>🎁 Combos y ofertas</h2><p id="combos-sub">Combos, oferta del día y ofertas por tiempo limitado</p></div></div>
+        <div class="tmv-v-head">
+          <div class="tmv-v-title-wrap">
+            <div class="tmv-v-hero-ico is-amber" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5" rx="1"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg></div>
+            <div class="tmv-v-title-txt"><h2>Combos y ofertas</h2><p id="combos-sub">Combos, oferta del día y ofertas por tiempo limitado</p></div>
+          </div>
+        </div>
         <div class="section">
           <h3>🔥 Oferta del día</h3>
           <div class="form-grid" style="display:grid;grid-template-columns:2fr 1fr;gap:10px">
@@ -2144,7 +2448,12 @@ details.fdet>summary{cursor:pointer;font-size:12.5px;color:var(--muted);font-wei
 
       <!-- PUBLICAR / COMPARTIR -->
       <div id="view-publicar" class="view">
-        <div class="ph"><div><h2>📣 Publicar</h2><p>Comparte tus productos a redes y administra los banners de la portada</p></div></div>
+        <div class="tmv-v-head">
+          <div class="tmv-v-title-wrap">
+            <div class="tmv-v-hero-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg></div>
+            <div class="tmv-v-title-txt"><h2>Publicar</h2><p>Comparte tus productos a redes y administra los banners de la portada</p></div>
+          </div>
+        </div>
         <div id="pub-pills" style="display:flex;gap:10px;margin-bottom:16px;flex-wrap:wrap"></div>
         <div id="pub-body"></div>
       </div>
@@ -2160,8 +2469,21 @@ details.fdet>summary{cursor:pointer;font-size:12.5px;color:var(--muted);font-wei
            abre solo: plegar no puede servir para esconder un aviso.
            Los campos, ids y funciones son los de siempre; solo se movieron. -->
       <div id="view-config" class="view">
-        <div class="ph"><div><h2>⚙️ Configuración</h2><p>Tasa, envío, conexiones y tu cuenta</p></div></div>
+        <div class="tmv-v-head">
+          <div class="tmv-v-title-wrap">
+            <div class="tmv-v-hero-ico is-slate" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09c-.66 0-1.25.4-1.51 1z"/></svg></div>
+            <div class="tmv-v-title-txt"><h2>Configuración</h2><p>Tasa, envío, estilo, conexiones y tu cuenta</p></div>
+          </div>
+        </div>
 
+        <div class="an-tabs" id="cfg-tabs" role="tablist" aria-label="Secciones de Configuración">
+          <button type="button" class="an-tab active" role="tab" aria-selected="true" data-cfg-tab="negocio" onclick="cfgSwitchTab('negocio')">💱 Negocio</button>
+          <button type="button" class="an-tab" role="tab" aria-selected="false" data-cfg-tab="estilo" onclick="cfgSwitchTab('estilo')">🎨 Estilo</button>
+          <button type="button" class="an-tab" role="tab" aria-selected="false" data-cfg-tab="conexiones" onclick="cfgSwitchTab('conexiones')">🔗 Conexiones</button>
+          <button type="button" class="an-tab" role="tab" aria-selected="false" data-cfg-tab="cuenta" onclick="cfgSwitchTab('cuenta')">👤 Cuenta</button>
+        </div>
+
+        <div class="cfg-pane active" data-cfg-pane="negocio">
         <div class="cfg-sec">Día a día</div>
         <div class="grid-2">
           <div class="section">
@@ -2188,6 +2510,8 @@ details.fdet>summary{cursor:pointer;font-size:12.5px;color:var(--muted);font-wei
           <p style="font-size:12.5px;color:var(--muted);line-height:1.5;margin:-4px 0 12px">La tarjeta de descuentos que nace con la primera compra de cada cliente, y los referidos. El descuento solo vale en Vedado. Es una campaña: la apagas cuando quieras.</p>
           <div id="tarjetaCfg"></div>
         </div>
+        </div>
+        <div class="cfg-pane" data-cfg-pane="estilo" hidden>
         <div class="section" id="temaBox">
           <h3>🎄 Tema de temporada</h3>
           <p style="font-size:12.5px;color:var(--muted);line-height:1.5;margin:-4px 0 12px">La tienda se viste sola en Navidad (1 dic – 6 ene) y Halloween (24 oct – 1 nov). Aquí lo confirmas, eliges otro o lo apagas. Se guarda solo.</p>
@@ -2199,7 +2523,9 @@ details.fdet>summary{cursor:pointer;font-size:12.5px;color:var(--muted);font-wei
           <p style="font-size:12.5px;color:var(--muted);line-height:1.5;margin:-4px 0 12px">Solo en este dispositivo. <b style="color:var(--text)">No toca la tienda ni los carteles</b>: el cliente sigue viendo el naranja TiendaMax.</p>
           <div id="tmPielOpciones" style="display:flex;flex-wrap:wrap;gap:8px"></div>
         </div>
+        </div>
 
+        <div class="cfg-pane" data-cfg-pane="conexiones" hidden>
         <div class="cfg-sec">Conexiones</div>
         <details class="section cfg-pl" data-cfg="github">
           <summary><h3>🔗 GitHub <small class="cfg-est"></small></h3></summary>
@@ -2238,6 +2564,8 @@ details.fdet>summary{cursor:pointer;font-size:12.5px;color:var(--muted);font-wei
           <p id="ia-key-status" style="font-size:12px;color:var(--muted);margin-top:8px">Sin key configurada</p>
         </details>
 
+        </div>
+        <div class="cfg-pane" data-cfg-pane="cuenta" hidden>
         <div class="cfg-sec">Cuenta y seguridad</div>
         <!-- Cuenta de Firebase.
              Es lo que hace que los datos dejen de vivir solo en este
@@ -2304,57 +2632,113 @@ details.fdet>summary{cursor:pointer;font-size:12.5px;color:var(--muted);font-wei
           <p id="tmInstalarMsg" style="font-size:13px;color:var(--muted);line-height:1.5;margin-bottom:10px">Comprobando…</p>
           <button class="btn btn-primary" id="tmInstalarBtn" style="width:100%;display:none" onclick="tmInstalarApp()">📲 Instalar app de gestión</button>
         </details>
+        </div>
       </div>
 
       <!-- ANALYTICS -->
       <div id="view-analytics" class="view">
-        <div class="ph"><div><h2>📊 Analytics</h2><p>Visitas, de dónde llegan y qué miran tus clientes. Lo que ganas está en 🏠 Inicio y 💰 Ventas.</p></div></div>
+        <div class="tmv-v-head">
+          <div class="tmv-v-title-wrap">
+            <div class="tmv-v-hero-ico is-slate" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 3v18h18"/>
+                <rect x="7" y="12" width="3" height="6" rx="1" fill="currentColor" stroke="none"/>
+                <rect x="12.5" y="8" width="3" height="10" rx="1" fill="currentColor" stroke="none"/>
+                <rect x="18" y="5" width="3" height="13" rx="1" fill="currentColor" stroke="none"/>
+              </svg>
+            </div>
+            <div class="tmv-v-title-txt">
+              <h2>Analytics</h2>
+              <p>Visitas, canales y rendimiento sin saturar la pantalla</p>
+            </div>
+          </div>
+          <div class="tmv-v-head-actions">
+            <button type="button" class="btn btn-ghost" onclick="renderAnalytics(true)" style="border-radius:999px">🔄 Actualizar</button>
+          </div>
+        </div>
+
         <div class="kpis" id="an-kpis"></div>
-        <div class="section"><h3>👁 Visitas — Últimos 7 días <span class="badge">registro real</span></h3><div class="bar-chart-wrap"><div class="bar-chart" id="chart-visitas"></div></div></div>
-        <div class="section"><h3>📣 De dónde llegan <span class="badge">registro real</span></h3>
-          <p style="font-size:11.5px;color:var(--muted);margin:0 0 12px">Cada enlace que publicas lleva su canal marcado. Esto es lo que trae de verdad las visitas — en qué vale la pena gastar el tiempo.</p>
-          <div id="an-fuentes"></div>
+
+        <div class="an-tabs" id="an-tabs" role="tablist" aria-label="Secciones de Analytics">
+          <button type="button" class="an-tab active" role="tab" aria-selected="true" data-an-tab="resumen" onclick="anSwitchTab('resumen')">📊 Resumen</button>
+          <button type="button" class="an-tab" role="tab" aria-selected="false" data-an-tab="catalogo" onclick="anSwitchTab('catalogo')">🔥 Catálogo</button>
+          <button type="button" class="an-tab" role="tab" aria-selected="false" data-an-tab="busquedas" onclick="anSwitchTab('busquedas')">🔍 Búsquedas</button>
+          <button type="button" class="an-tab" role="tab" aria-selected="false" data-an-tab="sistema" onclick="anSwitchTab('sistema')">⚙️ Sistema</button>
         </div>
-        <div class="section"><h3>🔥 Productos con más interés <span class="badge">registro real</span></h3>
-          <p style="font-size:11.5px;color:var(--muted);margin:0 0 12px">Lo que tus clientes miran y piden — señal directa de qué vender y reponer.</p>
-          <div class="grid-2" id="an-interes" style="gap:16px"><div id="an-top-vistas"></div><div id="an-top-wa"></div></div>
+
+        <div class="an-pane active" data-an-pane="resumen">
+          <div class="section"><h3>👁 Visitas — Últimos 7 días <span class="badge">registro real</span></h3><div class="bar-chart-wrap"><div class="bar-chart" id="chart-visitas"></div></div></div>
+          <div class="section"><h3>📈 Conversión <span class="badge">registro real</span></h3>
+            <p style="font-size:11.5px;color:var(--muted);margin:0 0 12px">De cada visita, cuántas terminan en un pedido por WhatsApp.</p>
+            <div id="an-funnel"></div>
+          </div>
+          <div class="section"><h3>📣 De dónde llegan <span class="badge">registro real</span></h3>
+            <p style="font-size:11.5px;color:var(--muted);margin:0 0 12px">Cada enlace que publicas lleva su canal marcado. Esto es lo que trae de verdad las visitas.</p>
+            <div id="an-fuentes"></div>
+          </div>
         </div>
-        <div class="section"><h3>Productos por categoría</h3><div id="an-cat"></div></div>
-        <div class="section"><h3>📈 Conversión <span class="badge">registro real</span></h3>
-          <p style="font-size:11.5px;color:var(--muted);margin:0 0 12px">De cada visita, cuántas terminan en un pedido por WhatsApp.</p>
-          <div id="an-funnel"></div>
+
+        <div class="an-pane" data-an-pane="catalogo" hidden>
+          <div class="section"><h3>🔥 Productos con más interés <span class="badge">registro real</span></h3>
+            <p style="font-size:11.5px;color:var(--muted);margin:0 0 12px">Lo que tus clientes miran y piden — señal directa de qué vender y reponer.</p>
+            <div class="grid-2" id="an-interes" style="gap:16px"><div id="an-top-vistas" style="min-width:0"></div><div id="an-top-wa" style="min-width:0"></div></div>
+          </div>
+          <div class="section"><h3>Productos por categoría</h3><div id="an-cat"></div></div>
+          <div class="grid-2" style="gap:14px">
+            <div class="section" style="margin-bottom:0"><h3>⚠️ Reponer pronto <span class="badge">stock ≤ 3</span></h3>
+              <p style="font-size:11.5px;color:var(--muted);margin:0 0 10px">Ordenado por interés real.</p>
+              <div id="an-reponer"></div>
+            </div>
+            <div class="section" style="margin-bottom:0"><h3>🎯 Oportunidades <span class="badge">vistas sin pedido</span></h3>
+              <p style="font-size:11.5px;color:var(--muted);margin:0 0 10px">Revisa precio, foto o descripción.</p>
+              <div id="an-oportunidades"></div>
+            </div>
+          </div>
         </div>
-        <div class="section"><h3>🎯 Oportunidades <span class="badge">registro real</span></h3>
-          <p style="font-size:11.5px;color:var(--muted);margin:0 0 12px">Productos que se miran mucho pero no generan pedidos — revisa precio, foto o descripción.</p>
-          <div id="an-oportunidades"></div>
+
+        <div class="an-pane" data-an-pane="busquedas" hidden>
+          <div class="section"><h3>🔍 Búsquedas</h3>
+            <p style="font-size:11.5px;color:var(--muted);margin:0 0 12px">Qué escriben tus clientes en el buscador — pistas de qué falta en el catálogo.</p>
+            <div id="an-busquedas"></div>
+          </div>
         </div>
-        <div class="section"><h3>⚠️ Reponer pronto <span class="badge">registro real</span></h3>
-          <p style="font-size:11.5px;color:var(--muted);margin:0 0 12px">Stock bajo (≤3), ordenado por cuánto interés real tienen.</p>
-          <div id="an-reponer"></div>
-        </div>
-        <div class="section"><h3>🔍 Búsquedas</h3>
-          <p style="font-size:11.5px;color:var(--muted);margin:0 0 12px">Qué escriben tus clientes en el buscador — pistas de qué falta en el catálogo.</p>
-          <div id="an-busquedas"></div>
-        </div>
-        <div class="section"><h3>🔔 Suscriptores push <span class="badge" id="an-subs-badge">…</span></h3>
-          <p style="font-size:11.5px;color:var(--muted);margin:0 0 12px">Quién está registrado para notificaciones — y herramientas para mantener la lista limpia.</p>
-          <div id="an-subs-serie"></div>
-          <div id="an-subs"></div>
-        </div>
-        <div class="section"><h3>🐛 Errores recientes en la tienda <span class="badge">registro real</span></h3>
-          <p style="font-size:11.5px;color:var(--muted);margin:0 0 12px">Si algo se rompe para un cliente, sale aquí — sin depender de que te escriban a avisar.</p>
-          <div id="an-errores"></div>
-        </div>
-        <div class="section"><h3>📋 Auditoría de cambios <span class="badge">registro real</span></h3>
-          <p style="font-size:11.5px;color:var(--muted);margin:0 0 12px">Qué cambió en cada producto al publicar, y cuándo — para cuando algo "vuelve a salir" y no sabes por qué.</p>
-          <div id="an-auditoria"></div>
+
+        <div class="an-pane" data-an-pane="sistema" hidden>
+          <div class="section"><h3>🔔 Suscriptores push <span class="badge" id="an-subs-badge">…</span></h3>
+            <p style="font-size:11.5px;color:var(--muted);margin:0 0 12px">Quién está registrado para notificaciones y herramientas de limpieza.</p>
+            <div id="an-subs-serie"></div>
+            <div id="an-subs"></div>
+          </div>
+          <div class="section"><h3>🐛 Errores recientes en la tienda <span class="badge">registro real</span></h3>
+            <p style="font-size:11.5px;color:var(--muted);margin:0 0 12px">Si algo se rompe para un cliente, sale aquí.</p>
+            <div id="an-errores"></div>
+          </div>
+          <div class="section"><h3>📋 Auditoría de cambios <span class="badge">registro real</span></h3>
+            <p style="font-size:11.5px;color:var(--muted);margin:0 0 12px">Qué cambió en cada producto al publicar, y cuándo.</p>
+            <div id="an-auditoria"></div>
+          </div>
         </div>
       </div>
 
       <!-- CLIENTES -->
       <div id="view-clientes" class="view">
-        <div class="ph"><div><h2>👥 Clientes y relaciones</h2><p id="cli-sub">Clientes, reviews, carritos y WhatsApp</p></div></div>
-        <div id="cli-pills" style="display:flex;gap:10px;margin-bottom:16px;flex-wrap:wrap"></div>
+        <div class="tmv-v-head">
+          <div class="tmv-v-title-wrap">
+            <div class="tmv-v-hero-ico is-emerald" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+                <circle cx="9" cy="7" r="4"/>
+                <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+              </svg>
+            </div>
+            <div class="tmv-v-title-txt">
+              <h2>Clientes</h2>
+              <p id="cli-sub">Clientes, reviews, carritos y WhatsApp</p>
+            </div>
+          </div>
+        </div>
+        <div id="cli-pills"></div>
         <div id="cli-lista"></div>
       </div>
 
@@ -2366,14 +2750,24 @@ details.fdet>summary{cursor:pointer;font-size:12.5px;color:var(--muted);font-wei
            está en memoria; de la principal solo baja un fichero de 4 KB que
            deja preparado scripts/comparar_principal.py. -->
       <div id="view-comparar" class="view">
-        <div class="ph">
-          <div><h2>🔀 Comparar con la principal</h2><p id="cmp-sub">Cargando…</p></div>
-          <button class="btn btn-ghost" id="cmp-refrescar" onclick="cmpRefrescar()">🔄 Actualizar</button>
+        <div class="tmv-v-head">
+          <div class="tmv-v-title-wrap">
+            <div class="tmv-v-hero-ico is-slate" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg></div>
+            <div class="tmv-v-title-txt"><h2>Comparar con la principal</h2><p id="cmp-sub">Cargando…</p></div>
+          </div>
+          <div class="tmv-v-head-actions">
+            <button class="btn btn-ghost" id="cmp-refrescar" onclick="cmpRefrescar()" style="border-radius:999px">🔄 Actualizar</button>
+          </div>
         </div>
         <div id="cmp-cuerpo"></div>
       </div>
       <div id="view-agregar" class="view">
-        <div class="ph"><div><h2>➕ Agregar producto</h2><p>Formulario real · sube la imagen y publica solo</p></div></div>
+        <div class="tmv-v-head">
+          <div class="tmv-v-title-wrap">
+            <div class="tmv-v-hero-ico is-emerald" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div>
+            <div class="tmv-v-title-txt"><h2>Agregar producto</h2><p>Formulario real · sube la imagen y publica solo</p></div>
+          </div>
+        </div>
         <form id="productForm" onsubmit="agregarProductoForm(event)">
           <div class="grid-2">
             <div class="section">
@@ -2448,7 +2842,12 @@ details.fdet>summary{cursor:pointer;font-size:12.5px;color:var(--muted);font-wei
 
       <!-- SOON -->
       <div id="view-soon" class="view">
-        <div class="ph"><div><h2>🚧 Sin datos todavía</h2><p>Este tab necesita una fuente de datos que la tienda aún no guarda</p></div></div>
+        <div class="tmv-v-head">
+          <div class="tmv-v-title-wrap">
+            <div class="tmv-v-hero-ico is-slate" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4M12 17h.01"/><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/></svg></div>
+            <div class="tmv-v-title-txt"><h2>Sin datos todavía</h2><p>Este tab necesita una fuente de datos que la tienda aún no guarda</p></div>
+          </div>
+        </div>
         <div class="section"><div class="empty"><div class="ico">📭</div><b>Reviews, Carritos abandonados y Chat de WhatsApp</b> no tienen datos reales hoy.<br>El sitio es estático y los pedidos van por WhatsApp (click-to-chat), así que no hay carritos ni mensajes guardados.<br><br>Si quieres, en una fase futura montamos el registro real de esos datos y ahí sí los activamos — <b>sin inventar nada</b>.</div></div>
       </div>
 
@@ -3206,7 +3605,22 @@ details.fdet>summary{cursor:pointer;font-size:12.5px;color:var(--muted);font-wei
   });
 })();
 </script>
-<script src="js/vendor/html2canvas.min.js?v=e87e5507" defer></script>
+<!-- html2canvas se carga bajo demanda solo al generar carteles de catálogo -->
+<script>
+window.tmCargarHtml2Canvas = function(){
+  if(typeof window.html2canvas === 'function') return Promise.resolve(window.html2canvas);
+  if(window.__tmH2cProm) return window.__tmH2cProm;
+  window.__tmH2cProm = new Promise(function(resolve){
+    var s = document.createElement('script');
+    s.src = 'js/vendor/html2canvas.min.js?v=e87e5507';
+    s.async = true;
+    s.onload = function(){ resolve(window.html2canvas || null); };
+    s.onerror = function(){ window.__tmH2cProm = null; resolve(null); };
+    document.head.appendChild(s);
+  });
+  return window.__tmH2cProm;
+};
+</script>
 <!-- Reservas: mismo archivo que usa vale.html -->
 <script src="js/reservas.js?v=fa4c9a84"></script>
 <script src="js/admin-copilot.js?v=0aac74e4"></script>
@@ -4021,6 +4435,9 @@ function renderReservas(){
   if(sub) sub.textContent=pendAll.length?(pendAll.length+' pendiente'+(pendAll.length!==1?'s':'')):'Vales enviados que aún no son venta';
 
   if(!pendAll.length){
+    const kA=document.getElementById('res-kpi-activas'); if(kA) kA.textContent='0';
+    const kV=document.getElementById('res-kpi-viejas'); if(kV) kV.textContent='0';
+    const kT=document.getElementById('res-kpi-tj'); if(kT) kT.textContent='0';
     const cerradas=todas.filter(r=>r.estado!=='reservada').length;
     cont.innerHTML='<p style="color:var(--muted);font-size:14px;line-height:1.6">No hay reservas pendientes.'
       +(cerradas?(' Se cerraron '+cerradas+' antes.'):'')
@@ -4033,6 +4450,9 @@ function renderReservas(){
   const tjMap=_resTarjetas();
   const nViejas=pendAll.filter(r=>TMReservas.vencida(r, ahora)).length;
   const nTj=pendAll.filter(r=>!!tjMap[r.id]).length;
+  const kA=document.getElementById('res-kpi-activas'); if(kA) kA.textContent=String(pendAll.length);
+  const kV=document.getElementById('res-kpi-viejas'); if(kV) kV.textContent=String(nViejas);
+  const kT=document.getElementById('res-kpi-tj'); if(kT) kT.textContent=String(nTj);
   let pend=[...pendAll];
   if(_resFiltro==='viejas') pend=pend.filter(r=>TMReservas.vencida(r, ahora));
   else if(_resFiltro==='tarjeta') pend=pend.filter(r=>!!tjMap[r.id]);
@@ -4064,23 +4484,26 @@ function renderReservas(){
     const esVale=r.id===delVale;
     const items=(r.items||[]).map(i=>i.cantidad+'× '+esc(i.nombre)).join(' · ');
     const wa=String(r.telefono||'').replace(/\D/g,'');
-    return '<div'+(esVale?' id="reservaDelVale"':'')+' style="padding:12px;border:1px solid '+(esVale?'var(--o)':(viejo?'rgba(231,76,60,.5)':'var(--border)'))+';border-left:3px solid '+(esVale?'var(--o)':(viejo?'#e74c3c':'var(--gold)'))+';border-radius:10px;margin-bottom:10px;background:var(--card2)'+(esVale?';box-shadow:0 0 0 3px rgba(var(--o-rgb),.18)':'')+'">'
+    const cls='tmv-res-card'+(esVale?' is-vale':(viejo?' is-viejo':''));
+    return '<div'+(esVale?' id="reservaDelVale"':'')+' class="'+cls+'">'
       + (esVale?'<div style="font-size:12.5px;color:var(--o);font-weight:700;margin-bottom:8px">🧾 El vale que marcaste como entregado. Si el cliente ya pagó, toca ✅ Ejecutar venta.</div>':'')
-      + '<div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap">'
-      +   '<b style="font-size:14px">'+(esc(r.cliente)||'Sin nombre')+'</b>'
-      +   '<span style="font-size:12px;color:'+(viejo?'#ff8f85':'var(--muted)')+'">'+(d===0?'hoy':(d===1?'ayer':'hace '+d+' días'))+'</span>'
+      + '<div class="tmv-res-top">'
+      +   '<b>'+(esc(r.cliente)||'Sin nombre')+'</b>'
+      +   '<span class="tmv-res-when'+(viejo?' is-viejo':'')+'">'+(d===0?'hoy':(d===1?'ayer':'hace '+d+' días'))+'</span>'
       + '</div>'
-      + '<div style="font-size:13px;color:var(--text);margin-top:5px">'+items+'</div>'
-      + '<div style="font-size:13px;color:var(--gold);margin-top:3px">'+dosMonedas({usd:Number(r.total)||0, mn:Number(r.totalMN)||0})+'</div>'
+      + '<div class="tmv-res-items">'+items+'</div>'
+      + '<div class="tmv-res-meta"><span class="tmv-chip-price">'+esc(dosMonedas({usd:Number(r.total)||0, mn:Number(r.totalMN)||0}))+'</span>'
+      + (viejo?'<span class="tmv-st-pill pend">Vencida</span>':'<span class="tmv-st-pill ok">Activa</span>')
+      + '</div>'
       + (viejo
-          ? '<div style="font-size:12px;color:#ff8f85;margin-top:6px">⏰ Venció '+(hVen<48?'hace '+hVen+' h':'hace '+Math.round(hVen/24)+' días')+' y no vino. Ese stock está apartado y nadie más lo puede comprar: recuérdale o libéralo.</div>'
-          : '<div style="font-size:12px;color:var(--muted);margin-top:6px">🔒 Guardado hasta el '+esc(_resFecha(vence))+'</div>')
-      + (nv?'<div style="font-size:12px;color:#fbbf24;margin-top:4px">⚠️ Este WhatsApp ya dejó '+nv+' vale'+(nv>1?'s':'')+' sin venir a recoger.</div>':'')
+          ? '<div class="tmv-res-note is-viejo">⏰ Venció '+(hVen<48?'hace '+hVen+' h':'hace '+Math.round(hVen/24)+' días')+' y no vino. Ese stock está apartado y nadie más lo puede comprar: recuérdale o libéralo.</div>'
+          : '<div class="tmv-res-note">🔒 Guardado hasta el '+esc(_resFecha(vence))+'</div>')
+      + (nv?'<div class="tmv-res-note is-warn">⚠️ Este WhatsApp ya dejó '+nv+' vale'+(nv>1?'s':'')+' sin venir a recoger.</div>':'')
       + _reservaTarjetaHTML(r, esc)
-      + '<div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">'
-      +   '<button class="btn btn-success" style="flex:1;min-width:130px;justify-content:center" onclick="reservaVender(\''+r.id+'\')">✅ Ejecutar venta</button>'
-      +   '<button class="btn btn-ghost" style="flex:1;min-width:110px;justify-content:center" onclick="reservaCancelar(\''+r.id+'\')">❌ Cancelar</button>'
-      +   (wa.length>=8?'<button class="btn btn-ghost" style="flex:1;min-width:110px;justify-content:center" onclick="reservaRecordar(\''+r.id+'\')">'+(viejo?'📲 Recordarle':'💬 Escribirle')+'</button>':'')
+      + '<div class="tmv-res-actions">'
+      +   '<button class="btn btn-success" onclick="reservaVender(\''+r.id+'\')">✅ Ejecutar venta</button>'
+      +   '<button class="btn btn-ghost" onclick="reservaCancelar(\''+r.id+'\')">❌ Cancelar</button>'
+      +   (wa.length>=8?'<button class="btn btn-ghost" onclick="reservaRecordar(\''+r.id+'\')">'+(viejo?'📲 Recordarle':'💬 Escribirle')+'</button>':'')
       + '</div></div>';
   }).join('');
 }
@@ -4756,6 +5179,7 @@ function ventaLineaDesdeItem(it){
 function ventaEditar(id){
   const v=VENTAS.find(x=>String(x.id)===String(id));
   if(!v){ showToast('No encontré esa venta'); return; }
+  const acc=document.getElementById('ventas-form-acc'); if(acc) acc.open=true;
   const items=(v.productos||v.items||[]);
   const lista=items.length?items:[{productoId:v.productoId, producto:v.producto||v.nombre, cantidad:v.cantidad, precio:v.precio, comision:v.comision, comisionMoneda:v.comisionMoneda, moneda:'USD'}];
   VENTA_EDITANDO=v;
@@ -6043,7 +6467,7 @@ function renderInicio(){
     { cls:'tmv-c-slate', go:'clientes', ico:'<path fill="currentColor" d="M16 11a4 4 0 1 0-3.99-4A4 4 0 0 0 16 11zm-8 0a3 3 0 1 0-3-3 3 3 0 0 0 3 3zm0 2c-2.67 0-8 1.34-8 4v2h10v-2c0-1.15.44-2.2 1.2-3.05A12.4 12.4 0 0 0 8 13zm8 0c-.29 0-.62.02-.97.05A5.3 5.3 0 0 1 18 17v2h6v-2c0-2.66-5.33-4-8-4z"/>', lbl:'Por contactar hoy', val:nSeg, sub:'seguimientos en Clientes', art:_wmUsers },
     { cls:'tmv-c-purple', go:'ventas', ico:'<path fill="currentColor" d="M12 5C6.5 5 2 9.5 1 12c1 2.5 5.5 7 11 7s10-4.5 11-7c-1-2.5-5.5-7-11-7zm0 11.5A4.5 4.5 0 1 1 16.5 12 4.5 4.5 0 0 1 12 16.5zm0-7A2.5 2.5 0 1 0 14.5 12 2.5 2.5 0 0 0 12 9.5z"/>', lbl:'Ventas hoy', val:dosMonedas(ventasHoy), sub:nHoy+' venta'+(nHoy!==1?'s':''), art:_wmBag },
     { cls:'tmv-c-orange', go:'productos', ico:'<path fill="currentColor" d="M13.5 2s.8 3.2-1.8 6c-1.1 1.2-2.2 2-2.2 3.8 0 1.4.9 2.6 2.2 3-.6-1.4-.2-2.8.8-3.8 1.5 1.3 2.5 3.1 2.5 5.1A4.8 4.8 0 0 1 10.2 21 6.7 6.7 0 0 1 4 14.4c0-3.5 2.1-5.8 4.3-8.1C10.5 4 13.5 2 13.5 2zm3.2 7.5c2 1.7 3.3 4.1 3.3 6.5a6.8 6.8 0 0 1-5 6.4 5.5 5.5 0 0 0 2.1-4.6c0-2.6-1.1-4.9-2.9-6.6 1-.5 1.9-1.1 2.5-1.7z"/>', lbl:'A la venta', val:conStock, sub:'de '+PRODUCTOS.length+' productos', art:_anilloSVG(pctVenta,'#ff7a2f').replace('width="40" height="40"','width="48" height="48"') },
-    { cls:'tmv-c-slate', go:'analytics', ico:'<path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M2 12h4l3-8 4 16 3-8h6"/>', lbl:'Visitas a la web', val:'<span id="inicio-visitas">…</span>', sub:'últimos 7 días', art:'<span id="inicio-visitas-spark"></span>' },
+    { cls:'tmv-c-slate', go:'analytics', ico:'<path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M2 12h4l3-8 4 16 3-8h6"/>', lbl:'Visitas a la web', val:'<span id="inicio-visitas">…</span>', sub:'7 días', art:'<span id="inicio-visitas-spark"></span>' },
     { cls:'tmv-c-orange', go:'productos', ico:'<path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><circle cx="7" cy="7" r="1.5" fill="currentColor"/>', lbl:'En oferta', val:enOferta, sub:'con precio rebajado', art:'' },
   ];
   $('#inicio-kpis').innerHTML = k.map(c=>`<div class="kpi ${c.cls}" onclick="go('${c.go}')">
@@ -6461,6 +6885,10 @@ function renderProductos(){
   if(_apFiltroFav) list = list.filter(p=>p.masVendido);
   if(_apFiltroCom) list = list.filter(apSinComision);
   const sinMotor = _apFiltroCom && typeof window.tmSinComision!=='function';
+  const _nAgotTotal = PRODUCTOS.filter(_apAgotado).length;
+  const _kPT = $('#prod-kpi-total'); if(_kPT) _kPT.textContent = String(PRODUCTOS.length);
+  const _kPS = $('#prod-kpi-stock'); if(_kPS) _kPS.textContent = String(PRODUCTOS.length - _nAgotTotal);
+  const _kPA = $('#prod-kpi-agot');  if(_kPA) _kPA.textContent = String(_nAgotTotal);
   $('#prod-count').textContent = sinMotor
     ? 'No pude revisar las comisiones: no cargó el Copiloto'
     : (_apFiltroCom ? list.length + ' a la venta sin comisión declarada'
@@ -9126,6 +9554,236 @@ window.cmpAbrirEnProductos = cmpAbrirEnProductos;
 window.cmpRellenar = cmpRellenar;
 
 /* ============ VENTAS ============ */
+// Filtros del historial (estado de sincronización + detalle)
+let _tmVFiltroEstado = 'todas'; // todas | ok | pend
+let _tmVFiltroExtra = 'todas';  // todas | tarjeta | wa | usd | mn
+
+function _tmVFiltrosActivos(){
+  return (_tmVFiltroEstado !== 'todas' ? 1 : 0) + (_tmVFiltroExtra !== 'todas' ? 1 : 0);
+}
+function _tmVSincronizarFiltrosUI(){
+  document.querySelectorAll('#ventas-filtros-pop [data-vf-estado]').forEach(b=>{
+    b.classList.toggle('active', b.getAttribute('data-vf-estado') === _tmVFiltroEstado);
+  });
+  document.querySelectorAll('#ventas-filtros-pop [data-vf-extra]').forEach(b=>{
+    b.classList.toggle('active', b.getAttribute('data-vf-extra') === _tmVFiltroExtra);
+  });
+  const n = _tmVFiltrosActivos();
+  const badge = $('#ventas-filtros-badge');
+  if(badge) badge.textContent = n ? String(n) : '';
+  const btn = $('#ventas-filtros-btn');
+  if(btn) btn.classList.toggle('active', n > 0);
+}
+function tmVentasToggleFiltros(ev){
+  if(ev) ev.stopPropagation();
+  const pop = $('#ventas-filtros-pop');
+  const btn = $('#ventas-filtros-btn');
+  if(!pop) return;
+  const abrir = pop.hidden;
+  pop.hidden = !abrir;
+  if(btn){
+    btn.classList.toggle('open', abrir);
+    btn.setAttribute('aria-expanded', abrir ? 'true' : 'false');
+  }
+}
+function tmVentasSetFiltro(tipo, valor){
+  if(tipo === 'estado') _tmVFiltroEstado = valor || 'todas';
+  else if(tipo === 'extra') _tmVFiltroExtra = valor || 'todas';
+  _tmVSincronizarFiltrosUI();
+  renderVentas();
+}
+function tmVentasLimpiarFiltros(){
+  _tmVFiltroEstado = 'todas';
+  _tmVFiltroExtra = 'todas';
+  const qEl = $('#ventas-q'); if(qEl) qEl.value = '';
+  const pEl = $('#ventas-periodo'); if(pEl) pEl.value = 'all';
+  _tmVSincronizarFiltrosUI();
+  renderVentas();
+}
+document.addEventListener('click', function(ev){
+  const pop = $('#ventas-filtros-pop');
+  const btn = $('#ventas-filtros-btn');
+  if(!pop || pop.hidden) return;
+  if(pop.contains(ev.target) || (btn && btn.contains(ev.target))) return;
+  pop.hidden = true;
+  if(btn){ btn.classList.remove('open'); btn.setAttribute('aria-expanded','false'); }
+});
+document.addEventListener('keydown', function(ev){
+  if(ev.key !== 'Escape') return;
+  const pop = $('#ventas-filtros-pop');
+  const btn = $('#ventas-filtros-btn');
+  if(pop && !pop.hidden){
+    pop.hidden = true;
+    if(btn){ btn.classList.remove('open'); btn.setAttribute('aria-expanded','false'); }
+  }
+  const mod = $('#tmv-venta-modal');
+  if(mod && !mod.hidden) mod.hidden = true;
+});
+
+function _tmVFechaCorta(d){
+  if(!d || isNaN(d.getTime())) return '—';
+  const dd = String(d.getDate()).padStart(2,'0');
+  const mm = String(d.getMonth()+1).padStart(2,'0');
+  const yy = d.getFullYear();
+  return dd+'/'+mm+'/'+yy;
+}
+function _tmVImgDeVenta(v){
+  const items = v && (v.productos || v.items || []);
+  const first = (items && items.length) ? items[0] : null;
+  const pid = first ? first.productoId : (v && v.productoId);
+  const pnm = first ? (first.producto || first.nombre || first.nm || '') : (v && (v.producto || v.nombre) || '');
+  let prod = null;
+  if(pid != null && pid !== ''){
+    prod = PRODUCTOS.find(x => x && String(x.id) === String(pid)) || null;
+  }
+  if(!prod && pnm){
+    const k = norm(pnm);
+    prod = PRODUCTOS.find(x => x && norm(x.nombre) === k) || null;
+  }
+  const raw = (prod && (prod.imagen || (Array.isArray(prod.imagenes) && prod.imagenes[0]))) || (first && first.imagen) || (v && v.imagen) || '';
+  if(!raw) return '';
+  if(/^(https?:\/\/|\/(?!\/))/i.test(String(raw))) return String(raw);
+  return '';
+}
+function _tmVThumbHTML(v){
+  const img = _tmVImgDeVenta(v);
+  const fallbackSVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="m3.27 6.96 8.73 5.05 8.73-5.05M12 22.08V12"/></svg>';
+  if(!img) return `<div class="tmv-vc-thumb is-fallback">${fallbackSVG}</div>`;
+  return `<div class="tmv-vc-thumb"><img src="${esc(img)}" alt="" loading="lazy" decoding="async" onerror="this.parentElement.classList.add('is-fallback');this.remove();"></div>`;
+}
+function _tmVSparkSVG(vals, color, gradId){
+  const w = 260, h = 48, padT = 10, padB = 7;
+  const arr = (vals && vals.length >= 2) ? vals.slice(-10) : [2, 3, 2.5, 4, 3.2, 5, 4.4];
+  const min = Math.min.apply(null, arr);
+  const max = Math.max.apply(null, arr);
+  const span = (max - min) || 1;
+  const pts = arr.map((val, i) => {
+    const x = (i / (arr.length - 1)) * w;
+    const normY = (max === min) ? 0.45 : (val - min) / span;
+    const y = (h - padB) - normY * (h - padT - padB);
+    return [x, y];
+  });
+  let d = `M${pts[0][0].toFixed(1)},${pts[0][1].toFixed(1)}`;
+  for(let i = 1; i < pts.length; i++){
+    const px = pts[i-1][0], py = pts[i-1][1];
+    const cx = pts[i][0], cy = pts[i][1];
+    const mx = ((px + cx) / 2).toFixed(1);
+    d += ` C${mx},${py.toFixed(1)} ${mx},${cy.toFixed(1)} ${cx.toFixed(1)},${cy.toFixed(1)}`;
+  }
+  const area = `${d} L${w},${h} L0,${h} Z`;
+  return `<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-hidden="true">
+    <defs>
+      <linearGradient id="${gradId}" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="${color}" stop-opacity="0.40"/>
+        <stop offset="100%" stop-color="${color}" stop-opacity="0.02"/>
+      </linearGradient>
+    </defs>
+    <path d="${area}" fill="url(#${gradId})"/>
+    <path d="${d}" fill="none" stroke="${color}" stroke-width="6.5" stroke-opacity="0.22" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="${d}" fill="none" stroke="${color}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>`;
+}
+function _tmVKpiBuckets(lista){
+  const nBins = 8;
+  const valid = (lista || []).map(v => ({ v, d: ventaFecha(v) })).filter(x => x.d);
+  if(valid.length < 2){
+    return { count: [0,0,0,0,0,0,0,valid.length], total: [0,0,0,0,0,0,0, valid.reduce((s,x)=>s+ventaTotales(x.v).usd,0)], avg: [0,0,0,0,0,0,0, valid.length?valid.reduce((s,x)=>s+ventaTotales(x.v).usd,0)/valid.length:0] };
+  }
+  valid.sort((a,b) => a.d - b.d);
+  const t0 = valid[0].d.getTime();
+  const t1 = valid[valid.length - 1].d.getTime();
+  const span = Math.max(1, t1 - t0);
+  const count = new Array(nBins).fill(0);
+  const total = new Array(nBins).fill(0);
+  const totalMN = new Array(nBins).fill(0);
+  valid.forEach(({v, d}) => {
+    const idx = Math.min(nBins - 1, Math.floor(((d.getTime() - t0) / span) * nBins));
+    const t = ventaTotales(v);
+    count[idx] += 1;
+    total[idx] += t.usd;
+    totalMN[idx] += t.mn;
+  });
+  const soloMN = total.every(x => x === 0) && totalMN.some(x => x > 0);
+  const rev = soloMN ? totalMN : total;
+  const avg = rev.map((val, i) => count[i] ? (val / count[i]) : 0);
+  return { count, total: rev, avg };
+}
+function _tmVFormatMoneyAvg(val, esMN){
+  if(esMN) return Math.round(val).toLocaleString('es-ES') + ' MN';
+  const r = Number(val) || 0;
+  if(r === 0) return '$0';
+  return '$' + r.toLocaleString('en-US', { minimumFractionDigits: Number.isInteger(r) ? 0 : 2, maximumFractionDigits: 2 });
+}
+function _tmVFormatMoneyTotal(val){
+  const r = Number(val) || 0;
+  return '$' + r.toLocaleString('en-US', { minimumFractionDigits: r % 1 !== 0 ? 2 : 0, maximumFractionDigits: 2 });
+}
+
+function tmVentasAbrirDetalle(id){
+  const v = VENTAS.find(x => String(x.id) === String(id));
+  const mod = $('#tmv-venta-modal');
+  const body = $('#tmv-venta-modal-body');
+  if(!v || !mod || !body) return;
+  const d = ventaFecha(v);
+  const t = ventaTotales(v);
+  const g = ventaGanancia(v);
+  const pend = (typeof tmVentaEsPendiente === 'function') && tmVentaEsPendiente(v.id);
+  const cobrada = (typeof comisCobrada === 'function') && comisCobrada(v);
+  const items = (v.productos || v.items || []);
+  const lista = items.length ? items : [{ producto: v.producto || v.nombre || 'Producto', cantidad: v.cantidad || 1, precio: v.precio || t.usd || t.mn, moneda: t.mn > 0 && t.usd === 0 ? 'MN' : 'USD' }];
+  const tj = (typeof window.tmTarjetaDeVenta === 'function') ? window.tmTarjetaDeVenta(v) : '';
+  const telLimpio = String(v.telefono || v.tel || '').replace(/\D/g, '');
+  const canal = v.origen ? ((typeof AN_FUENTE_ETIQUETA !== 'undefined' && AN_FUENTE_ETIQUETA[v.origen]) || v.origen) : '';
+  const idq = escJsAttr(String(v.id));
+  const stPill = pend
+    ? '<span class="tmv-st-pill pend"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>Pendiente</span>'
+    : '<span class="tmv-st-pill ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m9 12 2 2 4-4"/></svg>Completada</span>';
+
+  const itemsHTML = lista.map(it => {
+    const qty = Number(it.cantidad || it.qty || 1) || 1;
+    const nm = it.producto || it.nombre || it.nm || 'Producto';
+    const mon = it.moneda === 'MN' ? 'MN' : 'USD';
+    const pu = Number(it.precio || 0) || 0;
+    const sub = it.total != null ? Number(it.total) : pu * qty;
+    const subTxt = mon === 'MN' ? Math.round(sub).toLocaleString('es-ES') + ' MN' : money(sub);
+    const puTxt = mon === 'MN' ? Math.round(pu).toLocaleString('es-ES') + ' MN' : money(pu);
+    return `<div class="tmv-vm-item"><div class="tmv-vm-item-nm">${esc(nm)}<small>${qty} × ${esc(puTxt)}</small></div><b>${esc(subTxt)}</b></div>`;
+  }).join('');
+
+  body.innerHTML = `
+    <div class="tmv-vm-head">
+      ${_tmVThumbHTML(v)}
+      <div style="min-width:0;flex:1">
+        <h3>${esc(v.cliente || v.nombre || 'Sin nombre')}</h3>
+        <small>${d ? esc(_tmVFechaCorta(d) + ' · ' + d.toLocaleTimeString('es-CU',{hour:'2-digit',minute:'2-digit'})) : 'Sin fecha'} · ID #${esc(String(v.id))}</small>
+      </div>
+      <button type="button" class="tmv-vm-close" aria-label="Cerrar" onclick="tmVentasCerrarDetalle()">✕</button>
+    </div>
+    <div class="tmv-vm-row"><span>Estado de sincronización</span>${stPill}</div>
+    <div class="tmv-vm-row"><span>Total de la venta</span><b style="color:#c4b5fd">${esc(dosMonedas(t))}</b></div>
+    ${(g.usd || g.mn) ? `<div class="tmv-vm-row"><span>Comisión</span><b style="color:var(--tmv-gold)">${esc(dosMonedas(g))} ${cobrada ? '· Cobrada' : '· Por cobrar'}</b></div>` : ''}
+    ${canal ? `<div class="tmv-vm-row"><span>Canal</span><b>${esc(canal)}</b></div>` : ''}
+    ${telLimpio ? `<div class="tmv-vm-row"><span>WhatsApp</span><a href="https://wa.me/${esc(telLimpio)}" target="_blank" rel="noopener" style="color:#4ade80;font-weight:700;text-decoration:none">${esc(v.telefono || v.tel)} ↗</a></div>` : ''}
+    ${tj ? `<div class="tmv-vm-row"><span>Tarjeta</span><span class="tmv-vc-chips" style="margin:0">${tj}</span></div>` : ''}
+    <div class="tmv-vm-items">
+      <div class="tmv-vm-items-lbl">Productos (${lista.length})</div>
+      ${itemsHTML}
+    </div>
+    <div class="tmv-vm-actions">
+      ${pend ? `<button type="button" class="btn btn-primary" onclick="tmVentasReintentar()">🔄 Sincronizar</button>` : ''}
+      ${(g.usd || g.mn) ? `<button type="button" class="btn btn-ghost" onclick="tmVentasCerrarDetalle();comisUna('${idq}',${cobrada ? 'false' : 'true'})">${cobrada ? '↩️ Por cobrar' : '✅ Marcar cobrada'}</button>` : ''}
+      <button type="button" class="btn btn-ghost" onclick="tmVentasCerrarDetalle();ventaEditar('${idq}')">✏️ Editar</button>
+      <button type="button" class="btn btn-ghost" style="color:var(--red)" onclick="tmVentasCerrarDetalle();ventaAnular('${idq}')">🗑 Anular</button>
+    </div>`;
+  mod.hidden = false;
+}
+function tmVentasCerrarDetalle(ev){
+  const mod = $('#tmv-venta-modal');
+  if(!mod) return;
+  if(ev && ev.target && ev.target !== mod) return;
+  mod.hidden = true;
+}
+
 // Aviso de ventas sin sincronizar: una venta que no subió a Firebase no se
 // ve en el otro teléfono. La lista vive en localStorage (tm_ventas_pendientes,
 // la apunta el motor al fallar la subida) y se pinta cada vez que se pinta
@@ -9135,51 +9793,131 @@ function tmVentasPintarPendientes(){
   const ids=(typeof tmVentasPendientes==='function') ? tmVentasPendientes() : [];
   if(!ids.length){ box.innerHTML=''; return; }
   const n=ids.length;
-  box.innerHTML='<div style="margin:10px 0;padding:10px 12px;background:rgba(231,76,60,0.12);border:1px solid rgba(231,76,60,0.5);border-radius:10px;font-size:13px;line-height:1.5;color:#fff">'
-    +'⚠️ <b>'+n+' venta'+(n>1?'s':'')+' sin sincronizar</b> en Firebase: no se ven en el otro teléfono.'
-    +' <button class="btn btn-primary" style="margin-left:8px;padding:6px 12px" onclick="tmVentasReintentar()">🔄 Reintentar ahora</button></div>';
+  box.innerHTML='<div class="tmv-pend-banner">'
+    +'<span>⚠️ <b>'+n+' venta'+(n>1?'s':'')+' sin sincronizar</b> en Firebase: no se ven en el otro teléfono.</span>'
+    +'<button class="btn btn-primary" style="padding:7px 14px;border-radius:999px" onclick="tmVentasReintentar()">🔄 Reintentar ahora</button></div>';
 }
 function renderVentas(){
   tmVentasPintarPendientes();
+  _tmVSincronizarFiltrosUI();
   ventaRenderPicker(); ventaRenderOrigen(); renderComisPorCobrar();
-  const total=sumaMonedas(VENTAS, ventaTotales);
-  const hoy=hoyKey(); let tHoy={usd:0,mn:0},nHoy=0; VENTAS.forEach(v=>{const d=ventaFecha(v); if(d&&d.toISOString().slice(0,10)===hoy){const t=ventaTotales(v); tHoy.usd+=t.usd; tHoy.mn+=t.mn; nHoy++;}});
   // Ganancias (comisiones) separadas por moneda. La cuenta vive en
   // gananciasDe(): Inicio enseña la misma y no puede salirle otra cifra.
   const _g = gananciasDe(VENTAS);
-  const ganUSD=_g.usd, ganMN=_g.mn, comisPorProd=_g.porProducto, cont=_g.unidades;
-  $('#ventas-sub').textContent = VENTAS.length+' ventas registradas';
-  // Las cifras (hoy, total, ganancia, ticket) se quitaron: repetían Inicio. Aquí queda el reporte del mes.
+  const comisPorProd=_g.porProducto, cont=_g.unidades;
+  const subEl = $('#ventas-sub');
+  if(subEl) subEl.textContent = 'Historial y resumen de tus ventas';
   if(typeof renderReporteMensual==='function') renderReporteMensual();
   try{ const rn=$('#ventas-res-n'); if(rn){ const n=(window.TMReservas&&TMReservas.lista?TMReservas.lista():[]).filter(r=>r&&r.estado==='reservada').length; rn.textContent=n?' ('+n+')':''; } }catch(e){}
   // top productos vendidos
   const top=Object.entries(cont).sort((a,b)=>b[1]-a[1]).slice(0,8);
-  $('#ventas-top').innerHTML = top.length ? top.map(([nm,q],i)=>`<div style="display:flex;align-items:center;gap:10px;padding:8px 10px;background:rgba(255,255,255,0.03);border-radius:9px;margin-bottom:6px"><div style="font-size:18px">${i===0?'🏆':'📦'}</div><div style="flex:1;font-size:13px;color:#fff;font-weight:700">${esc(nm)}</div><span style="font-size:12px;color:var(--o);font-weight:800">${q} uds</span></div>`).join('') : `<div class="empty" style="padding:18px"><div class="ico">📊</div>Sin ventas con detalle aún.</div>`;
+  const topEl = $('#ventas-top');
+  if(topEl) topEl.innerHTML = top.length ? top.map(([nm,q],i)=>`<div style="display:flex;align-items:center;gap:10px;padding:8px 10px;background:rgba(255,255,255,0.03);border-radius:9px;margin-bottom:6px"><div style="font-size:18px">${i===0?'🏆':'📦'}</div><div style="flex:1;font-size:13px;color:#fff;font-weight:700">${esc(nm)}</div><span style="font-size:12px;color:var(--o);font-weight:800">${q} uds</span></div>`).join('') : `<div class="empty" style="padding:18px"><div class="ico">📊</div>Sin ventas con detalle aún.</div>`;
   // comisiones por producto
   const comisArr=Object.entries(comisPorProd).filter(([,c])=>c.usd>0||c.mn>0)
     .sort((a,b)=>(b[1].usd-a[1].usd)||(b[1].mn-a[1].mn)).slice(0,8);
-  $('#ventas-comis').innerHTML = comisArr.length ? comisArr.map(([nm,c])=>`<div style="display:flex;align-items:center;gap:10px;padding:8px 10px;background:rgba(255,255,255,0.03);border-radius:9px;margin-bottom:6px"><div style="flex:1;font-size:13px;color:#fff;font-weight:700">${esc(nm)}</div><span style="font-size:12px;color:var(--gold);font-weight:800">${dosMonedas(c)}</span></div>`).join('') : `<div class="empty" style="padding:18px"><div class="ico">💵</div>Las comisiones aparecen cuando tus ventas registran la comisión por producto.</div>`;
-  // Filtro del historial: texto (producto/cliente) + periodo, con total del periodo
+  const comisEl = $('#ventas-comis');
+  if(comisEl) comisEl.innerHTML = comisArr.length ? comisArr.map(([nm,c])=>`<div style="display:flex;align-items:center;gap:10px;padding:8px 10px;background:rgba(255,255,255,0.03);border-radius:9px;margin-bottom:6px"><div style="flex:1;font-size:13px;color:#fff;font-weight:700">${esc(nm)}</div><span style="font-size:12px;color:var(--gold);font-weight:800">${dosMonedas(c)}</span></div>`).join('') : `<div class="empty" style="padding:18px"><div class="ico">💵</div>Las comisiones aparecen cuando tus ventas registran la comisión por producto.</div>`;
+
+  // Filtro del historial: texto (producto/cliente/ID/tarjeta) + periodo + estado + detalle
   const q = norm($('#ventas-q') && $('#ventas-q').value);
   const per = ($('#ventas-periodo') && $('#ventas-periodo').value) || 'all';
   const ahora = Date.now();
   const rango = per==='hoy' ? 864e5 : per==='semana' ? 7*864e5 : per==='mes' ? 30*864e5 : 0;
-  const ventaTxt = v => norm([(v.cliente||v.nombre||''), ((v.productos||v.items||[]).map(it=>it.producto||it.nombre||it.nm||'').join(' ')), (v.producto||'')].join(' '));
+  const ventaTxt = v => norm([
+    (v.cliente||v.nombre||''),
+    ((v.productos||v.items||[]).map(it=>it.producto||it.nombre||it.nm||'').join(' ')),
+    (v.producto||''),
+    String(v.id||''),
+    String(v.tarjeta||''),
+    String(v.telefono||v.tel||'')
+  ].join(' '));
   let filtradas = [...VENTAS];
   if(rango){ filtradas = filtradas.filter(v=>{ const d=ventaFecha(v); return d && (ahora-d.getTime())<=rango; }); }
   if(q){ filtradas = filtradas.filter(v=>ventaTxt(v).includes(q)); }
+  if(_tmVFiltroEstado !== 'todas'){
+    filtradas = filtradas.filter(v=>{
+      const pend = (typeof tmVentaEsPendiente==='function') && tmVentaEsPendiente(v.id);
+      return _tmVFiltroEstado === 'pend' ? pend : !pend;
+    });
+  }
+  if(_tmVFiltroExtra === 'tarjeta'){
+    filtradas = filtradas.filter(v => !!v.tarjeta || ((typeof window.tmTarjetaDeVenta==='function') && !!window.tmTarjetaDeVenta(v)));
+  }else if(_tmVFiltroExtra === 'wa'){
+    filtradas = filtradas.filter(v => String(v.telefono || v.tel || '').replace(/\D/g,'').length >= 6);
+  }else if(_tmVFiltroExtra === 'usd'){
+    filtradas = filtradas.filter(v => ventaTotales(v).usd > 0);
+  }else if(_tmVFiltroExtra === 'mn'){
+    filtradas = filtradas.filter(v => ventaTotales(v).mn > 0);
+  }
   filtradas.sort((a,b)=>(ventaFecha(b)||0)-(ventaFecha(a)||0));
+
+  // KPIs dinámicos sobre las ventas filtradas (USD y MN siempre por separado)
   const totPer = sumaMonedas(filtradas, ventaTotales);
-  const totEl=$('#ventas-periodo-tot'); if(totEl) totEl.innerHTML = filtradas.length? `<b style="color:var(--o)">${filtradas.length}</b> venta(s) · <b style="color:var(--green)">${dosMonedas(totPer)}</b>${per!=='all'||q?' (filtro activo)':''}` : '';
+  const nF = filtradas.length;
+  const cntEl = $('#ventas-kpi-count'); if(cntEl) cntEl.textContent = String(nF);
+  const totKpi = $('#ventas-kpi-total'), totKpiMN = $('#ventas-kpi-total-mn');
+  const avgKpi = $('#ventas-kpi-avg'), avgKpiMN = $('#ventas-kpi-avg-mn');
+  if(totPer.usd > 0 || totPer.mn === 0){
+    if(totKpi) totKpi.textContent = _tmVFormatMoneyTotal(totPer.usd);
+    if(totKpiMN) totKpiMN.textContent = totPer.mn > 0 ? ('+ ' + Math.round(totPer.mn).toLocaleString('es-ES') + ' MN') : '';
+    const avgUsd = nF ? totPer.usd / nF : 0;
+    if(avgKpi) avgKpi.textContent = _tmVFormatMoneyAvg(avgUsd, false);
+    if(avgKpiMN) avgKpiMN.textContent = (nF && totPer.mn > 0) ? ('+ ' + Math.round(totPer.mn / nF).toLocaleString('es-ES') + ' MN') : '';
+  }else{
+    if(totKpi) totKpi.textContent = Math.round(totPer.mn).toLocaleString('es-ES') + ' MN';
+    if(totKpiMN) totKpiMN.textContent = '';
+    if(avgKpi) avgKpi.textContent = _tmVFormatMoneyAvg(nF ? totPer.mn / nF : 0, true);
+    if(avgKpiMN) avgKpiMN.textContent = '';
+  }
+  const bins = _tmVKpiBuckets(filtradas);
+  const spC = $('#ventas-kpi-spark-count'); if(spC) spC.innerHTML = _tmVSparkSVG(bins.count, '#b366ff', 'tmvSpC');
+  const spT = $('#ventas-kpi-spark-total'); if(spT) spT.innerHTML = _tmVSparkSVG(bins.total, '#1de9a0', 'tmvSpT');
+  const spA = $('#ventas-kpi-spark-avg');   if(spA) spA.innerHTML = _tmVSparkSVG(bins.avg,   '#ff8a33', 'tmvSpA');
+
+  const hayFiltro = per!=='all' || !!q || _tmVFiltrosActivos()>0;
+  const totEl=$('#ventas-periodo-tot');
+  if(totEl){
+    totEl.innerHTML = (hayFiltro && nF)
+      ? `Mostrando <b style="color:#c4b5fd">${nF}</b> venta${nF===1?'':'s'} · <b style="color:#4ade80">${esc(dosMonedas(totPer))}</b>`
+      : '';
+  }
+
   const ult=filtradas.slice(0,200);
-  /* Una ficha por venta (antes, una tabla de cinco columnas que en el móvil
-     se salía unos 1000 px por la derecha, con el 🗑 fuera de la pantalla). */
-  $('#ventas-lista').innerHTML = ult.length?`<div class="vh-list">${ult.map(v=>{const d=ventaFecha(v); const items=((v.productos||v.items||[]).map(it=>esc(it.producto||it.nombre||it.nm||'')).filter(Boolean).join(', '))||esc(v.producto||v.nombre||'—');
-      const pend=(typeof tmVentaEsPendiente==='function')&&tmVentaEsPendiente(v.id);
-      const tj=(typeof window.tmTarjetaDeVenta==='function')?window.tmTarjetaDeVenta(v):'';
-      return `<div class="vh-item"><div class="vh-top"><b>${esc(v.cliente||v.nombre||'Sin nombre')}</b><span>${d?d.toLocaleDateString('es-CU'):'—'}</span></div>
-        <div class="vh-prod">${items||'—'}</div>
-        <div class="vh-bot"><span class="vh-tot">${dosMonedas(ventaTotales(v))}</span>${pend?'<span style="color:var(--red);font-size:11px;font-weight:700" title="Esta venta no se subió a Firebase todavía">⚠️ sin sincronizar</span>':''}${tj}<button class="btn btn-ghost vh-edit" title="Editar venta" aria-label="Editar venta" onclick="ventaEditar('${escJsAttr(String(v.id))}')">✏️</button><button class="btn btn-ghost vh-del" title="Anular venta y devolver stock" aria-label="Anular venta" onclick="ventaAnular('${escJsAttr(String(v.id))}')">🗑</button></div></div>`;}).join('')}</div>`:`<div class="empty"><div class="ico">🧾</div>${q||per!=='all'?'Ninguna venta coincide con el filtro.':'Sin ventas registradas en este dispositivo.<br><small>Las ventas se guardan al usar "Registrar venta" en el admin.</small>'}</div>`;
+  const listaEl = $('#ventas-lista');
+  if(!listaEl) return;
+  const tagSVG = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><defs><mask id="tmvTagM"><rect width="24" height="24" fill="#fff"/><circle cx="7.4" cy="7.4" r="1.9" fill="#000"/></mask></defs><path mask="url(#tmvTagM)" d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/></svg>';
+  const calSVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="3"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>';
+  const okSVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m9 12 2 2 4-4"/></svg>';
+  const pendSVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>';
+  const chevSVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>';
+
+  listaEl.innerHTML = ult.length ? `<div class="vh-list">${ult.map(v=>{
+    const d = ventaFecha(v);
+    const items = ((v.productos||v.items||[]).map(it=>esc(it.producto||it.nombre||it.nm||'')).filter(Boolean).join(', ')) || esc(v.producto||v.nombre||'—');
+    const pend = (typeof tmVentaEsPendiente==='function') && tmVentaEsPendiente(v.id);
+    const tj = (typeof window.tmTarjetaDeVenta==='function') ? window.tmTarjetaDeVenta(v) : '';
+    const idq = escJsAttr(String(v.id));
+    const stHTML = pend
+      ? `<span class="tmv-st-pill pend" title="Esta venta aún no se subió a Firebase">${pendSVG}Pendiente</span>`
+      : `<span class="tmv-st-pill ok">${okSVG}Completada</span>`;
+    return `<div class="tmv-vc" role="button" tabindex="0" onclick="if(!event.target.closest('.tj-tag'))tmVentasAbrirDetalle('${idq}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();tmVentasAbrirDetalle('${idq}');}">
+      ${_tmVThumbHTML(v)}
+      <div class="tmv-vc-main">
+        <div class="tmv-vc-cli">${esc(v.cliente||v.nombre||'Sin nombre')}</div>
+        <div class="tmv-vc-prod">${items||'—'}</div>
+        <div class="tmv-vc-chips">
+          <span class="tmv-chip-price">${tagSVG}${esc(dosMonedas(ventaTotales(v)))}</span>
+          ${tj}
+        </div>
+      </div>
+      <div class="tmv-vc-right">
+        <span class="tmv-vc-date">${calSVG}${esc(_tmVFechaCorta(d))}</span>
+        ${stHTML}
+      </div>
+      <button type="button" class="tmv-vc-chev" aria-label="Ver detalles de la venta" onclick="event.stopPropagation();tmVentasAbrirDetalle('${idq}')">${chevSVG}</button>
+    </div>`;
+  }).join('')}</div>` : `<div class="empty"><div class="ico">🧾</div>${hayFiltro?'Ninguna venta coincide con el filtro.':'Sin ventas registradas en este dispositivo.<br><small>Las ventas se guardan al usar "Registrar venta" en el admin.</small>'}</div>`;
 }
 // Anular una venta: la borra (local + Firebase) y DEVUELVE el stock descontado.
 function ventaAnular(id){
@@ -9259,43 +9997,94 @@ function renderReporteMensual(){
       :'<div class="empty" style="padding:18px"><div class="ico">📅</div>Sin ventas registradas en este mes.</div>'}`;
 }
 function reporteCopiar(){ const t=window.__repMesTexto||''; if(!t){ showToast('Nada que copiar'); return; } try{ navigator.clipboard.writeText(t); showToast('📋 Reporte copiado','Pégalo donde quieras'); }catch(e){ showToast('No se pudo copiar'); } }
-function renderAnalytics(){
-  renderReporteMensual();
-  const total=sumaMonedas(VENTAS, ventaTotales);
-  $('#an-kpis').innerHTML=[['info','Visitas a la web','<span id="an-visitas">…</span>']].map(([c,l,v])=>`<div class="kpi ${c}"><div class="lbl">${l}</div><div class="val">${v}</div></div>`).join('');
-  cargarVisitasWeb();
-  cargarFuentes();
-  cargarInteresProductos();
-  cargarErroresJS();
-  cargarAuditoriaCambios();
-  cargarAnalyticsAvanzado();
-  // Donut de productos por categoría, con un color por categoría
+let _anTabActiva = 'resumen';
+let _anTabCargada = {};
+const _AN_TAB_TTL = 60000;
+let _anAvCache = null;
+
+function _anPintarDonutCat(){
   const cont={}; PRODUCTOS.forEach(p=>{const c=p.categoria||'—'; cont[c]=(cont[c]||0)+1;});
-  const entries=Object.entries(cont).sort((a,b)=>b[1]-a[1]);
-  const totalN=entries.reduce((s,[,n])=>s+n,0)||1;
-  const COLS=['#FF6B35','#F2B33D','#4FA8FF','#2DD4BF','#A78BFA','#F472B6','#FB6A5B','#A3E635','#FF9F45','#5EEAD4','#C084FC','#94A3B8'];
+  const todas=Object.entries(cont).sort((a,b)=>b[1]-a[1]);
+  const totalN=todas.reduce((s,[,n])=>s+n,0)||1;
+  // Limita a las 7 categorías principales + "Otras" para evitar decenas de porciones ilegibles
+  const entries = todas.length > 8
+    ? [...todas.slice(0,7), ['Otras ('+(todas.length-7)+')', todas.slice(7).reduce((s,[,n])=>s+n,0)]]
+    : todas;
+  const COLS=['#8b5cf6','#2dd4bf','#ff8a33','#4FA8FF','#F2B33D','#F472B6','#A3E635','#94A3B8'];
   const R=45, C=2*Math.PI*R;
   let off=0;
-  const segs=entries.map(([c,n],i)=>{
+  const segs=entries.map(([,n],i)=>{
     const len=n/totalN*C;
-    const seg=`<circle cx="60" cy="60" r="${R}" fill="none" stroke="${COLS[i%COLS.length]}" stroke-width="16" stroke-dasharray="${len.toFixed(2)} ${(C-len).toFixed(2)}" stroke-dashoffset="${(-off).toFixed(2)}" transform="rotate(-90 60 60)"/>`;
+    const seg=`<circle cx="60" cy="60" r="${R}" fill="none" stroke="${COLS[i%COLS.length]}" stroke-width="15" stroke-dasharray="${len.toFixed(2)} ${(C-len).toFixed(2)}" stroke-dashoffset="${(-off).toFixed(2)}" transform="rotate(-90 60 60)"/>`;
     off+=len; return seg;
   }).join('');
-  const leyenda=entries.map(([c,n],i)=>`<div style="display:flex;align-items:center;gap:8px;font-size:12px;margin-bottom:6px">
+  const leyenda=entries.map(([c,n],i)=>`<div style="display:flex;align-items:center;gap:8px;font-size:12px;margin-bottom:6px;min-width:0">
       <span style="width:10px;height:10px;border-radius:3px;background:${COLS[i%COLS.length]};flex-shrink:0"></span>
-      <span style="flex:1;color:#fff;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(c)}</span>
-      <span style="color:var(--muted);font-weight:700">${n}</span>
-      <span style="color:var(--muted);font-size:10.5px;min-width:34px;text-align:right">${Math.round(n/totalN*100)}%</span>
+      <span style="flex:1;min-width:0;color:#fff;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(c)}</span>
+      <span style="color:var(--muted);font-weight:700;flex-shrink:0">${n}</span>
+      <span style="color:var(--muted);font-size:10.5px;min-width:34px;text-align:right;flex-shrink:0">${Math.round(n/totalN*100)}%</span>
     </div>`).join('');
-  $('#an-cat').innerHTML=`<div style="display:flex;gap:20px;align-items:center;flex-wrap:wrap">
-      <div style="position:relative;width:150px;height:150px;flex-shrink:0;margin:0 auto">
+  const catEl = $('#an-cat');
+  if(catEl) catEl.innerHTML=`<div class="an-cat-wrap">
+      <div class="an-cat-donut">
         <svg viewBox="0 0 120 120" style="width:100%;height:100%">${segs}</svg>
         <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none">
-          <b style="font-size:24px;color:#fff">${totalN}</b><span style="font-size:10px;color:var(--muted)">productos</span>
+          <b style="font-size:22px;color:#fff">${totalN}</b><span style="font-size:10px;color:var(--muted)">productos</span>
         </div>
       </div>
-      <div style="flex:1;min-width:190px">${leyenda}</div>
+      <div class="an-cat-legend">${leyenda}</div>
     </div>`;
+}
+
+function _anCargarTab(tab, force){
+  const ahora = Date.now();
+  if(!force && _anTabCargada[tab] && (ahora - _anTabCargada[tab] < _AN_TAB_TTL)) return;
+  _anTabCargada[tab] = ahora;
+  if(tab === 'resumen'){
+    cargarVisitasWeb();
+    cargarFuentes();
+    cargarAnalyticsAvanzado('resumen', force);
+  } else if(tab === 'catalogo'){
+    _anPintarDonutCat();
+    cargarInteresProductos();
+    cargarAnalyticsAvanzado('catalogo', force);
+  } else if(tab === 'busquedas'){
+    cargarAnalyticsAvanzado('busquedas', force);
+  } else if(tab === 'sistema'){
+    cargarAnalyticsAvanzado('sistema', force);
+    cargarErroresJS();
+    cargarAuditoriaCambios();
+  }
+}
+
+function anSwitchTab(tab, force){
+  const valid = ['resumen','catalogo','busquedas','sistema'];
+  if(valid.indexOf(tab) === -1) tab = 'resumen';
+  _anTabActiva = tab;
+  document.querySelectorAll('#an-tabs .an-tab').forEach(btn => {
+    const on = btn.dataset.anTab === tab;
+    btn.classList.toggle('active', on);
+    btn.setAttribute('aria-selected', on ? 'true' : 'false');
+  });
+  document.querySelectorAll('#view-analytics .an-pane').forEach(pane => {
+    const on = pane.dataset.anPane === tab;
+    pane.classList.toggle('active', on);
+    pane.hidden = !on;
+  });
+  _anCargarTab(tab, force);
+}
+
+function renderAnalytics(force){
+  if(force){ _anTabCargada = {}; _anAvCache = null; _anFuentesCache = null; }
+  renderReporteMensual();
+  const kpiBox = $('#an-kpis');
+  if(kpiBox && !$('#an-visitas')){
+    kpiBox.innerHTML =
+      '<div class="kpi info"><div class="lbl">Visitas web</div><div class="val"><span id="an-visitas">…</span></div></div>'
+      + '<div class="kpi ok"><div class="lbl">Conversión WA</div><div class="val"><span id="an-conv-kpi">…</span></div></div>'
+      + '<div class="kpi"><div class="lbl">Suscriptores</div><div class="val"><span id="an-subs-kpi">…</span></div></div>';
+  }
+  anSwitchTab(_anTabActiva, !!force);
 }
 // Lee el contador de visitas de la tienda (lo incrementa index en cada sesión).
 // Rellena el KPI de Inicio y el de Analytics, el que exista.
@@ -9501,51 +10290,61 @@ async function cargarAuditoriaCambios(){
 // Conversión/embudo, oportunidades, reponer pronto, búsquedas y suscriptores.
 // Reusa tmLeerAnalytics() (de js/analytics.js, cargado igual en admin.html) para
 // no repetir el fetch de vistas/whatsapp/tokens que ya hace cargarInteresProductos.
-async function cargarAnalyticsAvanzado(){
+async function cargarAnalyticsAvanzado(seccion, force){
   const boxes={funnel:$('#an-funnel'),op:$('#an-oportunidades'),rep:$('#an-reponer'),bus:$('#an-busquedas'),subs:$('#an-subs')};
-  Object.values(boxes).forEach(b=>{ if(b) b.innerHTML='<div style="font-size:12px;color:var(--muted);padding:6px">Cargando…</div>'; });
+  const quiere = k => !seccion || (
+    (seccion==='resumen' && k==='funnel') ||
+    (seccion==='catalogo' && (k==='op'||k==='rep')) ||
+    (seccion==='busquedas' && k==='bus') ||
+    (seccion==='sistema' && k==='subs')
+  );
   const base=rtdbBase();
   if(!base || typeof tmLeerAnalytics!=='function'){
-    Object.values(boxes).forEach(b=>{ if(b) b.innerHTML='<div class="empty" style="padding:16px"><div class="ico">📊</div><small>Configura Firebase para ver esto.</small></div>'; });
+    Object.entries(boxes).forEach(([k,b])=>{ if(b && quiere(k)) b.innerHTML='<div class="empty" style="padding:16px"><div class="ico">📊</div><small>Configura Firebase para ver esto.</small></div>'; });
     return;
   }
-  const {vistas,whatsapp,suscriptores,tokensData}=await tmLeerAnalytics();
+  if(!_anAvCache || force || (Date.now()-_anAvCache.ts > _AN_TAB_TTL)){
+    Object.entries(boxes).forEach(([k,b])=>{ if(b && quiere(k)) b.innerHTML='<div style="font-size:12px;color:var(--muted);padding:6px">Cargando…</div>'; });
+    const data = await tmLeerAnalytics();
+    _anAvCache = { data, ts: Date.now() };
+  }
+  const {vistas,whatsapp,suscriptores,tokensData} = _anAvCache.data;
+  const totalV=Object.values(vistas||{}).reduce((s,n)=>s+n,0);
+  const totalW=Object.values(whatsapp||{}).reduce((s,n)=>s+n,0);
+  const convKpi=$('#an-conv-kpi'); if(convKpi) convKpi.textContent = totalV ? (totalW/totalV*100).toFixed(1)+'%' : '0%';
+  const subsKpi=$('#an-subs-kpi'); if(subsKpi) subsKpi.textContent = String(suscriptores||0);
 
-  if(boxes.funnel){
-    const totalV=Object.values(vistas).reduce((s,n)=>s+n,0);
-    const totalW=Object.values(whatsapp).reduce((s,n)=>s+n,0);
+  if(boxes.funnel && quiere('funnel')){
     if(!totalV){ boxes.funnel.innerHTML='<div class="empty" style="padding:16px"><div class="ico">📈</div><small>Sin visitas registradas aún.</small></div>'; }
     else{
       const conv=(totalW/totalV*100).toFixed(1);
       const col=conv>=10?'#25d366':conv>=5?'#c9a96e':'#e74c3c';
-      const pct=Math.round(totalW/totalV*100);
-      boxes.funnel.innerHTML=`<div style="display:flex;align-items:center;gap:0">
-        <div style="text-align:center;min-width:64px"><div style="font-size:18px;font-weight:800;color:#c9a96e">${totalV}</div><div style="font-size:10px;color:var(--muted)">👁 Vistas</div></div>
-        <div style="flex:1;margin:0 14px"><div style="height:6px;background:rgba(255,255,255,.08);border-radius:3px;overflow:hidden"><div style="height:100%;width:${pct}%;background:${col};border-radius:3px"></div></div>
-          <div style="text-align:center;margin-top:4px;font-size:10.5px;color:var(--muted)">${totalV-totalW} no convirtieron</div></div>
-        <div style="text-align:center;min-width:48px"><div style="font-size:16px;font-weight:800;color:${col}">${conv}%</div><div style="font-size:10px;color:var(--muted)">conv.</div></div>
-        <div style="width:1px;height:34px;background:var(--border);margin:0 12px;flex-shrink:0"></div>
-        <div style="text-align:center;min-width:52px"><div style="font-size:18px;font-weight:800;color:#25d366">${totalW}</div><div style="font-size:10px;color:var(--muted)">💬 WA</div></div>
+      const pct=Math.min(100, Math.round(totalW/totalV*100));
+      boxes.funnel.innerHTML=`<div class="an-funnel-row">
+        <div class="an-funnel-stat"><div style="font-size:18px;font-weight:800;color:#c9a96e">${totalV}</div><div style="font-size:10px;color:var(--muted)">👁 Vistas</div></div>
+        <div class="an-funnel-bar"><div style="height:7px;background:rgba(255,255,255,.08);border-radius:4px;overflow:hidden"><div style="height:100%;width:${pct}%;background:${col};border-radius:4px"></div></div>
+          <div style="text-align:center;margin-top:4px;font-size:10.5px;color:var(--muted)">${Math.max(0,totalV-totalW)} sin pedido · <b style="color:${col}">${conv}% conv.</b></div></div>
+        <div class="an-funnel-stat"><div style="font-size:18px;font-weight:800;color:#25d366">${totalW}</div><div style="font-size:10px;color:var(--muted)">💬 WA</div></div>
       </div>`;
     }
   }
 
-  if(boxes.op){
+  if(boxes.op && quiere('op')){
     const op=Object.entries(vistas).filter(([id,v])=>v>=3 && !whatsapp[id]).sort((a,b)=>b[1]-a[1]).slice(0,6)
       .map(([id,v])=>{ const p=PRODUCTOS.find(x=>String(x.id)===String(id)); return {v,nombre:p?p.nombre:('#'+id)}; });
-    boxes.op.innerHTML = op.length ? op.map(o=>`<div style="display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-top:1px solid var(--border)">
-        <span style="font-size:12px;color:#fff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:210px">${esc(o.nombre)}</span>
-        <span style="font-size:11px;color:#e67e22;background:rgba(230,126,34,.15);padding:2px 8px;border-radius:10px">${o.v} vistas · 0 pedidos</span>
+    boxes.op.innerHTML = op.length ? op.map(o=>`<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 0;border-top:1px solid var(--border);min-width:0">
+        <span style="flex:1;min-width:0;font-size:12px;color:#fff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(o.nombre)}</span>
+        <span style="flex-shrink:0;font-size:11px;color:#e67e22;background:rgba(230,126,34,.15);padding:2px 8px;border-radius:10px;white-space:nowrap">${o.v}v · 0 ped.</span>
       </div>`).join('') : '<div class="empty" style="padding:16px"><div class="ico">✅</div><small>Sin oportunidades pendientes por ahora.</small></div>';
   }
 
-  if(boxes.rep){
+  if(boxes.rep && quiere('rep')){
     const bajos=PRODUCTOS.filter(p=>p.activo!==false && Number(p.stock)>0 && Number(p.stock)<=3)
       .map(p=>({p,v:vistas[String(p.id)]||0,w:whatsapp[String(p.id)]||0}))
-      .sort((a,b)=>b.v-a.v);
+      .sort((a,b)=>b.v-a.v).slice(0,8);
     boxes.rep.innerHTML = bajos.length ? bajos.map(({p,v,w})=>{
       const col=Number(p.stock)===1?'#e74c3c':'#f39c12';
-      return `<div style="display:flex;align-items:center;gap:10px;padding:7px 0;border-top:1px solid var(--border)">
+      return `<div style="display:flex;align-items:center;gap:10px;padding:7px 0;border-top:1px solid var(--border);min-width:0">
         <div style="width:32px;height:32px;border-radius:6px;overflow:hidden;flex-shrink:0;background:#111">
           <img src="${esc(p.imagen||'')}" style="width:100%;height:100%;object-fit:cover" onerror="this.style.display='none'" loading="lazy">
         </div>
@@ -9558,7 +10357,7 @@ async function cargarAnalyticsAvanzado(){
     }).join('') : '<div class="empty" style="padding:16px"><div class="ico">✅</div><small>Sin productos con stock bajo.</small></div>';
   }
 
-  if(boxes.bus){
+  if(boxes.bus && quiere('bus')){
     let busquedas=await jget(base+'/analytics/busquedas.json?_='+Date.now())||{};
     try{
       const ls=JSON.parse(localStorage.getItem('tm_busquedas_v1')||'{}');
@@ -9568,14 +10367,14 @@ async function cargarAnalyticsAvanzado(){
     if(!top.length){ boxes.bus.innerHTML='<div class="empty" style="padding:16px"><div class="ico">🔍</div><small>Sin búsquedas registradas aún.</small></div>'; }
     else{
       const max=top[0][1];
-      boxes.bus.innerHTML=top.map(([term,cnt])=>`<div style="margin-bottom:9px">
-        <div style="display:flex;justify-content:space-between;gap:8px;font-size:11.5px;margin-bottom:3px"><span style="color:#fff;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(term)}</span><b style="color:#c9a96e;flex-shrink:0">${cnt}</b></div>
+      boxes.bus.innerHTML=top.map(([term,cnt])=>`<div style="margin-bottom:9px;min-width:0">
+        <div style="display:flex;justify-content:space-between;gap:8px;font-size:11.5px;margin-bottom:3px;min-width:0"><span style="flex:1;min-width:0;color:#fff;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(term)}</span><b style="color:#c9a96e;flex-shrink:0">${cnt}</b></div>
         <div style="height:8px;border-radius:6px;background:rgba(255,255,255,.06);overflow:hidden"><div style="height:100%;width:${Math.round(cnt/max*100)}%;background:linear-gradient(90deg,#C9A96E,#e8c88a);border-radius:6px"></div></div>
       </div>`).join('');
     }
   }
 
-  if(boxes.subs){ _anRenderSubs(suscriptores,tokensData); _anRenderSerieSubs(); }
+  if(boxes.subs && quiere('subs')){ _anRenderSubs(suscriptores,tokensData); _anRenderSerieSubs(); }
 }
 
 // Panel de suscriptores dentro de Analytics: reusa las funciones de mantenimiento
@@ -9662,7 +10461,7 @@ async function _anRenderSerieSubs(){
       <span style="font-size:11.5px;color:var(--muted)">Últimos ${dias.length} días</span>
       <span style="font-size:12px;font-weight:700">${hoy} hoy · ${flecha}</span>
     </div>
-    <div style="display:flex;align-items:flex-end;gap:2px;height:42px">${barras}</div>
+    <div style="display:flex;align-items:flex-end;gap:2px;height:42px;overflow:hidden">${barras}</div>
     ${alerta}</div>`;
 }
 
@@ -11607,6 +12406,9 @@ function tmCatalogHTML(cat, lote){
 }
 async function pubCatGenImg(cat, lote){
   const prods=(lote&&lote.length)?lote:pubCatProds(cat); if(!prods.length) return null;
+  if(typeof window.html2canvas!=='function' && typeof window.tmCargarHtml2Canvas==='function'){
+    await window.tmCargarHtml2Canvas();
+  }
   if(typeof window.html2canvas==='function'){
     try{
       pubCatEnsureCss();
@@ -12229,6 +13031,61 @@ window.catRenombrar=catRenombrar; window.catApToggle=catApToggle; window.catApSu
 window.almAgregar=almAgregar; window.almBorrar=almBorrar; window.almRenombrar=almRenombrar; window.almProductoToggle=almProductoToggle; window.almToggleOpen=almToggleOpen; window.almCerrarLista=almCerrarLista; window.almCompartir=almCompartir;
 window.ofertaFinActivar=ofertaFinActivar; window.ofertaFinCancelar=ofertaFinCancelar;
 window.apDuplicar=apDuplicar; window.bulkPrecio=bulkPrecio; window.renderVentas=renderVentas;
+window.tmVentasToggleFiltros=tmVentasToggleFiltros; window.tmVentasSetFiltro=tmVentasSetFiltro; window.tmVentasLimpiarFiltros=tmVentasLimpiarFiltros;
+window.tmVentasAbrirDetalle=tmVentasAbrirDetalle; window.tmVentasCerrarDetalle=tmVentasCerrarDetalle;
+(function(){
+  const _tmDecorarChipPend = function(){
+    const chip = document.getElementById('tmPendientesChip');
+    if(!chip || chip.querySelector('.tmv-pc-cta')) return;
+    const raw = (chip.textContent || '').trim();
+    const m = raw.match(/(\d+)/);
+    const n = m ? m[1] : ((typeof obtenerProductosModificados === 'function') ? String((obtenerProductosModificados() || []).length) : '');
+    if(!n || n === '0') return;
+    const txt = (Number(n) === 1 ? 'cambio sin publicar' : 'cambios sin publicar');
+    chip.classList.add('tmv-pc-split');
+    chip.innerHTML =
+      '<span class="tmv-pc-info">'
+      + '<span class="tmv-pc-i" aria-hidden="true">i</span>'
+      + '<b class="tmv-pc-n">' + n + '</b>'
+      + '<span class="tmv-pc-txt">' + txt + '</span>'
+      + '</span>'
+      + '<span class="tmv-pc-cta">'
+      + '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 0-15-6.7L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 15 6.7l3-2.7"/><path d="M21 21v-5h-5"/></svg>'
+      + '<span>Publicar cambios</span>'
+      + '</span>';
+  };
+  if(typeof window.tmActualizarPendientes === 'function' && !window.tmActualizarPendientes._tmWrapped){
+    const _origPend = window.tmActualizarPendientes;
+    const _wrapPend = function(){
+      const r = _origPend.apply(this, arguments);
+      _tmDecorarChipPend();
+      return r;
+    };
+    _wrapPend._tmWrapped = true;
+    window.tmActualizarPendientes = _wrapPend;
+  }
+  _tmDecorarChipPend();
+})();
+window.setReservaFiltro=setReservaFiltro; window.setGrafMoneda=setGrafMoneda;
+window.anSwitchTab=anSwitchTab; window.renderAnalytics=renderAnalytics;
+function cfgSwitchTab(tab){
+  const valid = ['negocio','estilo','conexiones','cuenta'];
+  if(valid.indexOf(tab) === -1) tab = 'negocio';
+  document.querySelectorAll('#cfg-tabs .an-tab').forEach(btn => {
+    const on = btn.dataset.cfgTab === tab;
+    btn.classList.toggle('active', on);
+    btn.setAttribute('aria-selected', on ? 'true' : 'false');
+  });
+  document.querySelectorAll('#view-config .cfg-pane').forEach(pane => {
+    const on = pane.dataset.cfgPane === tab;
+    pane.classList.toggle('active', on);
+    pane.hidden = !on;
+    if(on && tab === 'conexiones'){
+      pane.querySelectorAll('details.cfg-pl').forEach(d => { d.open = true; });
+    }
+  });
+}
+window.cfgSwitchTab=cfgSwitchTab;
 window.renderReporteMensual=renderReporteMensual; window.reporteCopiar=reporteCopiar;
 window.avisoWhats=avisoWhats; window.avisoLimpiar=avisoLimpiar; window.avisoManualAgregar=avisoManualAgregar; window.avisoMarcar=avisoMarcar;
 // Todo este bloque va dentro de un IIFE, así que una función que no se
@@ -12310,7 +13167,7 @@ function ensureTab(){
  const content=document.querySelector('main.content'); if(!content) return;
  const sec=document.createElement('div'); sec.id='view-herramientas'; sec.className='view'; sec.innerHTML=html(); content.appendChild(sec); bind(sec);
 }
-function html(){return `<div class="ph"><div><h2>🧰 Utilidades del catálogo</h2><p>Copias de seguridad, CSV, duplicar y detectar repetidos. Lo que toca productos usa tu guardado y «Actualizar tienda» de siempre.</p></div></div>
+function html(){return `<div class="tmv-v-head"><div class="tmv-v-title-wrap"><div class="tmv-v-hero-ico is-slate" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></div><div class="tmv-v-title-txt"><h2>Utilidades del catálogo</h2><p>Copias de seguridad, CSV, duplicar y detectar repetidos. Lo que toca productos usa tu guardado y «Actualizar tienda» de siempre.</p></div></div></div>
 <div class="tm-tools-grid">${card('csv','📄','Importar / Exportar CSV','Backup del catálogo, edición en Excel y migración.')}${card('duplicate','📑','Duplicar producto','Crea una variante sin volver a escribir todo.')}${card('dups','🔍','Detector de duplicados','Productos repetidos por nombre, precio y categoría.')}${card('history','↶','Historial de cambios','Copias automáticas del catálogo y «deshacer».')}</div>
 <div id="tmToolPanel" class="tm-panel"></div>`}
 function tier(t,b,cls){return `<div class="tm-tier"><h4>${t}</h4><span class="tm-tier-badge ${cls||''}">${b}</span></div>`}
