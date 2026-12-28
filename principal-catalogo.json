@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-27T17:19:32Z",
+ "actualizado": "2026-12-28T21:26:25Z",
  "origen": "https://axontech92.github.io/AXONTECH/",
  "total": 122,
  "productos": [
@@ -576,7 +576,7 @@
    "nombre": "Hamaca con mosquitero",
    "precio": 15.0,
    "precioMoneda": "USD",
-   "stock": 12,
+   "stock": 11,
    "categoria": "Hogar",
    "comision": 1500.0,
    "comisionMoneda": "MN",
@@ -933,7 +933,7 @@
    "nombre": "Planta de soldar Bielmeier FLUXMAX 140 (3 en 1)",
    "precio": 275.0,
    "precioMoneda": "USD",
-   "stock": 2,
+   "stock": 1,
    "categoria": "Utiles",
    "comision": 10.0,
    "comisionMoneda": "USD",
@@ -1152,7 +1152,7 @@
    "nombre": "Soundcore Select 3",
    "precio": 55.0,
    "precioMoneda": "USD",
-   "stock": 5,
+   "stock": 4,
    "categoria": "Hogar",
    "comision": 5.0,
    "comisionMoneda": "USD",
@@ -1244,7 +1244,7 @@
    "nombre": "Tplink Archer AX1450 Doble Banda",
    "precio": 90.0,
    "precioMoneda": "USD",
-   "stock": 3,
+   "stock": 2,
    "categoria": "Wifi",
    "comision": 10.0,
    "comisionMoneda": "USD",
@@ -1366,5 +1366,5 @@
   }
  ],
  "reservasDesconocidas": true,
- "origenActualizado": "2026-12-27T14:44:17.500Z"
+ "origenActualizado": "2026-12-28T20:32:29.328Z"
 }
