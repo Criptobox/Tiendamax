@@ -377,6 +377,11 @@ function actualizarCategoriaStats() {
 }
 
 function volverAlInicio() {
+    try {
+        if (history.state && history.state.vistaCategoria) {
+            history.replaceState({ initial: true }, '');
+        }
+    } catch (e) {}
     mostrarVistaInicio();
 }
 
