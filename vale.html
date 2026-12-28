@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="theme-color" content="#0a0a0a">
+<meta name="theme-color" content="#09080e">
 <title>Vale del Gestor — Tienda Max</title>
 <link rel="manifest" href="/vale-manifest.json">
 <link rel="icon" type="image/png" href="/iconos/vale-icon-192.png">
@@ -512,6 +512,63 @@ input:focus,textarea:focus{border-color:var(--o)}
     font-family: inherit;
   }
   .vale-faltan-btn:hover { background: rgba(245,184,65,0.26); }
+
+  /* Botones de imagen en Paso 3 + resumen y acciones rápidas en Historial */
+  .vale-img-btns {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 8px;
+    align-items: stretch;
+  }
+  .btn-png-vale {
+    border: 1px solid rgba(155,109,255,0.34);
+    background: linear-gradient(135deg, rgba(139,92,246,0.22), rgba(76,29,149,0.28));
+    color: #ede6ff;
+    border-radius: 14px;
+    padding: 0 14px;
+    font-size: 13px; font-weight: 700;
+    cursor: pointer; white-space: nowrap;
+    font-family: inherit;
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  }
+  .btn-png-vale:hover { filter: brightness(1.12); }
+  @media (max-width: 400px) {
+    .vale-img-btns { grid-template-columns: 1fr; }
+    .btn-png-vale { padding: 12px 14px; }
+  }
+  .hist-resumen {
+    display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+    margin: 0 14px 10px;
+  }
+  .hist-pill {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 5px 11px; border-radius: 999px;
+    background: rgba(155,109,255,0.12);
+    border: 1px solid rgba(167,139,250,0.28);
+    font-size: 11.5px; font-weight: 700; color: #dfd4ff;
+  }
+  .hist-pill.res {
+    background: rgba(255,122,47,0.13);
+    border-color: rgba(255,122,47,0.36);
+    color: #ffb380;
+  }
+  .hist-acts {
+    display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+    margin-top: 9px;
+  }
+  .hist-acts .btn-ghost {
+    width: auto !important; margin: 0 !important;
+    padding: 6px 11px !important; font-size: 11.5px !important;
+    border-radius: 10px !important;
+  }
+  .hist-acts .btn-wa-mini {
+    width: auto; margin: 0; padding: 6px 11px;
+    border-radius: 10px; font-size: 11.5px; font-weight: 700;
+    background: rgba(37,211,102,0.16);
+    border: 1px solid rgba(37,211,102,0.40);
+    color: #6ee7b7; cursor: pointer; font-family: inherit;
+  }
+  .hist-acts .btn-wa-mini:hover { background: rgba(37,211,102,0.26); }
 </style>
 </head>
 <body>
@@ -658,7 +715,10 @@ input:focus,textarea:focus{border-color:var(--o)}
     </div>
     <div style="padding:0 14px 14px">
       <canvas id="valeImgCanvas" onclick="enviarValeImagenWA()" title="Toca para enviar por WhatsApp"></canvas>
-      <button class="btn-dl-vale" style="background:linear-gradient(135deg,#25D366,#1da851);border-color:#1da851;color:#fff" onclick="enviarValeImagenWA()">📱 Enviar imagen por WhatsApp</button>
+      <div class="vale-img-btns">
+        <button class="btn-dl-vale" style="background:linear-gradient(135deg,#25D366,#1da851);border-color:#1da851;color:#fff" onclick="enviarValeImagenWA()">📱 Enviar imagen por WhatsApp</button>
+        <button type="button" class="btn-png-vale" onclick="descargarValeImagen()" title="Guardar ticket como PNG">⬇️ Guardar PNG</button>
+      </div>
     </div>
   </div>
 
@@ -676,7 +736,8 @@ input:focus,textarea:focus{border-color:var(--o)}
 <div class="tab-panel" id="tab-historial">
   <div class="sec" style="margin-top:14px">
     <div class="sec-hdr"><div class="dot"></div>VALES RECIENTES</div>
-    <input type="text" id="histBuscar" placeholder="🔍 Buscar por nombre, teléfono o producto" oninput="filtrarHist()" style="width:100%;box-sizing:border-box;background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:11px;color:#fff;font-size:13px;margin-bottom:12px">
+    <input type="text" id="histBuscar" placeholder="🔍 Buscar por nombre, teléfono o producto" oninput="filtrarHist()" style="width:100%;box-sizing:border-box;background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:11px;color:#fff;font-size:13px;margin-bottom:10px">
+    <div id="histResumen" class="hist-resumen" style="display:none"></div>
     <div class="sec-body" id="histBody"><div class="hist-empty">Aún no hay vales guardados</div></div>
   </div>
 
@@ -1330,23 +1391,107 @@ async function sincronizarHist(){
 function renderHist(filtro){
   const hist=leerHist();
   const body=document.getElementById('histBody');
-  if(!hist.length){body.innerHTML='<div class="hist-empty">Aún no hay vales guardados</div>';return;}
-  // Escapa datos del cliente para evitar inyección de HTML/JS al mostrar el historial
+  const resEl=document.getElementById('histResumen');
+  if(!hist.length){
+    if(resEl){ resEl.innerHTML=''; resEl.style.display='none'; }
+    body.innerHTML='<div class="hist-empty">Aún no hay vales guardados</div>';
+    return;
+  }
   const _e=s=>String(s==null?'':s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+  const vistosAll=new Set();
+  const unicos=hist.filter(v=>{ if(!v||!v.codigo) return true; if(vistosAll.has(v.codigo)) return false; vistosAll.add(v.codigo); return true; });
+  if(resEl){
+    const hoyD=new Date();
+    const hoyStr=hoyD.toLocaleDateString('es-CU');
+    const hoyIso=hoyD.toISOString().slice(0,10);
+    const nHoy=unicos.filter(v=>{
+      if(v.ts && new Date(v.ts).toISOString().slice(0,10)===hoyIso) return true;
+      return String(v.fecha||'').includes(hoyStr);
+    }).length;
+    const nRes=unicos.filter(v=>!!v.reserva).length;
+    resEl.innerHTML=`<span class="hist-pill">🧾 ${unicos.length} vale${unicos.length!==1?'s':''}</span>`
+      + `<span class="hist-pill">📅 ${nHoy} hoy</span>`
+      + (nRes?`<span class="hist-pill res">🔒 ${nRes} en reserva</span>`:'');
+    resEl.style.display='flex';
+  }
   const q=(filtro||'').trim().toLowerCase();
-  let lista=q?hist.filter(v=>
+  const lista=q?unicos.filter(v=>
     (v.cliente||'').toLowerCase().includes(q) ||
     (v.telefono||'').toLowerCase().includes(q) ||
     (v.articulo||'').toLowerCase().includes(q)
-  ):hist;
-  // El mismo vale puede estar guardado dos veces (de antes del arreglo):
-  // mismo codigo, ts distinto. Se pinta solo el más nuevo — la lista va de
-  // más nuevo a más viejo, así que el primero es el que queda. Sin codigo
-  // no se toca nada, para no esconder vales viejos.
-  const vistosCod=new Set();
-  lista=lista.filter(v=>{ if(!v||!v.codigo) return true; if(vistosCod.has(v.codigo)) return false; vistosCod.add(v.codigo); return true; });
+  ):unicos;
   if(!lista.length){body.innerHTML='<div class="hist-empty">Sin resultados para "'+_e(q)+'"</div>';return;}
-  body.innerHTML=lista.map(v=>`<div class="hist-item"><div style="display:flex;justify-content:space-between;margin-bottom:3px"><div style="font-size:14px;font-weight:500">${_e(v.cliente)}${estadoVale(v)}</div><div style="font-size:11px;color:var(--dim)">${_e(v.fecha)}</div></div><div style="font-size:12px;color:var(--muted)">${v.telefono&&v.telefono!=='—'?'📞 '+_e(v.telefono)+' · ':''}${_e(v.articulo)} · <span style="color:var(--green-light)">${_e(v.total)}</span></div><button class="btn-ghost" style="width:auto;padding:4px 10px;font-size:11px;margin-top:6px" onclick="copiarTicketHist(${v.ts})">📋 Ticket</button></div>`).join('');
+  body.innerHTML=lista.map(v=>{
+    const dig=String(v.telefono||'').replace(/\D/g,'');
+    const waBtn=dig.length>=8?`<button type="button" class="btn-wa-mini" onclick="waHist(${v.ts})">📲 WhatsApp</button>`:'';
+    return `<div class="hist-item">
+      <div style="display:flex;justify-content:space-between;gap:8px;margin-bottom:4px">
+        <div style="font-size:14px;font-weight:700;color:#f6f4ff">${_e(v.cliente)}${estadoVale(v)}</div>
+        <div style="font-size:11px;color:var(--dim);white-space:nowrap">${_e(v.fecha)}</div>
+      </div>
+      <div style="font-size:12px;color:var(--muted);line-height:1.45">${v.telefono&&v.telefono!=='—'?'📞 '+_e(v.telefono)+' · ':''}${_e(v.articulo)} · <span style="color:var(--green-light);font-weight:700">${_e(v.total)}</span></div>
+      <div class="hist-acts">
+        <button type="button" class="btn-ghost" onclick="copiarTicketHist(${v.ts})">📋 Ticket</button>
+        <button type="button" class="btn-ghost" onclick="reutilizarHist(${v.ts})">♻️ Reutilizar</button>
+        ${waBtn}
+      </div>
+    </div>`;
+  }).join('');
+}
+function reutilizarHist(ts){
+  const v=leerHist().find(x=>x&&String(x.ts)===String(ts));
+  if(!v) return;
+  resetForm();
+  const set=(id,val)=>{ const el=document.getElementById(id); if(el && val && val!=='—'){ el.value=val; el.classList.add('auto'); } };
+  set('vCliente', v.cliente);
+  set('vTelefono', v.telefono);
+  set('vPromotor', v.promotor);
+  if(Array.isArray(v.items) && v.items.length){
+    _valeItems = v.items.map(it=>({id:it.id||null, nombre:it.nombre||'', precio:Number(it.precio)||0, cantidad:Number(it.cantidad)||1}));
+    const ta=document.getElementById('vArticulo');
+    if(ta){
+      ta.value=_valeItems.map(it=>(it.cantidad||1)+'x '+it.nombre+(it.precio?' — $'+Number(it.precio).toFixed(2)+' USD c/u':'')).join('\n');
+      ta.classList.add('auto');
+    }
+    const totUsd=_valeItems.reduce((a,it)=>a+(Number(it.cantidad)||1)*(Number(it.precio)||0),0);
+    if(totUsd>0) set('vUSD', Number(totUsd.toFixed(2)));
+    try{ renderReservaPanel(); }catch(e){}
+  } else if(v.articulo){
+    set('vArticulo', v.articulo);
+  }
+  if(v.almacen && typeof listaAlmacenes==='function'){
+    const m=listaAlmacenes().find(a=>String(a.nombre||'').toLowerCase()===String(v.almacen).toLowerCase());
+    if(m) _valeAlm=m;
+  }
+  calcular();
+  goTab('nuevo');
+  goStep(2);
+  toast('♻️ Datos cargados — revisa precios y almacén');
+}
+function waHist(ts){
+  const v=leerHist().find(x=>x&&String(x.ts)===String(ts));
+  if(!v) return;
+  const dig=String(v.telefono||'').replace(/\D/g,'');
+  if(dig.length<8){ toast('Sin teléfono válido'); return; }
+  const txt='Hola '+(v.cliente||'')+', te escribo de TiendaMax sobre tu vale '+(v.codigo?'TM-'+v.codigo:'')+'.';
+  const a=document.createElement('a');
+  a.href='https://wa.me/'+dig+'?text='+encodeURIComponent(txt);
+  a.target='_blank'; a.rel='noopener';
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+}
+function descargarValeImagen(){
+  try{ drawValeImg(); }catch(e){}
+  const c=document.getElementById('valeImgCanvas');
+  if(!c){ toast('No hay imagen para guardar'); return; }
+  try{
+    const a=document.createElement('a');
+    a.download='vale-TM-'+(_valeCodigo||'tiendamax')+'.png';
+    a.href=c.toDataURL('image/png');
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    toast('⬇️ Imagen PNG guardada');
+  }catch(e){
+    toast('⚠️ No se pudo exportar la imagen');
+  }
 }
 function filtrarHist(){
   renderHist(document.getElementById('histBuscar').value);
@@ -1732,8 +1877,8 @@ function drawValeImg() {
 
   let lugarL=[];
   if(recoge || domicilio){
-    ctx.font=F(400,26);
-    lugarL=_vWrap(ctx, recoge ? (alm.direccion||'Dirección no guardada: pregúntala por WhatsApp') : direccion, IW-330, 3);
+    ctx.font=F(700,32);
+    lugarL=_vWrap(ctx, recoge ? (alm.direccion||'Dirección no guardada: pregúntala por WhatsApp') : direccion, IW-310, 2);
   }
   ctx.font=F(400,24);
   const atL=[]; atLineas.forEach(l=>_vWrap(ctx,l,IW-104,2).forEach((x,k)=>atL.push({x,k})));
@@ -1744,7 +1889,7 @@ function drawValeImg() {
   const hCli  = 124;
   const hProd = 76 + filas.reduce((a,f)=>a+f.h+14, 0) + 12;
   const hDesg = filasDesg ? (filasDesg*40 + 36) : 0;
-  const hTotCard = 176 + (usd && dsc.mn ? 36 : 0) + (usd && mens ? 36 : 0);
+  const hTotCard = 186 + (usd && dsc.mn ? 36 : 0) + (usd && mens ? 36 : 0);
   const hTasa = tasaV ? 74 : 20;
   const hLugar = (recoge||domicilio) ? Math.max(176, 108 + lugarL.length*36 + ((recoge&&alm.ubicacion)||domicilio?34:0) + 28) : 0;
   const hGar   = conGar.length ? 92+22 : 0;
@@ -1987,24 +2132,27 @@ function drawValeImg() {
   const tSep = M + Math.round(IW*0.49);
   ctx.fillStyle='rgba(255,168,85,.32)'; ctx.fillRect(tSep, y+34, 2, hTotCard-68);
 
-  // Cifra gigante derecha + pill MN
+  // Cifra gigante derecha + pill MN más visible
   const bigTxt = usd ? fmtUSD(usd)+' USD' : (totalCup ? fmtMN(totalCup)+' MN' : '—');
-  ctx.textAlign='right'; ctx.fillStyle='#fff'; ctx.font=F(800,62);
-  ctx.fillText(bigTxt, W-M-34, y+88);
-  let ry = y+110;
+  ctx.textAlign='right'; ctx.fillStyle='#fff'; ctx.font=F(800,60);
+  ctx.fillText(bigTxt, W-M-34, y+82);
+  let ry = y+100;
   if(usd && totalCup){
     const mnNum = fmtMN(totalCup)+' MN'+(mens?' todo incl.':'');
-    ctx.font=F(700,28);
-    const mw = ctx.measureText('o '+mnNum).width + 44;
+    ctx.font=F(800,35);
+    let mw = ctx.measureText('o '+mnNum).width + 48;
+    const maxMw = Math.round(IW*0.49) - 24;
+    if(mw > maxMw){ ctx.font=F(800,29); mw = ctx.measureText('o '+mnNum).width + 40; }
     const mx = W-M-34-mw;
-    _vRR(ctx,mx,ry,mw,46,23);
-    ctx.fillStyle='rgba(255,148,48,.13)'; ctx.fill();
-    ctx.strokeStyle='rgba(255,168,82,.48)'; ctx.lineWidth=2; ctx.stroke();
+    const ph = 56;
+    _vRR(ctx,mx,ry,mw,ph,28);
+    ctx.fillStyle='rgba(255,152,48,.24)'; ctx.fill();
+    ctx.strokeStyle='rgba(255,196,102,.88)'; ctx.lineWidth=2.5; ctx.stroke();
     ctx.textAlign='right';
     const nw = ctx.measureText(mnNum).width;
-    ctx.fillStyle='#fff'; ctx.fillText(mnNum, mx+mw-22, ry+33);
-    ctx.fillStyle='#ffb35c'; ctx.fillText('o ', mx+mw-22-nw, ry+33);
-    ry += 56;
+    ctx.fillStyle='#ffffff'; ctx.fillText(mnNum, mx+mw-22, ry+40);
+    ctx.fillStyle='#ffd275'; ctx.fillText('o ', mx+mw-22-nw, ry+40);
+    ry += ph + 10;
   }
   if(usd && dsc.mn){ ctx.fillStyle='#6ee7b7'; ctx.font=F(600,23); ctx.fillText('− '+fmtMN(dsc.mn)+' MN de descuento', W-M-34, ry+14); ry+=34; }
   if(usd && mens){ ctx.fillStyle='#fdba74'; ctx.font=F(600,23); ctx.fillText('+ '+fmtMN(mens)+' MN de mensajería', W-M-34, ry+14); }
@@ -2069,14 +2217,14 @@ function drawValeImg() {
 
     const tx = M+124;
     ctx.textAlign='left';
-    ctx.fillStyle='#a29fb4'; ctx.font=F(700,20); ctx.fillText(recoge?'RECOGER EN':'ENTREGA A DOMICILIO', tx, y+48);
+    ctx.fillStyle='#a29fb4'; ctx.font=F(700,20); ctx.fillText(recoge?'RECOGER EN':'ENTREGA A DOMICILIO', tx, y+42);
     ctx.fillStyle=C.nar2; ctx.font=F(800,32);
-    ctx.fillText(_vWrap(ctx, recoge?String(alm.nombre||'').toUpperCase():'DIRECCIÓN DEL CLIENTE', IW-340, 1)[0]||'', tx, y+88);
-    ctx.fillStyle='#e5e3ee'; ctx.font=F(500,26);
-    let ly=y+128; lugarL.forEach(l=>{ ctx.fillText(l, tx, ly); ly+=36; });
-    ctx.fillStyle='#a7a4b8'; ctx.font=F(400,21);
-    if(recoge && alm.ubicacion) ctx.fillText(_vWrap(ctx, 'Ubicación: '+alm.ubicacion, IW-340, 1)[0], tx, ly);
-    else if(domicilio) ctx.fillText('Te escribimos para confirmar antes de salir', tx, ly);
+    ctx.fillText(_vWrap(ctx, recoge?String(alm.nombre||'').toUpperCase():'DIRECCIÓN DEL CLIENTE', IW-310, 1)[0]||'', tx, y+80);
+    ctx.fillStyle='#ffffff'; ctx.font=F(700,32);
+    let ly=y+122; lugarL.forEach(l=>{ ctx.fillText(l, tx, ly); ly+=37; });
+    ctx.fillStyle='#b8b4c9'; ctx.font=F(500,21);
+    if(recoge && alm.ubicacion) ctx.fillText(_vWrap(ctx, 'Ubicación: '+alm.ubicacion, IW-310, 1)[0], tx, Math.min(ly-2, y+h-18));
+    else if(domicilio) ctx.fillText('Te escribimos para confirmar antes de salir', tx, Math.min(ly-2, y+h-18));
     y += h + 22;
   }
 

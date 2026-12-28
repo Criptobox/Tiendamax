@@ -30,7 +30,7 @@
 })();
 </script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0a0a12">
+<meta name="theme-color" content="#09080e">
 <meta name="robots" content="noindex,nofollow">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com https://*.firebasedatabase.app https://fcm.googleapis.com https://raw.githubusercontent.com https://api.github.com https://openrouter.ai https://api.deepseek.com https://api.groq.com https://api.anthropic.com https://generativelanguage.googleapis.com; frame-src 'self' https://tiendamax-8feb5.firebaseapp.com https://tiendamax-8feb5.web.app; object-src 'none'; base-uri 'self'; frame-ancestors 'self'">
 <title>TiendaMax Admin</title>
@@ -1529,7 +1529,7 @@ details.fdet>summary{cursor:pointer;font-size:12.5px;color:var(--muted);font-wei
 .cli-tj .btn{padding:6px 12px;font-size:12px;white-space:nowrap}
 .tj-tag{display:inline-block;margin-top:4px;padding:2px 8px;border-radius:999px;border:1px solid rgba(255,107,53,.4);background:rgba(255,107,53,.1);color:#FF8A5B;font-family:inherit;font-weight:700;font-size:11px;cursor:pointer;white-space:nowrap}
 </style>
-<link rel="stylesheet" href="/css/admin-theme.css?v=678ba224">
+<link rel="stylesheet" href="/css/admin-theme.css?v=3">
 </head>
 <body>
 
@@ -4010,15 +4010,17 @@ async function tmCuentaProbar(){
    A los 3 días una reserva pendiente se marca en rojo. No se cancela sola a
    propósito: si el cliente ya pagó y el sistema devolviera el stock por su
    cuenta, venderías dos veces la misma unidad. */
+let _resFiltro = 'todas';
+function setReservaFiltro(f){ _resFiltro = f || 'todas'; renderReservas(); }
 function renderReservas(){
   const cont=document.getElementById('reservasContenido');
   if(!cont||typeof TMReservas==='undefined') return;
   const todas=TMReservas.lista();
-  const pend=todas.filter(r=>r.estado==='reservada');
+  const pendAll=todas.filter(r=>r.estado==='reservada');
   const sub=document.getElementById('reservas-sub');
-  if(sub) sub.textContent=pend.length?(pend.length+' pendiente'+(pend.length!==1?'s':'')):'Vales enviados que aún no son venta';
+  if(sub) sub.textContent=pendAll.length?(pendAll.length+' pendiente'+(pendAll.length!==1?'s':'')):'Vales enviados que aún no son venta';
 
-  if(!pend.length){
+  if(!pendAll.length){
     const cerradas=todas.filter(r=>r.estado!=='reservada').length;
     cont.innerHTML='<p style="color:var(--muted);font-size:14px;line-height:1.6">No hay reservas pendientes.'
       +(cerradas?(' Se cerraron '+cerradas+' antes.'):'')
@@ -4027,14 +4029,33 @@ function renderReservas(){
   }
 
   const esc=t=>String(t==null?'':t).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+  const ahora=Date.now();
+  const tjMap=_resTarjetas();
+  const nViejas=pendAll.filter(r=>TMReservas.vencida(r, ahora)).length;
+  const nTj=pendAll.filter(r=>!!tjMap[r.id]).length;
+  let pend=[...pendAll];
+  if(_resFiltro==='viejas') pend=pend.filter(r=>TMReservas.vencida(r, ahora));
+  else if(_resFiltro==='tarjeta') pend=pend.filter(r=>!!tjMap[r.id]);
+
   // El vale marcado como entregado va primero y destacado: se viene aquí a
   // confirmarlo, y buscarlo entre otras reservas es donde se equivoca uno.
   const delVale=_reservaDelVale(pend);
   if(delVale){ pend.sort((a,b)=>(a.id===delVale?-1:0)-(b.id===delVale?-1:0)); }
   const selP=document.getElementById('reservas-plazo');
   if(selP){ const h=String(TMReservas.horas()); if(![...selP.options].some(o=>o.value===h)) selP.add(new Option(h+' horas',h)); selP.value=h; }
-  const ahora=Date.now();
-  cont.innerHTML=pend.map(r=>{
+
+  const filtrosHTML = '<div class="tmv-res-filtros" role="tablist" aria-label="Filtrar reservas">'
+    + '<button type="button" class="tmv-res-chip'+(_resFiltro==='todas'?' active':'')+'" onclick="setReservaFiltro(\'todas\')">Todas ('+pendAll.length+')</button>'
+    + '<button type="button" class="tmv-res-chip'+(_resFiltro==='viejas'?' active':'')+'" onclick="setReservaFiltro(\'viejas\')">Viejas ('+nViejas+')</button>'
+    + '<button type="button" class="tmv-res-chip'+(_resFiltro==='tarjeta'?' active':'')+'" onclick="setReservaFiltro(\'tarjeta\')">Con tarjeta ('+nTj+')</button>'
+    + '</div>';
+
+  if(!pend.length){
+    cont.innerHTML = filtrosHTML + '<div class="tmv-empty-box"><span>No hay reservas en este filtro.</span></div>';
+    return;
+  }
+
+  cont.innerHTML=filtrosHTML + pend.map(r=>{
     const d=TMReservas.dias(r);
     const vence=TMReservas.venceDe(r);
     const viejo=TMReservas.vencida(r, ahora);
@@ -5873,16 +5894,29 @@ const GRAF_MESES = 6;
 // eran 600 px de scroll al final de Inicio para repetir lo que ya está en
 // Ventas. Lo de arriba es el resumen; el detalle vive en su pestaña.
 const MAS_DEJA_N = 3, ULTIMAS_N = 4;
-function _graficoMes(meses, campo, titulo, fmt, fondo){
+let _grafMoneda = (function(){ try{ return localStorage.getItem('tm_graf_moneda')==='mn' ? 'mn' : 'usd'; }catch(e){ return 'usd'; } })();
+function setGrafMoneda(m){
+  _grafMoneda = m === 'mn' ? 'mn' : 'usd';
+  try{ localStorage.setItem('tm_graf_moneda', _grafMoneda); }catch(e){}
+  renderGananciaMeses();
+}
+function _fmtCortoGraf(n, campo){
+  const v = Math.round(Number(n)||0);
+  if(campo==='usd') return '$'+v;
+  if(v >= 1000) return (v/1000).toFixed(v>=10000?0:1)+'k';
+  return String(v);
+}
+function _graficoMes(meses, campo){
   const max = Math.max(1, ...meses.map(m=>m[campo]));
+  const cls = campo==='mn' ? 'tmv-mn' : 'tmv-usd';
   const barras = meses.map(m=>{
-    const h = Math.round(m[campo]/max*100);
-    return `<div class="bar" style="height:${Math.max(2,h)}%;background:${fondo}">`
-         + (m[campo] ? `<span class="v">${esc(fmt(m[campo]))}</span>` : '')
+    const val = Number(m[campo])||0;
+    const h = val ? Math.max(8, Math.round(val/max*100)) : 2;
+    return `<div class="bar ${cls}" style="height:${h}%" title="${esc(m.lbl)}: ${campo==='usd'?money(val):(Math.round(val).toLocaleString('es-ES')+' MN')}">`
+         + (val ? `<span class="v">${esc(_fmtCortoGraf(val,campo))}</span>` : '')
          + `<span class="lbl">${esc(m.lbl)}</span></div>`;
   }).join('');
-  return `<div style="font-size:10px;font-weight:800;letter-spacing:0.1em;color:${campo==='mn'?'var(--gold)':'var(--muted)'};margin:2px 0 0 4px">${titulo}</div>
-    <div class="bar-chart-wrap" style="padding:17px 4px 21px"><div class="bar-chart" style="height:74px">${barras}</div></div>`;
+  return `<div class="bar-chart-wrap"><div class="bar-chart">${barras}</div></div>`;
 }
 function renderGananciaMeses(){
   const box = $('#inicio-graf'); if(!box) return;
@@ -5898,9 +5932,18 @@ function renderGananciaMeses(){
     box.innerHTML = `<div class="section tmv-graf-empty"><span class="tmv-graf-l">${_gIco}Mi ganancia por mes</span><span class="tmv-pill-muted">Sin comisiones registradas</span></div>`;
     return;
   }
-  box.innerHTML = `<div class="section"><h3><span class="tmv-graf-l">${_gIco}Mi ganancia por mes</span></h3>
-    ${hayUSD ? _graficoMes(meses,'usd','EN USD', n=>'$'+Math.round(n), 'linear-gradient(180deg,#a78bfa,#6d28d9)') : ''}
-    ${hayMN  ? _graficoMes(meses,'mn', 'EN MN',  n=>Math.round(n)+'', 'linear-gradient(180deg,#f5b841,#b45309)') : ''}
+  if(_grafMoneda==='usd' && !hayUSD && hayMN) _grafMoneda='mn';
+  if(_grafMoneda==='mn' && !hayMN && hayUSD) _grafMoneda='usd';
+  const tot6 = meses.reduce((a,m)=>a+(Number(m[_grafMoneda])||0), 0);
+  const totTxt = _grafMoneda==='usd' ? money(tot6)+' USD' : (Math.round(tot6).toLocaleString('es-ES')+' MN');
+  const toggle = `<div class="tmv-seg" role="tablist" aria-label="Moneda del gráfico">
+    <button type="button" class="tmv-seg-btn usd${_grafMoneda==='usd'?' active':''}" onclick="setGrafMoneda('usd')">USD</button>
+    <button type="button" class="tmv-seg-btn mn${_grafMoneda==='mn'?' active':''}" onclick="setGrafMoneda('mn')">MN</button>
+  </div>`;
+  box.innerHTML = `<div class="section">
+    <div class="tmv-graf-head"><span class="tmv-graf-l">${_gIco}Mi ganancia por mes</span>${toggle}</div>
+    ${_graficoMes(meses, _grafMoneda)}
+    <div class="tmv-graf-tot"><span>Últimos ${GRAF_MESES} meses</span><b class="${_grafMoneda==='mn'?'mn':''}">${esc(totTxt)}</b></div>
   </div>`;
 }
 /* Qué producto le deja más AL GESTOR. No es lo mismo que el más vendido: uno
@@ -6224,9 +6267,8 @@ function apSinComision(p){
 }
 function apPintarFiltroCom(){
   const b=$('#prod-filtro-com'); if(!b) return;
-  b.style.background=_apFiltroCom?'rgba(255,107,26,0.22)':'';
-  b.style.color=_apFiltroCom?'var(--o)':'';
-  b.style.borderColor=_apFiltroCom?'var(--o)':'';
+  b.classList.toggle('tmv-filt-on', !!_apFiltroCom);
+  b.style.background=''; b.style.color=''; b.style.borderColor='';
 }
 function apToggleFiltroComision(){ _apFiltroCom=!_apFiltroCom; apPintarFiltroCom(); renderProductos(); }
 /* Puerta para el Copiloto: enciende el filtro y lleva a Productos. Enciende,
@@ -6234,12 +6276,13 @@ function apToggleFiltroComision(){ _apFiltroCom=!_apFiltroCom; apPintarFiltroCom
    sería lo contrario de lo que pide el botón. */
 function apFiltrarSinComision(){
   _apFiltroCom=true; _apFiltroFav=false;
+  const bf=$('#prod-filtro-fav'); if(bf) bf.classList.remove('tmv-filt-gold');
   const bs=$('#prod-buscar'); if(bs) bs.value='';
   const cf=$('#prod-cat-filtro'); if(cf) cf.value='';
   go('productos');
   apPintarFiltroCom(); renderProductos();
 }
-function apToggleFiltroFav(){ _apFiltroFav=!_apFiltroFav; const b=$('#prod-filtro-fav'); if(b){ b.style.background=_apFiltroFav?'rgba(var(--gold-rgb),0.25)':''; b.style.color=_apFiltroFav?'var(--gold)':''; b.style.borderColor=_apFiltroFav?'var(--gold)':''; } renderProductos(); }
+function apToggleFiltroFav(){ _apFiltroFav=!_apFiltroFav; const b=$('#prod-filtro-fav'); if(b){ b.classList.toggle('tmv-filt-gold', !!_apFiltroFav); b.style.background=''; b.style.color=''; b.style.borderColor=''; } renderProductos(); }
 function apLlenarFiltroCat(){ const sel=$('#prod-cat-filtro'); if(!sel) return; const cur=sel.value; const cats=[...new Set(PRODUCTOS.map(p=>p.categoria).filter(Boolean))].sort((a,b)=>String(a).localeCompare(String(b))); sel.innerHTML='<option value="">Todas las categorías</option>'+cats.map(c=>`<option value="${esc(c)}">${esc(c)}</option>`).join(''); if(cats.includes(cur)) sel.value=cur;
   // mismo listado en el ajuste masivo de precios
   const bp=$('#bp-cat'); if(bp){ const bcur=bp.value; bp.innerHTML='<option value="">Todas</option>'+cats.map(c=>`<option value="${esc(c)}">${esc(c)}</option>`).join(''); if(cats.includes(bcur)) bp.value=bcur; }

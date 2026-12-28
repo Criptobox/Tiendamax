@@ -80,7 +80,7 @@
   };
 })();
 </script>
-<meta name="tm-tema-css" content="css/tema-estacional.css?v=fc6b8e07">
+<meta name="tm-tema-css" content="css/tema-estacional.css?v=fc6b8e09">
 <script>
 /* Se viste de temporada antes de pintar, con lo último que dijo config.json.
    ?tema=navidad|halloween|no es la vista previa del panel: no se guarda.
@@ -364,7 +364,7 @@ window.tmTemaCSS = function(){
     <noscript><link rel="stylesheet" href="css/fonts.css?v=8b616cbe"></noscript>
 
     <!-- Preload del bundle JS del núcleo (generado por scripts/build_js_bundle.py) -->
-    <link rel="preload" href="js/tm-bundle.js?v=f3327e7f" as="script">
+    <link rel="preload" href="js/tm-bundle.js?v=f3327e81" as="script">
 
     <!-- Preload del catálogo: la foto hero (fetchpriority=high) no puede pedirse
          hasta que este JSON responda y arme el <img>; sin este preload, el
@@ -375,7 +375,7 @@ window.tmTemaCSS = function(){
     <!-- CSS unido + minificado (generado por scripts/build_css.py vía GitHub Action).
          Para editar estilos, edita los CSS fuente en /css y la Action regenera este bundle. -->
 
-    <link rel="stylesheet" href="css/bundle.css?v=0f78fb75">
+    <link rel="stylesheet" href="css/bundle.css?v=0f78fb77">
     <script>if (document.documentElement.getAttribute('data-tema')) tmTemaCSS();</script>
 
     <!-- Styles moved to bundle.css -->
@@ -392,22 +392,22 @@ window.tmTemaCSS = function(){
 #productDetailModal #detailProductStock svg,#productDetailModal .detail-zoom-hint svg{width:15px!important;height:15px!important;vertical-align:-2px!important;flex:0 0 15px!important}
 #productDetailModal #detailProductStock *{color:#4ade80!important}
 #productDetailModal .detail-zoom-hint{position:absolute!important;right:10px!important;bottom:10px!important;left:auto!important;z-index:6!important;box-sizing:border-box!important;max-width:44%!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important;padding:8px 11px!important;border-radius:99px!important;background:rgba(2,6,23,.78)!important;color:#fff!important;font-size:clamp(11.5px,3.4vw,13px)!important;line-height:1.15!important;font-weight:650!important}
-#productDetailModal .modal-header{padding:12px 14px 2px!important;text-align:center!important}
+#productDetailModal .modal-header{padding:12px 16px 2px!important;text-align:center!important}
 #productDetailModal .detail-meta-line{display:flex!important;justify-content:center!important;align-items:center!important;gap:6px!important;margin:0 0 9px!important}
 #productDetailModal .detail-category{display:inline-flex!important;align-items:center!important;gap:7px!important;padding:6px 13px!important;border-radius:99px!important;background:rgba(255,106,0,.10)!important;border:1px solid rgba(255,122,0,.38)!important;color:#ff7a00!important;font:850 12px Inter,system-ui,sans-serif!important;letter-spacing:.7px!important;text-transform:uppercase!important}
 #productDetailModal .detail-subcategory{color:#ff9a59!important;font:800 12px Inter,system-ui,sans-serif!important;text-transform:uppercase!important}
 #productDetailModal #detailProductName{font:850 26px/1.16 Inter,system-ui,sans-serif!important;letter-spacing:-.35px!important;text-align:center!important;color:#fff!important;padding:0!important;margin:0 auto 12px!important;max-width:96%!important}
 #productDetailModal #detailProductName *{font:inherit!important;color:#fff!important}
-#productDetailModal .detail-body{padding:6px 14px 18px!important}
+#productDetailModal .detail-body{padding:6px 16px 18px!important}
 #productDetailModal .detail-info{display:flex!important;flex-direction:column!important;gap:0!important}
 #productDetailModal .stock-bar{display:none!important}
 /* precio: dos mitades equilibradas */
-#productDetailModal .detail-price-card{display:grid!important;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr)!important;align-items:center!important;min-height:74px!important;padding:12px 6px!important;box-sizing:border-box!important;overflow:visible!important;margin:0 0 12px!important;border-radius:20px!important;background:linear-gradient(145deg,rgba(30,41,59,.72),rgba(15,23,42,.85))!important;border:1px solid rgba(148,163,184,.24)!important}
-#productDetailModal .detail-price-wrap{display:flex!important;justify-content:center!important;align-items:center!important;margin:0!important;min-width:0!important}
-#productDetailModal .detail-price-main{display:inline-flex!important;align-items:center!important;gap:6px!important;color:#fff!important;font-family:Inter,system-ui,sans-serif!important;min-width:0!important;max-width:100%!important}
+#productDetailModal .detail-price-card{display:grid!important;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr)!important;align-items:center!important;min-height:74px!important;padding:12px 12px!important;box-sizing:border-box!important;overflow:visible!important;margin:0 0 12px!important;border-radius:20px!important;background:linear-gradient(145deg,rgba(30,41,59,.72),rgba(15,23,42,.85))!important;border:1px solid rgba(148,163,184,.24)!important}
+#productDetailModal .detail-price-wrap{display:flex!important;justify-content:center!important;align-items:center!important;margin:0!important;padding-right:10px!important;min-width:0!important}
+#productDetailModal .detail-price-main{display:inline-flex!important;align-items:center!important;gap:2px!important;color:#fff!important;font-family:Inter,system-ui,sans-serif!important;min-width:0!important;max-width:100%!important}
 #productDetailModal .dp-sym,#productDetailModal .dp-num{font:900 clamp(27px,8.2vw,36px)/1 Inter,system-ui,sans-serif!important;white-space:nowrap!important;color:#fff!important;letter-spacing:-1px!important}
-#productDetailModal .dp-cur{background:linear-gradient(135deg,#ff7a00,#ff9e00)!important;color:#fff!important;border-radius:99px!important;padding:5px 9px!important;font:900 12px Inter,system-ui,sans-serif!important;flex:0 0 auto!important}
-#productDetailModal .detail-price-sub{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:3px!important;margin:0!important;padding:4px!important;min-width:0!important;border-left:1px solid rgba(148,163,184,.35)!important;text-align:center!important}
+#productDetailModal .dp-cur{background:linear-gradient(135deg,#ff7a00,#ff9e00)!important;color:#fff!important;border-radius:99px!important;padding:5px 9px!important;margin-left:6px!important;font:900 12px Inter,system-ui,sans-serif!important;flex:0 0 auto!important}
+#productDetailModal .detail-price-sub{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:3px!important;margin:0!important;padding:4px 4px 4px 12px!important;min-width:0!important;border-left:1px solid rgba(148,163,184,.35)!important;text-align:center!important}
 #productDetailModal .detail-price-mn{font:850 clamp(15px,4.8vw,20px)/1.15 Inter,system-ui,sans-serif!important;color:#f1f5f9!important;white-space:nowrap!important;letter-spacing:-.3px!important;max-width:100%!important}
 #productDetailModal #detailCountdown{grid-column:1/-1!important}
 /* mensajeria / pago */
@@ -432,9 +432,9 @@ window.tmTemaCSS = function(){
 #productDetailModal .detail-actions-row{display:grid!important;grid-template-columns:118px minmax(0,1fr)!important;gap:10px!important;height:56px!important;margin-top:13px!important;width:100%!important}
 #productDetailModal #detailQtyRow{display:flex!important;align-items:center!important;margin:0!important;padding:0!important;border:0!important;width:118px!important}
 #productDetailModal .detail-qty-label{display:none!important}
-#productDetailModal .detail-qty-stepper{display:flex!important;align-items:center!important;justify-content:space-between!important;width:118px!important;height:56px!important;padding:4px!important;border-radius:99px!important;background:linear-gradient(145deg,#1e293b,#0f172a)!important;border:1px solid rgba(148,163,184,.28)!important}
-#productDetailModal .detail-qty-stepper button{width:36px!important;height:46px!important;flex:0 0 36px!important;border-radius:99px!important;background:rgba(255,255,255,.06)!important;border:1px solid rgba(255,255,255,.08)!important;color:#e2e8f0!important;font-size:22px!important}
-#productDetailModal .detail-qty-stepper span{min-width:30px!important;text-align:center!important;color:#fff!important;font:850 19px Inter,system-ui,sans-serif!important}
+#productDetailModal .detail-qty-stepper{display:flex!important;align-items:center!important;justify-content:space-between!important;width:118px!important;height:56px!important;padding:0 6px!important;border-radius:99px!important;background:linear-gradient(145deg,#1e293b,#0f172a)!important;border:1px solid rgba(148,163,184,.28)!important;box-sizing:border-box!important}
+#productDetailModal .detail-qty-stepper button{width:34px!important;height:44px!important;flex:0 0 34px!important;border-radius:99px!important;background:transparent!important;border:0!important;color:#e2e8f0!important;font-size:22px!important;line-height:1!important;box-shadow:none!important}
+#productDetailModal .detail-qty-stepper span{min-width:28px!important;text-align:center!important;color:#fff!important;font:850 19px Inter,system-ui,sans-serif!important}
 #productDetailModal #detailCartBtn{display:flex!important;align-items:center!important;justify-content:center!important;gap:8px!important;width:100%!important;height:56px!important;min-width:0!important;border-radius:99px!important;border:0!important;background:linear-gradient(100deg,#ff6500,#ff8a00 55%,#ffa200)!important;color:#fff!important;font:900 15px Inter,system-ui,sans-serif!important;box-shadow:0 14px 28px rgba(255,106,0,.30)!important;cursor:pointer!important}
 #productDetailModal #detailCartBtn.en-carrito{background:linear-gradient(100deg,#128c4a,#22c55e)!important}
 #productDetailModal #detailCartBtn::after{content:none!important;display:none!important}
@@ -484,10 +484,10 @@ window.tmTemaCSS = function(){
 
 /* Yan 03:03: sin foto picada en caracteristicas, ficha con aire */
 #productDetailModal .tm-feat-img{display:none!important}
-#productDetailModal .tm-feat{min-height:0!important;padding:18px!important}
+#productDetailModal .tm-feat{min-height:0!important;padding:15px 16px!important}
 #productDetailModal .tm-feat ul{width:100%!important}
-#productDetailModal .tm-feat li{margin:13px 0!important;line-height:1.45!important}
-#productDetailModal .tmf-sec{padding:18px!important;margin-top:14px!important}
+#productDetailModal .tm-feat li{margin:9px 0!important;line-height:1.42!important}
+#productDetailModal .tmf-sec{padding:15px 16px!important;margin-top:12px!important}
 #productDetailModal .tmf-r{padding:14px 2px!important}
 #productDetailModal .tmf-r:first-child{border-top:0!important}
 #productDetailModal .tmf-k{margin-bottom:5px!important;line-height:1.35!important}
@@ -500,8 +500,8 @@ window.tmTemaCSS = function(){
 .tm-bot-bubble,.tm-bot-label{z-index:100002!important;pointer-events:auto!important}
 .tm-bot-panel{z-index:100003!important;pointer-events:auto!important}
 body:has(#productDetailModal.modal-show) .tm-bot-bubble{bottom:104px!important}
-#productDetailModal .detail-image-wrap{padding:14px 14px 0!important}
-#productDetailModal .detail-img-frame{height:auto!important;aspect-ratio:1/1!important;max-height:min(360px,92vw)!important;padding:16px!important;box-sizing:border-box!important;display:flex!important;align-items:center!important;justify-content:center!important}
+#productDetailModal .detail-image-wrap{padding:14px 16px 0!important}
+#productDetailModal .detail-img-frame{height:auto!important;aspect-ratio:1/1!important;max-height:min(360px,92vw)!important;padding:18px 18px 54px!important;box-sizing:border-box!important;display:flex!important;align-items:center!important;justify-content:center!important}
 #productDetailModal .detail-img{width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;object-fit:contain!important;object-position:center center!important}
 #productDetailModal .detail-img:not(.zoomed){transform:none!important}
 #productDetailModal .tmf-r::before,#productDetailModal .tmf-lista li::before{content:none!important}
@@ -707,16 +707,16 @@ html body #productDetailModal .contador-personas:not([style*="display:none"]):no
 html body #productDetailModal .dp-cur{background:#fff!important;color:#c2410c!important;border:1px solid rgba(255,255,255,.85)!important;border-radius:99px!important;padding:5px 10px!important;font:900 13px/1 Inter,system-ui,sans-serif!important;letter-spacing:.6px!important;opacity:1!important;text-shadow:none!important;flex:0 0 auto!important}
 /* Insignias debajo de compartir (48px en top:14): nunca tapadas */
 html body #productDetailModal .detail-float-actions{z-index:8!important}
-html body #productDetailModal #detailProductBadge.detail-badge{position:absolute!important;top:74px!important;left:14px!important;right:auto!important;bottom:auto!important;z-index:5!important;margin:0!important;transform:none!important}
-html body #productDetailModal #detailMasVendidoBadge.detail-badge-hot{position:absolute!important;top:74px!important;left:14px!important;right:auto!important;bottom:auto!important;z-index:5!important;margin:0!important;transform:none!important;white-space:nowrap!important}
+html body #productDetailModal #detailProductBadge.detail-badge{position:absolute!important;top:68px!important;left:14px!important;right:auto!important;bottom:auto!important;z-index:5!important;margin:0!important;transform:none!important;background:linear-gradient(135deg,#ff5f2e,#e53935)!important;color:#fff!important;border:0!important;border-radius:999px!important;padding:5px 10px!important;font-weight:800!important;font-size:12px!important;letter-spacing:.02em!important;box-shadow:0 4px 12px rgba(229,57,53,.42)!important;opacity:1!important}
+html body #productDetailModal #detailMasVendidoBadge.detail-badge-hot{position:absolute!important;top:68px!important;left:14px!important;right:auto!important;bottom:auto!important;z-index:5!important;margin:0!important;transform:none!important;white-space:nowrap!important}
 html body #productDetailModal #detailProductBadge:not([style*="display:none"]):not([style*="display: none"])~#detailMasVendidoBadge.detail-badge-hot{top:114px!important}
 /* Yan 22:25 v10: los circulitos de check de CARACTERISTICAS PRINCIPALES
    quedaban pegados al borde, casi sobresaliendo. Mas aire a la izquierda
    de la tarjeta y de cada fila; el check nunca se sale ni se encoge. */
-html body #productDetailModal .tm-feat{padding:20px 20px 14px!important;box-sizing:border-box!important}
-html body #productDetailModal .tm-feat h3{padding-left:4px!important}
+html body #productDetailModal .tm-feat{padding:15px 16px 12px!important;box-sizing:border-box!important}
+html body #productDetailModal .tm-feat h3{padding-left:2px!important;margin:0 0 6px!important}
 html body #productDetailModal .tm-feat ul{width:100%!important;box-sizing:border-box!important;padding:0!important;margin:0!important}
-html body #productDetailModal .tm-feat li{display:flex!important;align-items:flex-start!important;gap:12px!important;width:100%!important;box-sizing:border-box!important;padding:10px 4px 10px 6px!important;margin:0!important}
+html body #productDetailModal .tm-feat li{display:flex!important;align-items:flex-start!important;gap:10px!important;width:100%!important;box-sizing:border-box!important;padding:8px 2px 8px 4px!important;margin:0!important}
 html body #productDetailModal .tm-feat .tm-check{flex:0 0 23px!important;width:23px!important;height:23px!important;margin:1px 0 0 0!important;transform:none!important;position:static!important}
 
 /* v11 (prueba movil 22:49): «Ya tienes el mejor precio» se partia en
@@ -1269,7 +1269,7 @@ html body #productDetailModal .tm-gift>span{min-width:0!important;white-space:no
                             <div class="nd-stat"><strong id="ndStatProductos">77</strong><span>Disponibles</span></div>
                             <div class="nd-stat"><strong id="ndStatRating">4.7<i>★</i></strong><span id="ndStatRatingN">Reseñas</span></div>
                             <div class="nd-stat"><strong>100%</strong><span>Pago al recibir</span></div>
-                            <div class="nd-stat"><strong>10–6</strong><span>Atención</span></div>
+                            <div class="nd-stat"><strong>10am–6pm</strong><span>Atención</span></div>
                         </div>
                     </div>
                 </div>
@@ -2274,7 +2274,7 @@ html body #productDetailModal .tm-gift>span{min-width:0!important;white-space:no
         </button>
     </nav>
 
-    <script src="js/tm-bundle.js?v=f3327e7f" defer></script>
+    <script src="js/tm-bundle.js?v=f3327e81" defer></script>
 
     <!-- Agente de chat: separado del bundle (62 KB min) porque no hace falta
          para el primer render del catálogo. Carga con su propio <script defer>

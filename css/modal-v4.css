@@ -1919,3 +1919,45 @@ html body #productosGrid .producto-card.pcard-v2 .pv2-chip-spec.chip-xl,html bod
 html body .producto-card.pcard-v2 .pv2-chip-spec.chip-xl .pv2-chip-seg svg{display:none!important}
 html body #productosGrid .producto-card.pcard-v2 .pv2-foot .btn-pedir-card,html body #masVendidosGrid .producto-card.pcard-v2 .pv2-foot .btn-pedir-card,html body #meGustaGrid .producto-card.pcard-v2 .pv2-foot .btn-pedir-card,html body #recientesGrid .producto-card.pcard-v2 .pv2-foot .btn-pedir-card{font-size:13.5px!important;padding:0 10px!important;gap:6px!important;overflow:hidden!important}
 html body .producto-card.pcard-v2 .pv2-pedir-txt{overflow:visible!important;text-overflow:clip!important}
+
+/* === tm-cards-polish v1 === */
+html body #productosGrid,html body #masVendidosGrid,html body #meGustaGrid,html body #recientesGrid{align-items:stretch!important}
+html body .producto-card.pcard-v2{display:flex!important;flex-direction:column!important;height:100%!important;transform:none}
+html body .producto-card.pcard-v2 .pv2-photo{position:relative!important;margin:6px 6px 0!important;border-radius:18px!important;overflow:hidden!important;aspect-ratio:6/5!important;background:#fff!important}
+html body .producto-card.pcard-v2 .pv2-photo img{position:absolute!important;inset:7px!important;width:calc(100% - 14px)!important;height:calc(100% - 14px)!important;object-fit:contain!important;object-position:center!important}
+html body .producto-card.pcard-v2 .pv2-photo button.btn-megusta,html body #productosGrid .producto-card.pcard-v2 .pv2-photo button.btn-megusta,html body #masVendidosGrid .producto-card.pcard-v2 .pv2-photo button.btn-megusta,html body #meGustaGrid .producto-card.pcard-v2 .pv2-photo button.btn-megusta,html body #recientesGrid .producto-card.pcard-v2 .pv2-photo button.btn-megusta{top:7px!important;right:7px!important;width:32px!important;height:32px!important;min-width:32px!important;min-height:32px!important;background:rgba(17,17,20,.82)!important;-webkit-backdrop-filter:blur(6px)!important;backdrop-filter:blur(6px)!important;box-shadow:0 3px 10px rgba(0,0,0,.22)!important;color:#fff!important}
+html body .producto-card.pcard-v2 .pv2-photo button.btn-megusta svg{width:16px!important;height:16px!important}
+html body .producto-card.pcard-v2 .pv2-photo button.btn-megusta.liked,html body.light-mode .producto-card.pcard-v2 .pv2-photo button.btn-megusta.liked{color:#ff4757!important;background:rgba(17,17,20,.9)!important}
+html body .producto-card.pcard-v2 .pv2-variant-brand,html body .producto-card.pcard-v2 .pv2-variant-brand.pill-larga,html body .producto-card.pcard-v2 .pv2-variant-brand.pill-xl{display:inline-flex!important;align-items:center!important;align-self:flex-start!important;gap:6px!important;flex:0 0 24px!important;height:24px!important;max-width:100%!important;padding:0 10px 0 4px!important;font-size:11px!important;font-weight:600!important;line-height:24px!important;letter-spacing:-.01em!important;overflow:hidden!important;white-space:nowrap!important;box-sizing:border-box!important}
+html body .producto-card.pcard-v2 .pv2-variant-brand.pill-larga .pv2-cat-ico,html body .producto-card.pcard-v2 .pv2-variant-brand.pill-xl .pv2-cat-ico{flex-basis:18px!important;width:18px!important;height:18px!important}
+html body .producto-card.pcard-v2 .pv2-cat-txt{display:block!important;min-width:0!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important}
+html body .producto-card.pcard-v2 .pv2-title-b,html body .producto-card.pcard-v2 .pv2-title-b>.pv2-title-btn{height:auto!important;min-height:108px!important;max-height:none!important}
+html body .producto-card.pcard-v2 .pv2-title-b{display:flex!important;flex-direction:column!important;flex:0 0 auto!important}
+html body .producto-card.pcard-v2 .pv2-title-b>.pv2-title-btn{display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;flex:1 1 auto!important}
+html body .producto-card.pcard-v2 .pv2-variant-sub,html body .producto-card.pcard-v2 .pv2-variant-sub.nom-largo,html body .producto-card.pcard-v2 .pv2-variant-sub.nom-xl{display:-webkit-box!important;-webkit-box-orient:vertical!important;-webkit-line-clamp:2!important;line-clamp:2!important;flex:0 0 40px!important;height:40px!important;min-height:40px!important;max-height:40px!important;line-height:20px!important;margin-top:8px!important;overflow:hidden!important}
+html body .producto-card.pcard-v2 .pv2-variant-sub.nom-xl{font-size:12.5px!important}
+html body .producto-card.pcard-v2 .pv2-chip-row{display:flex!important;align-items:center!important;gap:6px!important;flex:0 0 28px!important;height:28px!important;margin-top:6px!important;overflow:hidden!important;white-space:nowrap!important}
+html body .producto-card.pcard-v2 .pv2-foot{display:flex!important;flex-direction:column!important;margin-top:auto!important;padding-top:8px!important}
+html body .producto-card.pcard-v2 .pv2-foot .btn-pedir-card,html body #productosGrid .producto-card.pcard-v2 .pv2-foot .btn-pedir-card,html body #masVendidosGrid .producto-card.pcard-v2 .pv2-foot .btn-pedir-card,html body #meGustaGrid .producto-card.pcard-v2 .pv2-foot .btn-pedir-card,html body #recientesGrid .producto-card.pcard-v2 .pv2-foot .btn-pedir-card,html body .producto-card.pcard-v2.tm-anim-card .pv2-body .pv2-foot button.btn-pedir-card.pv2-pedir,html body .producto-card.pcard-v2.tm-anim-card .pv2-body .pv2-foot button.btn-pedir-card.pv2-aviso{display:flex!important;align-items:center!important;justify-content:center!important;gap:6px!important;height:44px!important;min-height:44px!important;padding:0 12px!important;font-size:14px!important;font-weight:800!important;overflow:hidden!important;box-sizing:border-box!important}
+html body .producto-card.pcard-v2 .btn-pedir-wa-icon-sm svg{width:18px!important;height:18px!important}
+html body .producto-card.pcard-v2 .pv2-pedir-txt{flex:0 1 auto!important;min-width:0!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important;text-align:center!important}
+html body .producto-card.pcard-v2 .pv2-pedir-arrow,html body #productosGrid .producto-card.pcard-v2 .pv2-pedir-arrow,html body #masVendidosGrid .producto-card.pcard-v2 .pv2-pedir-arrow{flex:0 0 auto!important;margin-left:2px!important;font-size:18px!important;line-height:1!important;opacity:.9!important}
+/* === tm-detail-polish v1 === */
+html body #productDetailModal .detail-float-actions .detail-share-float,
+html body #productDetailModal .detail-float-actions #detailFavBtn,
+html body #productDetailModal .detail-float-actions #detailFavBtn.detail-cta-fav{width:42px!important;height:42px!important;min-width:42px!important;min-height:42px!important;flex:0 0 42px!important;padding:0!important;border-radius:50%!important;border:1px solid rgba(255,255,255,.16)!important;background:linear-gradient(145deg,rgba(24,31,45,.92),rgba(8,12,22,.88))!important;color:#fff!important;display:flex!important;align-items:center!important;justify-content:center!important;box-shadow:0 8px 18px rgba(0,0,0,.35)!important;-webkit-appearance:none!important;appearance:none!important}
+html body #productDetailModal .detail-float-actions .detail-share-float svg,
+html body #productDetailModal .detail-float-actions #detailFavBtn svg{width:19px!important;height:19px!important;margin:0!important}
+html body #productDetailModal .detail-float-actions #detailFavBtn.liked,
+html body #productDetailModal .detail-float-actions #detailFavBtn[aria-pressed="true"]{color:#ff4757!important}
+html body #productDetailModal #detailProductBadge.detail-badge{background:linear-gradient(135deg,#ff5f2e,#e53935)!important;color:#fff!important;border:0!important;border-radius:999px!important;padding:5px 10px!important;font-weight:800!important;font-size:12px!important;box-shadow:0 4px 12px rgba(229,57,53,.42)!important;opacity:1!important}
+html body #productDetailModal .detail-price-main{gap:2px!important}
+html body #productDetailModal .dp-cur{margin-left:6px!important}
+html body #productDetailModal .detail-price-card{padding:12px 12px!important}
+html body #productDetailModal .detail-price-wrap{padding-right:10px!important}
+html body #productDetailModal .detail-price-sub{padding:4px 4px 4px 12px!important}
+html body #productDetailModal .detail-qty-stepper{padding:0 6px!important;gap:0!important}
+html body #productDetailModal .detail-qty-stepper button{background:transparent!important;border:0!important;box-shadow:none!important}
+html body #productDetailModal .contador-personas .pv-inner{display:inline-flex!important;align-items:center!important;gap:6px!important}
+html body #productDetailModal .contador-personas .pv-eye-ico{width:15px!important;height:15px!important;flex:0 0 15px!important;color:#94a3b8!important}
+html body #productDetailModal .tm-feat h3{background:none!important;border:0!important;box-shadow:none!important;padding:0!important}

@@ -1078,7 +1078,7 @@ function formatPrecio(usd, p) {
         const tasa = (p && p.categoria === 'MOTOS' && p.subcategoria) ? getTasaMNPara(p) : getTasaMN();
         if (tasa > 0) return `${tmMN(usd * tasa)} MN`;
     }
-    return `$${parseFloat(usd).toFixed(2)} USD`;
+    return `$${parseFloat(usd).toFixed(2).replace(/\.00$/, '')} USD`;
 }
 
 /* Repinta los precios al cambiar el conmutador USD/MN.

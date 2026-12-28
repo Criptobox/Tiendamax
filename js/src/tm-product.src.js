@@ -434,7 +434,7 @@ function _tmPintarPreciosDetalle() {
    if (_detailPrecioEl) {
         _detailPrecioEl.innerHTML = esMN
       ? `<span class="dp-num">${tmMN(Number(precioUnit || 0))}</span><span class="dp-cur">MN</span>`
-           : `<span class="dp-sym">$</span><span class="dp-num">${Number(precioUnit || 0).toFixed(2)}</span><span class="dp-cur">USD</span>`;
+           : `<span class="dp-sym">$</span><span class="dp-num">${Number(precioUnit || 0).toFixed(2).replace(/\.00$/, '')}</span><span class="dp-cur">USD</span>`;
    }
    // Una sola tasa para arriba y para el pie: antes cada zona la pedia
    // por su lado (y el pie decia MN y arriba CUP), y al llegar la tasa
@@ -458,7 +458,7 @@ function _tmPintarPreciosDetalle() {
       if (esMN || !tasa) {
          _detailPrecioMNEl.style.display = 'none';
       } else {
-         _detailPrecioMNEl.textContent = `≈ ${tmMN(precioUnit * tasa)} CUP` + (hasOrig? ` ·`: '');
+         _detailPrecioMNEl.textContent = `≈ ${tmMN(precioUnit * tasa)} CUP`;
          _detailPrecioMNEl.style.display = 'inline';
       }
    }
@@ -466,7 +466,7 @@ function _tmPintarPreciosDetalle() {
    const stickyPriceSub = document.getElementById('detailStickyPriceSub');
    if (stickyPrice || stickyPriceSub) {
         const _stickyMN = p.moneda === 'MN';
-      if (stickyPrice) stickyPrice.textContent = _stickyMN? `${tmMN(total)} MN`: `$${Number(total || 0).toFixed(2)}`;
+      if (stickyPrice) stickyPrice.textContent = _stickyMN? `${tmMN(total)} MN`: `$${Number(total || 0).toFixed(2).replace(/\.00$/, '')}`;
       if (stickyPriceSub) {
            stickyPriceSub.textContent = (!_stickyMN && tasa > 0)? `≈ ${tmMN(total * tasa)} CUP`: '';
       }
@@ -658,8 +658,9 @@ function abrirDetalleProducto(id) {
     // Categoría y subcategoría
     // Mismo ícono de línea que la tarjeta de categoría. obtenerIconoCategoriaSVG
     // devuelve SVG de constantes propias; el nombre sí se escapa.
+    const _catDisplay = {'ENERGIA':'ENERGÍA','UTILES':'ÚTILES','SEGURIDAD':'SEGURIDAD'}[String(p.categoria || '').toUpperCase()] || p.categoria;
     document.getElementById('detailProductCategory').innerHTML =
-        obtenerIconoCategoriaSVG(p.categoria) + ' ' + escapeHtml(p.categoria);
+        obtenerIconoCategoriaSVG(p.categoria) + ' ' + escapeHtml(_catDisplay);
     const subEl = document.getElementById('detailSubcategoria');
     if (p.subcategoria && p.subcategoria !== 'Todas') {
         subEl.textContent = '· ' + p.subcategoria;
@@ -715,7 +716,7 @@ if (_detailPrecioEl) {
     // separador de miles: "13,760" se lee, "13760.00" no.
     _detailPrecioEl.innerHTML = _esMN
         ? `<span class="dp-num">${tmMN(Number(precioUnit||0))}</span><span class="dp-cur">MN</span>`
-        : `<span class="dp-sym">$</span><span class="dp-num">${Number(precioUnit||0).toFixed(2)}</span><span class="dp-cur">USD</span>`;
+        : `<span class="dp-sym">$</span><span class="dp-num">${Number(precioUnit||0).toFixed(2).replace(/\.00$/, '')}</span><span class="dp-cur">USD</span>`;
 }
 const _hasPrecioOrigLinea = p.precioOriginal > 0 && parseFloat(p.precioOriginal) > parseFloat(p.precioActual);
 if (_detailPrecioOldEl) {
@@ -740,7 +741,7 @@ if (_detailPrecioMNEl) {
         _detailPrecioMNEl.style.display = 'none';
     } else if (_tasaModal > 0) {
         const _mnTxt = `≈ ${tmMN(precioUnit * _tasaModal)} CUP`;
-        _detailPrecioMNEl.textContent = _hasPrecioOrigLinea ? `${_mnTxt} ·` : _mnTxt;
+        _detailPrecioMNEl.textContent = _mnTxt;
         _detailPrecioMNEl.style.display = 'inline';
     } else {
         _detailPrecioMNEl.style.display = 'none';
@@ -1197,7 +1198,7 @@ if (_detailPrecioMNEl) {
         const local = obtenerVistasProd(prodId) || 0;
         if (local > 0) {
             vDiv.style.display = 'flex';
-            vDiv.innerHTML = '<span class="pv-inner">👁️ <strong>' + local.toLocaleString() + '</strong> personas vieron este producto</span>';
+            vDiv.innerHTML = '<span class="pv-inner"><svg class="tm-ico tm-ico-ui pv-eye-ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12Z"/><circle cx="12" cy="12" r="2.8"/></svg><strong>' + local.toLocaleString() + '</strong> personas vieron este producto</span>';
         }
         (async () => {
             try {
@@ -1211,7 +1212,7 @@ if (_detailPrecioMNEl) {
                 const el = document.getElementById('detailPersonasViendo');
                 if (el) {
                     el.style.display = 'flex';
-                    el.innerHTML = '<span class="pv-inner">👁️ <strong>' + cnt.toLocaleString() + '</strong> personas vieron este producto</span>';
+                    el.innerHTML = '<span class="pv-inner"><svg class="tm-ico tm-ico-ui pv-eye-ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12Z"/><circle cx="12" cy="12" r="2.8"/></svg><strong>' + cnt.toLocaleString() + '</strong> personas vieron este producto</span>';
                 }
             } catch(e) {}
         })();
