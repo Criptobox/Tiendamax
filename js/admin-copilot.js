@@ -160,7 +160,7 @@ function enTienda(p){
     && !(typeof window.tmProductoApagado === 'function' && window.tmProductoApagado(p));
 }
 function sinComision(p){
-  return enTienda(p) && num(p.stock) > 0 && !num(p.comision);
+  return enTienda(p) && num(p.stock) > 0 && !num(p.comision) && !num(p.comisionPct);
 }
 window.tmSinComision = sinComision;
 
@@ -767,7 +767,16 @@ function _tasaMN(){ const t = num(localStorage.getItem('tasaMN')); const m = num
 // 700 veces más rentable que uno en USD.
 function _comisionUSD(p){
   const c = num(p.comision);
-  if (!c) return 0;
+  if (!c){
+    const pct = num(p.comisionPct);
+    if (!pct) return 0;
+    const val = num(p.precioActual) * pct / 100;
+    if (String(p.moneda || 'USD').toUpperCase() === 'MN'){
+      const t = _tasaMN();
+      return t > 0 ? val / t : 0;
+    }
+    return val;
+  }
   if (String(p.comisionMoneda || 'USD').toUpperCase() === 'MN'){
     const t = _tasaMN();
     return t > 0 ? c / t : 0;
@@ -860,7 +869,7 @@ function asesorMetricas(){
       diasSinVender: v.ultima ? Math.floor((ahora - v.ultima) / 864e5) : null,
       vistas: num(vistas[id]),
       whats: num(whats[id]),
-      sinComision: !num(p.comision),
+      sinComision: !num(p.comision) && !num(p.comisionPct),
     };
   });
 
