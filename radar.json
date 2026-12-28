@@ -1,6 +1,6 @@
 {
-  "actualizado": "2026-12-27T17:17:06.116536+00:00",
-  "fecha": "2026-12-27",
+  "actualizado": "2026-12-28T21:22:56.797736+00:00",
+  "fecha": "2026-12-28",
   "fuentes": [
     "revolico",
     "porlalivre",
@@ -8,7 +8,7 @@
   ],
   "tasa": 970.0,
   "resumen": {
-    "vigilados": 8,
+    "vigilados": 7,
     "encimaMercado": 0,
     "bajadasComp": 1,
     "sinDatos": 0
@@ -21,21 +21,15 @@
       "convertidos": 0,
       "mercado": {
         "min": 565.0,
-        "mediana": 610.0,
+        "mediana": 585.0,
         "n": 8
       },
-      "deltaAyerMediana": 0.0,
+      "deltaAyerMediana": -25.0,
       "estado": "competitivo",
       "sugerencia": {
         "texto": "Precio competitivo respecto al mercado"
       },
       "historial": [
-        {
-          "fecha": "2026-12-14",
-          "mediana": 630.0,
-          "min": 565.0,
-          "tu": 565.0
-        },
         {
           "fecha": "2026-12-15",
           "mediana": 620.0,
@@ -113,6 +107,12 @@
           "mediana": 610.0,
           "min": 565.0,
           "tu": 565.0
+        },
+        {
+          "fecha": "2026-12-28",
+          "mediana": 585.0,
+          "min": 565.0,
+          "tu": 565.0
         }
       ],
       "muestras": [
@@ -121,6 +121,15 @@
           "titulo": "565 USD Generador Solar Portátil BLUETTI AC180",
           "precio": 565.0,
           "url": "https://www.revolico.com/item/generador-solar-portatil-bluetti-ac180-59525088",
+          "dias": null,
+          "moneda": "USD",
+          "orig": 565.0
+        },
+        {
+          "fuente": "revolico",
+          "titulo": "565 USD Generador Solar Portátil BLUETTI AC180 · 1152 Wh",
+          "precio": 565.0,
+          "url": "https://www.revolico.com/item/generador-solar-portatil-bluetti-ac180-1152-wh-58583466",
           "dias": null,
           "moneda": "USD",
           "orig": 565.0
@@ -151,15 +160,6 @@
           "dias": null,
           "moneda": "USD",
           "orig": 600.0
-        },
-        {
-          "fuente": "revolico",
-          "titulo": "620 USD Generador Solar Portátil BLUETTI AC180 · 1152 Wh",
-          "precio": 620.0,
-          "url": "https://www.revolico.com/item/generador-solar-portatil-bluetti-ac180-1152-wh-58583466",
-          "dias": null,
-          "moneda": "USD",
-          "orig": 620.0
         },
         {
           "fuente": "revolico",
@@ -210,12 +210,6 @@
       },
       "historial": [
         {
-          "fecha": "2026-12-14",
-          "mediana": 115.0,
-          "min": 115.0,
-          "tu": 115.0
-        },
-        {
           "fecha": "2026-12-15",
           "mediana": 115.0,
           "min": 115.0,
@@ -292,6 +286,12 @@
           "mediana": 115.0,
           "min": 115.0,
           "tu": 115.0
+        },
+        {
+          "fecha": "2026-12-28",
+          "mediana": 115.0,
+          "min": 115.0,
+          "tu": 115.0
         }
       ],
       "muestras": [
@@ -334,12 +334,6 @@
         "texto": "Precio competitivo respecto al mercado"
       },
       "historial": [
-        {
-          "fecha": "2026-12-14",
-          "mediana": 125.0,
-          "min": 51.0,
-          "tu": 75.0
-        },
         {
           "fecha": "2026-12-15",
           "mediana": 125.0,
@@ -414,6 +408,12 @@
         },
         {
           "fecha": "2026-12-27",
+          "mediana": 100.0,
+          "min": 75.0,
+          "tu": 75.0
+        },
+        {
+          "fecha": "2026-12-28",
           "mediana": 100.0,
           "min": 75.0,
           "tu": 75.0
@@ -505,7 +505,7 @@
           "fuente": "revolico",
           "titulo": "100 USD MPPT Solar Boost Controller 1200W (Controlador de carga solar MPPT Boost de 1200 W",
           "precio": 100.0,
-          "url": "https://www.revolico.com/item/mppt-solar-boost-controller-1200w-controlador-de-carga-solar-mppt-boost-de-1200-w-100-59672273",
+          "url": "https://www.revolico.com/item/mppt-solar-boost-controller-1200w-controlador-de-carga-solar-mppt-boost-de-1200-w-100-59864269",
           "dias": null,
           "moneda": "USD",
           "orig": 100.0
@@ -606,18 +606,12 @@
         "mediana": 107.5,
         "n": 14
       },
-      "deltaAyerMediana": -2.5,
+      "deltaAyerMediana": 0.0,
       "estado": "competitivo",
       "sugerencia": {
         "texto": "Precio competitivo respecto al mercado"
       },
       "historial": [
-        {
-          "fecha": "2026-12-14",
-          "mediana": 110.0,
-          "min": 78.0,
-          "tu": 105.0
-        },
         {
           "fecha": "2026-12-15",
           "mediana": 110.0,
@@ -692,6 +686,12 @@
         },
         {
           "fecha": "2026-12-27",
+          "mediana": 107.5,
+          "min": 78.0,
+          "tu": 105.0
+        },
+        {
+          "fecha": "2026-12-28",
           "mediana": 107.5,
           "min": 78.0,
           "tu": 105.0
@@ -846,12 +846,6 @@
       },
       "historial": [
         {
-          "fecha": "2026-12-14",
-          "mediana": 60.0,
-          "min": 60.0,
-          "tu": 45.0
-        },
-        {
           "fecha": "2026-12-15",
           "mediana": 60.0,
           "min": 60.0,
@@ -928,6 +922,12 @@
           "mediana": 60.0,
           "min": 60.0,
           "tu": 45.0
+        },
+        {
+          "fecha": "2026-12-28",
+          "mediana": 60.0,
+          "min": 60.0,
+          "tu": 45.0
         }
       ],
       "muestras": [
@@ -961,12 +961,6 @@
         "texto": "Precio competitivo respecto al mercado"
       },
       "historial": [
-        {
-          "fecha": "2026-12-14",
-          "mediana": 67.0,
-          "min": 45.0,
-          "tu": 65.0
-        },
         {
           "fecha": "2026-12-15",
           "mediana": 67.0,
@@ -1041,6 +1035,12 @@
         },
         {
           "fecha": "2026-12-27",
+          "mediana": 65.0,
+          "min": 45.0,
+          "tu": 65.0
+        },
+        {
+          "fecha": "2026-12-28",
           "mediana": 65.0,
           "min": 45.0,
           "tu": 65.0
@@ -1152,221 +1152,6 @@
       "descartados": 5
     },
     {
-      "id": 1793733652655,
-      "nombre": "Smartphone itel A100C (64GB ROM / Hasta 8GB RAM Extendida)",
-      "tuPrecio": 110.0,
-      "convertidos": 0,
-      "mercado": {
-        "min": 100.0,
-        "mediana": 110.0,
-        "n": 12
-      },
-      "deltaAyerMediana": 0.0,
-      "estado": "competitivo",
-      "sugerencia": {
-        "texto": "Precio competitivo respecto al mercado"
-      },
-      "historial": [
-        {
-          "fecha": "2026-12-14",
-          "mediana": 110.0,
-          "min": 96.96,
-          "tu": 110.0
-        },
-        {
-          "fecha": "2026-12-15",
-          "mediana": 110.0,
-          "min": 96.96,
-          "tu": 110.0
-        },
-        {
-          "fecha": "2026-12-16",
-          "mediana": 110.0,
-          "min": 96.96,
-          "tu": 110.0
-        },
-        {
-          "fecha": "2026-12-17",
-          "mediana": 110.0,
-          "min": 96.96,
-          "tu": 110.0
-        },
-        {
-          "fecha": "2026-12-18",
-          "mediana": 110.0,
-          "min": 96.96,
-          "tu": 110.0
-        },
-        {
-          "fecha": "2026-12-19",
-          "mediana": 110.0,
-          "min": 96.96,
-          "tu": 110.0
-        },
-        {
-          "fecha": "2026-12-20",
-          "mediana": 110.0,
-          "min": 96.96,
-          "tu": 110.0
-        },
-        {
-          "fecha": "2026-12-21",
-          "mediana": 110.0,
-          "min": 96.96,
-          "tu": 110.0
-        },
-        {
-          "fecha": "2026-12-22",
-          "mediana": 110.0,
-          "min": 96.96,
-          "tu": 110.0
-        },
-        {
-          "fecha": "2026-12-23",
-          "mediana": 110.0,
-          "min": 96.96,
-          "tu": 110.0
-        },
-        {
-          "fecha": "2026-12-24",
-          "mediana": 110.0,
-          "min": 96.96,
-          "tu": 110.0
-        },
-        {
-          "fecha": "2026-12-25",
-          "mediana": 110.0,
-          "min": 96.96,
-          "tu": 110.0
-        },
-        {
-          "fecha": "2026-12-26",
-          "mediana": 110.0,
-          "min": 96.96,
-          "tu": 110.0
-        },
-        {
-          "fecha": "2026-12-27",
-          "mediana": 110.0,
-          "min": 100.0,
-          "tu": 110.0
-        }
-      ],
-      "muestras": [
-        {
-          "fuente": "revolico",
-          "titulo": "100 USD iTel Acity A100C",
-          "precio": 100.0,
-          "url": "https://www.revolico.com/item/itel-acity-a100c-58357609",
-          "dias": null,
-          "moneda": "USD",
-          "orig": 100.0
-        },
-        {
-          "fuente": "revolico",
-          "titulo": "100.59 USD iTel Acity A100C",
-          "precio": 100.59,
-          "url": "https://www.revolico.com/item/itel-acity-a100c-58606038",
-          "dias": null,
-          "moneda": "USD",
-          "orig": 100.59
-        },
-        {
-          "fuente": "revolico",
-          "titulo": "100.59 USD TELEFONO CELULAR  iTel Acity A100C (x) $100.59",
-          "precio": 100.59,
-          "url": "https://www.revolico.com/item/telefono-celular-itel-acity-a100c-x-10059-58552635",
-          "dias": null,
-          "moneda": "USD",
-          "orig": 100.59
-        },
-        {
-          "fuente": "revolico",
-          "titulo": "101 USD 📱 ITEL ACITY A100C – 3GB + 64GB – $101 USD ⚡",
-          "precio": 101.0,
-          "url": "https://www.revolico.com/item/itel-acity-a100c-3gb-64gb-101-usd-58514474",
-          "dias": null,
-          "moneda": "USD",
-          "orig": 101.0
-        },
-        {
-          "fuente": "revolico",
-          "titulo": "110 USD Smartphone itel A100C (64GB ROM / Hasta 8GB RAM Extendida)",
-          "precio": 110.0,
-          "url": "https://www.revolico.com/item/smartphone-itel-a100c-64gb-rom-hasta-8gb-ram-extendida-59145709",
-          "dias": null,
-          "moneda": "USD",
-          "orig": 110.0
-        },
-        {
-          "fuente": "revolico",
-          "titulo": "110 USD Smartphone itel A100C (64GB ROM / Hasta 8GB RAM Extendida)",
-          "precio": 110.0,
-          "url": "https://www.revolico.com/item/smartphone-itel-a100c-64gb-rom-hasta-8gb-ram-extendida-58583104",
-          "dias": null,
-          "moneda": "USD",
-          "orig": 110.0
-        },
-        {
-          "fuente": "revolico",
-          "titulo": "110 USD 📱 Smartphone itel A100C — 64GB, hasta 8GB RAM, Pantalla 6.6\" 90Hz",
-          "precio": 110.0,
-          "url": "https://www.revolico.com/item/smartphone-itel-a100c-64gb-hasta-8gb-ram-pantalla-66-90hz-58566334",
-          "dias": null,
-          "moneda": "USD",
-          "orig": 110.0
-        },
-        {
-          "fuente": "revolico",
-          "titulo": "110 USD Celular Itel A100C 3+5GB RAM 64GB Android 15 Nuevo con cargador y forro",
-          "precio": 110.0,
-          "url": "https://www.revolico.com/item/celular-itel-a100c-35gb-ram-64gb-android-15-nuevo-con-cargador-y-forro-59323736",
-          "dias": null,
-          "moneda": "USD",
-          "orig": 110.0
-        },
-        {
-          "fuente": "revolico",
-          "titulo": "110 USD Itel A100C Android 15 64GB 3+5GB 90Hz con cargador y forro a estrenar (HFR)",
-          "precio": 110.0,
-          "url": "https://www.revolico.com/item/itel-a100c-android-15-64gb-35gb-90hz-con-cargador-y-forro-a-estrenar-hfr-59325993",
-          "dias": null,
-          "moneda": "USD",
-          "orig": 110.0
-        },
-        {
-          "fuente": "revolico",
-          "titulo": "115 USD Telefonos Itel A50C y A100C",
-          "precio": 115.0,
-          "url": "https://www.revolico.com/item/telefonos-itel-a50c-y-a100c-57854163",
-          "dias": null,
-          "moneda": "USD",
-          "orig": 115.0
-        },
-        {
-          "fuente": "revolico",
-          "titulo": "120 USD CELULAR ITEL A100C",
-          "precio": 120.0,
-          "url": "https://www.revolico.com/item/celular-itel-a100c-59692295",
-          "dias": null,
-          "moneda": "USD",
-          "orig": 120.0
-        },
-        {
-          "fuente": "revolico",
-          "titulo": "140 USD Itel A100C | 8GB RAM | 64GB | Dual SIM | Nuevo Sellado | $140 USD",
-          "precio": 140.0,
-          "url": "https://www.revolico.com/item/itel-a100c-8gb-ram-64gb-dual-sim-nuevo-sellado-140-usd-59166485",
-          "dias": null,
-          "moneda": "USD",
-          "orig": 140.0
-        }
-      ],
-      "busqueda": "smartphone itel a100c 64gb rom",
-      "firma": "981c7ce4dc",
-      "descartados": 1
-    },
-    {
       "id": 1793733803341,
       "nombre": "Smartphone itel A100C (128GB ROM / 8GB RAM 3+5GB)",
       "tuPrecio": 120.0,
@@ -1383,12 +1168,6 @@
       },
       "historial": [
         {
-          "fecha": "2026-12-14",
-          "mediana": 145.0,
-          "min": 115.0,
-          "tu": 120.0
-        },
-        {
           "fecha": "2026-12-15",
           "mediana": 145.0,
           "min": 115.0,
@@ -1462,6 +1241,12 @@
         },
         {
           "fecha": "2026-12-27",
+          "mediana": 120.0,
+          "min": 115.0,
+          "tu": 120.0
+        },
+        {
+          "fecha": "2026-12-28",
           "mediana": 120.0,
           "min": 115.0,
           "tu": 120.0
@@ -1516,7 +1301,7 @@
       ],
       "busqueda": "smartphone itel a100c 128gb rom",
       "firma": "981c7ce4dc",
-      "descartados": 4
+      "descartados": 1
     }
   ]
 }
