@@ -13648,7 +13648,7 @@
     ],
     "categoria": "CELULARES",
     "subcategoria": "",
-    "stock": 7,
+    "stock": 0,
     "masVendido": false,
     "usado": false,
     "slug": "smartphone-a100c-64gb-8gb",
@@ -13658,7 +13658,7 @@
     "almacenId": "alm_1796605239010",
     "garantia": "",
     "devolucion": false,
-    "rev": 1798435495815,
+    "rev": 1798473308453,
     "specs": [
       "📱 Pantalla HD+ 6.6\" 90Hz Waterdrop",
       "⚡ Procesador Octa-Core + 8GB RAM (Extendida)",
