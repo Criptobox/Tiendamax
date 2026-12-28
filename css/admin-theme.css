@@ -2706,6 +2706,483 @@ html, body { max-width: 100%; overflow-x: clip; }
   border: 1px solid rgba(255,255,255,0.10) !important;
 }
 
+/* ── Comisión por cobrar (mismo lenguaje visual de Ventas) ── */
+#comis-box { margin-bottom: 12px; }
+#comis-box .tmv-comis-shell {
+  padding: 16px !important;
+  border-radius: 22px !important;
+  background:
+    radial-gradient(260px 140px at 8% 0%, rgba(16,185,129,0.14), transparent 72%),
+    radial-gradient(240px 140px at 96% 10%, rgba(245,158,11,0.10), transparent 72%),
+    linear-gradient(180deg, rgba(24,22,36,0.94) 0%, rgba(14,12,22,0.97) 100%) !important;
+  border: 1px solid rgba(255,255,255,0.12) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.08), 0 18px 40px -24px rgba(0,0,0,0.95) !important;
+  margin-bottom: 0 !important;
+  overflow: hidden;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+.tmv-comis-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 12px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+.tmv-comis-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  flex: 1 1 210px;
+}
+.tmv-comis-hero-ico {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  flex: none;
+}
+.tmv-comis-hero-ico svg { width: 22px; height: 22px; }
+.tmv-comis-title-txt { min-width: 0; }
+.tmv-comis-title-txt h3 {
+  margin: 0 !important;
+  font-size: 17px !important;
+  font-weight: 800 !important;
+  color: #fff;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+.tmv-comis-title-txt p {
+  margin: 3px 0 0;
+  font-size: 12px;
+  color: #a9a2c2;
+  line-height: 1.35;
+}
+.tmv-comis-cob-pill {
+  margin: 0 !important;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(16,185,129,0.14);
+  border: 1px solid rgba(52,211,153,0.34);
+  color: #a7f3d0 !important;
+  font-size: 12px !important;
+  font-weight: 600;
+  white-space: nowrap;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.tmv-comis-cob-pill b { color: #6ee7b7 !important; font-weight: 800; }
 
+/* 2 KPI tiles lado a lado (USD y MN siempre separados) */
+.tmv-comis-kpis {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.tmv-comis-kpi {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 13px 14px;
+  border-radius: 17px;
+  min-width: 0;
+  border: 1px solid rgba(255,255,255,0.12);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.14), 0 12px 26px -18px rgba(0,0,0,0.9);
+}
+.tmv-comis-kpi::before {
+  content: '';
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  top: 0;
+  height: 1px;
+  pointer-events: none;
+}
+.tmv-comis-kpi.is-usd {
+  background:
+    radial-gradient(180px 100px at 14% 12%, rgba(16,185,129,0.40), transparent 72%),
+    linear-gradient(155deg, #0e4035 0%, #0d2320 62%, #0c3128 100%);
+  border-color: rgba(52,211,153,0.44);
+}
+.tmv-comis-kpi.is-usd::before {
+  background: linear-gradient(90deg, transparent, rgba(134,239,198,0.85), transparent);
+}
+.tmv-comis-kpi.is-mn {
+  background:
+    radial-gradient(180px 100px at 14% 12%, rgba(245,130,50,0.40), transparent 72%),
+    linear-gradient(155deg, #472512 0%, #24140f 62%, #391c10 100%);
+  border-color: rgba(251,146,60,0.44);
+}
+.tmv-comis-kpi.is-mn::before {
+  background: linear-gradient(90deg, transparent, rgba(253,196,138,0.85), transparent);
+}
+.tmv-comis-kpi-ico {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  font-weight: 900;
+}
+.tmv-comis-kpi-ico svg { width: 20px; height: 20px; }
+.tmv-comis-kpi.is-usd .tmv-comis-kpi-ico {
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 28%, #f0fff9 0%, #6ee7b7 54%, #10b981 100%);
+  border: 1.5px solid rgba(255,255,255,0.52);
+  color: #065f46;
+  box-shadow: 0 0 18px -2px rgba(52,211,153,0.65);
+}
+.tmv-comis-kpi.is-mn .tmv-comis-kpi-ico {
+  background: rgba(251,146,60,0.22);
+  border: 1px solid rgba(253,186,116,0.30);
+  color: #ff9a4c;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.16);
+}
+.tmv-comis-kpi-meta { min-width: 0; flex: 1; }
+.tmv-comis-kpi-val {
+  font-size: clamp(16px, 2.4vw, 22px);
+  font-weight: 800;
+  color: #fff;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.tmv-comis-kpi-lbl {
+  margin-top: 3px;
+  font-size: 11px;
+  font-weight: 600;
+  color: rgba(255,255,255,0.72);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
 
+/* Estado al día */
+.tmv-comis-ok {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px;
+  border-radius: 16px;
+  background: linear-gradient(155deg, rgba(14,66,55,0.55) 0%, rgba(12,35,31,0.72) 100%);
+  border: 1px solid rgba(52,211,153,0.34);
+  color: #d1fae5;
+}
+.tmv-comis-ok svg { width: 26px; height: 26px; color: #34d399; flex: none; }
+.tmv-comis-ok b { display: block; font-size: 14px; color: #fff; margin-bottom: 2px; }
+.tmv-comis-ok p { margin: 0; font-size: 12.5px; color: #a7f3d0; line-height: 1.4; }
 
+/* Meses desplegables */
+.tmv-comis-meses { display: flex; flex-direction: column; gap: 9px; }
+details.tmv-comis-mes {
+  border-radius: 16px;
+  border: 1px solid rgba(255,255,255,0.11);
+  background: linear-gradient(180deg, rgba(30,27,44,0.84) 0%, rgba(18,16,28,0.92) 100%);
+  overflow: hidden;
+  transition: border-color .16s ease, background .16s ease;
+}
+details.tmv-comis-mes.is-cerrado {
+  border-color: rgba(251,191,36,0.38);
+  box-shadow: inset 3px 0 0 #f59e0b;
+}
+details.tmv-comis-mes.is-curso {
+  border-color: rgba(167,139,250,0.30);
+  box-shadow: inset 3px 0 0 #8b5cf6;
+}
+details.tmv-comis-mes > summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 14px;
+  user-select: none;
+}
+details.tmv-comis-mes > summary::-webkit-details-marker { display: none; }
+.tmv-comis-mes-l { min-width: 0; flex: 1; }
+.tmv-comis-mes-l b {
+  display: block;
+  font-size: 14.5px;
+  font-weight: 800;
+  color: #fff;
+  line-height: 1.2;
+}
+.tmv-comis-mes-l small {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 5px;
+  font-size: 11.5px;
+  color: #a9a2c2;
+}
+.tmv-comis-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+.tmv-comis-badge.is-due {
+  background: rgba(245,158,11,0.16);
+  border: 1px solid rgba(251,191,36,0.40);
+  color: #fcd34d;
+}
+.tmv-comis-badge.is-open {
+  background: rgba(139,92,246,0.16);
+  border: 1px solid rgba(196,181,253,0.34);
+  color: #ddd6fe;
+}
+.tmv-comis-mes-r {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+}
+.tmv-comis-amt {
+  font-size: 13.5px;
+  font-weight: 800;
+  color: #fcd34d;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.tmv-comis-chev {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.12);
+  color: #c8c2dc;
+  font-size: 11px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform .18s ease, background .18s ease;
+  flex: none;
+}
+details[open] > summary > .tmv-comis-mes-r .tmv-comis-chev,
+details[open] > summary > .tmv-comis-grp-r .tmv-comis-chev,
+details.tmv-comis-paid-acc[open] > summary .tmv-comis-chev {
+  transform: rotate(180deg);
+  background: rgba(139,92,246,0.22);
+  border-color: rgba(196,181,253,0.38);
+  color: #fff;
+}
+.tmv-comis-mes-body {
+  padding: 0 12px 12px;
+  border-top: 1px solid rgba(255,255,255,0.07);
+  padding-top: 10px;
+}
+
+/* Grupos (Lubricantes / Piezas / Otros) */
+details.grp.tmv-comis-grp {
+  border: 1px solid rgba(255,255,255,0.09);
+  border-left: 3px solid rgba(255,255,255,0.18);
+  border-radius: 14px;
+  margin-bottom: 8px;
+  background: rgba(12,11,20,0.58);
+  padding: 0;
+  overflow: hidden;
+}
+details.grp.tmv-comis-grp:last-child { margin-bottom: 0; }
+details.grp.tmv-comis-grp.done {
+  border-color: rgba(52,211,153,0.30);
+  border-left-color: #10b981;
+}
+details.grp.tmv-comis-grp > summary {
+  padding: 10px 12px;
+  flex-wrap: nowrap;
+  gap: 8px;
+}
+.tmv-comis-grp-l {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+  flex: 1;
+}
+.tmv-comis-grp-ico {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.10);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  flex: none;
+}
+.tmv-comis-grp-txt { min-width: 0; }
+.tmv-comis-grp-txt b { display: block; font-size: 13.5px; color: #fff; line-height: 1.2; }
+.tmv-comis-grp-txt small {
+  display: block;
+  margin-top: 2px;
+  font-size: 11px;
+  color: #9e96b8;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.tmv-comis-pill { font-weight: 700; }
+.tmv-comis-pill.is-pend { color: #fbbf24; }
+.tmv-comis-pill.is-ok { color: #34d399; }
+.tmv-comis-grp-r { display: flex; align-items: center; gap: 7px; flex: none; }
+.tmv-comis-grp-body { padding: 4px 11px 11px; border-top: 1px solid rgba(255,255,255,0.06); }
+
+/* Filas de venta dentro de Comisiones */
+.tmv-comis-row {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 10px;
+  border-radius: 12px;
+  margin-top: 6px;
+  background: linear-gradient(180deg, rgba(32,29,46,0.78) 0%, rgba(20,18,30,0.86) 100%);
+  border: 1px solid rgba(255,255,255,0.09);
+  min-width: 0;
+}
+.tmv-comis-row.is-paid { opacity: 0.78; border-color: rgba(52,211,153,0.18); }
+.tmv-comis-row-main { flex: 1; min-width: 0; }
+.tmv-comis-row-nm {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #f4f1ff;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.tmv-comis-row-meta {
+  font-size: 11px;
+  color: #9e96b8;
+  margin-top: 2px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.tmv-comis-row-amt {
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: rgba(245,158,11,0.14);
+  border: 1px solid rgba(251,191,36,0.32);
+  color: #fde68a;
+  font-size: 11.5px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  flex: none;
+}
+.tmv-comis-row.is-paid .tmv-comis-row-amt {
+  background: rgba(16,185,129,0.12);
+  border-color: rgba(52,211,153,0.28);
+  color: #6ee7b7;
+}
+.tmv-comis-row-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  border: 1px solid rgba(255,255,255,0.14);
+  background: rgba(255,255,255,0.06);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  flex: none;
+  transition: transform .12s ease, background .15s ease, border-color .15s ease;
+}
+.tmv-comis-row-btn:hover {
+  transform: scale(1.04);
+  background: rgba(16,185,129,0.18);
+  border-color: rgba(52,211,153,0.44);
+}
+.tmv-comis-pay-btn {
+  width: 100%;
+  justify-content: center;
+  margin-top: 9px;
+  border-radius: 12px !important;
+  font-size: 12.5px !important;
+  padding: 9px 12px !important;
+  white-space: normal;
+  text-align: center;
+  line-height: 1.3;
+}
+
+/* Marcar de golpe */
+.tmv-comis-bulk {
+  margin-top: 12px;
+  padding: 12px;
+  border-radius: 15px;
+  border: 1px dashed rgba(196,181,253,0.32);
+  background: rgba(139,92,246,0.06);
+}
+.tmv-comis-bulk-lbl { font-size: 12px; color: #c8c2dc; margin-bottom: 8px; }
+.tmv-comis-bulk-row { display: flex; gap: 8px; flex-wrap: wrap; }
+.tmv-comis-bulk-row .form-select { flex: 1 1 160px; min-width: 0; border-radius: 12px; }
+.tmv-comis-bulk-btn { white-space: nowrap; border-radius: 12px !important; }
+
+/* Ya cobradas */
+details.tmv-comis-paid-acc {
+  margin-top: 12px;
+  border-radius: 14px;
+  border: 1px solid rgba(255,255,255,0.09);
+  background: rgba(255,255,255,0.025);
+  overflow: hidden;
+}
+details.tmv-comis-paid-acc > summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 13px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #b7b0cc;
+  user-select: none;
+}
+details.tmv-comis-paid-acc > summary::-webkit-details-marker { display: none; }
+.tmv-comis-paid-body { padding: 4px 12px 12px; border-top: 1px solid rgba(255,255,255,0.06); }
+.tmv-comis-paid-mes { margin-top: 8px; }
+.tmv-comis-paid-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+  margin-bottom: 4px;
+}
+.tmv-comis-paid-head b { font-size: 13px; color: #fff; }
+.tmv-comis-paid-tot { font-size: 12px; font-weight: 700; color: #34d399; }
+.tmv-comis-undo-btn { padding: 4px 10px !important; font-size: 11.5px !important; border-radius: 999px !important; }
+.tmv-comis-sync { font-size: 11.5px; color: #9e96b8; margin-top: 10px; }
+
+@media (max-width: 480px) {
+  #comis-box .tmv-comis-shell { padding: 13px !important; border-radius: 18px !important; }
+  .tmv-comis-kpis { gap: 8px; }
+  .tmv-comis-kpi { padding: 11px 10px; gap: 8px; border-radius: 14px; }
+  .tmv-comis-kpi-ico { width: 32px; height: 32px; font-size: 17px; }
+  .tmv-comis-kpi-ico svg { width: 17px; height: 17px; }
+  .tmv-comis-kpi-val { font-size: 15.5px; }
+  .tmv-comis-kpi-lbl { font-size: 10.5px; }
+  .tmv-comis-mes > summary { padding: 11px 12px; }
+  .tmv-comis-amt { font-size: 12.5px; }
+  .tmv-comis-row { padding: 7px 8px; gap: 7px; }
+  .tmv-comis-row-amt { font-size: 11px; padding: 3px 7px; }
+  .tmv-comis-row-btn { width: 30px; height: 30px; font-size: 13px; }
+}
