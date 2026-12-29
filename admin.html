@@ -1529,7 +1529,7 @@ details.fdet>summary{cursor:pointer;font-size:12.5px;color:var(--muted);font-wei
 .cli-tj .btn{padding:6px 12px;font-size:12px;white-space:nowrap}
 .tj-tag{display:inline-block;margin-top:4px;padding:2px 8px;border-radius:999px;border:1px solid rgba(255,107,53,.4);background:rgba(255,107,53,.1);color:#FF8A5B;font-family:inherit;font-weight:700;font-size:11px;cursor:pointer;white-space:nowrap}
 </style>
-<link rel="stylesheet" href="/css/admin-theme.css?v=f7dadfa0">
+<link rel="stylesheet" href="/css/admin-theme.css?v=admin2026b">
 </head>
 <body>
 
@@ -1951,12 +1951,6 @@ details.fdet>summary{cursor:pointer;font-size:12.5px;color:var(--muted);font-wei
           <button class="btn btn-ghost" onclick="go('herramientas')" title="CSV, duplicar, repetidos e historial de cambios">🧰 Utilidades</button>
         </div>
 
-        <div id="prod-bulkbar" style="display:none">
-          <b id="prod-bulk-count" style="color:var(--o);font-size:13px">0 seleccionados</b>
-          <button class="btn btn-ghost" style="padding:5px 11px;font-size:12px" onclick="apBulkZero()">→0 Agotar</button>
-          <button class="btn btn-ghost" style="padding:5px 11px;font-size:12px;color:var(--red)" onclick="apBulkDel()">🗑 Borrar</button>
-          <button class="btn btn-ghost" style="padding:5px 11px;font-size:12px;margin-left:auto" onclick="apSelClear()">✕ Limpiar</button>
-        </div>
         <details id="prod-bulkprecio">
           <summary style="cursor:pointer;padding:12px 0;font-weight:800;color:#fff;font-size:14px;list-style:none"><span>💲 Ajuste masivo de precios</span><span style="font-size:11.5px;color:#9e97b6;font-weight:600">sube o baja una categoría de golpe ▾</span></summary>
           <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;padding-bottom:14px">
@@ -1968,6 +1962,12 @@ details.fdet>summary{cursor:pointer;font-size:12.5px;color:var(--muted);font-wei
           <p style="font-size:11px;color:var(--muted);margin:0 0 12px">Redondea al entero. Ej: 10% sube $100 → $110. Luego pulsa "🔄 Actualizar tienda" en 📦 Productos para publicar.</p>
         </details>
         <div class="prod-grid rows" id="prod-grid"></div>
+        <div id="prod-bulkbar" style="display:none">
+          <b id="prod-bulk-count">0 seleccionados</b>
+          <button class="btn btn-ghost" onclick="apBulkZero()">→0 Agotar</button>
+          <button class="btn btn-ghost tm-bulk-del" onclick="apBulkDel()">🗑 Borrar</button>
+          <button class="btn btn-ghost tm-bulk-clear" onclick="apSelClear()">✕ Limpiar</button>
+        </div>
       </div>
 
       <!-- CATEGORIAS + SUBCATEGORIAS (combinado) -->
@@ -4000,7 +4000,7 @@ async function traerDelRepo(){
       aviso += `\n\nTu copia local ya coincide: no perderás nada.`;
     }
   }
-  if(!confirm(aviso)) return;
+  if(!(await window.tmConfirm({title:'Traer catálogo del repo', message:aviso, icon:'⬇️', okText:'Traer catálogo', cancelText:'Cancelar', variant:'warn'}))) return;
 
   PRODUCTOS = arr;
   tmGuardarLS('productos', arr);
@@ -4416,7 +4416,7 @@ async function tmCuentaCrear(){
   if(!e.trim()||p.length<6){ _cuentaMsg('Correo válido y contraseña de 6 o más caracteres.','#f5a623'); return; }
   // Se avisa antes: la cuenta que se cree aquí es la que va a mandar. Crear
   // una segunda por error deja los datos privados repartidos entre dos.
-  if(!confirm('Se creará la cuenta '+e.trim()+'.\n\nSerá la que use este panel para guardar y leer lo privado. Usa un correo tuyo al que tengas acceso: es por donde se recupera la contraseña.\n\n¿Seguir?')) return;
+  if(!(await window.tmConfirm({title:'Crear cuenta de administrador', message:'Se creará la cuenta '+e.trim()+'.\n\nSerá la que use este panel para guardar y leer lo privado. Usa un correo tuyo al que tengas acceso: es por donde se recupera la contraseña.\n\n¿Seguir?', icon:'🔐', okText:'Crear cuenta', cancelText:'Cancelar', variant:'primary'}))) return;
   _cuentaMsg('⏳ Creando…');
   const r=await TMAuth.crearCuenta(e,p);
   if(r.ok){ try{localStorage.setItem('tm_admin_email',e.trim());}catch(x){} tmCuentaPintar(r.user); _cuentaMsg('✅ Cuenta creada y sesión iniciada.','#1DA854'); tmCuentaReclamar(); }
@@ -4431,7 +4431,7 @@ async function tmCuentaRecuperar(){
 }
 
 async function tmCuentaSalir(){
-  if(!confirm('¿Cerrar sesión?\n\nDejarás de ver lo guardado en Firebase hasta que vuelvas a entrar.')) return;
+  if(!(await window.tmConfirm({title:'Cerrar sesión', message:'Dejarás de ver lo guardado en Firebase hasta que vuelvas a entrar.', icon:'🚪', okText:'Cerrar sesión', cancelText:'Seguir dentro', variant:'danger'}))) return;
   await TMAuth.salir(); tmCuentaPintar(null); _cuentaMsg('Sesión cerrada.');
 }
 
@@ -4641,11 +4641,11 @@ function _reservaDelVale(pend){
   return v.id;
 }
 
-function reservaVender(id){
+async function reservaVender(id){
   const r=_reservaBuscar(id);
   if(!r) return;
   const yaSalio=TMReservas.descontadaAqui(r);
-  if(!confirm('¿El cliente ya pagó y se llevó '+(r.items||[]).map(i=>i.cantidad+'× '+i.nombre).join(', ')+'?\n\nSe registra como venta. '+(yaSalio?'El stock no cambia: esa unidad ya salió cuando mandaste el vale.':'Este vale se hizo en otro dispositivo y aquí la unidad no había salido del stock: se descuenta ahora, una sola vez.'))) return;
+  if(!(await window.tmConfirm({title:'Confirmar venta de reserva', message:'¿El cliente ya pagó y se llevó '+(r.items||[]).map(i=>i.cantidad+'× '+i.nombre).join(', ')+'?\n\nSe registra como venta. '+(yaSalio?'El stock no cambia: esa unidad ya salió cuando mandaste el vale.':'Este vale se hizo en otro dispositivo y aquí la unidad no había salido del stock: se descuenta ahora, una sola vez.'), icon:'💰', okText:'Registrar venta', cancelText:'Volver', variant:'primary'}))) return;
   // Marcar PRIMERO. Si se registrara la venta y luego fallara el guardado de
   // la reserva, quedaría una venta hecha y la reserva todavía pendiente:
   // volverías a ejecutarla y venderías dos veces lo mismo.
@@ -4673,13 +4673,22 @@ function reservaVender(id){
   renderReservas();
 }
 
-function reservaCancelar(id){
+async function reservaCancelar(id){
   const r=_reservaBuscar(id);
   if(!r) return;
-  if(!confirm('¿Cancelar la reserva de '+(r.cliente||'este cliente')+'?\n\n'+(TMReservas.descontadaAqui(r)?'El producto vuelve al stock y se podrá vender a otro.':'Este vale se hizo en otro dispositivo: aquí la unidad no había salido, así que el stock no cambia.'))) return;
+  const motivo = await window.tmChoice({
+    title: 'Cancelar reserva',
+    icon: '↩️',
+    message: '¿Cancelar la reserva de '+(r.cliente||'este cliente')+'?\n\n'+(TMReservas.descontadaAqui(r)?'El producto vuelve al stock y se podrá vender a otro.':'Este vale se hizo en otro dispositivo: aquí la unidad no había salido, así que el stock no cambia.')+'\n\nElige el motivo:',
+    buttons: [
+      { label: 'Volver', value: null, variant: 'ghost' },
+      { label: 'Cancelar (otra razón)', value: 'otra', variant: 'danger' },
+      { label: 'No vino (apuntar)', value: 'novino', variant: 'warn' }
+    ]
+  });
+  if(motivo === null) return;
   // Apuntar si fue porque no vino: la próxima vez que ese WhatsApp pida algo, se avisa.
-  const noVino=confirm('¿Se cancela porque el cliente NO VINO a recogerlo?\n\nAceptar = no vino (se apunta para la próxima vez)\nCancelar = fue por otra razón');
-  const c=TMReservas.cancelar(id, noVino?'novino':'');
+  const c=TMReservas.cancelar(id, motivo==='novino'?'novino':'');
   if(!c.ok){ mostrarNotificacion('❌ '+c.msg,'error'); return; }
   // TMReservas devolvió el stock en localStorage; a la memoria del panel hay
   // que traerlo antes de sincronizar, o se sube la cifra de antes.
@@ -4888,7 +4897,7 @@ function tarCambiarCoste(pid, v, valor){
     if(t.dataset.act==='coste') tarCambiarCoste(t.dataset.pid, t.dataset.v, t.value);
     if(t.dataset.act==='prov'){ const o=tarLeer(), n=o[t.dataset.pid]=o[t.dataset.pid]||{}; n.prov=t.value; n.provTs=Date.now(); tarGuardar(o); }
   });
-  box.addEventListener('click', e=>{
+  box.addEventListener('click', async e=>{
     const b=e.target.closest('button[data-act]'); if(!b) return;
     const p=_tarProd(b.dataset.pid); if(!p) return;
     const act=b.dataset.act;
@@ -4896,7 +4905,7 @@ function tarCambiarCoste(pid, v, valor){
     if(act==='imp'){ const x=(p.importes||[]).find(i=>String(i.v)===b.dataset.v); if(x){ x.on = (x.on===false); tarAplicar(p); tarRender(); } }
     if(act==='borrar'){
       if((p.importes||[]).length<=1){ showToast('⚠️ Es el único importe','Para quitarla de la tienda usa su interruptor'); return; }
-      if(!confirm('¿Borrar el importe '+tmDigitalValor(p,b.dataset.v)+' de '+p.nombre+'?')) return;
+      if(!(await window.tmConfirm({title:'Borrar importe', message:'¿Borrar el importe '+tmDigitalValor(p,b.dataset.v)+' de '+p.nombre+'?', icon:'🗑️', okText:'Borrar', cancelText:'Cancelar', variant:'danger'}))) return;
       p.importes=p.importes.filter(i=>String(i.v)!==b.dataset.v); tarAplicar(p); tarRender();
     }
     if(act==='anadir'){
@@ -5265,7 +5274,7 @@ function ventaCancelarEdicion(){
   if(typeof window.tmTarjetaVentaPintar==='function') window.tmTarjetaVentaPintar([]);
 }
 
-function ventaGuardarEdicion(){
+async function ventaGuardarEdicion(){
   const orig=VENTA_EDITANDO;
   if(!orig){ showToast('No hay ninguna venta en edición'); return; }
   if(!VENTA_CART.length) return;
@@ -5274,7 +5283,7 @@ function ventaGuardarEdicion(){
   // Confirmación, como al anular: una edición cambia stock, comisión y el
   // seguimiento, y no se puede deshacer de un toque.
   const tot=VENTA_CART.reduce((a,it)=>{ a[it.moneda==='MN'?'mn':'usd']+=(Number(it.precio)||0)*it.cantidad; return a; }, {usd:0,mn:0});
-  if(!confirm('¿Guardar los cambios de esta venta? Nuevo total: '+dosMonedas(tot)+'. El stock se ajustará por la diferencia y la fecha original se mantiene.')) return;
+  if(!(await window.tmConfirm({title:'Guardar cambios de venta', message:'¿Guardar los cambios de esta venta?\n\nNuevo total: '+dosMonedas(tot)+'. El stock se ajustará por la diferencia y la fecha original se mantiene.', icon:'✏️', okText:'Guardar cambios', cancelText:'Cancelar', variant:'primary'}))) return;
   // Stock por diferencia: lo que sale del carrito vuelve al inventario y lo
   // que entra se descuenta. El patrón es el de ventaAnular (mismo array con
   // syncProductos), y ajustarStock nunca deja el stock en negativo.
@@ -5811,7 +5820,7 @@ function comboGuardar(){
   renderCombos();
   showToast('✅ Combo guardado', 'Publicarlo a la tienda es el siguiente paso');
 }
-function comboDelete(id){ if(!confirm('¿Borrar este combo?')) return; saveCombos(lsCombos().filter(c=>c.id!==id)); renderCombos(); }
+async function comboDelete(id){ if(!(await window.tmConfirm({title:'Borrar combo', message:'¿Borrar este combo? Dejará de aparecer al publicar.', icon:'🗑️', okText:'Borrar', cancelText:'Cancelar', variant:'danger'}))) return; saveCombos(lsCombos().filter(c=>c.id!==id)); renderCombos(); }
 async function comboPublicar(){
   const user=localStorage.getItem('githubUser'), repo=localStorage.getItem('githubRepo'), token=localStorage.getItem('githubToken');
   if(!user||!repo||!token){ showToast('⚠️ Configura GitHub primero', 'Se toma del admin actual (Configuración)'); return; }
@@ -5837,7 +5846,7 @@ function renderCombos(){
     const ahorro=(c.precioOriginal||0)-(c.precio||0);
     return `<div style="background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:12px;padding:13px;margin-bottom:10px">
       <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px">${c.imagen?`<img src="${esc(c.imagen)}" alt="" style="width:38px;height:38px;border-radius:9px;object-fit:contain;background:#fff;border:1px solid var(--border)">`:''}<b style="flex:1;color:#fff;font-size:14px">${esc(c.nombre)}</b><button class="btn btn-ghost" style="padding:3px 9px" onclick="comboDelete('${c.id}')">🗑</button></div>
-      <div style="display:flex;align-items:baseline;gap:8px;margin-bottom:8px"><span style="font-size:18px;font-weight:900;color:var(--o)">${money(c.precio)}</span><span style="font-size:12px;color:var(--gray);text-decoration:line-through">${money(c.precioOriginal)}</span>${ahorro>0?`<span style="font-size:10px;color:#2ecc71;font-weight:800;background:rgba(46,204,113,0.12);padding:2px 7px;border-radius:10px">ahorra ${money(ahorro)}</span>`:''}</div>
+      <div style="display:flex;align-items:baseline;gap:8px;margin-bottom:8px;flex-wrap:wrap"><span style="font-size:18px;font-weight:900;color:var(--o)">${money(c.precio)}</span><span style="font-size:12px;color:var(--gray);text-decoration:line-through">${money(c.precioOriginal)}</span>${ahorro>0?`<span class="tm-badge-xs" style="color:#2ecc71;font-weight:800;background:rgba(46,204,113,0.12);padding:2px 8px;border-radius:10px">ahorra ${money(ahorro)}</span>`:''}</div>
       <div style="font-size:11px;color:#cfcfd6">${(c.items||[]).map(it=>((it.cantidad>1?it.cantidad+'× ':'')+esc(it.nombre))).join(' + ')}</div>
     </div>`;
   }).join('') : `<div class="empty" style="padding:24px"><div class="ico">🎁</div>Aún no creaste combos.<br><small>Arma uno a la izquierda.</small></div>`;
@@ -5848,7 +5857,7 @@ function renderCombos(){
    restaura el precio original al vencer, publicando el cambio solo — sin
    que el dueño tenga que acordarse ni abrir el admin. Al abrir el admin
    también se revisa localmente (por si alguna venció mientras tanto). */
-function ofertaFinActivar(){
+async function ofertaFinActivar(){
   const id=$('#ofertaFinProducto')&&$('#ofertaFinProducto').value;
   const precio=Number($('#ofertaFinPrecio')&&$('#ofertaFinPrecio').value);
   const vence=$('#ofertaFinVence')&&$('#ofertaFinVence').value;
@@ -5857,7 +5866,7 @@ function ofertaFinActivar(){
   if(!vence){ showToast('⚠️ Elige cuándo vence'); return; }
   const finTs=new Date(vence); if(isNaN(finTs.getTime())||finTs.getTime()<=Date.now()){ showToast('⚠️ Esa fecha ya pasó'); return; }
   const p=apFind(id); if(!p){ showToast('No encontré el producto'); return; }
-  if(precio>=Number(p.precioActual)){ if(!confirm('El precio de oferta ('+moneyP(p,precio)+') no es menor al actual ('+moneyP(p)+'). ¿Seguir de todas formas?')) return; }
+  if(precio>=Number(p.precioActual)){ if(!(await window.tmConfirm({title:'Revisar precio de oferta', message:'El precio de oferta ('+moneyP(p,precio)+') no es menor al actual ('+moneyP(p)+').\n\n¿Seguir de todas formas?', icon:'⚠️', okText:'Activar igual', cancelText:'Corregir', variant:'warn'}))) return; }
   p.precioOriginal=Number(p.precioActual)||0;
   p.precioActual=precio;
   p.ofertaFin=finTs.toISOString();
@@ -5867,9 +5876,9 @@ function ofertaFinActivar(){
   $('#ofertaFinPrecio').value=''; $('#ofertaFinVence').value='';
   showToast('🏷️ Oferta activada','Vuelve solo el '+finTs.toLocaleString('es-CU')+' · Sincroniza para publicar');
 }
-function ofertaFinCancelar(id){
+async function ofertaFinCancelar(id){
   const p=apFind(id); if(!p) return;
-  if(!confirm('¿Terminar ya la oferta de "'+p.nombre+'" y volver al precio original?')) return;
+  if(!(await window.tmConfirm({title:'Terminar oferta', message:'¿Terminar ya la oferta de "'+p.nombre+'" y volver al precio original?', icon:'↩️', okText:'Terminar oferta', cancelText:'Cancelar', variant:'warn'}))) return;
   if(Number(p.precioOriginal)>0) p.precioActual=p.precioOriginal;
   delete p.precioOriginal; delete p.ofertaFin; p.descuento=0;
   if(typeof marcarProductoModificado==='function') try{ marcarProductoModificado(id); }catch(e){}
@@ -5886,7 +5895,7 @@ function renderOfertasFin(){
     const cuando=vencida?'vencida, se revierte en el próximo ciclo (≤30 min)':('vuelve el '+fin.toLocaleString('es-CU',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'}));
     return `<div style="display:flex;align-items:center;gap:10px;padding:9px 12px;background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:10px;margin-bottom:6px">
       <div style="flex:1;min-width:0">
-        <div style="font-size:13px;font-weight:700;color:#fff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(p.nombre)}</div>
+        <div class="tm-clamp2" style="font-size:13px;font-weight:700;color:#fff">${esc(p.nombre)}</div>
         <div style="font-size:11px;color:${vencida?'var(--red)':'var(--muted)'}">${moneyP(p)} → vuelve a ${moneyP(p,p.precioOriginal)} · ${cuando}</div>
       </div>
       <button class="btn btn-ghost" style="padding:5px 11px;font-size:12px" onclick="ofertaFinCancelar('${esc(String(p.id))}')">↩️ Terminar ya</button>
@@ -6320,11 +6329,18 @@ function comisResumen(){
         const gPend=gananciasDe(pend), gPaid=gananciasDe(paid);
         const done=pend.length===0 && paid.length>0;
         const cnt=pend.length? pend.length+ ' pendiente'+(pend.length!==1?'s':'') : (paid.length? 'al día ✓' : 'sin pendientes');
-        let h='<details class="grp tmv-comis-grp'+(done?' done':'')+'">'
+        const grpKey='grp:'+m.k+':'+grupo;
+        const selSet=_comisSelLeer();
+        const allSel=pend.length>0 && pend.every(v=>selSet.has(String(v.id)));
+        let h='<details class="grp tmv-comis-grp'+(done?' done':'')+'" data-comis-mes="'+grpKey+'" ontoggle="comisMesToggle(this)"'+_comisOpenAttr(grpKey)+'>'
           +'<summary><div class="tmv-comis-grp-l"><span class="tmv-comis-grp-ico" aria-hidden="true">'+def.icon+'</span><div class="tmv-comis-grp-txt"><b>'+def.nombre+'</b><small><span class="cnt tmv-comis-pill'+(done?' is-ok':(pend.length?' is-pend':''))+'">'+cnt+'</span> · '+def.nota+'</small></div></div>'
                +'<div class="tmv-comis-grp-r"><b class="tmv-comis-amt">'+dosMonedas({usd:gPend.usd,mn:gPend.mn})+'</b><span class="chev tmv-comis-chev" aria-hidden="true">▾</span></div></summary>'
           +'<div class="tmv-comis-grp-body">';
-        h+=pend.length? pend.map(v=>_comisFila(v,false)).join('') : '<div class="empty">Sin comisiones pendientes este mes.'+(grupo==='moto'?'<br>Cuando haya una venta de piezas de moto, cae aquí.':'')+'</div>';
+        if(pend.length>=2){
+          h+='<div class="tmv-comis-grp-tools"><span>Toca las que quieras cobrar</span>'
+            +'<button type="button" class="tmv-comis-grp-selbtn" data-grp-key="'+m.k+':'+grupo+'" onclick="comisSelGrupo(\''+m.k+'\',\''+grupo+'\')">'+(allSel?'Quitar selección':'Seleccionar todas')+'</button></div>';
+        }
+        h+=pend.length? pend.map(v=>_comisFila(v,false,m.k,grupo)).join('') : '<div class="empty">Sin comisiones pendientes este mes.'+(grupo==='moto'?'<br>Cuando haya una venta de piezas de moto, cae aquí.':'')+'</div>';
         if(grupo!=='otros'){
           const nm=grupo==='lub'?'lubricantes':'piezas de moto';
           const nmCap=grupo==='lub'?'Lubricantes pagados':'Piezas de moto pagadas';
@@ -6334,10 +6350,10 @@ function comisResumen(){
           else { label='✅ Me pagaron '+nm+' · '+dosMonedas({usd:gPend.usd,mn:gPend.mn})+' · '+comisMesNombre(m.k).toLowerCase(); }
           h+='<button class="btn btn-success tmv-comis-pay-btn"'+dis+' onclick="comisGrupo(\''+m.k+'\',\''+grupo+'\')">'+label+'</button>';
         } else {
-          h+='<p class="note">Estos los cobras al momento: se marcan uno por uno con el ✅ de cada venta, no llevan botón mensual.</p>';
+          h+='<p class="tmv-comis-note">Marca solo las ventas que ya te pagaron y toca «Cobrar marcadas».</p>';
         }
         if(paid.length){
-          h+='<div class="cob-h">✓ Cobrado</div>'+paid.map(v=>_comisFila(v,true)).join('');
+          h+='<div class="cob-h">✓ Cobrado</div>'+paid.map(v=>_comisFila(v,true,m.k,grupo)).join('');
         }
         return h+'</div></details>';
    }
@@ -6351,15 +6367,117 @@ function comisResumen(){
         if(!confirm('¿Te pagaron toda la comisión de '+def.nombre.toLowerCase()+' de '+comisMesNombre(k).toLowerCase()+' ('+vs.length+' venta'+(vs.length!==1?'s':'')+', '+dosMonedas({usd:g.usd,mn:g.mn})+')?')) return;
         comisMarcar(vs.map(v=>v.id), true);
    }
-   /* Selección múltiple persistente (por cobrar): marcar NO re-renderiza ni cierra el mes;    la selección y los meses abiertos sobreviven a re-render/cierre/reapertura (localStorage)    y se procesan de golpe con «Cobrar marcadas». */ const COMIS_SEL_KEY='tm_comis_sel_v1', COMIS_OPEN_KEY='tm_comis_open_v1'; function _comisSetLeer(k){try{const a=JSON.parse(localStorage.getItem(k)||'[]');return new Set(Array.isArray(a)?a.map(String):[]);}catch(e){return new Set();}} function _comisSetGuardar(k,s){try{localStorage.setItem(k,JSON.stringify([...s]));}catch(e){}} function _comisSelLeer(){return _comisSetLeer(COMIS_SEL_KEY);} function _comisOpenLeer(){return _comisSetLeer(COMIS_OPEN_KEY);} function _comisOpenAttr(k){return _comisOpenLeer().has(String(k))?' open':'';} function comisMesToggle(d){if(!d||!d.dataset)return;const s=_comisOpenLeer();if(d.open)s.add(String(d.dataset.comisMes));else s.delete(String(d.dataset.comisMes));_comisSetGuardar(COMIS_OPEN_KEY,s);} function _comisSelPintar(){const boxes=[...document.querySelectorAll('.comis-sel')];let s=_comisSelLeer();if(boxes.length){s=new Set(boxes.filter(b=>b.checked).map(b=>String(b.dataset.id)));_comisSetGuardar(COMIS_SEL_KEY,s);}const n=s.size,b=document.getElementById('comis-cobrar-marcadas'),l=document.getElementById('comis-sel-lbl');if(b){b.disabled=!n;b.textContent='Cobrar marcadas'+(n?' ('+n+')':'');}if(l)l.textContent=n?(n+' venta(s) marcada(s) · se conserva aunque cierres y reabras'):'Marca una o varias ventas y cóbralas de golpe, sin que se cierre el mes.';} function comisSelToggle(id,el){const s=_comisSelLeer();if(el&&el.checked)s.add(String(id));else s.delete(String(id));_comisSetGuardar(COMIS_SEL_KEY,s);_comisSelPintar();} function comisCobrarMarcadas(){const ids=[..._comisSelLeer()];if(!ids.length)return;if(!confirm('¿Marcar como cobradas las '+ids.length+' venta(s) marcada(s)?'))return;comisMarcar(ids,true);_comisSetGuardar(COMIS_SEL_KEY,new Set());_comisSelPintar();} function _comisFila(v, pagada){
-  const g=gananciasDe([v]), d=ventaFecha(v), idq=String(v.id).replace(/[^\w-]/g,'');
-  const items=((v.productos||v.items||[]).map(it=>esc(it.producto||it.nombre||it.nm||'')).filter(Boolean).join(', '))||esc(v.producto||v.nombre||'—');
-  return '<div class="tmv-comis-row'+(pagada?' is-paid':'')+'">'
-    +'<div class="tmv-comis-row-main"><div class="tmv-comis-row-nm">'+items+'</div>'
-    +'<div class="tmv-comis-row-meta">'+(d?esc(_tmVFechaCorta(d)):'—')+(v.cliente?' · '+esc(v.cliente):'')+'</div></div>'
-    +'<span class="tmv-comis-row-amt">'+dosMonedas({usd:g.usd,mn:g.mn})+'</span>'
-    +(pagada?'':'<label class="tmv-comis-sel"><input type="checkbox" class="comis-sel" data-id="'+v.id+'" '+(_comisSelLeer().has(String(v.id))?'checked ':'')+'onchange="comisSelToggle(\''+v.id+'\',this)" aria-label="Marcar venta para cobrar en lote"><span>Marcar</span></label>')     +'<button type="button" class="tmv-comis-row-btn" title="'+(pagada?'Volver a por cobrar':'Marcar cobrada')+'" aria-label="'+(pagada?'Volver a por cobrar':'Marcar cobrada')+'" onclick="comisUna(\''+idq+'\','+(pagada?'false':'true')+')">'+(pagada?'↩️':'✅')+'</button></div>';
-}
+   /* Selección múltiple persistente (por cobrar): marcar NO re-renderiza ni cierra el mes;
+      la selección y los meses/grupos abiertos sobreviven a re-render/cierre/reapertura (localStorage)
+      y se procesan de golpe con «Cobrar marcadas» mostrando el total exacto en USD y MN. */
+   const COMIS_SEL_KEY='tm_comis_sel_v1', COMIS_OPEN_KEY='tm_comis_open_v1';
+   function _comisSetLeer(k){try{const a=JSON.parse(localStorage.getItem(k)||'[]');return new Set(Array.isArray(a)?a.map(String):[]);}catch(e){return new Set();}}
+   function _comisSetGuardar(k,s){try{localStorage.setItem(k,JSON.stringify([...s]));}catch(e){}}
+   function _comisSelLeer(){return _comisSetLeer(COMIS_SEL_KEY);}
+   function _comisOpenLeer(){return _comisSetLeer(COMIS_OPEN_KEY);}
+   function _comisOpenAttr(k){return _comisOpenLeer().has(String(k))?' open':'';}
+   function comisMesToggle(d){if(!d||!d.dataset)return;const s=_comisOpenLeer();if(d.open)s.add(String(d.dataset.comisMes));else s.delete(String(d.dataset.comisMes));_comisSetGuardar(COMIS_OPEN_KEY,s);}
+   function _comisVentasDeSel(s){
+     return (VENTAS||[]).filter(v=>s.has(String(v.id)) && !comisCobrada(v));
+   }
+   function _comisSelPintar(){
+     const boxes=[...document.querySelectorAll('.comis-sel')];
+     let s=_comisSelLeer();
+     if(boxes.length){
+       s=new Set(boxes.filter(b=>b.checked).map(b=>String(b.dataset.id)));
+       _comisSetGuardar(COMIS_SEL_KEY,s);
+       boxes.forEach(b=>{
+         const row=b.closest('.tmv-comis-row');
+         if(row) row.classList.toggle('is-selected', b.checked);
+       });
+     }
+     const selVentas=_comisVentasDeSel(s);
+     const g=gananciasDe(selVentas);
+     const n=s.size;
+     const bar=document.querySelector('.tmv-comis-selbar');
+     const b=document.getElementById('comis-cobrar-marcadas');
+     const l=document.getElementById('comis-sel-lbl');
+     const totEl=document.getElementById('comis-sel-tot');
+     const clr=document.getElementById('comis-sel-clear');
+     if(bar) bar.classList.toggle('has-sel', n>0);
+     if(b){
+       b.disabled=!n;
+       b.textContent='Cobrar marcadas'+(n?' ('+n+')':'');
+     }
+     if(l){
+       l.textContent=n
+         ? (n+' venta'+(n!==1?'s':'')+' seleccionada'+(n!==1?'s':''))
+         : 'Marca solo las ventas que quieras cobrar';
+     }
+     if(totEl){
+       totEl.textContent=n ? dosMonedas({usd:g.usd,mn:g.mn}) : '';
+       totEl.style.display=n ? 'block' : 'none';
+     }
+     if(clr) clr.style.display=n ? 'inline-flex' : 'none';
+     document.querySelectorAll('.tmv-comis-grp-selbtn').forEach(btn=>{
+       const gk=btn.dataset.grpKey||'';
+       const parts=gk.split(':');
+       if(parts.length!==2) return;
+       const gBoxes=boxes.filter(bx=>bx.dataset.mes===parts[0] && bx.dataset.grupo===parts[1]);
+       const allChecked=gBoxes.length>0 && gBoxes.every(bx=>bx.checked);
+       btn.textContent=allChecked?'Quitar selección':'Seleccionar todas';
+     });
+   }
+   function comisSelToggle(id,el){
+     const s=_comisSelLeer();
+     if(el&&el.checked) s.add(String(id)); else s.delete(String(id));
+     _comisSetGuardar(COMIS_SEL_KEY,s);
+     _comisSelPintar();
+   }
+   function comisSelGrupo(mesK, grupo){
+     const boxes=[...document.querySelectorAll('.comis-sel')].filter(bx=>bx.dataset.mes===String(mesK) && bx.dataset.grupo===String(grupo));
+     if(!boxes.length) return;
+     const allChecked=boxes.every(bx=>bx.checked);
+     const s=_comisSelLeer();
+     boxes.forEach(bx=>{
+       bx.checked=!allChecked;
+       if(!allChecked) s.add(String(bx.dataset.id));
+       else s.delete(String(bx.dataset.id));
+     });
+     _comisSetGuardar(COMIS_SEL_KEY,s);
+     _comisSelPintar();
+   }
+   function comisSelLimpiar(){
+     document.querySelectorAll('.comis-sel').forEach(bx=>{ bx.checked=false; });
+     _comisSetGuardar(COMIS_SEL_KEY,new Set());
+     _comisSelPintar();
+   }
+   function comisCobrarMarcadas(){
+     const s=_comisSelLeer();
+     const selVentas=_comisVentasDeSel(s);
+     const ids=selVentas.length ? selVentas.map(v=>v.id) : [...s];
+     if(!ids.length) return;
+     const g=gananciasDe(selVentas);
+     const extra=selVentas.length?' ('+dosMonedas({usd:g.usd,mn:g.mn})+')':'';
+     if(!confirm('¿Marcar como cobradas solo las '+ids.length+' venta'+(ids.length!==1?'s':'')+' marcada'+(ids.length!==1?'s':'')+extra+'?\n\nLas demás seguirán por cobrar.')) return;
+     comisMarcar(ids,true);
+     _comisSetGuardar(COMIS_SEL_KEY,new Set());
+     _comisSelPintar();
+   }
+   function _comisFila(v, pagada, mesK, grupo){
+     const g=gananciasDe([v]), d=ventaFecha(v), idq=String(v.id).replace(/[^\w-]/g,'');
+     const items=((v.productos||v.items||[]).map(it=>esc(it.producto||it.nombre||it.nm||'')).filter(Boolean).join(', '))||esc(v.producto||v.nombre||'—');
+     const meta=(d?esc(_tmVFechaCorta(d)):'—')+(v.cliente?' · '+esc(v.cliente):'');
+     if(pagada){
+       return '<div class="tmv-comis-row is-paid">'
+         +'<div class="tmv-comis-row-main"><div class="tmv-comis-row-nm">'+items+'</div>'
+         +'<div class="tmv-comis-row-meta">'+meta+'</div></div>'
+         +'<span class="tmv-comis-row-amt">'+dosMonedas({usd:g.usd,mn:g.mn})+'</span>'
+         +'<button type="button" class="tmv-comis-row-btn" title="Volver a por cobrar" aria-label="Volver a por cobrar" onclick="comisUna(\''+idq+'\',false)">↩️</button></div>';
+     }
+     const checked=_comisSelLeer().has(String(v.id));
+     return '<label class="tmv-comis-row is-selectable'+(checked?' is-selected':'')+'">'
+       +'<input type="checkbox" class="comis-sel tmv-comis-chk" data-id="'+idq+'" data-mes="'+esc(mesK||'')+'" data-grupo="'+esc(grupo||'')+'" '+(checked?'checked ':'')+'onchange="comisSelToggle(\''+idq+'\',this)" aria-label="Marcar venta para cobrar">'
+       +'<span class="tmv-comis-chk-ui" aria-hidden="true"></span>'
+       +'<div class="tmv-comis-row-main"><div class="tmv-comis-row-nm">'+items+'</div>'
+       +'<div class="tmv-comis-row-meta">'+meta+'</div></div>'
+       +'<span class="tmv-comis-row-amt">'+dosMonedas({usd:g.usd,mn:g.mn})+'</span></label>';
+   }
 function renderComisPorCobrar(){
   comisPublicarResumen();
   const box=document.getElementById('comis-box'); if(!box) return;
@@ -6386,7 +6504,7 @@ function renderComisPorCobrar(){
       +'<div class="tmv-comis-kpi is-usd"><div class="tmv-comis-kpi-ico" aria-hidden="true">$</div><div class="tmv-comis-kpi-meta"><div class="tmv-comis-kpi-val">'+_tmVFormatMoneyTotal(R.pend.usd)+'</div><div class="tmv-comis-kpi-lbl">Por cobrar USD</div></div></div>'
       +'<div class="tmv-comis-kpi is-mn"><div class="tmv-comis-kpi-ico" aria-hidden="true">'+cashSVG+'</div><div class="tmv-comis-kpi-meta"><div class="tmv-comis-kpi-val">'+pendMnFmt+'</div><div class="tmv-comis-kpi-lbl">Por cobrar MN</div></div></div>'
     +'</div>';
-    h+='<style>.tmv-comis-selbar{position:sticky;bottom:0;z-index:5;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding:10px;margin:10px 0;border:1px solid var(--line,#333);border-radius:12px;background:var(--card,#17141f)}#comis-sel-lbl{flex:1 1 180px;font-size:13px}.tmv-comis-cobrar{min-height:44px;padding:10px 16px}.tmv-comis-cobrar:disabled{opacity:.45}.tmv-comis-sel{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:6px 10px;border:1px solid var(--line,#333);border-radius:999px;cursor:pointer}.tmv-comis-sel input{width:20px;height:20px;accent-color:var(--acc,#7c5cff)}.tmv-comis-sel:has(input:checked){outline:2px solid var(--acc,#7c5cff)}</style><div class="tmv-comis-selbar"><span id="comis-sel-lbl">'+(_comisSelLeer().size?(_comisSelLeer().size+' venta(s) marcada(s) · se conserva aunque cierres y reabras'):'Marca una o varias ventas y cóbralas de golpe, sin que se cierre el mes.')+'</span><button type="button" id="comis-cobrar-marcadas" class="btn btn-primary tmv-comis-cobrar" onclick="comisCobrarMarcadas()"'+(_comisSelLeer().size?'':' disabled')+'>Cobrar marcadas'+(_comisSelLeer().size?' ('+_comisSelLeer().size+')':'')+'</button></div>'     +'<div class="tmv-comis-meses">'+R.meses.map(m=>{
+    h+='<div class="tmv-comis-meses">'+R.meses.map(m=>{
       return '<details class="tmv-comis-mes'+(m.cerrado?' is-cerrado':' is-curso')+'" data-comis-mes="'+m.k+'" ontoggle="comisMesToggle(this)"'+(_comisOpenLeer().has(String(m.k))?' open':'')+'>'
         +'<summary>'
           +'<div class="tmv-comis-mes-l">'
@@ -6397,6 +6515,20 @@ function renderComisPorCobrar(){
         +'</summary>'
         +'<div class="tmv-comis-mes-body">'+_comisGrupoHTML(R,m,'lub')+_comisGrupoHTML(R,m,'moto')+_comisGrupoHTML(R,m,'otros')+'</div></details>';
     }).join('')+'</div>';
+    const selInit=_comisSelLeer();
+    const selVentasInit=_comisVentasDeSel(selInit);
+    const selN=selInit.size;
+    const selG=gananciasDe(selVentasInit);
+    h+='<div class="tmv-comis-selbar'+(selN?' has-sel':'')+'">'
+      +'<div class="tmv-comis-sel-info">'
+        +'<span id="comis-sel-lbl">'+(selN?(selN+' venta'+(selN!==1?'s':'')+' seleccionada'+(selN!==1?'s':'')):'Marca solo las ventas que quieras cobrar')+'</span>'
+        +'<span id="comis-sel-tot" class="tmv-comis-sel-tot" style="display:'+(selN?'block':'none')+'">'+(selN?dosMonedas({usd:selG.usd,mn:selG.mn}):'')+'</span>'
+      +'</div>'
+      +'<div class="tmv-comis-sel-actions">'
+        +'<button type="button" id="comis-sel-clear" class="tmv-comis-clear-btn" style="display:'+(selN?'inline-flex':'none')+'" onclick="comisSelLimpiar()">Limpiar</button>'
+        +'<button type="button" id="comis-cobrar-marcadas" class="btn btn-primary tmv-comis-cobrar" onclick="comisCobrarMarcadas()"'+(selN?'':' disabled')+'>Cobrar marcadas'+(selN?' ('+selN+')':'')+'</button>'
+      +'</div>'
+    +'</div>';
     const cerr=R.meses.filter(m=>m.cerrado).sort((a,b)=>a.k<b.k?-1:1);
     if(cerr.length>=2){
       h+='<div class="tmv-comis-bulk">'
@@ -6411,15 +6543,16 @@ function renderComisPorCobrar(){
     h+='<details class="tmv-comis-paid-acc" data-comis-mes="__cobradas" ontoggle="comisMesToggle(this)"'+_comisOpenAttr('__cobradas')+'><summary><span>Ya cobradas ('+totCobVentas+' venta'+(totCobVentas!==1?'s':'')+' en '+R.cobradas.length+' mes'+(R.cobradas.length!==1?'es':'')+')</span><span class="tmv-comis-chev" aria-hidden="true">▾</span></summary><div class="tmv-comis-paid-body">'
       +R.cobradas.map(m=>{
         return '<div class="tmv-comis-paid-mes"><div class="tmv-comis-paid-head"><b>'+comisMesNombre(m.k)+'</b><span class="tmv-comis-paid-tot">'+dosMonedas({usd:m.g.usd,mn:m.g.mn})+' cobrado</span><button class="btn btn-ghost tmv-comis-undo-btn" onclick="comisMes(\''+m.k+'\',false)">↩️ Deshacer mes</button></div>'
-          +m.ventas.map(v=>_comisFila(v,true)).join('')+'</div>'; }).join('')+'</div></details>';
+          +m.ventas.map(v=>_comisFila(v,true,m.k,'')).join('')+'</div>'; }).join('')+'</div></details>';
   }
   if(_comisEstado) h+='<div class="tmv-comis-sync">'+_comisEstado+'</div>';
   h+='</div>';
   box.innerHTML=h;
+  _comisSelPintar();
 }
 
 // El panel vive dentro de una función: lo que llaman los onclick (y la prueba) tiene que colgar de window.
-window.comisResumenParaCuenta=comisResumenParaCuenta; window.comisMarcar=comisMarcar; window.comisSelToggle=comisSelToggle; window.comisCobrarMarcadas=comisCobrarMarcadas; window.comisMesToggle=comisMesToggle; window.comisHasta=comisHasta; window.comisUna=comisUna; window.comisMes=comisMes; window.comisFusionar=comisFusionar; window.comisResumen=comisResumen; window.renderComisPorCobrar=renderComisPorCobrar; window.comisSincronizar=comisSincronizar; window.comisGrupo=comisGrupo;
+window.comisResumenParaCuenta=comisResumenParaCuenta; window.comisMarcar=comisMarcar; window.comisSelToggle=comisSelToggle; window.comisSelGrupo=comisSelGrupo; window.comisSelLimpiar=comisSelLimpiar; window.comisCobrarMarcadas=comisCobrarMarcadas; window.comisMesToggle=comisMesToggle; window.comisHasta=comisHasta; window.comisUna=comisUna; window.comisMes=comisMes; window.comisFusionar=comisFusionar; window.comisResumen=comisResumen; window.renderComisPorCobrar=renderComisPorCobrar; window.comisSincronizar=comisSincronizar; window.comisGrupo=comisGrupo;
 
 /* ============ INICIO ============ */
 /* ── 🤖 Agenda de Inicio ────────────────────────────────────────────────────
@@ -6649,7 +6782,7 @@ function renderLoQueMasDeja(porProducto){
       : `<span style="font-size:16px;flex:0 0 auto">${i===0?'🥇':'💰'}</span>`;
     return `<div class="tmv-list-row">
       ${foto}
-      <b style="flex:1;min-width:0;color:#fff;font-size:12.5px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(nm)}</b>
+      <b class="tm-clamp2" style="flex:1;min-width:0;color:#fff;font-size:12.5px;font-weight:700">${esc(nm)}</b>
       <span style="font-size:12px;font-weight:800;color:var(--tmv-gold);white-space:nowrap;flex:0 0 auto">${esc(dosMonedas({usd:c.usd, mn:c.mn}))}</span>
     </div>`;
   }).join('');
@@ -6841,7 +6974,7 @@ function renderInicio(){
       <span class="tmv-graf-ico gold" style="width:34px;height:34px;font-size:15px" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M14.5 9.5c-.5-1-1.4-1.5-2.5-1.5-1.7 0-3 1-3 2.2 0 1.4 1.3 1.9 3 2.3 1.7.4 3 .9 3 2.3 0 1.2-1.3 2.2-3 2.2-1.2 0-2.2-.5-2.7-1.6"/><path d="M12 6.5v11"/></svg></span>
       <div style="flex:1;min-width:0">
         <div style="display:flex;align-items:baseline;justify-content:space-between;gap:8px"><b style="color:#fff;font-size:13px;white-space:nowrap">${dosMonedas(ventaTotales(v))}</b><span style="color:var(--tmv-gold);font-weight:700;font-size:11.5px;white-space:nowrap">tuyo ${esc(tuyo)}</span></div>
-        <small style="display:block;color:#9c96b2;font-size:11px;margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(v.cliente||v.nombre||'sin cliente')}${d?' · '+d.toLocaleDateString('es-CU'):''}</small>
+        <small class="tm-clamp2" style="color:#9c96b2;font-size:11.5px;margin-top:2px">${esc(v.cliente||v.nombre||'sin cliente')}${d?' · '+d.toLocaleDateString('es-CU'):''}</small>
       </div></div>`;
   }).join('') : `<div class="tmv-empty-box"><span class="eb-i" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="m3.27 6.96 8.73 5.05 8.73-5.05M12 22.08V12"/></svg></span><span>Aún no hay ventas registradas en este dispositivo.</span></div>`;
   // Badge alertas topbar: pinta primero lo cacheado (para que no quede en
@@ -7007,14 +7140,14 @@ function apLlenarFiltroCat(){ const sel=$('#prod-cat-filtro'); if(!sel) return; 
   const bp=$('#bp-cat'); if(bp){ const bcur=bp.value; bp.innerHTML='<option value="">Todas</option>'+cats.map(c=>`<option value="${esc(c)}">${esc(c)}</option>`).join(''); if(cats.includes(bcur)) bp.value=bcur; }
 }
 // Sube/baja el precio de una categoría (o todas) un % — redondea al entero.
-function bulkPrecio(signo){
+async function bulkPrecio(signo){
   const cat=($('#bp-cat')&&$('#bp-cat').value)||'';
   const pct=Number($('#bp-pct')&&$('#bp-pct').value);
   if(!pct||pct<=0){ showToast('⚠️ Escribe un % mayor que 0'); return; }
   const factor=1+(signo*pct/100);
   const objetivo=PRODUCTOS.filter(p=>!cat||p.categoria===cat);
   if(!objetivo.length){ showToast('Sin productos en esa categoría'); return; }
-  if(!confirm((signo>0?'Subir':'Bajar')+' '+pct+'% el precio de '+objetivo.length+' producto(s)'+(cat?(' en '+cat):'')+'?')) return;
+  if(!(await window.tmConfirm({title:(signo>0?'Subir precios ':'Bajar precios ')+pct+'%', message:(signo>0?'Subir':'Bajar')+' '+pct+'% el precio de '+objetivo.length+' producto(s)'+(cat?(' en '+cat):'')+'?', icon:'💲', okText:(signo>0?'Subir ':'Bajar ')+pct+'%', cancelText:'Cancelar', variant:'warn'}))) return;
   syncProductos();
   let n=0;
   objetivo.forEach(p=>{ const nuevo=Math.max(1, Math.round((Number(p.precioActual)||0)*factor)); if(nuevo!==Number(p.precioActual)){ p.precioActual=nuevo; if(typeof marcarProductoModificado==='function') try{ marcarProductoModificado(p.id); }catch(e){} n++; } });
@@ -7037,19 +7170,30 @@ function apSelBar(){
   bar.style.display = AP_SEL.size ? 'flex' : 'none';
   const c=$('#prod-bulk-count'); if(c) c.textContent = AP_SEL.size+' seleccionado'+(AP_SEL.size!==1?'s':'');
 }
-function apSelTgl(id){ id=String(id); if(AP_SEL.has(id)) AP_SEL.delete(id); else AP_SEL.add(id); apSelBar(); const cb=document.getElementById('apcb-'+id); if(cb) cb.checked=AP_SEL.has(id); }
+function apSelTgl(id){
+  id=String(id);
+  if(AP_SEL.has(id)) AP_SEL.delete(id); else AP_SEL.add(id);
+  apSelBar();
+  const cb=document.getElementById('apcb-'+id);
+  if(cb){
+    const on=AP_SEL.has(id);
+    cb.checked=on;
+    const card=cb.closest('.pcard');
+    if(card) card.classList.toggle('is-selected', on);
+  }
+}
 function apSelClear(){ AP_SEL.clear(); apSelBar(); renderProductos(); }
-function apBulkZero(){
+async function apBulkZero(){
   if(!AP_SEL.size) return;
   // Deja los productos AGOTADOS de cara al público con un clic; su hermano
   // apBulkDel sí preguntaba y este no, siendo más fácil de disparar sin querer.
-  if(!confirm('¿Marcar como AGOTADOS '+AP_SEL.size+' producto(s)?\n\nDejarán de poder comprarse en la tienda hasta que les pongas stock otra vez.')) return;
+  if(!(await window.tmConfirm({title:'Marcar productos agotados', message:'¿Marcar como AGOTADOS '+AP_SEL.size+' producto(s)?\n\nDejarán de poder comprarse en la tienda hasta que les pongas stock otra vez.', icon:'→0', okText:'Marcar agotados', cancelText:'Cancelar', variant:'warn'}))) return;
   let n=0; PRODUCTOS.forEach(p=>{ if(AP_SEL.has(String(p.id))){ p.stock=0; if(typeof marcarProductoModificado==='function') try{ marcarProductoModificado(p.id); }catch(e){} n++; } });
   apSaveProds(); apSelClear(); showToast('→0 '+n+' productos marcados agotados','Sincroniza para publicar');
 }
-function apBulkDel(){
+async function apBulkDel(){
   if(!AP_SEL.size) return;
-  if(!confirm('¿Eliminar '+AP_SEL.size+' producto(s) del catálogo?')) return;
+  if(!(await window.tmConfirm({title:'Eliminar productos', message:'¿Eliminar '+AP_SEL.size+' producto(s) del catálogo?', icon:'🗑️', okText:'Eliminar '+AP_SEL.size, cancelText:'Cancelar', variant:'danger'}))) return;
   const antes=PRODUCTOS.length;
   if(typeof marcarProductoEliminado==='function'){ AP_SEL.forEach(id=>{ try{ marcarProductoEliminado(id); }catch(e){} }); }
   PRODUCTOS = PRODUCTOS.filter(p=>!AP_SEL.has(String(p.id)));
@@ -7097,9 +7241,12 @@ function apCardHTML(p){
   const img = p.imagen ? `<img class="pcard-thumb" src="${esc(p.imagen)}" alt="" loading="lazy" onerror="this.onerror=null;this.src='/iconos/favicon-192.png';this.style.opacity='0.3'">` : `<div class="pcard-thumb" style="display:flex;align-items:center;justify-content:center;font-size:34px">${emojiCat(p.categoria)}</div>`;
   const off = (Number(p.descuento)>0) ? ` <span style="color:var(--red);font-size:12px">−${Math.round(p.descuento)}%</span>` : (Number(p.precioOriginal)>Number(p.precioActual) ? ` <span style="color:var(--red);font-size:12px">−${Math.round((p.precioOriginal-p.precioActual)/p.precioOriginal*100)}%</span>` : '');
   const comm = apComisionHTML(p);
-  return `<div class="pcard">
+  return `<div class="pcard${AP_SEL.has(id)?' is-selected':''}">
     <div class="pcard-h">
-      <input type="checkbox" class="pcard-cb" id="apcb-${id}" ${AP_SEL.has(id)?'checked':''} onchange="apSelTgl('${id}')">
+      <label class="pcard-chk" title="Seleccionar producto">
+        <input type="checkbox" class="pcard-cb" id="apcb-${id}" ${AP_SEL.has(id)?'checked':''} onchange="apSelTgl('${id}')">
+        <span class="pcard-chk-ui" aria-hidden="true"></span>
+      </label>
       ${img}
       <div class="pcard-info">
         <div class="pcard-nm">${esc(p.nombre||'')}${p.masVendido?' 🔥':''}</div>
@@ -7275,7 +7422,7 @@ window.tmGuardarCampoProducto=function(id,campo,valor){
   return true;
 };
 function apFav(id){ const p=apFind(id); if(!p) return; p.masVendido=!p.masVendido; if(typeof marcarProductoModificado==='function') try{ marcarProductoModificado(id); }catch(e){} apSaveProds(); renderProductos(); showToast(p.masVendido?'⭐ Destacado en Más Vendidos':'Quitado de Más Vendidos'); }
-function apDel(id){ const p=apFind(id); if(!p) return; if(!confirm('¿Eliminar "'+(p.nombre||'')+'"? Esto lo quita del catálogo al sincronizar.')) return; if(typeof marcarProductoEliminado==='function') try{ marcarProductoEliminado(id); }catch(e){}
+async function apDel(id){ const p=apFind(id); if(!p) return; if(!(await window.tmConfirm({title:'Eliminar producto', message:'¿Eliminar "'+(p.nombre||'')+'"?\n\nEsto lo quita del catálogo al sincronizar.', icon:'🗑️', okText:'Eliminar', cancelText:'Cancelar', variant:'danger'}))) return; if(typeof marcarProductoEliminado==='function') try{ marcarProductoEliminado(id); }catch(e){}
   // Las fotos del producto borrado quedarían en imagenes/ para siempre. Se
   // listan ANTES de sacarlo del array, porque imagenEnUso() lo consulta.
   const _fotos=[...new Set([].concat(Array.isArray(p.imagenes)?p.imagenes:[], p.imagen||[], p.imagenSecundaria||[]).filter(Boolean))];
@@ -7541,7 +7688,7 @@ function _renderPeditFotos(){
     const esPrincipal = (i===0);
     return `<div data-pedit-idx="${i}" style="position:relative;width:72px;height:72px;border-radius:8px;overflow:hidden;border:2px solid ${esPrincipal?'var(--gold)':'rgba(255,255,255,0.15)'};background:#000;cursor:pointer" title="${esPrincipal?'Foto principal (click para ver opciones)':'Click para hacer principal'}">
       <img src="${safe}" alt="foto ${i+1}" style="width:100%;height:100%;object-fit:cover;pointer-events:none" loading="lazy" onerror="this.style.display='none'">
-      ${esPrincipal?'<span style="position:absolute;top:2px;left:2px;background:var(--gold);color:#000;font-size:9px;font-weight:800;padding:1px 5px;border-radius:3px;pointer-events:none">⭐ PRAL</span>':''}
+      ${esPrincipal?'<span style="position:absolute;top:2px;left:2px;background:var(--gold);color:#000;font-size:11px;font-weight:800;padding:1px 6px;border-radius:4px;pointer-events:none">⭐ PRAL</span>':''}
       <div data-action="quitar" data-idx="${i}" title="Quitar foto" style="position:absolute;top:2px;right:2px;width:22px;height:22px;border-radius:50%;background:rgba(0,0,0,0.8);color:#fff;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;cursor:pointer;user-select:none;line-height:1">✕</div>
     </div>`;
   }).join('');
@@ -7926,9 +8073,9 @@ function catEmoji(nm){
   renderCategorias(); renderProductos();
   showToast('😀 Emoji cambiado','Se guarda solo en la tienda en unos segundos');
 }
-function catBorrar(nm){
+async function catBorrar(nm){
   const n=PRODUCTOS.filter(p=>norm(p.categoria)===norm(nm)).length;
-  if(!confirm('¿Borrar la categoría "'+nm+'"?'+(n?(' Tiene '+n+' producto(s), quedarán sin categoría.'):''))) return;
+  if(!(await window.tmConfirm({title:'Borrar categoría', message:'¿Borrar la categoría "'+nm+'"?'+(n?('\n\nTiene '+n+' producto(s), quedarán sin categoría.'):''), icon:'🗑️', okText:'Borrar', cancelText:'Cancelar', variant:'danger'}))) return;
   const names=catNombres().filter(c=>c!==nm);
   const ic=Object.assign({},(CATEGORIAS&&CATEGORIAS.iconos)||{}); delete ic[nm];
   _saveCats(names, ic);
@@ -7951,8 +8098,8 @@ function subRenombrar(cat, s){
   renderCategorias(); catSelectsRefrescar();
   showToast('✏️ Subcategoría renombrada','Pulsa "🔄 Actualizar tienda" en 📦 Productos para publicar');
 }
-function subBorrar(cat, s){
-  if(!confirm('¿Borrar la subcategoría "'+s+'"?')) return;
+async function subBorrar(cat, s){
+  if(!(await window.tmConfirm({title:'Borrar subcategoría', message:'¿Borrar la subcategoría "'+s+'"?', icon:'🗑️', okText:'Borrar', cancelText:'Cancelar', variant:'danger'}))) return;
   let map; try{ map=JSON.parse(localStorage.getItem('subcategorias')||'{}'); }catch(e){ map={}; }
   if(map[cat]) map[cat]=map[cat].filter(x=>x!==s);
   localStorage.setItem('subcategorias',JSON.stringify(map)); SUBCATS=map;
@@ -8352,7 +8499,7 @@ function _almPayload(nombre,direccion,ubicacion,esMoto,vendedor,telefonoVendedor
 
 async function almBorrar(id, nombre){
  const enUso=PRODUCTOS.filter(p=>p.almacenId===id).length;
- if(!confirm('¿Borrar el almacén "'+nombre+'"?'+(enUso?(' '+enUso+' producto(s) quedarán sin almacén asignado.'):''))) return;
+ if(!(await window.tmConfirm({title:'Borrar almacén', message:'¿Borrar el almacén "'+nombre+'"?'+(enUso?('\n\n'+enUso+' producto(s) quedarán sin almacén asignado o podrás moverlos a otro.'):''), icon:'🏭', okText:'Continuar', cancelText:'Cancelar', variant:'danger'}))) return;
  var destino='';
  if(enUso){
   var _viejo=document.getElementById('almborrar-modal'); if(_viejo) _viejo.remove();
@@ -8504,28 +8651,34 @@ function renderAlmacen(){
   const countFor = id => PRODUCTOS.filter(p=>p.almacenId===id).length;
   box.innerHTML = ids.map(id=>{ const a=ALMACENES[id]||{};
     const disponibles=almProductosDisponibles(id);
-    const prodListHtml = disponibles.length ? disponibles.map(p=>`<label style="display:flex;align-items:center;gap:8px;padding:6px 4px;font-size:12px;color:#fff;cursor:pointer"><input type="checkbox" ${p.almacenId===id?'checked':''} onchange="almProductoToggle('${id}','${esc(String(p.id))}',this.checked)" style="width:15px;height:15px;accent-color:var(--o);flex-shrink:0"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(p.nombre)}</span></label>`).join('')
-      : '<div style="font-size:12px;color:var(--muted);padding:6px 4px">Todos tus productos ya están asignados a otros almacenes.</div>';
-    return `<div style="padding:11px 14px;background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:10px;margin-bottom:6px">
-      <div style="display:flex;align-items:center;gap:10px">
-        <div style="font-size:22px;width:38px;height:38px;background:rgba(255,255,255,0.05);border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0">🏭</div>
-        <div style="flex:1;min-width:0">
-          <div style="font-size:13px;font-weight:700;color:#fff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(a.nombre||'—')}${a.esMoto?' 🏍️ moto':''}</div>
-          <div style="font-size:11px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(a.direccion||'')}${a.ubicacion?' · <a href="'+esc(a.ubicacion)+'" target="_blank" rel="noopener" style="color:var(--o)">Ver ubicación</a>':''}</div>
-          ${(a.horarioLV||a.horarioSD)? '<div style="font-size:11px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">🕐 L–V: '+esc(a.horarioLV||'—')+' · S–D: '+esc(a.horarioSD||'—')+'</div>' : ''}
+    const prodListHtml = disponibles.length ? disponibles.map(p=>`<label class="tm-sel-row${p.almacenId===id?' is-selected':''}">
+        <input type="checkbox" class="tm-sel-chk" ${p.almacenId===id?'checked':''} onchange="almProductoToggle('${id}','${esc(String(p.id))}',this.checked)">
+        <span class="tm-sel-chk-ui" aria-hidden="true"></span>
+        <span class="tm-sel-name">${esc(p.nombre)}</span>
+      </label>`).join('')
+      : '<div style="font-size:12.5px;color:var(--muted);padding:8px 4px">Todos tus productos ya están asignados a otros almacenes.</div>';
+    return `<div class="tm-alm-card">
+      <div class="tm-alm-head">
+        <div class="tm-alm-ico">🏭</div>
+        <div class="tm-alm-info">
+          <div class="tm-alm-name">${esc(a.nombre||'—')}${a.esMoto?' 🏍️ moto':''}</div>
+          <div class="tm-alm-meta">${esc(a.direccion||'')}${a.ubicacion?' · <a href="'+esc(a.ubicacion)+'" target="_blank" rel="noopener">Ver ubicación</a>':''}</div>
+          ${(a.horarioLV||a.horarioSD)? '<div class="tm-alm-meta">🕐 L–V: '+esc(a.horarioLV||'—')+' · S–D: '+esc(a.horarioSD||'—')+'</div>' : ''}
         </div>
-        <span style="font-size:10px;padding:3px 8px;border-radius:8px;background:rgba(var(--o-rgb),0.12);color:var(--o);font-weight:700;flex-shrink:0">${countFor(id)} prod.</span>
-        <button class="pico edit" style="width:36px;height:36px;font-size:16px" title="Editar" onclick="almRenombrar('${id}')">✏️</button>
-        <button class="pico del" style="width:36px;height:36px;font-size:16px" title="Borrar" onclick="almBorrar('${id}','${esc(a.nombre||'').replace(/'/g,"\\'")}')">🗑️</button>
+        <div class="tm-alm-acts">
+          <span class="tm-alm-badge">${countFor(id)} prod.</span>
+          <button class="pico edit" style="width:38px;height:38px;font-size:16px" title="Editar" onclick="almRenombrar('${id}')">✏️</button>
+          <button class="pico del" style="width:38px;height:38px;font-size:16px" title="Borrar" onclick="almBorrar('${id}','${esc(a.nombre||'').replace(/'/g,"\\'")}')">🗑️</button>
+        </div>
       </div>
-      <div style="display:flex;gap:8px;margin-top:10px">
-        <button class="btn btn-ghost" style="flex:1;padding:6px 10px;font-size:11.5px" onclick="almCompartir('${id}','direccion')">📤 Compartir dirección</button>
-        <button class="btn btn-ghost" style="flex:1;padding:6px 10px;font-size:11.5px" onclick="almCompartir('${id}','ubicacion')">📍 Compartir ubicación</button>
+      <div class="tm-alm-share">
+        <button class="btn btn-ghost" onclick="almCompartir('${id}','direccion')">📤 Compartir dirección</button>
+        <button class="btn btn-ghost" onclick="almCompartir('${id}','ubicacion')">📍 Compartir ubicación</button>
       </div>
       <details style="margin-top:10px" ${ALM_OPEN.has(id)?'open':''} ontoggle="almToggleOpen('${id}', this.open)">
-        <summary style="cursor:pointer;font-size:12px;font-weight:700;color:var(--o)">📦 Elegir productos de este almacén</summary>
-        <div data-alm-scroll="${id}" onscroll="window.ALM_SCROLL['${id}']=this.scrollTop" style="max-height:240px;overflow:auto;margin-top:8px;padding-top:8px;border-top:1px solid var(--border)">${prodListHtml}</div>
-        <button class="btn btn-primary" style="width:100%;margin-top:8px;justify-content:center" onclick="almCerrarLista('${id}')">✅ Listo</button>
+        <summary style="cursor:pointer;font-size:12.5px;font-weight:700;color:var(--o);padding:6px 0">📦 Elegir productos de este almacén</summary>
+        <div class="tm-alm-list-scroll" data-alm-scroll="${id}" onscroll="window.ALM_SCROLL['${id}']=this.scrollTop">${prodListHtml}</div>
+        <button class="btn btn-primary" style="width:100%;margin-top:8px;justify-content:center;min-height:42px" onclick="almCerrarLista('${id}')">✅ Listo</button>
       </details>
     </div>`;
   }).join('');
@@ -10391,10 +10544,10 @@ function renderVentas(){
   listaEl.innerHTML = ult.length ? `<div class="vh-list">${ult.map(renderFilaVenta).join('')}</div>` : `<div class="empty"><div class="ico">🧾</div>${hayFiltro?'Ninguna venta coincide con el filtro.':'Sin ventas registradas en este dispositivo.<br><small>Las ventas se guardan al usar "Registrar venta" en el admin.</small>'}</div>`;
 }
 // Anular una venta: la borra (local + Firebase) y DEVUELVE el stock descontado.
-function ventaAnular(id){
+async function ventaAnular(id){
   const v=VENTAS.find(x=>String(x.id)===String(id));
   if(!v){ showToast('No encontré esa venta'); return; }
-  if(!confirm('¿Anular esta venta de '+dosMonedas(ventaTotales(v))+'? Se devolverá el stock al inventario.')) return;
+  if(!(await window.tmConfirm({title:'Anular venta', message:'¿Anular esta venta de '+dosMonedas(ventaTotales(v))+'?\n\nSe devolverá el stock al inventario.', icon:'↩️', okText:'Anular venta', cancelText:'Volver', variant:'danger'}))) return;
   // Devolver stock de cada ítem
   syncProductos();
   const items=(v.productos||v.items||[]);
@@ -10486,16 +10639,16 @@ function _anPintarDonutCat(){
   }).join('');
   const leyenda=entries.map(([c,n],i)=>`<div style="display:flex;align-items:center;gap:8px;font-size:12px;margin-bottom:6px;min-width:0">
       <span style="width:10px;height:10px;border-radius:3px;background:${COLS[i%COLS.length]};flex-shrink:0"></span>
-      <span style="flex:1;min-width:0;color:#fff;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(c)}</span>
+      <span class="tm-clamp2" style="flex:1;min-width:0;color:#fff;font-weight:600">${esc(c)}</span>
       <span style="color:var(--muted);font-weight:700;flex-shrink:0">${n}</span>
-      <span style="color:var(--muted);font-size:10.5px;min-width:34px;text-align:right;flex-shrink:0">${Math.round(n/totalN*100)}%</span>
+      <span style="color:var(--muted);font-size:11px;min-width:34px;text-align:right;flex-shrink:0">${Math.round(n/totalN*100)}%</span>
     </div>`).join('');
   const catEl = $('#an-cat');
   if(catEl) catEl.innerHTML=`<div class="an-cat-wrap">
       <div class="an-cat-donut">
         <svg viewBox="0 0 120 120" style="width:100%;height:100%">${segs}</svg>
         <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none">
-          <b style="font-size:22px;color:#fff">${totalN}</b><span style="font-size:10px;color:var(--muted)">productos</span>
+          <b style="font-size:22px;color:#fff">${totalN}</b><span style="font-size:11px;color:var(--muted)">productos</span>
         </div>
       </div>
       <div class="an-cat-legend">${leyenda}</div>
@@ -10787,10 +10940,10 @@ async function cargarAnalyticsAvanzado(seccion, force){
       const col=conv>=10?'#25d366':conv>=5?'#c9a96e':'#e74c3c';
       const pct=Math.min(100, Math.round(totalW/totalV*100));
       boxes.funnel.innerHTML=`<div class="an-funnel-row">
-        <div class="an-funnel-stat"><div style="font-size:18px;font-weight:800;color:#c9a96e">${totalV}</div><div style="font-size:10px;color:var(--muted)">👁 Vistas</div></div>
+        <div class="an-funnel-stat"><div style="font-size:18px;font-weight:800;color:#c9a96e">${totalV}</div><div style="font-size:11px;color:var(--muted)">👁 Vistas</div></div>
         <div class="an-funnel-bar"><div style="height:7px;background:rgba(255,255,255,.08);border-radius:4px;overflow:hidden"><div style="height:100%;width:${pct}%;background:${col};border-radius:4px"></div></div>
-          <div style="text-align:center;margin-top:4px;font-size:10.5px;color:var(--muted)">${Math.max(0,totalV-totalW)} sin pedido · <b style="color:${col}">${conv}% conv.</b></div></div>
-        <div class="an-funnel-stat"><div style="font-size:18px;font-weight:800;color:#25d366">${totalW}</div><div style="font-size:10px;color:var(--muted)">💬 WA</div></div>
+          <div style="text-align:center;margin-top:4px;font-size:11px;color:var(--muted)">${Math.max(0,totalV-totalW)} sin pedido · <b style="color:${col}">${conv}% conv.</b></div></div>
+        <div class="an-funnel-stat"><div style="font-size:18px;font-weight:800;color:#25d366">${totalW}</div><div style="font-size:11px;color:var(--muted)">💬 WA</div></div>
       </div>`;
     }
   }
@@ -10798,9 +10951,9 @@ async function cargarAnalyticsAvanzado(seccion, force){
   if(boxes.op && quiere('op')){
     const op=Object.entries(vistas).filter(([id,v])=>v>=3 && !whatsapp[id]).sort((a,b)=>b[1]-a[1]).slice(0,6)
       .map(([id,v])=>{ const p=PRODUCTOS.find(x=>String(x.id)===String(id)); return {v,nombre:p?p.nombre:('#'+id)}; });
-    boxes.op.innerHTML = op.length ? op.map(o=>`<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 0;border-top:1px solid var(--border);min-width:0">
-        <span style="flex:1;min-width:0;font-size:12px;color:#fff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(o.nombre)}</span>
-        <span style="flex-shrink:0;font-size:11px;color:#e67e22;background:rgba(230,126,34,.15);padding:2px 8px;border-radius:10px;white-space:nowrap">${o.v}v · 0 ped.</span>
+    boxes.op.innerHTML = op.length ? op.map(o=>`<div class="tm-inline-row-sm" style="justify-content:space-between">
+        <span class="tm-clamp2" style="flex:1;min-width:0;font-size:12.5px;color:#fff">${esc(o.nombre)}</span>
+        <span style="flex-shrink:0;font-size:11px;color:#e67e22;background:rgba(230,126,34,.15);padding:3px 9px;border-radius:10px;white-space:nowrap">${o.v}v · 0 ped.</span>
       </div>`).join('') : '<div class="empty" style="padding:16px"><div class="ico">✅</div><small>Sin oportunidades pendientes por ahora.</small></div>';
   }
 
@@ -10810,13 +10963,13 @@ async function cargarAnalyticsAvanzado(seccion, force){
       .sort((a,b)=>b.v-a.v).slice(0,8);
     boxes.rep.innerHTML = bajos.length ? bajos.map(({p,v,w})=>{
       const col=Number(p.stock)===1?'#e74c3c':'#f39c12';
-      return `<div style="display:flex;align-items:center;gap:10px;padding:7px 0;border-top:1px solid var(--border);min-width:0">
-        <div style="width:32px;height:32px;border-radius:6px;overflow:hidden;flex-shrink:0;background:#111">
+      return `<div class="tm-inline-row-sm">
+        <div style="width:34px;height:34px;border-radius:7px;overflow:hidden;flex-shrink:0;background:#111">
           <img src="${esc(p.imagen||'')}" style="width:100%;height:100%;object-fit:cover" onerror="this.style.display='none'" loading="lazy">
         </div>
         <div style="flex:1;min-width:0">
-          <div style="font-size:12px;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(p.nombre||'')}</div>
-          <div style="font-size:10.5px;color:var(--muted)">👁 ${v}v · 💬 ${w}wa · ${moneyP(p)}</div>
+          <div class="tm-clamp2" style="font-size:12.5px;color:#fff">${esc(p.nombre||'')}</div>
+          <div style="font-size:11px;color:var(--muted);margin-top:2px">👁 ${v}v · 💬 ${w}wa · ${moneyP(p)}</div>
         </div>
         <div style="font-size:20px;font-weight:800;color:${col};flex-shrink:0">${p.stock}</div>
       </div>`;
@@ -10834,7 +10987,7 @@ async function cargarAnalyticsAvanzado(seccion, force){
     else{
       const max=top[0][1];
       boxes.bus.innerHTML=top.map(([term,cnt])=>`<div style="margin-bottom:9px;min-width:0">
-        <div style="display:flex;justify-content:space-between;gap:8px;font-size:11.5px;margin-bottom:3px;min-width:0"><span style="flex:1;min-width:0;color:#fff;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(term)}</span><b style="color:#c9a96e;flex-shrink:0">${cnt}</b></div>
+        <div style="display:flex;justify-content:space-between;gap:8px;font-size:12px;margin-bottom:3px;min-width:0"><span class="tm-clamp2" style="flex:1;min-width:0;color:#fff;font-weight:600">${esc(term)}</span><b style="color:#c9a96e;flex-shrink:0">${cnt}</b></div>
         <div style="height:8px;border-radius:6px;background:rgba(255,255,255,.06);overflow:hidden"><div style="height:100%;width:${Math.round(cnt/max*100)}%;background:linear-gradient(90deg,#C9A96E,#e8c88a);border-radius:6px"></div></div>
       </div>`).join('');
     }
@@ -10878,7 +11031,7 @@ function _anRenderSubs(suscriptores,tokensData){
     const fbKey=esc(t._fbKey||''), fp=esc(t.fingerprint||''), tok=esc(t.token||'');
     return `<div style="display:flex;align-items:center;gap:10px;padding:7px 0;border-top:1px solid var(--border)">
       <div style="width:30px;height:30px;border-radius:50%;background:rgba(79,195,247,.1);display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0">${icon}</div>
-      <div style="flex:1;min-width:0"><div style="font-size:12px;color:#fff;font-weight:600">${esc(tipo)}</div><div style="font-size:10.5px;color:var(--muted)">${fecha}</div></div>
+      <div style="flex:1;min-width:0"><div style="font-size:12.5px;color:#fff;font-weight:600">${esc(tipo)}</div><div style="font-size:11px;color:var(--muted)">${fecha}</div></div>
       <button class="btn btn-ghost" style="padding:3px 8px;font-size:11px;color:#e74c3c" onclick="anSubsBorrarUno('${fbKey}','${fp}','${tok}')">🗑</button>
     </div>`;
   }).join('');
@@ -11488,7 +11641,7 @@ async function resenaBorrar(pid,k,btn){
   const card=btn&&btn.closest?btn.closest('.rev-card'):null;
   const quien=card?((card.querySelector('.rev-name')||{}).textContent||''):'';
   const txt=card?((card.querySelector('.rev-text')||{}).textContent||''):'';
-  if(!confirm('¿Borrar la reseña de '+(quien||'este cliente')+'?'+(txt?'\n\n«'+txt.slice(0,120)+(txt.length>120?'…':'')+'»':'')+'\n\nNo se puede deshacer.')) return;
+  if(!(await window.tmConfirm({title:'Borrar reseña', message:'¿Borrar la reseña de '+(quien||'este cliente')+'?'+(txt?'\n\n«'+txt.slice(0,120)+(txt.length>120?'…':'')+'»':'')+'\n\nNo se puede deshacer.', icon:'🗑️', okText:'Borrar reseña', cancelText:'Cancelar', variant:'danger'}))) return;
   if(btn){ btn.disabled=true; btn.textContent='Borrando…'; }
   if(typeof TMAuth==='undefined'||!TMAuth.fetchPrivado){ showToast('⚠️ No se pudo borrar','El panel no cargó la cuenta del dueño'); if(btn){ btn.disabled=false; btn.textContent='🗑️ Borrar'; } return; }
   const r=await TMAuth.fetchPrivado('/resenas/'+pid+'/'+k+'.json',{method:'DELETE'});
@@ -11642,8 +11795,8 @@ async function avisoManualAgregar(){
   }catch(e){ showToast('❌ No se pudo agregar', e.message||''); }
 }
 // Vaciar la lista de espera de un producto (tras avisar a todos)
-function avisoLimpiar(pid, nombre){
-  if(!confirm('¿Vaciar la lista de espera de "'+nombre+'"? Úsalo cuando ya avisaste a todos.')) return;
+async function avisoLimpiar(pid, nombre){
+  if(!(await window.tmConfirm({title:'Vaciar lista de espera', message:'¿Vaciar la lista de espera de "'+nombre+'"?\n\nÚsalo cuando ya avisaste a todos.', icon:'🔔', okText:'Vaciar lista', cancelText:'Cancelar', variant:'warn'}))) return;
   const base = rtdbBase();
   // Uno a uno: la regla solo concede escritura en el hijo $tokenId, así que
   // borrar el nodo del producto devolvía 403 y la lista seguía intacta —
@@ -11781,19 +11934,25 @@ function wzRenderLista(){
     const d=(typeof tmDiasSinPublicar==='function')?tmDiasSinPublicar(p.id):null;
     // Se enseña cuánto lleva sin publicarse: es el dato que decide a cuál le
     // toca hoy, y hasta ahora no estaba en ninguna parte.
-    const hace = d===null ? '<span style="color:var(--red)">nunca</span>'
-               : (d===0 ? 'hoy' : ('hace '+d+' d'));
-    const sinStock = !Number(p.stock) ? ' · <span style="color:var(--red)">agotado</span>' : '';
-    return `<label style="display:flex;gap:10px;align-items:center;padding:7px 4px;cursor:pointer;border-bottom:1px solid var(--border)">
-      <input type="checkbox" value="${id}" ${WZ_SEL.has(String(p.id))?'checked':''} onchange="wzToggle('${id}',this.checked)">
-      <span style="flex:1;font-size:12.5px;color:var(--text)">${esc(p.nombre||'')}</span>
-      <span style="font-size:11.5px;color:var(--muted);white-space:nowrap">${hace}${sinStock}</span>
+    const hace = d===null ? '<span class="tm-sel-pill is-danger">nunca</span>'
+               : (d===0 ? '<span class="tm-sel-pill is-ok">hoy</span>' : ('<span class="tm-sel-pill'+(d>=21?' is-warn':'')+'">hace '+d+' d</span>'));
+    const sinStock = !Number(p.stock) ? '<span class="tm-sel-pill is-danger">agotado</span>' : '';
+    const sel = WZ_SEL.has(String(p.id));
+    return `<label class="tm-sel-row${sel?' is-selected':''}">
+      <input type="checkbox" class="tm-sel-chk" value="${id}" ${sel?'checked':''} onchange="wzToggle('${id}',this.checked,this)">
+      <span class="tm-sel-chk-ui" aria-hidden="true"></span>
+      <span class="tm-sel-name">${esc(p.nombre||'')}</span>
+      <span class="tm-sel-meta">${hace}${sinStock}</span>
     </label>`;
   }).join('');
   wzActualizarCuenta();
 }
 
-function wzToggle(id, on){ if(on) WZ_SEL.add(String(id)); else WZ_SEL.delete(String(id)); wzActualizarCuenta(); wzRenderSalida(); }
+function wzToggle(id, on, el){
+  if(on) WZ_SEL.add(String(id)); else WZ_SEL.delete(String(id));
+  if(el && el.closest){ const row=el.closest('.tm-sel-row'); if(row) row.classList.toggle('is-selected', !!on); }
+  wzActualizarCuenta(); wzRenderSalida();
+}
 function wzLimpiar(){ WZ_SEL=new Set(); wzRenderLista(); wzRenderSalida(); }
 function wzSoloConStock(){
   WZ_SEL=new Set(_wzProductos().filter(p=>Number(p.stock)>0).map(p=>String(p.id)));
@@ -12007,9 +12166,9 @@ function plDuplicar(id){
   const t=tmPlantillas().find(x=>x.id===id); if(!t) return;
   PL_EDIT={ id:'', nombre:t.nombre+' (copia)', red:t.red, texto:t.texto }; plRenderEditor();
 }
-function plBorrar(id){
+async function plBorrar(id){
   const t=tmPlantillas().find(x=>x.id===id); if(!t) return;
-  if(!confirm('¿Borrar la plantilla "'+t.nombre+'"?')) return;
+  if(!(await window.tmConfirm({title:'Borrar plantilla', message:'¿Borrar la plantilla "'+t.nombre+'"?', icon:'🗑️', okText:'Borrar', cancelText:'Cancelar', variant:'danger'}))) return;
   tmBorrarPlantilla(id); showToast('🗑 Plantilla borrada'); plRender();
 }
 function plCerrarEditor(){ PL_EDIT=null; plRenderEditor(); }
@@ -12122,7 +12281,7 @@ function pubHistorialHTML(){
           conStock.slice(0,5).map(p=>{
             const d=tmDiasSinPublicar(p.id);
             return `<div style="display:flex;gap:10px;align-items:center;font-size:12.5px">
-              <span style="flex:1;color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(p.nombre||'')}</span>
+              <span class="tm-clamp2" style="flex:1;color:var(--text)">${esc(p.nombre||'')}</span>
               <span style="color:var(--muted);white-space:nowrap">${d===null?'nunca':(d+' días')}</span>
             </div>`;
           }).join('')}</div>
@@ -12454,7 +12613,7 @@ function pubCompartirHTML(){
     <div id="listaGruposFB" style="display:flex;flex-direction:column;gap:10px"></div>
     <button type="button" class="btn btn-ghost" style="width:100%;margin-top:10px;justify-content:center" onclick="gfbAbrirAlta()">+ Agregar grupos</button>
     <!-- Los grupos se guardan solos en el repositorio. Si no llegaron, hay que poder verlo. -->
-    <p id="pub-grupos-estado" style="font-size:10.5px;color:var(--muted);margin:8px 0 0;text-align:center">${typeof tmGruposEstadoTexto==='function'?esc(tmGruposEstadoTexto()):''}</p>
+    <p id="pub-grupos-estado" style="font-size:11px;color:var(--muted);margin:8px 0 0;text-align:center">${typeof tmGruposEstadoTexto==='function'?esc(tmGruposEstadoTexto()):''}</p>
   </div>
   <div class="section">
     <h3>📲 Compartir por producto</h3>
@@ -12469,7 +12628,7 @@ function pubCompartirHTML(){
     <div id="pub-share-list" style="display:flex;flex-direction:column;gap:10px;margin-top:12px"></div>
     <!-- Lo publicado se guarda en el repositorio para que te siga entre
          teléfonos. Si no llegó, hay que poder verlo. -->
-    <p id="pub-publog" style="font-size:10.5px;color:var(--muted);margin:10px 0 0;text-align:center"></p>
+    <p id="pub-publog" style="font-size:11px;color:var(--muted);margin:10px 0 0;text-align:center"></p>
   </div>`;
 }
 function pubRenderShareList(){
@@ -13603,7 +13762,11 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&
 const data=()=>safeJson(KEY,{coupons:[],locations:['Habana','Santiago'],stock:{},ab:[],clients:[],shipments:[],scheduled:[],competitors:[],roles:[{name:'admin',perms:'todo'},{name:'editor',perms:'productos,ventas'}],totp:{enabled:false},changes:[]});
 const setData=d=>saveJson(KEY,d);
 function prods(){return Array.isArray(window.productos)?window.productos:safeJson('productos',[])}
-function toast(msg,type='success'){ if(typeof window.mostrarNotificacion==='function') window.mostrarNotificacion(msg,type); else alert(msg); }
+function toast(msg,type='success'){
+  if(typeof window.mostrarNotificacion==='function'){ window.mostrarNotificacion(msg,type); return; }
+  if(typeof window.tmToastFallback==='function'){ window.tmToastFallback(msg,type); return; }
+  console.log('[toast]', msg);
+}
 function dl(name,text,type='text/plain'){const b=new Blob([text],{type}); const a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download=name; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
 function csvCell(v){v=String(v??''); return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}
 // Sin esto, duplicar/rollback/importar CSV cambia productos locales pero el próximo
@@ -13752,6 +13915,128 @@ if('serviceWorker' in navigator){
         + '• Estás en modo <b>incógnito</b> o en un navegador que no es Chrome.', false);
     }
   }, 3000);
+})();
+</script>
+<script>
+// Diálogos propios oscuros (tmConfirm / tmChoice) y toast sin bloqueo (reemplazo de confirm()/alert())
+(function(){
+  'use strict';
+  var _toastTimer = null;
+  window.tmToastFallback = function(msg, type){
+    var el = document.getElementById('tm-fallback-toast');
+    if(!el){
+      el = document.createElement('div');
+      el.id = 'tm-fallback-toast';
+      el.className = 'tm-fallback-toast';
+      el.setAttribute('role', 'status');
+      el.setAttribute('aria-live', 'polite');
+      document.body.appendChild(el);
+    }
+    el.textContent = String(msg || '');
+    el.classList.toggle('is-error', type === 'error');
+    el.classList.add('is-show');
+    clearTimeout(_toastTimer);
+    _toastTimer = setTimeout(function(){ el.classList.remove('is-show'); }, 3200);
+  };
+
+  window.tmChoice = function(opts){
+    opts = opts || {};
+    var title = opts.title || 'Confirmar acción';
+    var message = opts.message || '';
+    var icon = opts.icon || '⚠️';
+    var buttons = Array.isArray(opts.buttons) && opts.buttons.length ? opts.buttons : [
+      { label: 'Cancelar', value: false, variant: 'ghost' },
+      { label: 'Aceptar', value: true, variant: 'primary' }
+    ];
+    var cancelValue = ('cancelValue' in opts) ? opts.cancelValue : null;
+    var variant = opts.variant || '';
+
+    return new Promise(function(resolve){
+      var prev = document.getElementById('tm-dlg-overlay');
+      if(prev) prev.remove();
+      var backdrop = document.createElement('div');
+      backdrop.id = 'tm-dlg-overlay';
+      backdrop.className = 'tm-dlg-backdrop';
+      backdrop.setAttribute('role', 'dialog');
+      backdrop.setAttribute('aria-modal', 'true');
+      backdrop.setAttribute('aria-labelledby', 'tm-dlg-title');
+
+      var card = document.createElement('div');
+      card.className = 'tm-dlg';
+
+      var head = document.createElement('div');
+      head.className = 'tm-dlg-head';
+      var ico = document.createElement('div');
+      ico.className = 'tm-dlg-ico' + (variant==='danger'?' is-danger':(variant==='warn'?' is-warn':''));
+      ico.textContent = icon;
+      ico.setAttribute('aria-hidden', 'true');
+      var ttl = document.createElement('h3');
+      ttl.id = 'tm-dlg-title';
+      ttl.className = 'tm-dlg-title';
+      ttl.textContent = title;
+      head.appendChild(ico);
+      head.appendChild(ttl);
+
+      var msg = document.createElement('p');
+      msg.className = 'tm-dlg-msg';
+      msg.textContent = message;
+
+      var acts = document.createElement('div');
+      acts.className = 'tm-dlg-actions' + (buttons.length === 2 ? ' is-pair' : '');
+
+      var done = false;
+      function close(val){
+        if(done) return;
+        done = true;
+        document.removeEventListener('keydown', onKey);
+        backdrop.classList.remove('is-open');
+        setTimeout(function(){ if(backdrop.parentNode) backdrop.remove(); }, 160);
+        resolve(val);
+      }
+      function onKey(ev){
+        if(ev.key === 'Escape'){ ev.preventDefault(); close(cancelValue); }
+      }
+
+      buttons.forEach(function(b){
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'tm-dlg-btn' + (b.variant && b.variant !== 'ghost' ? (' is-' + b.variant) : '');
+        btn.textContent = b.label;
+        btn.addEventListener('click', function(){ close(b.value); });
+        acts.appendChild(btn);
+      });
+
+      card.appendChild(head);
+      if(message) card.appendChild(msg);
+      card.appendChild(acts);
+      backdrop.appendChild(card);
+      backdrop.addEventListener('click', function(ev){ if(ev.target === backdrop) close(cancelValue); });
+      document.addEventListener('keydown', onKey);
+      document.body.appendChild(backdrop);
+      requestAnimationFrame(function(){
+        backdrop.classList.add('is-open');
+        var lastBtn = acts.querySelector('button:last-child');
+        if(lastBtn) try{ lastBtn.focus({preventScroll:true}); }catch(e){}
+      });
+    });
+  };
+
+  window.tmConfirm = function(opts){
+    if(typeof opts === 'string') opts = { message: opts };
+    opts = opts || {};
+    var variant = opts.variant || 'primary';
+    return window.tmChoice({
+      title: opts.title || 'Confirmar acción',
+      message: opts.message || '',
+      icon: opts.icon || (variant==='danger'?'🗑️':(variant==='warn'?'⚠️':'❓')),
+      variant: variant,
+      cancelValue: false,
+      buttons: [
+        { label: opts.cancelText || 'Cancelar', value: false, variant: 'ghost' },
+        { label: opts.okText || 'Confirmar', value: true, variant: variant }
+      ]
+    }).then(Boolean);
+  };
 })();
 </script>
 <script>
