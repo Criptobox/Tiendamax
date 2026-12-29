@@ -309,8 +309,8 @@ try{var _piel=localStorage.getItem('tm_piel');
   .prod-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:14px; }
   .prod-card { background:var(--card); border:1px solid var(--border); border-radius:12px; overflow:hidden; transition:all 0.2s; cursor:pointer; }
   .prod-card:hover { transform:translateY(-2px); border-color:rgba(var(--o-rgb),0.3); }
-  .prod-img { aspect-ratio:1; background:rgba(255,255,255,0.04); display:flex; align-items:center; justify-content:center; font-size:48px; overflow:hidden; }
-  .prod-img img { width:100%; height:100%; object-fit:cover; }
+  .prod-img { aspect-ratio:1; background:#fff; display:flex; align-items:center; justify-content:center; font-size:48px; overflow:hidden; }
+  .prod-img img { width:100%; height:100%; object-fit:contain; }
   .prod-body { padding:12px; }
   .prod-cat { font-size:9px; color:var(--muted); text-transform:uppercase; letter-spacing:0.5px; margin-bottom:4px; }
   .prod-nm { font-size:13px; font-weight:700; color:#fff; margin-bottom:8px; min-height:34px; }
@@ -324,7 +324,7 @@ try{var _piel=localStorage.getItem('tm_piel');
   .pcard { background:rgba(255,255,255,0.035); border:1px solid var(--border); border-radius:16px; padding:11px 12px; }
   .pcard-h { display:flex; gap:10px; align-items:flex-start; }
   .pcard-cb { width:22px; height:22px; accent-color:var(--o); flex-shrink:0; cursor:pointer; border-radius:6px; }
-  .pcard-thumb { width:58px; height:58px; object-fit:cover; border-radius:11px; flex-shrink:0; background:rgba(255,255,255,0.05); }
+  .pcard-thumb { width:58px; height:58px; object-fit:contain; border-radius:11px; flex-shrink:0; background:#fff; border:1px solid rgba(255,255,255,0.12); }
   .pcard-info { flex:1; min-width:0; }
   /* El nombre entero, en dos líneas si hace falta: «Anker So…» no dice qué producto es. */
   .pcard-nm { font-size:14px; font-weight:800; color:#fff; line-height:1.3; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; margin-bottom:3px; }
@@ -348,8 +348,8 @@ try{var _piel=localStorage.getItem('tm_piel');
   .cmp-filas { margin-top:11px; display:flex; flex-direction:column; gap:7px; }
   .cmp-fila { display:flex; align-items:center; gap:10px; background:rgba(0,0,0,.22);
     border:1px solid rgba(255,255,255,.07); border-radius:11px; padding:8px 10px; }
-  .cmp-foto { width:38px; height:38px; border-radius:8px; object-fit:cover; flex:none;
-    background:rgba(255,255,255,.05); }
+  .cmp-foto { width:38px; height:38px; border-radius:8px; object-fit:contain; flex:none;
+    background:#fff; border:1px solid rgba(255,255,255,0.12); }
   /* minmax(0,·) y no 1fr: el nombre de un producto no parte, y con el mínimo
      automático la fila se estira más allá de la pantalla en vez de recortar. */
   .cmp-txt { flex:1; min-width:0; }
@@ -443,8 +443,8 @@ try{var _piel=localStorage.getItem('tm_piel');
   .vp-card.agotado .vp-thumb, .vp-card.agotado .vp-nm { opacity:.55; }
   .vp-card:disabled { cursor:not-allowed; }
   .vp-card:disabled .vp-mas { opacity:.45; }
-  .vp-thumb { width:46px; height:46px; object-fit:cover; border-radius:11px; flex-shrink:0;
-              background:rgba(255,255,255,0.05); }
+  .vp-thumb { width:46px; height:46px; object-fit:contain; border-radius:11px; flex-shrink:0;
+              background:#fff; border:1px solid rgba(255,255,255,0.12); }
   .vp-info { flex:1; min-width:0; }
   .vp-nm { font-size:13.5px; font-weight:700; color:#fff; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
   .vp-meta { font-size:12.5px; color:var(--muted); font-weight:600; margin-top:2px;
@@ -501,8 +501,8 @@ try{var _piel=localStorage.getItem('tm_piel');
   .stock-card.warn { border-left:4px solid var(--yellow); }
   .stock-card.ok { border-left:4px solid var(--green); }
   .sp-head { display:flex; align-items:center; gap:12px; margin-bottom:10px; }
-  .sp-thumb { width:38px; height:38px; background:rgba(255,255,255,0.05); border-radius:8px; display:flex; align-items:center; justify-content:center; font-size:18px; overflow:hidden; }
-  .sp-thumb img { width:100%; height:100%; object-fit:cover; }
+  .sp-thumb { width:38px; height:38px; background:#fff; border-radius:8px; display:flex; align-items:center; justify-content:center; font-size:18px; overflow:hidden; flex-shrink:0; }
+  .sp-thumb img { width:100%; height:100%; object-fit:contain; }
   .sp-name { font-size:13px; font-weight:700; color:#fff; }
   .sp-meta { font-size:10px; color:var(--muted); }
   .sp-status { padding:3px 9px; border-radius:20px; font-size:10px; font-weight:800; text-transform:uppercase; margin-left:auto; }
@@ -633,7 +633,7 @@ try{var _piel=localStorage.getItem('tm_piel');
   /* Publicar — compartir por producto */
   .pub-share-card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:12px; }
   .pub-share-top { display:flex; gap:12px; align-items:center; margin-bottom:11px; }
-  .pub-share-thumb { width:64px; height:64px; object-fit:cover; border-radius:11px; background:#222; flex-shrink:0; }
+  .pub-share-thumb { width:64px; height:64px; object-fit:contain; border-radius:11px; background:#fff; border:1px solid rgba(255,255,255,0.12); flex-shrink:0; }
   .pub-share-info { min-width:0; }
   .pub-share-info b { display:block; color:#fff; font-size:14px; line-height:1.25; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
   .pub-share-info small { color:var(--muted); font-size:11.5px; }
@@ -1529,7 +1529,7 @@ details.fdet>summary{cursor:pointer;font-size:12.5px;color:var(--muted);font-wei
 .cli-tj .btn{padding:6px 12px;font-size:12px;white-space:nowrap}
 .tj-tag{display:inline-block;margin-top:4px;padding:2px 8px;border-radius:999px;border:1px solid rgba(255,107,53,.4);background:rgba(255,107,53,.1);color:#FF8A5B;font-family:inherit;font-weight:700;font-size:11px;cursor:pointer;white-space:nowrap}
 </style>
-<link rel="stylesheet" href="/css/admin-theme.css?v=b7ecbfa1">
+<link rel="stylesheet" href="/css/admin-theme.css?v=b7ecbfa2">
 </head>
 <body>
 
@@ -1662,7 +1662,7 @@ details.fdet>summary{cursor:pointer;font-size:12.5px;color:var(--muted);font-wei
       </div>
 
       <div class="tm2-login-foot">
-        ¿Problemas para entrar? <a href="#">Contactar soporte</a>
+        ¿Problemas para entrar? <a href="https://wa.me/5354320170?text=Hola,%20tengo%20problemas%20para%20entrar%20al%20panel%20de%20TiendaMax." target="_blank" rel="noopener noreferrer">Contactar soporte</a>
       </div>
 
     </div>
@@ -2388,7 +2388,7 @@ details.fdet>summary{cursor:pointer;font-size:12.5px;color:var(--muted);font-wei
           .tar-sync{font-size:12px;color:var(--gray)}
           .tar-prod.off{opacity:.55}
           .tar-head{display:flex;align-items:center;gap:10px}
-          .tar-head img{width:46px;height:46px;border-radius:10px;object-fit:cover;background:#f5f3ef;flex:0 0 auto}
+          .tar-head img{width:46px;height:46px;border-radius:10px;object-fit:contain;background:#fff;border:1px solid rgba(255,255,255,0.12);flex:0 0 auto}
           .tar-head .tar-nom{flex:1;min-width:0}
           .tar-head .tar-nom b{display:block;font-size:14px}
           .tar-head .tar-nom small{color:var(--gray);font-size:12px}
@@ -2464,7 +2464,7 @@ details.fdet>summary{cursor:pointer;font-size:12.5px;color:var(--muted);font-wei
             <div class="form-group"><label class="form-label" for="combo-nombre">Nombre del combo</label><input class="form-input" id="combo-nombre" placeholder="Ej: Combo Cámaras + Disco"></div>
             <div class="form-group" style="margin-top:10px"><label class="form-label">Foto del combo (opcional)</label>
               <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
-                <img id="combo-foto-prev" alt="" style="width:54px;height:54px;border-radius:10px;object-fit:cover;border:1px solid var(--border);display:none">
+                <img id="combo-foto-prev" alt="" style="width:54px;height:54px;border-radius:10px;object-fit:contain;background:#fff;border:1px solid var(--border);display:none">
                 <label class="btn btn-ghost" style="display:inline-flex;align-items:center;cursor:pointer">🖼️ Elegir foto<input type="file" accept="image/*" style="display:none" onchange="comboFoto(this)"></label>
                 <button type="button" class="btn btn-ghost" id="combo-foto-quitar" style="display:none" onclick="comboFotoQuitar()">✕ Quitar</button>
               </div>
@@ -3721,7 +3721,8 @@ const moneyMN = n => '$' + (Number(n)||0).toLocaleString('es-US',{maximumFractio
 // van juntas y separadas, nunca sumadas.
 const dosMonedas = t => {
   const u = Number(t && t.usd) || 0, m = Number(t && t.mn) || 0;
-  if (m > 0 && u === 0) return moneyMN(m);   // una venta solo en pesos no lleva "$0 +" delante
+  if (m !== 0 && u === 0) return m < 0 ? ('-' + moneyMN(Math.abs(m))) : moneyMN(m);   // una venta solo en pesos no lleva "$0 +" delante
+  if (m < 0) return money(u) + ' - ' + moneyMN(Math.abs(m));
   return money(u) + (m > 0 ? ' + ' + moneyMN(m) : '');
 };
 const sumaMonedas = (lista, f) => (lista||[]).reduce((a,x)=>{ const t=f(x); a.usd+=t.usd; a.mn+=t.mn; return a; }, {usd:0, mn:0});
@@ -5818,7 +5819,7 @@ function renderCombos(){
   box.innerHTML = combos.length ? combos.map(c=>{
     const ahorro=(c.precioOriginal||0)-(c.precio||0);
     return `<div style="background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:12px;padding:13px;margin-bottom:10px">
-      <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px">${c.imagen?`<img src="${esc(c.imagen)}" alt="" style="width:38px;height:38px;border-radius:9px;object-fit:cover;border:1px solid var(--border)">`:''}<b style="flex:1;color:#fff;font-size:14px">${esc(c.nombre)}</b><button class="btn btn-ghost" style="padding:3px 9px" onclick="comboDelete('${c.id}')">🗑</button></div>
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px">${c.imagen?`<img src="${esc(c.imagen)}" alt="" style="width:38px;height:38px;border-radius:9px;object-fit:contain;background:#fff;border:1px solid var(--border)">`:''}<b style="flex:1;color:#fff;font-size:14px">${esc(c.nombre)}</b><button class="btn btn-ghost" style="padding:3px 9px" onclick="comboDelete('${c.id}')">🗑</button></div>
       <div style="display:flex;align-items:baseline;gap:8px;margin-bottom:8px"><span style="font-size:18px;font-weight:900;color:var(--o)">${money(c.precio)}</span><span style="font-size:12px;color:var(--gray);text-decoration:line-through">${money(c.precioOriginal)}</span>${ahorro>0?`<span style="font-size:10px;color:#2ecc71;font-weight:800;background:rgba(46,204,113,0.12);padding:2px 7px;border-radius:10px">ahorra ${money(ahorro)}</span>`:''}</div>
       <div style="font-size:11px;color:#cfcfd6">${(c.items||[]).map(it=>((it.cantidad>1?it.cantidad+'× ':'')+esc(it.nombre))).join(' + ')}</div>
     </div>`;
@@ -5895,7 +5896,43 @@ function agenteGuardarKey(){ var i=$('#ia-key'); var k=(i&&i.value||'').trim(); 
 function agenteBorrarKey(){ localStorage.removeItem('anthropicApiKey'); localStorage.removeItem('anthropicApiProvider'); const i=$('#ia-key'); if(i)i.value=''; showToast('Key borrada'); iaKeyStatus(); }
 
 /* ============ Helpers ventas ============ */
-function ventaFecha(v){ const ts=v.id||v.fecha; if(!ts) return null; const d=new Date(typeof ts==='number'?ts:Date.parse(ts)); return isNaN(d.getTime())?null:d; }
+function _parseFechaAdmin(raw){
+  if(raw == null || raw === '') return null;
+  if(raw instanceof Date) return isNaN(raw.getTime()) ? null : raw;
+  if(typeof raw === 'number'){
+    const ms = (raw > 0 && raw < 1e11) ? raw * 1000 : raw;
+    const d = new Date(ms);
+    return isNaN(d.getTime()) ? null : d;
+  }
+  const s = String(raw).trim();
+  if(!s) return null;
+  if(/^\d{10,15}$/.test(s)){
+    const n = Number(s);
+    const d = new Date(n < 1e11 ? n * 1000 : n);
+    return isNaN(d.getTime()) ? null : d;
+  }
+  const mesesEs = {ene:0,feb:1,mar:2,abr:3,may:4,jun:5,jul:6,ago:7,sep:8,sept:8,oct:9,nov:10,dic:11};
+  const mEs = s.toLowerCase().match(/(\d{1,2})\s+(?:de\s+)?(ene|feb|mar|abr|may|jun|jul|ago|sept?|oct|nov|dic)[a-z.]*\s+(?:de\s+)?(\d{4})(?:[,.\s]+(\d{1,2}):(\d{2})(?:\s*(a\.?\s*m\.?|p\.?\s*m\.?))?)?/i);
+  if(mEs && Object.prototype.hasOwnProperty.call(mesesEs, mEs[2])){
+    let hh = mEs[4] != null ? Number(mEs[4]) : 12;
+    const mm = mEs[5] != null ? Number(mEs[5]) : 0;
+    const ap = mEs[6] ? mEs[6].replace(/[\s.]/g,'').toLowerCase() : '';
+    if(ap === 'pm' && hh < 12) hh += 12;
+    if(ap === 'am' && hh === 12) hh = 0;
+    const d = new Date(Number(mEs[3]), mesesEs[mEs[2]], Number(mEs[1]), hh, mm, 0, 0);
+    return isNaN(d.getTime()) ? null : d;
+  }
+  const t = Date.parse(s);
+  return isNaN(t) ? null : new Date(t);
+}
+function fechaLocalKey(d){
+  if(!d || isNaN(d.getTime())) return '';
+  return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+}
+function ventaFecha(v){
+  if(!v) return null;
+  return _parseFechaAdmin(v.id) || _parseFechaAdmin(v.fecha) || _parseFechaAdmin(v.ts) || _parseFechaAdmin(v.actualizado) || null;
+}
 // La parte en USD de una venta. Sigue significando lo mismo que siempre: las
 // ventas anteriores a que existiera moneda:'MN' traen solo `total` y son todas
 // en dólares, así que sus números no se mueven.
@@ -5919,7 +5956,12 @@ function ventaTotales(v){
   }
   return {usd:ventaTotal(v), mn:0};
 }
-function hoyKey(){ return new Date().toISOString().slice(0,10); }
+function hoyKey(){ return fechaLocalKey(new Date()); }
+function _numOpcional(x){
+  if(x == null || x === '') return NaN;
+  const n = Number(x);
+  return isFinite(n) ? n : NaN;
+}
 
 /* Lo que gana el GESTOR en un conjunto de ventas: la comisión, no el importe.
    Los productos no son suyos — el precio de venta es del dueño; lo suyo es la
@@ -5938,13 +5980,14 @@ function gananciasDe(ventas){
   (ventas||[]).forEach(v=>{
     let items=(v.productos||v.items||[]);
     // Ventas viejas: una sola línea guardada en la raíz de la venta.
-    if((!items||!items.length) && (v.producto||v.nombre)) items=[{producto:v.producto||v.nombre, cantidad:v.cantidad, comision:v.comision, comisionMoneda:v.comisionMoneda, ganancia:(v.ganancia!=null?v.ganancia:v.comision), productoId:v.productoId}];
+    if((!items||!items.length) && (v.producto||v.nombre)) items=[{producto:v.producto||v.nombre, cantidad:v.cantidad, precio:v.precio, comision:v.comision, comisionMoneda:v.comisionMoneda, ganancia:(v.ganancia!=null && v.ganancia!==''?v.ganancia:v.comision), productoId:v.productoId}];
     items.forEach(it=>{
+      if(!it) return;
       const nm=nombreDe(it), q=Number(it.cantidad||it.qty||1)||1;
       if(nm) unidades[nm]=(unidades[nm]||0)+q;
       const prod=PRODUCTOS.find(x=>String(x.id)===String(it.productoId))||PRODUCTOS.find(x=>norm(x.nombre)===norm(nm))||{};
-      let g=Number(it.ganancia);
-      if(isNaN(g)){ let c=Number(it.comision); if(isNaN(c)) c=Number(prod.comisionPct)>0?((Number(it.precio)||Number(prod.precioActual)||0)*(Number(prod.comisionPct)||5)/100):(Number(prod.comision)||0); g=c*q; }
+      let g=_numOpcional(it.ganancia);
+      if(isNaN(g)){ let c=_numOpcional(it.comision); if(isNaN(c)) c=Number(prod.comisionPct)>0?((Number(it.precio)||Number(prod.precioActual)||0)*(Number(prod.comisionPct)||5)/100):(Number(prod.comision)||0); g=c*q; }
       g=g||0;
       const mon=(it.comisionMoneda||prod.comisionMoneda||'USD');
       if(mon==='MN') mn+=g; else usd+=g;
@@ -6466,7 +6509,7 @@ function tmInicioSetPeriodo(per){
 function renderInicio(){
   $('#inicio-fecha').textContent = new Date().toLocaleDateString('es-CU',{weekday:'long',day:'numeric',month:'long'}) + ' · vista general';
   const hoy = hoyKey();
-  const vHoy = VENTAS.filter(v => { const d = ventaFecha(v); return d && d.toISOString().slice(0,10) === hoy; });
+  const vHoy = VENTAS.filter(v => { const d = ventaFecha(v); return d && fechaLocalKey(d) === hoy; });
   const nHoy = vHoy.length;
   const gHoy = gananciasDe(vHoy);
   const tHoy = vHoy.reduce((acc, v) => { const t = ventaTotales(v); acc.usd += t.usd; acc.mn += t.mn; return acc; }, { usd: 0, mn: 0 });
@@ -6492,9 +6535,10 @@ function renderInicio(){
   // Selección de ventas según el período activo
   let vPer = vMes, vPrev = [], tituloPer = '', vendidoLbl = 'Vendido este mes', comisLbl = 'comisión mes', prevLbl = mesAntNombre, sinBaseTxt = 'primer mes con ganancia', comparar = true;
   if(_tmInicioPeriodo === 'hoy'){
-    const ayerKey = new Date(Date.now() - 864e5).toISOString().slice(0,10);
+    const ayerD = new Date(); ayerD.setDate(ayerD.getDate() - 1);
+    const ayerKey = fechaLocalKey(ayerD);
     vPer = vHoy;
-    vPrev = VENTAS.filter(v => { const d = ventaFecha(v); return d && d.toISOString().slice(0,10) === ayerKey; });
+    vPrev = VENTAS.filter(v => { const d = ventaFecha(v); return d && fechaLocalKey(d) === ayerKey; });
     tituloPer = 'Hoy';
     vendidoLbl = 'Vendido hoy';
     comisLbl = 'comisión hoy';
@@ -9768,7 +9812,7 @@ function tmInicioAbrirAlmacen(clave){
   const qEl = $('#ventas-q'); if(qEl) qEl.value = '';
   const pEl = $('#ventas-periodo');
   if(pEl){
-    pEl.value = (_tmInicioPeriodo === 'hoy') ? 'hoy' : (_tmInicioPeriodo === '7d') ? 'semana' : 'all';
+    pEl.value = (_tmInicioPeriodo === 'hoy') ? 'hoy' : (_tmInicioPeriodo === '7d') ? 'semana' : (_tmInicioPeriodo === 'mes') ? 'mes' : 'all';
   }
   go('ventas');
   _tmVSincronizarFiltrosUI();
@@ -10015,7 +10059,8 @@ function renderVentas(){
     String(v.telefono||v.tel||'')
   ].join(' '));
   let filtradas = [...VENTAS];
-  if(rango){ filtradas = filtradas.filter(v=>{ const d=ventaFecha(v); return d && (ahora-d.getTime())<=rango; }); }
+  if(per === 'hoy'){ const hoy = hoyKey(); filtradas = filtradas.filter(v=>{ const d=ventaFecha(v); return d && fechaLocalKey(d)===hoy; }); }
+  else if(rango){ filtradas = filtradas.filter(v=>{ const d=ventaFecha(v); return d && (ahora-d.getTime())<=rango; }); }
   if(q){ filtradas = filtradas.filter(v=>ventaTxt(v).includes(q)); }
   if(_tmVFiltroEstado !== 'todas'){
     filtradas = filtradas.filter(v=>{
@@ -10159,7 +10204,7 @@ function renderVentas(){
           </div>
           <div class="tmv-cli-tot">
             <div class="tmv-cli-tot-val">${esc(dosMonedas(g.tot))}</div>
-            ${(g.gan.usd>0||g.gan.mn>0) ? `<div class="tmv-cli-tot-gan">Ganancia: ${esc(dosMonedas(g.gan))}</div>` : ''}
+            ${(g.gan.usd!==0||g.gan.mn!==0) ? `<div class="tmv-cli-tot-gan">Ganancia: ${esc(dosMonedas(g.gan))}</div>` : ''}
           </div>
           <span class="tmv-cli-chev" aria-hidden="true">${chevSVG}</span>
         </summary>
@@ -10216,19 +10261,14 @@ function ventaAnular(id){
 /* ============ ANALYTICS ============ */
 // Ganancia (comisión) de una venta, separada por moneda. Devuelve {usd, mn}.
 function ventaGanancia(v){
-  let usd=0, mn=0;
-  let items=(v.productos||v.items||[]);
-  if((!items||!items.length) && (v.producto||v.nombre)) items=[{producto:v.producto||v.nombre, cantidad:v.cantidad, comision:v.comision, comisionMoneda:v.comisionMoneda, ganancia:(v.ganancia!=null?v.ganancia:v.comision), productoId:v.productoId}];
-  items.forEach(it=>{ const q=Number(it.cantidad||it.qty||1)||1; const prod=PRODUCTOS.find(x=>String(x.id)===String(it.productoId))||{};
-    let g=Number(it.ganancia); if(isNaN(g)){ let c=Number(it.comision); if(isNaN(c)) c=Number(prod.comisionPct)>0?((Number(it.precio)||Number(prod.precioActual)||0)*(Number(prod.comisionPct)||5)/100):(Number(prod.comision)||0); g=c*q; } g=g||0;
-    const mon=(it.comisionMoneda||prod.comisionMoneda||'USD'); if(mon==='MN') mn+=g; else usd+=g;
-  });
-  return {usd, mn};
+  if(!v) return {usd:0, mn:0};
+  const g = gananciasDe([v]);
+  return {usd:g.usd, mn:g.mn};
 }
 function repMeses(){
   const set=new Set();
-  VENTAS.forEach(v=>{ const d=ventaFecha(v); if(d) set.add(d.toISOString().slice(0,7)); });
-  set.add(new Date().toISOString().slice(0,7));
+  VENTAS.forEach(v=>{ const d=ventaFecha(v); if(d) set.add(fechaLocalKey(d).slice(0,7)); });
+  set.add(hoyKey().slice(0,7));
   return [...set].sort().reverse();
 }
 function repMesLabel(k){ const [y,m]=k.split('-'); const meses=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic']; return meses[Number(m)-1]+' '+y; }
@@ -10236,8 +10276,8 @@ function renderReporteMensual(){
   const sel=$('#rep-mes'); if(!sel) return;
   const meses=repMeses();
   if(!sel.options.length || sel.dataset.n!=String(meses.length)){ const cur=sel.value; sel.innerHTML=meses.map(k=>`<option value="${k}">${repMesLabel(k)}</option>`).join(''); sel.dataset.n=String(meses.length); if(meses.includes(cur)) sel.value=cur; }
-  const mes=sel.value||meses[0]||new Date().toISOString().slice(0,7);
-  const delMes=VENTAS.filter(v=>{ const d=ventaFecha(v); return d && d.toISOString().slice(0,7)===mes; });
+  const mes=sel.value||meses[0]||hoyKey().slice(0,7);
+  const delMes=VENTAS.filter(v=>{ const d=ventaFecha(v); return d && fechaLocalKey(d).slice(0,7)===mes; });
   let vendido={usd:0,mn:0}, gU=0, gM=0; const porProd={};
   delMes.forEach(v=>{ const t=ventaTotales(v); vendido.usd+=t.usd; vendido.mn+=t.mn; const g=ventaGanancia(v); gU+=g.usd; gM+=g.mn;
     (v.productos||v.items||[{producto:v.producto||v.nombre,cantidad:v.cantidad}]).forEach(it=>{ const nm=it.producto||it.nombre||it.nm; if(!nm)return; const q=Number(it.cantidad||it.qty||1)||1; porProd[nm]=(porProd[nm]||0)+q; }); });
@@ -13378,6 +13418,9 @@ if(typeof TMAuth!=='undefined'){ TMAuth.init().then(()=>{
   if(e) e.textContent='No pude cargar Firebase Auth. Revisa la conexión o la configuración de Firebase en esta misma página.';
 }); }
 window.anSubsDedup=anSubsDedup; window.anSubsLimpiarTokens=anSubsLimpiarTokens; window.anSubsBorrarTodos=anSubsBorrarTodos; window.anSubsBorrarUno=anSubsBorrarUno;
+window.tmInicioSetPeriodo=tmInicioSetPeriodo;
+window.tmInicioAbrirAlmacen=tmInicioAbrirAlmacen;
+window.tmVentasSetVista=tmVentasSetVista;
 window.anSubsProbar=anSubsProbar;
 })();
 </script>

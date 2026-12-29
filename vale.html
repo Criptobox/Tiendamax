@@ -460,9 +460,9 @@ input:focus,textarea:focus{border-color:var(--o)}
   .res-item:last-of-type { border-bottom: none; }
   .res-thumb {
     width: 46px; height: 46px; border-radius: 11px; flex: none;
-    object-fit: cover;
-    background: #0c0a13;
-    border: 1px solid rgba(255,255,255,0.09);
+    object-fit: contain;
+    background: #fff;
+    border: 1px solid rgba(255,255,255,0.14);
   }
   .res-thumb-ph {
     width: 46px; height: 46px; border-radius: 11px; flex: none;
@@ -1869,8 +1869,20 @@ function drawValeImg() {
     ctx.font=F(700,32);
     lugarL=_vWrap(ctx, recoge ? (alm.direccion||'Dirección no guardada: pregúntala por WhatsApp') : direccion, IW-310, 2);
   }
-  ctx.font=F(400,24);
-  const atL=[]; atLineas.forEach(l=>_vWrap(ctx,l,IW-104,2).forEach((x,k)=>atL.push({x,k})));
+  let atFs = 28;
+  ctx.font=F(500,atFs);
+  let atL=[]; atLineas.forEach(l=>_vWrap(ctx,l,IW-102,2).forEach((x,k)=>atL.push({x,k})));
+  // Si al subir el tamaño alguna línea se parte y agrandaría la tarjeta,
+  // bajamos un poco la fuente para mantener el alto exacto de la tarjeta.
+  if(atL.length > atLineas.length){
+    for(const cand of [27, 26, 25, 24]){
+      ctx.font=F(500,cand);
+      const prueba=[]; atLineas.forEach(l=>_vWrap(ctx,l,IW-102,2).forEach((x,k)=>prueba.push({x,k})));
+      if(prueba.length <= atLineas.length || cand === 24){
+        atFs = cand; atL = prueba; break;
+      }
+    }
+  }
 
   const hayDesc=!!(dsc.mn||dsc.usd);
   const filasDesg=(mens||hayDesc) ? 1+(hayDesc?1:0)+(mens?1:0) : 0;
@@ -2035,18 +2047,24 @@ function drawValeImg() {
       py += f.h + 14; return;
     }
     const tx = ix+22, ty = py + (f.h - THUMB)/2;
-    _vRR(ctx,tx,ty,THUMB,THUMB,20);
-    ctx.fillStyle='#100f16'; ctx.fill();
-    ctx.strokeStyle='rgba(255,255,255,.08)'; ctx.lineWidth=1.5; ctx.stroke();
     const imgObj = _vFotoItem(it);
     if(imgObj && imgObj.naturalWidth){
-      ctx.save(); _vRR(ctx,tx+4,ty+4,THUMB-8,THUMB-8,16); ctx.clip();
+      // Fondo blanco de borde a borde para evitar bordes negros en fotos con fondo blanco
+      ctx.save();
+      _vRR(ctx,tx,ty,THUMB,THUMB,20);
+      ctx.fillStyle='#ffffff'; ctx.fill();
+      ctx.clip();
       const sw=imgObj.naturalWidth, sh=imgObj.naturalHeight;
-      const sc=Math.min((THUMB-12)/sw, (THUMB-12)/sh);
+      const sc=Math.min((THUMB-4)/sw, (THUMB-4)/sh);
       const dw=sw*sc, dh=sh*sc;
       ctx.drawImage(imgObj, tx+(THUMB-dw)/2, ty+(THUMB-dh)/2, dw, dh);
       ctx.restore();
+      _vRR(ctx,tx,ty,THUMB,THUMB,20);
+      ctx.strokeStyle='rgba(255,255,255,.16)'; ctx.lineWidth=1.5; ctx.stroke();
     } else {
+      _vRR(ctx,tx,ty,THUMB,THUMB,20);
+      ctx.fillStyle='#100f16'; ctx.fill();
+      ctx.strokeStyle='rgba(255,255,255,.08)'; ctx.lineWidth=1.5; ctx.stroke();
       drawCube(tx+THUMB/2, ty+THUMB/2, 54, 'rgba(167,139,250,.55)');
     }
     const textX = tx + THUMB + 26;
@@ -2267,16 +2285,17 @@ function drawValeImg() {
     _vRR(ctx,M,y,IW,hAt,32); ctx.fillStyle=C.card; ctx.fill();
     ctx.strokeStyle=C.borde2; ctx.lineWidth=2; ctx.stroke();
     // Icono círculo naranja con "i"
-    ctx.beginPath(); ctx.arc(M+46, y+46, 18, 0, Math.PI*2); ctx.fillStyle=C.nar2; ctx.fill();
-    ctx.fillStyle='#141218'; ctx.font=F(900,24); ctx.textAlign='center'; ctx.fillText('i', M+46, y+54);
-    ctx.textAlign='left'; ctx.fillStyle=C.nar2; ctx.font=F(800,23);
+    ctx.beginPath(); ctx.arc(M+46, y+45, 20, 0, Math.PI*2); ctx.fillStyle=C.nar2; ctx.fill();
+    ctx.fillStyle='#141218'; ctx.font=F(900,26); ctx.textAlign='center'; ctx.fillText('i', M+46, y+54);
+    ctx.textAlign='left'; ctx.fillStyle=C.nar2; ctx.font=F(800,26);
     ctx.fillText(((at.titulo||'').replace(/🚨/g,'').trim().toUpperCase()||'ATENCIÓN')+' · CONDICIONES DE PAGO', M+78, y+54);
-    let ay = y + 92;
-    ctx.font=F(500,24);
+    const ayStep = atL.length > 1 ? Math.min(42, (hAt - 98 - 28) / (atL.length - 1)) : 37;
+    let ay = y + 96;
+    ctx.font=F(500,atFs);
     atL.forEach(o=>{
-      if(!o.k){ ctx.beginPath(); ctx.arc(M+50, ay-8, 5.5, 0, Math.PI*2); ctx.fillStyle=C.nar2; ctx.fill(); }
-      ctx.fillStyle='#d9d6e4'; ctx.fillText(o.x, M+76, ay);
-      ay += 37;
+      if(!o.k){ ctx.beginPath(); ctx.arc(M+48, ay-9, 6, 0, Math.PI*2); ctx.fillStyle=C.nar2; ctx.fill(); }
+      ctx.fillStyle='#e4e1ef'; ctx.fillText(o.x, M+74, ay);
+      ay += ayStep;
     });
     y += hAt + 22;
   }
@@ -2808,7 +2827,7 @@ function renderCatalogo(arriba){
     }
     const precio=Number(p.precioActual||0), disp=Number(p.stock)||0, q=_catQty(p.id);
     const imgLocal=(p.imagen && typeof _vImgLocal==='function') ? _vImgLocal(p.imagen) : (p.imagen||'');
-    const foto=imgLocal?`<img src="${_catEsc(imgLocal)}" alt="" loading="lazy" width="48" height="48" style="width:48px;height:48px;border-radius:10px;object-fit:cover;flex-shrink:0;background:#0c0a13;border:1px solid rgba(255,255,255,0.08)">`:`<div style="width:48px;height:48px;border-radius:10px;flex-shrink:0;background:rgba(155,109,255,0.12);border:1px solid rgba(155,109,255,0.22);display:flex;align-items:center;justify-content:center;color:#c4b5fd">📦</div>`;
+    const foto=imgLocal?`<img src="${_catEsc(imgLocal)}" alt="" loading="lazy" width="48" height="48" style="width:48px;height:48px;border-radius:10px;object-fit:contain;flex-shrink:0;background:#fff;border:1px solid rgba(255,255,255,0.14)">`:`<div style="width:48px;height:48px;border-radius:10px;flex-shrink:0;background:rgba(155,109,255,0.12);border:1px solid rgba(155,109,255,0.22);display:flex;align-items:center;justify-content:center;color:#c4b5fd">📦</div>`;
     html+=`<div class="hist-item" style="display:flex;align-items:center;gap:10px;${q?'border-color:rgba(255,122,47,0.65)!important;box-shadow:0 0 0 2px rgba(255,122,47,0.16);':''}">
       ${foto}
       <div style="flex:1;min-width:0"><div style="font-size:13px;font-weight:600;line-height:1.25;color:#f6f4ff;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden">${_catEsc(p.nombre)}</div>
