@@ -105,7 +105,7 @@ const mp = resumen.meses[claves[1]];
 ok(mp && mp.usd === 22 && mp.mn === 1800 && mp.n === 2, `el mes pasado debería ser 22 USD + 1,800 MN en 2 ventas (la sin comisión no cuenta): ${JSON.stringify(mp)}`);
 
 // 2) «Me pagaron» el mes pasado: quedan el actual y el de hace dos meses; la venta no se toca.
-console.log('DIAG botones',await pagina.evaluate(()=>[...document.querySelectorAll('#comis-box button')].map(b=>b.textContent.trim())),'caja',(await leer()).caja.slice(0,400),'errores',erroresJs); await tocar('Me pagaron',1);       // [actual, mes pasado, hace dos meses]
+await tocar('Lubricantes pagados',1); await tocar('Piezas de moto pagadas',1);       // [actual, mes pasado, hace dos meses]
 await pagina.waitForTimeout(300);
 v = await leer();
 ok(v.ls[String(ID_MES_PASADO)] && v.ls[String(ID_MES_PASADO)].p === 1 && v.ls[String(ID_MN)].p === 1, 'no quedó apuntada la marca de cobrado por venta.');
