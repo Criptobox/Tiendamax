@@ -50,7 +50,7 @@ const VENTAS = (() => {
 })();
 const ID_ACTUAL = VENTAS[0].id, ID_MES_PASADO = VENTAS[1].id, ID_MN = VENTAS[2].id, ID_ANTES = VENTAS[4].id;
 
-const navegador = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium' });
+const navegador = await chromium.launch({ executablePath:process.env.PW_CHROMIUM||undefined });
 const ctx = await navegador.newContext({ viewport: { width: 412, height: 915 }, serviceWorkers: 'block' });
 for (const h of ['googleapis.com','gstatic.com','firebaseio.com','google-analytics.com','raw.githubusercontent.com','tiendamax.org'])
     await ctx.route(u => u.hostname.includes(h), r => r.abort());
@@ -105,7 +105,7 @@ const mp = resumen.meses[claves[1]];
 ok(mp && mp.usd === 22 && mp.mn === 1800 && mp.n === 2, `el mes pasado debería ser 22 USD + 1,800 MN en 2 ventas (la sin comisión no cuenta): ${JSON.stringify(mp)}`);
 
 // 2) «Me pagaron» el mes pasado: quedan el actual y el de hace dos meses; la venta no se toca.
-await tocar('Me pagaron', 1);       // [actual, mes pasado, hace dos meses]
+await tocar('Lubricantes pagados',1); await tocar('Piezas de moto pagadas',1);       // [actual, mes pasado, hace dos meses]
 await pagina.waitForTimeout(300);
 v = await leer();
 ok(v.ls[String(ID_MES_PASADO)] && v.ls[String(ID_MES_PASADO)].p === 1 && v.ls[String(ID_MN)].p === 1, 'no quedó apuntada la marca de cobrado por venta.');
@@ -148,7 +148,7 @@ const f = await pagina.evaluate(() => ({
 }));
 ok(f.a.x.p === 0 && f.b.x.p === 0 && f.c.x && f.c.y, `la fusión no deja ganar a la marca más nueva: ${JSON.stringify(f)}`);
 
-ok(erroresJs.length === 0, 'errores de JS: ' + erroresJs.join(' | '));
+await reponer(); await pagina.evaluate(()=>{localStorage.removeItem('tm_comis_sel_v1');localStorage.removeItem('tm_comis_open_v1');window.renderComisPorCobrar();document.querySelectorAll('details.tmv-comis-mes').forEach(d=>{d.open=true;});}); await pagina.waitForTimeout(150); const sel1=await pagina.evaluate(()=>{const b=[...document.querySelectorAll('.comis-sel')];b[0].click();b[1].click();const btn=document.getElementById('comis-cobrar-marcadas');return{ids:[b[0].dataset.id,b[1].dataset.id],n:b.length,btn:btn.textContent,btnH:btn.getBoundingClientRect().height,lblH:b[0].closest('label').getBoundingClientRect().height,abiertos:document.querySelectorAll('details.tmv-comis-mes[open]').length,sel:JSON.parse(localStorage.getItem('tm_comis_sel_v1')||'[]'),cobradas:localStorage.getItem('tm_comis_cobradas')};}); ok(sel1.n>=2 && sel1.sel.length===2 && /Cobrar marcadas \(2\)/.test(sel1.btn),'marcar dos ventas no cobra ni cierra: selección múltiple con botón Cobrar marcadas (2)'); ok(sel1.abiertos>=2,'al marcar no se cierra el mes abierto'); ok(sel1.btnH>=44 && sel1.lblH>=44,'móvil: botón y Marcar con objetivo táctil >=44px'); ok(!sel1.cobradas || !/"p":1/.test(sel1.cobradas),'antes de Cobrar marcadas ninguna quedó cobrada'); const sel2=await pagina.evaluate(()=>{window.renderComisPorCobrar();return{marcadas:document.querySelectorAll('.comis-sel:checked').length,abiertos:document.querySelectorAll('details.tmv-comis-mes[open]').length,btn:document.getElementById('comis-cobrar-marcadas').textContent};}); ok(sel2.marcadas===2 && sel2.abiertos>=2 && /\(2\)/.test(sel2.btn),'selección y meses abiertos persisten tras re-render/reabrir'); await pagina.evaluate(()=>document.getElementById('comis-cobrar-marcadas').click()); await pagina.waitForTimeout(400); const sel3=await pagina.evaluate((ids)=>{const o=JSON.parse(localStorage.getItem('tm_comis_cobradas')||'{}');const btn=document.getElementById('comis-cobrar-marcadas');return{p:ids.map(id=>o[id]&&o[id].p),sel:JSON.parse(localStorage.getItem('tm_comis_sel_v1')||'[]'),abiertos:document.querySelectorAll('details.tmv-comis-mes[open]').length,btn:btn?btn.textContent:'',disabled:btn?btn.disabled:true};},sel1.ids); ok(sel3.p.join(',')==='1,1','Cobrar marcadas procesa todas las marcadas de golpe'); ok(sel3.sel.length===0 && sel3.disabled,'tras cobrar se limpia la selección y el botón queda deshabilitado'); ok(sel3.abiertos>=1,'tras cobrar el mes que sigue pendiente queda abierto, sin reabrir a mano'); ok(erroresJs.length === 0, 'errores de JS: ' + erroresJs.join(' | '));
 
 await navegador.close();
 servidor.close();

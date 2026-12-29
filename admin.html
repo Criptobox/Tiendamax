@@ -6217,7 +6217,7 @@ async function comisSincronizar(){
 }
 function comisMarcar(ids, pagada){
   const o=comisLeer(), ts=Date.now();
-  (ids||[]).forEach(id=>{ o[String(id)]={p:pagada?1:0, ts}; });
+  (ids||[]).forEach(id=>{ o[String(id)]={p:pagada?1:0, ts}; }); if(pagada){const _s=_comisSelLeer();(ids||[]).forEach(id=>_s.delete(String(id)));_comisSetGuardar(COMIS_SEL_KEY,_s);}
   comisGuardar(o);
   renderComisPorCobrar(); renderInicio();
   showToast(pagada?'✅ Marcado como cobrado':'↩️ Vuelve a estar por cobrar', (ids||[]).length+' venta'+((ids||[]).length!==1?'s':''));
@@ -6351,14 +6351,14 @@ function comisResumen(){
         if(!confirm('¿Te pagaron toda la comisión de '+def.nombre.toLowerCase()+' de '+comisMesNombre(k).toLowerCase()+' ('+vs.length+' venta'+(vs.length!==1?'s':'')+', '+dosMonedas({usd:g.usd,mn:g.mn})+')?')) return;
         comisMarcar(vs.map(v=>v.id), true);
    }
-   function _comisFila(v, pagada){
+   /* Selección múltiple persistente (por cobrar): marcar NO re-renderiza ni cierra el mes;    la selección y los meses abiertos sobreviven a re-render/cierre/reapertura (localStorage)    y se procesan de golpe con «Cobrar marcadas». */ const COMIS_SEL_KEY='tm_comis_sel_v1', COMIS_OPEN_KEY='tm_comis_open_v1'; function _comisSetLeer(k){try{const a=JSON.parse(localStorage.getItem(k)||'[]');return new Set(Array.isArray(a)?a.map(String):[]);}catch(e){return new Set();}} function _comisSetGuardar(k,s){try{localStorage.setItem(k,JSON.stringify([...s]));}catch(e){}} function _comisSelLeer(){return _comisSetLeer(COMIS_SEL_KEY);} function _comisOpenLeer(){return _comisSetLeer(COMIS_OPEN_KEY);} function _comisOpenAttr(k){return _comisOpenLeer().has(String(k))?' open':'';} function comisMesToggle(d){if(!d||!d.dataset)return;const s=_comisOpenLeer();if(d.open)s.add(String(d.dataset.comisMes));else s.delete(String(d.dataset.comisMes));_comisSetGuardar(COMIS_OPEN_KEY,s);} function _comisSelPintar(){const boxes=[...document.querySelectorAll('.comis-sel')];let s=_comisSelLeer();if(boxes.length){s=new Set(boxes.filter(b=>b.checked).map(b=>String(b.dataset.id)));_comisSetGuardar(COMIS_SEL_KEY,s);}const n=s.size,b=document.getElementById('comis-cobrar-marcadas'),l=document.getElementById('comis-sel-lbl');if(b){b.disabled=!n;b.textContent='Cobrar marcadas'+(n?' ('+n+')':'');}if(l)l.textContent=n?(n+' venta(s) marcada(s) · se conserva aunque cierres y reabras'):'Marca una o varias ventas y cóbralas de golpe, sin que se cierre el mes.';} function comisSelToggle(id,el){const s=_comisSelLeer();if(el&&el.checked)s.add(String(id));else s.delete(String(id));_comisSetGuardar(COMIS_SEL_KEY,s);_comisSelPintar();} function comisCobrarMarcadas(){const ids=[..._comisSelLeer()];if(!ids.length)return;if(!confirm('¿Marcar como cobradas las '+ids.length+' venta(s) marcada(s)?'))return;comisMarcar(ids,true);_comisSetGuardar(COMIS_SEL_KEY,new Set());_comisSelPintar();} function _comisFila(v, pagada){
   const g=gananciasDe([v]), d=ventaFecha(v), idq=String(v.id).replace(/[^\w-]/g,'');
   const items=((v.productos||v.items||[]).map(it=>esc(it.producto||it.nombre||it.nm||'')).filter(Boolean).join(', '))||esc(v.producto||v.nombre||'—');
   return '<div class="tmv-comis-row'+(pagada?' is-paid':'')+'">'
     +'<div class="tmv-comis-row-main"><div class="tmv-comis-row-nm">'+items+'</div>'
     +'<div class="tmv-comis-row-meta">'+(d?esc(_tmVFechaCorta(d)):'—')+(v.cliente?' · '+esc(v.cliente):'')+'</div></div>'
     +'<span class="tmv-comis-row-amt">'+dosMonedas({usd:g.usd,mn:g.mn})+'</span>'
-    +'<button type="button" class="tmv-comis-row-btn" title="'+(pagada?'Volver a por cobrar':'Marcar cobrada')+'" aria-label="'+(pagada?'Volver a por cobrar':'Marcar cobrada')+'" onclick="comisUna(\''+idq+'\','+(pagada?'false':'true')+')">'+(pagada?'↩️':'✅')+'</button></div>';
+    +(pagada?'':'<label class="tmv-comis-sel"><input type="checkbox" class="comis-sel" data-id="'+v.id+'" '+(_comisSelLeer().has(String(v.id))?'checked ':'')+'onchange="comisSelToggle(\''+v.id+'\',this)" aria-label="Marcar venta para cobrar en lote"><span>Marcar</span></label>')     +'<button type="button" class="tmv-comis-row-btn" title="'+(pagada?'Volver a por cobrar':'Marcar cobrada')+'" aria-label="'+(pagada?'Volver a por cobrar':'Marcar cobrada')+'" onclick="comisUna(\''+idq+'\','+(pagada?'false':'true')+')">'+(pagada?'↩️':'✅')+'</button></div>';
 }
 function renderComisPorCobrar(){
   comisPublicarResumen();
@@ -6386,8 +6386,8 @@ function renderComisPorCobrar(){
       +'<div class="tmv-comis-kpi is-usd"><div class="tmv-comis-kpi-ico" aria-hidden="true">$</div><div class="tmv-comis-kpi-meta"><div class="tmv-comis-kpi-val">'+_tmVFormatMoneyTotal(R.pend.usd)+'</div><div class="tmv-comis-kpi-lbl">Por cobrar USD</div></div></div>'
       +'<div class="tmv-comis-kpi is-mn"><div class="tmv-comis-kpi-ico" aria-hidden="true">'+cashSVG+'</div><div class="tmv-comis-kpi-meta"><div class="tmv-comis-kpi-val">'+pendMnFmt+'</div><div class="tmv-comis-kpi-lbl">Por cobrar MN</div></div></div>'
     +'</div>';
-    h+='<div class="tmv-comis-meses">'+R.meses.map(m=>{
-      return '<details class="tmv-comis-mes'+(m.cerrado?' is-cerrado':' is-curso')+'">'
+    h+='<style>.tmv-comis-selbar{position:sticky;bottom:0;z-index:5;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding:10px;margin:10px 0;border:1px solid var(--line,#333);border-radius:12px;background:var(--card,#17141f)}#comis-sel-lbl{flex:1 1 180px;font-size:13px}.tmv-comis-cobrar{min-height:44px;padding:10px 16px}.tmv-comis-cobrar:disabled{opacity:.45}.tmv-comis-sel{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:6px 10px;border:1px solid var(--line,#333);border-radius:999px;cursor:pointer}.tmv-comis-sel input{width:20px;height:20px;accent-color:var(--acc,#7c5cff)}.tmv-comis-sel:has(input:checked){outline:2px solid var(--acc,#7c5cff)}</style><div class="tmv-comis-selbar"><span id="comis-sel-lbl">'+(_comisSelLeer().size?(_comisSelLeer().size+' venta(s) marcada(s) · se conserva aunque cierres y reabras'):'Marca una o varias ventas y cóbralas de golpe, sin que se cierre el mes.')+'</span><button type="button" id="comis-cobrar-marcadas" class="btn btn-primary tmv-comis-cobrar" onclick="comisCobrarMarcadas()"'+(_comisSelLeer().size?'':' disabled')+'>Cobrar marcadas'+(_comisSelLeer().size?' ('+_comisSelLeer().size+')':'')+'</button></div>'     +'<div class="tmv-comis-meses">'+R.meses.map(m=>{
+      return '<details class="tmv-comis-mes'+(m.cerrado?' is-cerrado':' is-curso')+'" data-comis-mes="'+m.k+'" ontoggle="comisMesToggle(this)"'+(_comisOpenLeer().has(String(m.k))?' open':'')+'>'
         +'<summary>'
           +'<div class="tmv-comis-mes-l">'
             +'<b>'+comisMesNombre(m.k)+'</b>'
@@ -6408,7 +6408,7 @@ function renderComisPorCobrar(){
   }
   if(hayCobradas){
     const totCobVentas = R.cobradas.reduce((n,m)=>n+m.ventas.length,0);
-    h+='<details class="tmv-comis-paid-acc"><summary><span>Ya cobradas ('+totCobVentas+' venta'+(totCobVentas!==1?'s':'')+' en '+R.cobradas.length+' mes'+(R.cobradas.length!==1?'es':'')+')</span><span class="tmv-comis-chev" aria-hidden="true">▾</span></summary><div class="tmv-comis-paid-body">'
+    h+='<details class="tmv-comis-paid-acc" data-comis-mes="__cobradas" ontoggle="comisMesToggle(this)"'+_comisOpenAttr('__cobradas')+'><summary><span>Ya cobradas ('+totCobVentas+' venta'+(totCobVentas!==1?'s':'')+' en '+R.cobradas.length+' mes'+(R.cobradas.length!==1?'es':'')+')</span><span class="tmv-comis-chev" aria-hidden="true">▾</span></summary><div class="tmv-comis-paid-body">'
       +R.cobradas.map(m=>{
         return '<div class="tmv-comis-paid-mes"><div class="tmv-comis-paid-head"><b>'+comisMesNombre(m.k)+'</b><span class="tmv-comis-paid-tot">'+dosMonedas({usd:m.g.usd,mn:m.g.mn})+' cobrado</span><button class="btn btn-ghost tmv-comis-undo-btn" onclick="comisMes(\''+m.k+'\',false)">↩️ Deshacer mes</button></div>'
           +m.ventas.map(v=>_comisFila(v,true)).join('')+'</div>'; }).join('')+'</div></details>';
@@ -6419,7 +6419,7 @@ function renderComisPorCobrar(){
 }
 
 // El panel vive dentro de una función: lo que llaman los onclick (y la prueba) tiene que colgar de window.
-window.comisResumenParaCuenta=comisResumenParaCuenta; window.comisMarcar=comisMarcar; window.comisHasta=comisHasta; window.comisUna=comisUna; window.comisMes=comisMes; window.comisFusionar=comisFusionar; window.comisResumen=comisResumen; window.renderComisPorCobrar=renderComisPorCobrar; window.comisSincronizar=comisSincronizar; window.comisGrupo=comisGrupo;
+window.comisResumenParaCuenta=comisResumenParaCuenta; window.comisMarcar=comisMarcar; window.comisSelToggle=comisSelToggle; window.comisCobrarMarcadas=comisCobrarMarcadas; window.comisMesToggle=comisMesToggle; window.comisHasta=comisHasta; window.comisUna=comisUna; window.comisMes=comisMes; window.comisFusionar=comisFusionar; window.comisResumen=comisResumen; window.renderComisPorCobrar=renderComisPorCobrar; window.comisSincronizar=comisSincronizar; window.comisGrupo=comisGrupo;
 
 /* ============ INICIO ============ */
 /* ── 🤖 Agenda de Inicio ────────────────────────────────────────────────────
