@@ -1529,7 +1529,7 @@ details.fdet>summary{cursor:pointer;font-size:12.5px;color:var(--muted);font-wei
 .cli-tj .btn{padding:6px 12px;font-size:12px;white-space:nowrap}
 .tj-tag{display:inline-block;margin-top:4px;padding:2px 8px;border-radius:999px;border:1px solid rgba(255,107,53,.4);background:rgba(255,107,53,.1);color:#FF8A5B;font-family:inherit;font-weight:700;font-size:11px;cursor:pointer;white-space:nowrap}
 </style>
-<link rel="stylesheet" href="/css/admin-theme.css?v=499bfb08">
+<link rel="stylesheet" href="/css/admin-theme.css?v=b7ecbfa3">
 </head>
 <body>
 
@@ -1831,7 +1831,7 @@ details.fdet>summary{cursor:pointer;font-size:12.5px;color:var(--muted);font-wei
           <div class="hi-pie">
             <div><span class="hi-pie-l"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/></svg><span id="hi-vendido-l">Vendido este mes</span></span><b id="hi-vendido">—</b></div>
             <div><span class="hi-pie-l"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>Ganancia total</span><b id="hi-total">—</b></div>
-            <div id="hi-porcobrar-fila"><span class="hi-pie-l gold"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2 4 5v6.1c0 5.05 3.41 9.77 8 10.9 4.59-1.13 8-5.85 8-10.9V5l-8-3zm-1.1 13.6L7.4 12.1l1.4-1.4 2.1 2.1 4.6-4.6 1.4 1.4-6 6z"/></svg>Por cobrar al dueño</span><b id="hi-porcobrar" class="gold" style="cursor:pointer" onclick="go('ventas')" title="Ver el detalle en Ventas">$0</b></div>
+            <div id="hi-porcobrar-fila"><span class="hi-pie-l gold"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2 4 5v6.1c0 5.05 3.41 9.77 8 10.9 4.59-1.13 8-5.85 8-10.9V5l-8-3zm-1.1 13.6L7.4 12.1l1.4-1.4 2.1 2.1 4.6-4.6 1.4 1.4-6 6z"/></svg>Por cobrar al dueño</span><b id="hi-porcobrar" class="gold" style="cursor:pointer" onclick="tmAbrirVentasPeriodo('all',{scrollComis:true})" title="Ver el detalle en Ventas">$0</b></div>
           </div>
           <div class="hi-alm-grid">
             <div class="hi-alm-card vedado" id="hi-vedado-fila" role="button" tabindex="0" title="Ver ventas de Vedado" onclick="tmInicioAbrirAlmacen('vedado')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();tmInicioAbrirAlmacen('vedado');}">
@@ -2186,11 +2186,12 @@ details.fdet>summary{cursor:pointer;font-size:12.5px;color:var(--muted);font-wei
                 <line x1="8" y1="2" x2="8" y2="6"/>
                 <line x1="3" y1="10" x2="21" y2="10"/>
               </svg>
-              <select class="form-select" id="ventas-periodo" aria-label="Periodo de ventas" onchange="renderVentas()">
-                <option value="mes" selected>Últimos 30 días</option>
-                <option value="all">Todo el tiempo</option>
+              <select class="form-select" id="ventas-periodo" aria-label="Periodo de ventas" onchange="tmVentasSetPeriodo(this.value)">
+                <option value="mes" selected>Este mes</option>
+                <option value="mes_ant">Mes anterior</option>
                 <option value="semana">Últimos 7 días</option>
                 <option value="hoy">Hoy</option>
+                <option value="all">Todo el tiempo</option>
               </select>
               <svg class="tmv-v-period-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <polyline points="6 9 12 15 18 9"/>
@@ -2201,48 +2202,64 @@ details.fdet>summary{cursor:pointer;font-size:12.5px;color:var(--muted);font-wei
 
         <div id="ventas-pendientes"></div>
 
-        <!-- 3 tarjetas KPI con sparklines reales -->
-        <div class="tmv-v-kpis" id="ventas-kpis">
-          <div class="tmv-vk tmv-vk-purple">
-            <div class="tmv-vk-ico" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="9" cy="20" r="1.5" fill="currentColor" stroke="none"/>
-                <circle cx="18" cy="20" r="1.5" fill="currentColor" stroke="none"/>
-                <path d="M2.5 4h3l2.2 10.2a1.8 1.8 0 0 0 1.8 1.4h8.2a1.8 1.8 0 0 0 1.7-1.3L21 7H6.2"/>
-              </svg>
+        <!-- Resumen con el mismo diseño, período y cuentas que Inicio -->
+        <div class="hero-inv" id="ventas-hero">
+          <div class="hi-head">
+            <div class="hi-head-l">
+              <span class="hi-bars-wrap" aria-hidden="true"><svg class="hi-bars-ico" viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="12" width="4.5" height="9" rx="1.5"/><rect x="9.75" y="7" width="4.5" height="14" rx="1.5"/><rect x="16.5" y="3" width="4.5" height="18" rx="1.5"/></svg></span>
+              <div class="hi-lbl" id="ventas-mes-l">Resumen del mes</div>
             </div>
-            <div class="tmv-vk-meta">
-              <div class="tmv-vk-val" id="ventas-kpi-count">0</div>
-              <div class="tmv-vk-lbl">Ventas totales</div>
-            </div>
-            <div class="tmv-vk-spark" id="ventas-kpi-spark-count" aria-hidden="true"></div>
+            <span class="hi-pct-pill igual" id="ventas-pct-pill">0%</span>
           </div>
-
-          <div class="tmv-vk tmv-vk-emerald">
-            <div class="tmv-vk-ico" aria-hidden="true">$</div>
-            <div class="tmv-vk-meta">
-              <div class="tmv-vk-val" id="ventas-kpi-total">$0</div>
-              <div class="tmv-vk-lbl">Comisiones USD ganadas</div>
-              <div class="tmv-vk-sub" id="ventas-kpi-total-mn"></div>
-            </div>
-            <div class="tmv-vk-spark" id="ventas-kpi-spark-total" aria-hidden="true"></div>
+          <div class="hi-period-bar" role="group" aria-label="Período de ventas">
+            <button type="button" class="hi-period-btn" data-vp-per="hoy" aria-pressed="false" onclick="tmVentasSetPeriodo('hoy')">Hoy</button>
+            <button type="button" class="hi-period-btn" data-vp-per="7d" aria-pressed="false" onclick="tmVentasSetPeriodo('7d')">7 días</button>
+            <button type="button" class="hi-period-btn active" data-vp-per="mes" aria-pressed="true" onclick="tmVentasSetPeriodo('mes')">Mes</button>
+            <button type="button" class="hi-period-btn" data-vp-per="todo" aria-pressed="false" onclick="tmVentasSetPeriodo('todo')">Todo</button>
           </div>
-
-          <div class="tmv-vk tmv-vk-amber">
-            <div class="tmv-vk-ico" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="2" y="6" width="20" height="12" rx="2.5"/>
-                <circle cx="12" cy="12" r="2.6"/>
-                <path d="M6 12h.01M18 12h.01"/>
-              </svg>
+          <div class="hi-gan" id="ventas-kpis">
+            <div id="ventas-kpi-card-usd">
+              <div class="hi-orb usd" aria-hidden="true">$</div>
+              <div class="hi-col-meta">
+                <b id="ventas-kpi-total">$0</b>
+                <small>Mi ganancia · USD</small>
+                <em id="ventas-dif-usd"></em>
+                <span class="tmv-sr-only" id="ventas-kpi-total-mn"></span>
+              </div>
             </div>
-            <div class="tmv-vk-meta">
-              <div class="tmv-vk-val" id="ventas-kpi-avg">$0 MN</div>
-              <div class="tmv-vk-lbl">Comisiones MN ganadas</div>
-              <div class="tmv-vk-sub" id="ventas-kpi-avg-mn"></div>
+            <div class="mn" id="ventas-kpi-card-mn">
+              <div class="hi-orb mn" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><ellipse cx="12" cy="6.5" rx="7.5" ry="2.8"/><path d="M4.5 10c0 1.55 3.36 2.8 7.5 2.8s7.5-1.25 7.5-2.8V12c0 1.55-3.36 2.8-7.5 2.8S4.5 13.55 4.5 12v-2z"/><path d="M4.5 15c0 1.55 3.36 2.8 7.5 2.8s7.5-1.25 7.5-2.8v2c0 1.55-3.36 2.8-7.5 2.8s-7.5-1.25-7.5-2.8v-2z"/></svg></div>
+              <div class="hi-col-meta">
+                <b id="ventas-kpi-avg">$0 MN</b>
+                <small>Mi ganancia · MN</small>
+                <em id="ventas-dif-mn"></em>
+                <span class="tmv-sr-only" id="ventas-kpi-avg-mn"></span>
+              </div>
             </div>
-            <div class="tmv-vk-spark" id="ventas-kpi-spark-avg" aria-hidden="true"></div>
           </div>
+          <div class="hi-pie">
+            <div><span class="hi-pie-l"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/></svg><span id="ventas-vendido-l">Vendido este mes</span></span><b id="ventas-vendido">—</b></div>
+            <div><span class="hi-pie-l"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.5" fill="currentColor" stroke="none"/><circle cx="18" cy="20" r="1.5" fill="currentColor" stroke="none"/><path d="M2.5 4h3l2.2 10.2a1.8 1.8 0 0 0 1.8 1.4h8.2a1.8 1.8 0 0 0 1.7-1.3L21 7H6.2"/></svg>Ventas del período</span><b id="ventas-kpi-count">0</b></div>
+            <div><span class="hi-pie-l gold"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2 4 5v6.1c0 5.05 3.41 9.77 8 10.9 4.59-1.13 8-5.85 8-10.9V5l-8-3zm-1.1 13.6L7.4 12.1l1.4-1.4 2.1 2.1 4.6-4.6 1.4 1.4-6 6z"/></svg>Por cobrar al dueño</span><b id="ventas-porcobrar" class="gold" style="cursor:pointer" onclick="const cb=document.getElementById('comis-box');if(cb)cb.scrollIntoView({behavior:'smooth',block:'start'})" title="Ver comisión por cobrar">$0</b></div>
+          </div>
+          <div class="tmv-v-filtro-nota" id="ventas-filtro-nota" hidden></div>
+          <div class="hi-alm-grid" id="ventas-alm-grid">
+            <div class="hi-alm-card vedado" id="ventas-vedado-card" role="button" tabindex="0" title="Filtrar por Vedado" onclick="tmVentasSetFiltro('almacen', _tmVFiltroAlmacen==='vedado'?'todas':'vedado')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();tmVentasSetFiltro('almacen', _tmVFiltroAlmacen==='vedado'?'todas':'vedado');}">
+              <div class="hi-alm-head">
+                <span class="hi-alm-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/><path d="M9 9h1M9 13h1M9 17h1"/></svg>Vedado</span>
+                <span class="hi-alm-cnt" id="ventas-vedado-cnt">0 ventas</span>
+              </div>
+              <div class="hi-alm-stats" id="ventas-vedado"></div>
+            </div>
+            <div class="hi-alm-card piezas" id="ventas-piezas-card" role="button" tabindex="0" title="Filtrar por Piezas" onclick="tmVentasSetFiltro('almacen', _tmVFiltroAlmacen==='piezas'?'todas':'piezas')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();tmVentasSetFiltro('almacen', _tmVFiltroAlmacen==='piezas'?'todas':'piezas');}">
+              <div class="hi-alm-head">
+                <span class="hi-alm-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5.5" cy="17.5" r="3.5"/><circle cx="18.5" cy="17.5" r="3.5"/><path d="M15 6a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm-3 11.5V14l-3-3 4-3 2 3h2"/></svg>Piezas</span>
+                <span class="hi-alm-cnt" id="ventas-piezas-cnt">0 ventas</span>
+              </div>
+              <div class="hi-alm-stats" id="ventas-piezas"></div>
+            </div>
+          </div>
+          <svg class="tmv-wave" viewBox="0 0 400 48" preserveAspectRatio="none" aria-hidden="true"><path d="M0 32 C 80 12, 160 46, 250 22 C 315 6, 365 26, 400 18 L 400 48 L 0 48 Z" fill="rgba(139,92,246,0.10)"/><path d="M0 36 C 95 20, 175 44, 260 28 C 325 16, 370 32, 400 26" fill="none" stroke="rgba(167,139,250,0.22)" stroke-width="1.5"/></svg>
         </div>
 
         <!-- Acciones rápidas y formulario al inicio de Ventas -->
@@ -3703,7 +3720,7 @@ Object.defineProperty(window, 'PRODUCTOS', {
 });
 window.PRODUCTOS = [];   // pasa por el setter: deja los tres nombres apuntando al mismo array desde el principio
 const $ = s => document.querySelector(s);
-const money = n => '$' + (Number(n)||0).toLocaleString('es-US',{maximumFractionDigits:2});
+const money = n => { const v=Number(n)||0; const s='$'+Math.abs(v).toLocaleString('es-US',{maximumFractionDigits:2}); return v<0?('-'+s):s; };
 // money() solo recibe un número, y la moneda no vive en la cifra sino en el
 // producto: uno marcado moneda:'MN' lleva su precio TAL CUAL, sin pasar por la
 // tasa. Por eso todo lo que pinte el precio DE UN PRODUCTO tiene que ir por
@@ -3715,7 +3732,7 @@ const esMN = p => !!(p && p.moneda === 'MN');
 // Valor de inventario: hay que sumar por moneda, no todo junto. Un producto de
 // 5000 MN metido en el total de USD lo infla en 5000 dólares que no existen, y
 // el número sale mal sin que nada falle.
-const moneyMN = n => '$' + (Number(n)||0).toLocaleString('es-US',{maximumFractionDigits:0}) + ' MN';
+const moneyMN = n => { const v=Number(n)||0; const s='$'+Math.abs(v).toLocaleString('es-US',{maximumFractionDigits:0})+' MN'; return v<0?('-'+s):s; };
 // Un par {usd, mn} escrito para leer. Mientras no haya nada en MN se ve
 // exactamente igual que antes: "$1,240.00". En cuanto lo hay, las dos cifras
 // van juntas y separadas, nunca sumadas.
@@ -5900,7 +5917,8 @@ function _parseFechaAdmin(raw){
   if(raw == null || raw === '') return null;
   if(raw instanceof Date) return isNaN(raw.getTime()) ? null : raw;
   if(typeof raw === 'number'){
-    const ms = (raw > 0 && raw < 1e11) ? raw * 1000 : raw;
+    const ms = (raw >= 946684800 && raw < 1e11) ? raw * 1000 : raw;
+    if(!(ms >= 946684800000 && ms < 4102444800000)) return null;
     const d = new Date(ms);
     return isNaN(d.getTime()) ? null : d;
   }
@@ -5908,9 +5926,12 @@ function _parseFechaAdmin(raw){
   if(!s) return null;
   if(/^\d{10,15}$/.test(s)){
     const n = Number(s);
-    const d = new Date(n < 1e11 ? n * 1000 : n);
+    const ms = (n >= 946684800 && n < 1e11) ? n * 1000 : n;
+    if(!(ms >= 946684800000 && ms < 4102444800000)) return null;
+    const d = new Date(ms);
     return isNaN(d.getTime()) ? null : d;
   }
+  if(/^\d+$/.test(s)) return null;
   const mesesEs = {ene:0,feb:1,mar:2,abr:3,may:4,jun:5,jul:6,ago:7,sep:8,sept:8,oct:9,nov:10,dic:11};
   const mEs = s.toLowerCase().match(/(\d{1,2})\s+(?:de\s+)?(ene|feb|mar|abr|may|jun|jul|ago|sept?|oct|nov|dic)[a-z.]*\s+(?:de\s+)?(\d{4})(?:[,.\s]+(\d{1,2}):(\d{2})(?:\s*(a\.?\s*m\.?|p\.?\s*m\.?))?)?/i);
   if(mEs && Object.prototype.hasOwnProperty.call(mesesEs, mEs[2])){
@@ -5975,12 +5996,17 @@ function _numOpcional(x){
    Copiarla habría sido tener dos cifras de ganancia que se separan al primer
    arreglo — y la que se equivoque será la de Inicio, que es la que se mira. */
 function gananciasDe(ventas){
-  let usd=0, mn=0; const porProducto={}, unidades={};
+  let usd=0, mn=0, descTarjetaMN=0; const porProducto={}, unidades={};
   const nombreDe = it => it.producto||it.nombre||it.nm||'';
   (ventas||[]).forEach(v=>{
     let items=(v.productos||v.items||[]);
     // Ventas viejas: una sola línea guardada en la raíz de la venta.
-    if((!items||!items.length) && (v.producto||v.nombre)) items=[{producto:v.producto||v.nombre, cantidad:v.cantidad, precio:v.precio, comision:v.comision, comisionMoneda:v.comisionMoneda, ganancia:(v.ganancia!=null && v.ganancia!==''?v.ganancia:v.comision), productoId:v.productoId}];
+    if((!items||!items.length) && (v.producto||v.nombre)){
+      const gLegacy = (v.comisionMoneda==='MN' && v.gananciaMN!=null && v.gananciaMN!=='')
+        ? v.gananciaMN
+        : (v.ganancia!=null && v.ganancia!==''?v.ganancia:v.comision);
+      items=[{producto:v.producto||v.nombre, cantidad:v.cantidad, precio:v.precio, comision:v.comision, comisionMoneda:v.comisionMoneda, ganancia:gLegacy, productoId:v.productoId}];
+    }
     items.forEach(it=>{
       if(!it) return;
       const nm=nombreDe(it), q=Number(it.cantidad||it.qty||1)||1;
@@ -5989,22 +6015,157 @@ function gananciasDe(ventas){
       let g=_numOpcional(it.ganancia);
       if(isNaN(g)){ let c=_numOpcional(it.comision); if(isNaN(c)) c=Number(prod.comisionPct)>0?((Number(it.precio)||Number(prod.precioActual)||0)*(Number(prod.comisionPct)||5)/100):(Number(prod.comision)||0); g=c*q; }
       g=g||0;
-      const mon=(it.comisionMoneda||prod.comisionMoneda||'USD');
+      const mon=String(it.comisionMoneda||prod.comisionMoneda||'USD').trim().toUpperCase();
       if(mon==='MN') mn+=g; else usd+=g;
       if(nm){ const r=porProducto[nm]||(porProducto[nm]={usd:0,mn:0}); r[mon==='MN'?'mn':'usd']+=g; }
     });
     // Tarjeta de cliente: el descuento (en MN) sale de la comisión del gestor.
     // Va contra el total en MN y no contra un producto; puede dejarlo en
     // negativo, y eso es lo que pasó de verdad.
-    mn-=Number(v.descTarjetaMN)||0;
+    const dTj = Number(v.descTarjetaMN)||0;
+    if(dTj > 0){ descTarjetaMN += dTj; mn -= dTj; }
   });
-  return {usd, mn, porProducto, unidades};
+  return {usd, mn, mnBruto: mn + descTarjetaMN, descTarjetaMN, porProducto, unidades};
 }
 /* ═══ 🏬 Resumen por almacén: Vedado / Piezas ═══════════════════════════════    Piezas es el almacén de moto (esMoto); el resto —incluido el producto sin    almacén, que es el principal— cuenta como Vedado. Una venta mixta cuenta en    ambos almacenes, pero su importe y su comisión se reparten por línea, así    que Vedado + Piezas coincide con ventaTotales()/gananciasDe(). */ function _normTxt(s){return String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');} function almacenClaveDeProducto(prod){const a=prod&&prod.almacenId?(Array.isArray(ALMACENES)?ALMACENES:Object.entries(ALMACENES||{}).map(([id,v])=>({id,...v}))).find(x=>String(x.id)===String(prod.almacenId)):null;const n=_normTxt(a&&a.nombre||'');   return (a&&(a.esMoto||n.includes('pieza')||n.includes('moto')))?'piezas':'vedado'; } function resumenPorAlmacen(ventas){   const out={vedado:{ventas:0,usd:0,mn:0,comisionUsd:0,comisionMn:0},piezas:{ventas:0,usd:0,mn:0,comisionUsd:0,comisionMn:0}};   (ventas||[]).forEach(v=>{     let items=(v.productos||v.items||[]);     if((!items||!items.length)&&(v.producto||v.nombre)) items=[{producto:v.producto||v.nombre,cantidad:v.cantidad||1,precio:v.precio,total:v.total,moneda:v.moneda}];     if(!items||!items.length){ const t=ventaTotales(v); out.vedado.ventas++; out.vedado.usd+=t.usd; out.vedado.mn+=t.mn; return; }     const claves=new Set();     items.forEach(it=>{       const prod=PRODUCTOS.find(x=>String(x.id)===String(it.productoId))||PRODUCTOS.find(x=>_normTxt(x.nombre)===_normTxt(it.producto||it.nombre||it.nm||''))||{};       const k=almacenClaveDeProducto(prod); claves.add(k);       const q=Number(it.cantidad||it.qty||1)||1;       const imp=(it.total!=null&&!isNaN(Number(it.total)))?Number(it.total):(Number(it.precio)||0)*q;       out[k][it.moneda==='MN'?'mn':'usd']+=imp;     });     claves.forEach(k=>out[k].ventas++);   });   const g=gananciasDe(ventas||[]); let sumaUsd=0,sumaMn=0;   Object.entries(g.porProducto||{}).forEach(([nm,x])=>{     const prod=PRODUCTOS.find(p=>_normTxt(p.nombre)===_normTxt(nm))||{};     const k=almacenClaveDeProducto(prod);     out[k].comisionUsd+=x.usd||0; out[k].comisionMn+=x.mn||0; sumaUsd+=x.usd||0; sumaMn+=x.mn||0;   });   /* descTarjetaMN se carga a Vedado: Vedado + Piezas = total por cobrar. */   out.vedado.comisionUsd+=(g.usd||0)-sumaUsd;   out.vedado.comisionMn+=(g.mn||0)-sumaMn;   return out; } // Las ventas de un mes concreto (0-11). Sin mes, las del mes en curso.
 function ventasDelMes(ventas, anio, mes){
   const hoy=new Date();
   const a=(anio==null?hoy.getFullYear():anio), m=(mes==null?hoy.getMonth():mes);
   return (ventas||[]).filter(v=>{ const d=ventaFecha(v); return d && d.getFullYear()===a && d.getMonth()===m; });
+}
+/* ═══ Período único compartido entre Inicio y Ventas ═══ */
+function _tmNormPeriodo(per){
+  if(per === 'semana') return '7d';
+  if(per === 'all') return 'todo';
+  return (per === 'hoy' || per === '7d' || per === 'mes' || per === 'mes_ant' || per === 'todo') ? per : 'mes';
+}
+function _tmPeriodoASelect(per){
+  const p = _tmNormPeriodo(per);
+  return p === '7d' ? 'semana' : p === 'todo' ? 'all' : p;
+}
+function _tmVentasDePeriodo(lista, per){
+  const p = _tmNormPeriodo(per);
+  const src = lista || [];
+  if(p === 'hoy'){
+    const hoy = hoyKey();
+    return src.filter(v => { const d = ventaFecha(v); return d && fechaLocalKey(d) === hoy; });
+  }
+  if(p === '7d'){
+    const h7 = Date.now() - 7 * 864e5;
+    return src.filter(v => { const d = ventaFecha(v); return d && d.getTime() >= h7; });
+  }
+  if(p === 'mes'){
+    return ventasDelMes(src);
+  }
+  if(p === 'mes_ant'){
+    const ant = new Date(new Date().getFullYear(), new Date().getMonth() - 1, 1);
+    return ventasDelMes(src, ant.getFullYear(), ant.getMonth());
+  }
+  return [...src];
+}
+function _tmMetaPeriodo(per, lista){
+  const p = _tmNormPeriodo(per);
+  const ahora = new Date();
+  const mesNombre = ahora.toLocaleDateString('es-CU',{month:'long'});
+  const _mesAnt = new Date(ahora.getFullYear(), ahora.getMonth() - 1, 1);
+  const mesAntNombre = _mesAnt.toLocaleDateString('es-CU',{month:'long'});
+  const _mesAnt2 = new Date(ahora.getFullYear(), ahora.getMonth() - 2, 1);
+  const mesAnt2Nombre = _mesAnt2.toLocaleDateString('es-CU',{month:'long'});
+  const vPer = _tmVentasDePeriodo(lista, p);
+  if(p === 'hoy'){
+    const ayerD = new Date(); ayerD.setDate(ayerD.getDate() - 1);
+    const ayerKey = fechaLocalKey(ayerD);
+    return {
+      p, vPer,
+      vPrev: (lista||[]).filter(v => { const d = ventaFecha(v); return d && fechaLocalKey(d) === ayerKey; }),
+      tituloPer: 'Hoy',
+      vendidoLbl: 'Vendido hoy',
+      comisLbl: 'comisión hoy',
+      prevLbl: 'ayer',
+      sinBaseTxt: 'sin ventas ayer',
+      comparar: true
+    };
+  }
+  if(p === '7d'){
+    const ahoraMs = Date.now(), h7 = ahoraMs - 7*864e5, h14 = ahoraMs - 14*864e5;
+    return {
+      p, vPer,
+      vPrev: (lista||[]).filter(v => { const d = ventaFecha(v); return d && d.getTime() >= h14 && d.getTime() < h7; }),
+      tituloPer: 'Últimos 7 días',
+      vendidoLbl: 'Vendido (7 días)',
+      comisLbl: 'comisión 7d',
+      prevLbl: '7d ant.',
+      sinBaseTxt: 'sin ventas 7d ant.',
+      comparar: true
+    };
+  }
+  if(p === 'mes_ant'){
+    return {
+      p, vPer,
+      vPrev: ventasDelMes(lista||[], _mesAnt2.getFullYear(), _mesAnt2.getMonth()),
+      tituloPer: mesAntNombre.charAt(0).toUpperCase() + mesAntNombre.slice(1),
+      vendidoLbl: 'Vendido en ' + mesAntNombre,
+      comisLbl: 'comisión mes',
+      prevLbl: mesAnt2Nombre,
+      sinBaseTxt: 'sin ventas en ' + mesAnt2Nombre,
+      comparar: true
+    };
+  }
+  if(p === 'todo'){
+    return {
+      p, vPer, vPrev: [],
+      tituloPer: 'Total acumulado',
+      vendidoLbl: 'Vendido en total',
+      comisLbl: 'comisión total',
+      prevLbl: '', sinBaseTxt: '',
+      comparar: false
+    };
+  }
+  return {
+    p: 'mes', vPer,
+    vPrev: ventasDelMes(lista||[], _mesAnt.getFullYear(), _mesAnt.getMonth()),
+    tituloPer: mesNombre.charAt(0).toUpperCase() + mesNombre.slice(1),
+    vendidoLbl: 'Vendido este mes',
+    comisLbl: 'comisión mes',
+    prevLbl: mesAntNombre,
+    sinBaseTxt: 'primer mes con ganancia',
+    comparar: true
+  };
+}
+function _tmPintarPillUsd(el, gPer, gPrev, comparar){
+  if(!el) return;
+  if(!comparar){
+    el.textContent = 'Todo';
+    el.className = 'hi-pct-pill igual';
+    return;
+  }
+  const _a = Number(gPer.usd)||0, _b = Number(gPrev.usd)||0;
+  if(_b > 0){
+    const _p = Math.round((_a - _b) / _b * 100);
+    el.textContent = (_p>0?'↗ +':_p<0?'↘ ':'') + _p + '%';
+    el.className = 'hi-pct-pill ' + (_p>0?'sube':_p<0?'baja':'igual');
+  } else if(_a > 0){
+    el.textContent = '↗ Nuevo';
+    el.className = 'hi-pct-pill sube';
+  } else {
+    el.textContent = '0%';
+    el.className = 'hi-pct-pill igual';
+  }
+}
+function _tmPintarDifMn(el, gPer, gPrev, prevLbl, sinBaseTxt, comparar){
+  if(!el) return;
+  const desc = Number(gPer && gPer.descTarjetaMN) || 0;
+  if(desc > 0){
+    el.textContent = 'incl. -' + moneyMN(desc) + ' desc. tarjeta';
+    el.className = 'baja';
+    return;
+  }
+  if(comparar){
+    _pintarDiferencia(el, gPer.mn, gPrev.mn, moneyMN, prevLbl, sinBaseTxt);
+  } else {
+    el.textContent = '';
+    el.className = '';
+  }
 }
 
 /* ═══ 💵 Comisión por cobrar ═══════════════════════════════════════════════
@@ -6119,12 +6280,12 @@ function comisPublicarResumen(){
 function comisMesNombre(k){ const [y,m]=k.split('-'); const d=new Date(Number(y),Number(m)-1,1); const t=d.toLocaleDateString('es-CU',{month:'long',year:'numeric'}); return t.charAt(0).toUpperCase()+t.slice(1); }
 // {pend:{usd,mn,n}, meses:[{k, ventas:[...], g:{usd,mn}, cerrado}], cobradas:[...]}
 function comisResumen(){
-  const hoyK=new Date().toISOString().slice(0,7);
+  const hoyK=hoyKey().slice(0,7);
   const porMes={}, cobr={};
   let pend={usd:0,mn:0,n:0};
   VENTAS.forEach(v=>{
     const g=gananciasDe([v]); if(!(g.usd>0||g.mn>0)) return;      // sin comisión: nada que cobrar
-    const d=ventaFecha(v); const k=d?d.toISOString().slice(0,7):'0000-00';
+    const d=ventaFecha(v); const k=d?fechaLocalKey(d).slice(0,7):'0000-00';
     const dst = comisCobrada(v) ? cobr : porMes;
     (dst[k]=dst[k]||[]).push(v);
     if(dst===porMes){ pend.usd+=g.usd; pend.mn+=g.mn; pend.n++; }
@@ -6203,7 +6364,7 @@ function renderComisPorCobrar(){
   comisPublicarResumen();
   const box=document.getElementById('comis-box'); if(!box) return;
   const R=comisResumen();
-  const hoyK=new Date().toISOString().slice(0,7);
+  const hoyK=hoyKey().slice(0,7);
   const cobMes=gananciasDe((R.cobradas.find(x=>x.k===hoyK)||{ventas:[]}).ventas);
   const hayCobradas=R.cobradas.length;
   const cashSVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2.5"/><circle cx="12" cy="12" r="2.6"/><path d="M6 12h.01M18 12h.01"/></svg>';
@@ -6503,13 +6664,15 @@ function tmInicioSetPeriodo(per){
     b.classList.toggle('active', act);
     b.setAttribute('aria-pressed', act ? 'true' : 'false');
   });
+  const pEl = $('#ventas-periodo');
+  if(pEl) pEl.value = _tmPeriodoASelect(valido);
   renderInicio();
+  if(typeof renderVentas === 'function') renderVentas();
 }
 
 function renderInicio(){
   $('#inicio-fecha').textContent = new Date().toLocaleDateString('es-CU',{weekday:'long',day:'numeric',month:'long'}) + ' · vista general';
-  const hoy = hoyKey();
-  const vHoy = VENTAS.filter(v => { const d = ventaFecha(v); return d && fechaLocalKey(d) === hoy; });
+  const vHoy = _tmVentasDePeriodo(VENTAS, 'hoy');
   const nHoy = vHoy.length;
   const gHoy = gananciasDe(vHoy);
   const tHoy = vHoy.reduce((acc, v) => { const t = ventaTotales(v); acc.usd += t.usd; acc.mn += t.mn; return acc; }, { usd: 0, mn: 0 });
@@ -6520,8 +6683,6 @@ function renderInicio(){
      dinero ni depende de él. Lo suyo es la comisión. USD y MN van en dos
      columnas y no se suman nunca. */
   const gTotal = gananciasDe(VENTAS);
-  const vMes   = ventasDelMes(VENTAS);
-  const mesNombre = new Date().toLocaleDateString('es-CU',{month:'long'});
   const _mesAnt = new Date(new Date().getFullYear(), new Date().getMonth()-1, 1);
   const mesAntNombre = _mesAnt.toLocaleDateString('es-CU',{month:'long'});
 
@@ -6532,38 +6693,9 @@ function renderInicio(){
     b.setAttribute('aria-pressed', act ? 'true' : 'false');
   });
 
-  // Selección de ventas según el período activo
-  let vPer = vMes, vPrev = [], tituloPer = '', vendidoLbl = 'Vendido este mes', comisLbl = 'comisión mes', prevLbl = mesAntNombre, sinBaseTxt = 'primer mes con ganancia', comparar = true;
-  if(_tmInicioPeriodo === 'hoy'){
-    const ayerD = new Date(); ayerD.setDate(ayerD.getDate() - 1);
-    const ayerKey = fechaLocalKey(ayerD);
-    vPer = vHoy;
-    vPrev = VENTAS.filter(v => { const d = ventaFecha(v); return d && fechaLocalKey(d) === ayerKey; });
-    tituloPer = 'Hoy';
-    vendidoLbl = 'Vendido hoy';
-    comisLbl = 'comisión hoy';
-    prevLbl = 'ayer';
-    sinBaseTxt = 'sin ventas ayer';
-  } else if(_tmInicioPeriodo === '7d'){
-    const ahoraMs = Date.now(), h7 = ahoraMs - 7*864e5, h14 = ahoraMs - 14*864e5;
-    vPer = VENTAS.filter(v => { const d = ventaFecha(v); return d && d.getTime() >= h7; });
-    vPrev = VENTAS.filter(v => { const d = ventaFecha(v); return d && d.getTime() >= h14 && d.getTime() < h7; });
-    tituloPer = 'Últimos 7 días';
-    vendidoLbl = 'Vendido (7 días)';
-    comisLbl = 'comisión 7d';
-    prevLbl = '7d ant.';
-    sinBaseTxt = 'sin ventas 7d ant.';
-  } else if(_tmInicioPeriodo === 'todo'){
-    vPer = VENTAS;
-    tituloPer = 'Total acumulado';
-    vendidoLbl = 'Vendido en total';
-    comisLbl = 'comisión total';
-    comparar = false;
-  } else {
-    vPer = vMes;
-    vPrev = ventasDelMes(VENTAS, _mesAnt.getFullYear(), _mesAnt.getMonth());
-    tituloPer = mesNombre.charAt(0).toUpperCase() + mesNombre.slice(1);
-  }
+  // Selección de ventas y etiquetas desde el helper único compartido con Ventas
+  const _meta = _tmMetaPeriodo(_tmInicioPeriodo, VENTAS);
+  const { vPer, vPrev, tituloPer, vendidoLbl, comisLbl, prevLbl, sinBaseTxt, comparar } = _meta;
   const gPer = gananciasDe(vPer);
   const gPrev = comparar ? gananciasDe(vPrev) : { usd: 0, mn: 0 };
 
@@ -6576,33 +6708,11 @@ function renderInicio(){
   _col($('#hi-gan-mn'),  gPer.mn);
   if(comparar){
     _pintarDiferencia($('#hi-dif-usd'), gPer.usd, gPrev.usd, money, prevLbl, sinBaseTxt);
-    _pintarDiferencia($('#hi-dif-mn'),  gPer.mn,  gPrev.mn,  moneyMN, prevLbl, sinBaseTxt);
   } else {
-    const _du=$('#hi-dif-usd'), _dm=$('#hi-dif-mn');
-    if(_du){ _du.textContent=''; _du.className=''; }
-    if(_dm){ _dm.textContent=''; _dm.className=''; }
+    const _du=$('#hi-dif-usd'); if(_du){ _du.textContent=''; _du.className=''; }
   }
-  // Pastilla superior de variación USD
-  const _pill = $('#hi-pct-pill');
-  if(_pill){
-    if(!comparar){
-      _pill.textContent = 'Todo';
-      _pill.className = 'hi-pct-pill igual';
-    } else {
-      const _a=Number(gPer.usd)||0, _b=Number(gPrev.usd)||0;
-      if(_b>0){
-        const _p=Math.round((_a-_b)/_b*100);
-        _pill.textContent = (_p>0?'↗ +':_p<0?'↘ ':'') + _p + '%';
-        _pill.className = 'hi-pct-pill ' + (_p>0?'sube':_p<0?'baja':'igual');
-      } else if(_a>0){
-        _pill.textContent = '↗ Nuevo';
-        _pill.className = 'hi-pct-pill sube';
-      } else {
-        _pill.textContent = '0%';
-        _pill.className = 'hi-pct-pill igual';
-      }
-    }
-  }
+  _tmPintarDifMn($('#hi-dif-mn'), gPer, gPrev, prevLbl, sinBaseTxt, comparar);
+  _tmPintarPillUsd($('#hi-pct-pill'), gPer, gPrev, comparar);
   const _vl = $('#hi-vendido-l'); if(_vl) _vl.textContent = vendidoLbl;
   $('#hi-vendido').textContent = dosMonedas(sumaMonedas(vPer, ventaTotales));
   $('#hi-total').textContent   = dosMonedas({usd:gTotal.usd, mn:gTotal.mn});
@@ -6635,25 +6745,27 @@ function renderInicio(){
   /* ── Tarjetas 2x2 con iconos, flecha y marca de agua ──────────────────── */
   const conStock = PRODUCTOS.filter(p=>Number(p.stock)>0).length;
   const enOferta = PRODUCTOS.filter(p=>Number(p.precioOriginal)>Number(p.precioActual) && Number(p.precioActual)>0).length;
-  const anterior = new Date(new Date().getFullYear(), new Date().getMonth()-1, 1);
-  const vAnt = ventasDelMes(VENTAS, anterior.getFullYear(), anterior.getMonth());
+  const vAnt = _tmVentasDePeriodo(VENTAS, 'mes_ant');
   const gAnt = gananciasDe(vAnt);
   const pctVenta = PRODUCTOS.length ? Math.round(conStock/PRODUCTOS.length*100) : 0;
   const mesAntCap = mesAntNombre.charAt(0).toUpperCase() + mesAntNombre.slice(1);
   const nSeg = (typeof tmSeguimientosPendientes==='function'?tmSeguimientosPendientes(VENTAS).length:0);
+  const subHoy = nHoy
+    ? (nHoy+' venta'+(nHoy!==1?'s':'')+' · vendido '+dosMonedas(tHoy)+(gHoy.descTarjetaMN>0?(' · -'+moneyMN(gHoy.descTarjetaMN)+' tarjeta'):''))
+    : '0 ventas hoy';
   const _chev = '<span class="kpi-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></span>';
   const _wmBars = '<svg class="tmv-wm" width="66" height="46" viewBox="0 0 66 46" aria-hidden="true"><defs><linearGradient id="tmvBarG" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#8b5cf6" stop-opacity="0.58"/><stop offset="100%" stop-color="#4c1d95" stop-opacity="0.18"/></linearGradient></defs><rect x="2" y="24" width="16" height="22" rx="3" fill="url(#tmvBarG)"/><rect x="24" y="14" width="16" height="32" rx="3" fill="url(#tmvBarG)"/><rect x="46" y="4" width="18" height="42" rx="3" fill="url(#tmvBarG)"/></svg>';
   const _wmUsers = '<svg class="tmv-wm" width="64" height="50" viewBox="0 0 64 50" aria-hidden="true"><circle cx="24" cy="18" r="10" fill="rgba(166,176,195,0.20)"/><path d="M4 46c0-10 9-17 20-17s20 7 20 17" fill="rgba(166,176,195,0.16)"/><circle cx="44" cy="20" r="8" fill="rgba(166,176,195,0.14)"/><path d="M35 46c1-8 7-14 15-14 6 0 11 5 12 14" fill="rgba(166,176,195,0.12)"/></svg>';
   const _wmBag = '<svg class="tmv-wm" width="52" height="52" viewBox="0 0 52 52" aria-hidden="true"><path d="M16 18v-3a10 10 0 0 1 20 0v3" fill="none" stroke="rgba(166,176,195,0.22)" stroke-width="4" stroke-linecap="round"/><rect x="8" y="18" width="36" height="28" rx="7" fill="rgba(166,176,195,0.18)"/></svg>';
   const k = [
-    { cls:'tmv-c-purple', go:'ventas', ico:'<path fill="currentColor" d="M6 3h12v3h3v3a5 5 0 0 1-4.1 4.92A6 6 0 0 1 13 17.9V20h4v2H7v-2h4v-2.1a6 6 0 0 1-3.9-3.98A5 5 0 0 1 3 9V6h3V3zm0 5H5v1a3 3 0 0 0 1 2.24V8zm12 0v3.24A3 3 0 0 0 19 9V8h-1z"/>', lbl:'Ganancia '+mesAntCap, val:dosMonedas({usd:gAnt.usd, mn:gAnt.mn}), sub:vAnt.length+' venta'+(vAnt.length!==1?'s':''), art:_wmBars },
+    { cls:'tmv-c-purple', go:'ventas', onclick:"tmAbrirVentasPeriodo('mes_ant')", ico:'<path fill="currentColor" d="M6 3h12v3h3v3a5 5 0 0 1-4.1 4.92A6 6 0 0 1 13 17.9V20h4v2H7v-2h4v-2.1a6 6 0 0 1-3.9-3.98A5 5 0 0 1 3 9V6h3V3zm0 5H5v1a3 3 0 0 0 1 2.24V8zm12 0v3.24A3 3 0 0 0 19 9V8h-1z"/>', lbl:'Ganancia '+mesAntCap, val:dosMonedas({usd:gAnt.usd, mn:gAnt.mn}), sub:vAnt.length+' venta'+(vAnt.length!==1?'s':'')+(gAnt.descTarjetaMN>0?(' · -'+moneyMN(gAnt.descTarjetaMN)+' tarjeta'):''), art:_wmBars },
     { cls:'tmv-c-slate', go:'clientes', ico:'<path fill="currentColor" d="M16 11a4 4 0 1 0-3.99-4A4 4 0 0 0 16 11zm-8 0a3 3 0 1 0-3-3 3 3 0 0 0 3 3zm0 2c-2.67 0-8 1.34-8 4v2h10v-2c0-1.15.44-2.2 1.2-3.05A12.4 12.4 0 0 0 8 13zm8 0c-.29 0-.62.02-.97.05A5.3 5.3 0 0 1 18 17v2h6v-2c0-2.66-5.33-4-8-4z"/>', lbl:'Por contactar hoy', val:nSeg, sub:'seguimientos en Clientes', art:_wmUsers },
-    { cls:'tmv-c-purple', go:'ventas', ico:'<path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M23 6l-9.5 9.5-5-5L1 18"/><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M17 6h6v6"/>', lbl:'Ganancia hoy', val:dosMonedas({usd:gHoy.usd, mn:gHoy.mn}), sub:nHoy?(nHoy+' venta'+(nHoy!==1?'s':'')+' · vendido '+dosMonedas(tHoy)):'0 ventas hoy', art:_wmBag },
+    { cls:'tmv-c-purple', go:'ventas', onclick:"tmAbrirVentasPeriodo('hoy')", ico:'<path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M23 6l-9.5 9.5-5-5L1 18"/><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M17 6h6v6"/>', lbl:'Ganancia hoy', val:dosMonedas({usd:gHoy.usd, mn:gHoy.mn}), sub:subHoy, art:_wmBag },
     { cls:'tmv-c-orange', go:'productos', ico:'<path fill="currentColor" d="M13.5 2s.8 3.2-1.8 6c-1.1 1.2-2.2 2-2.2 3.8 0 1.4.9 2.6 2.2 3-.6-1.4-.2-2.8.8-3.8 1.5 1.3 2.5 3.1 2.5 5.1A4.8 4.8 0 0 1 10.2 21 6.7 6.7 0 0 1 4 14.4c0-3.5 2.1-5.8 4.3-8.1C10.5 4 13.5 2 13.5 2zm3.2 7.5c2 1.7 3.3 4.1 3.3 6.5a6.8 6.8 0 0 1-5 6.4 5.5 5.5 0 0 0 2.1-4.6c0-2.6-1.1-4.9-2.9-6.6 1-.5 1.9-1.1 2.5-1.7z"/>', lbl:'A la venta', val:conStock, sub:'de '+PRODUCTOS.length+' productos', art:_anilloSVG(pctVenta,'#ff7a2f').replace('width="40" height="40"','width="48" height="48"') },
     { cls:'tmv-c-slate', go:'analytics', ico:'<path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M2 12h4l3-8 4 16 3-8h6"/>', lbl:'Visitas a la web', val:'<span id="inicio-visitas">…</span>', sub:'7 días', art:'<span id="inicio-visitas-spark"></span>' },
-    { cls:'tmv-c-orange', go:'productos', ico:'<path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><circle cx="7" cy="7" r="1.5" fill="currentColor"/>', lbl:'En oferta', val:enOferta, sub:'con precio rebajado', art:'' },
+    { cls:'tmv-c-orange', go:'productos', ico:'<path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><circle cx="7" cy="7" r="1.5" fill="currentColor"/>', lbl:'En oferta', val:enOferta, sub:'con precio rebajado', art:'' },
   ];
-  $('#inicio-kpis').innerHTML = k.map(c=>`<div class="kpi ${c.cls}" onclick="go('${c.go}')">
+  $('#inicio-kpis').innerHTML = k.map(c=>`<div class="kpi ${c.cls}" onclick="${c.onclick||("go('"+c.go+"')")}">
     <div class="kpi-top"><div class="kpi-top-l"><svg class="kpi-ico" viewBox="0 0 24 24" aria-hidden="true">${c.ico}</svg><div class="lbl">${c.lbl}</div></div>${_chev}</div>
     <div class="kpi-body"><div class="val">${c.val}</div><div class="sub muted">${c.sub}</div></div>
     ${c.art||''}</div>`).join('');
@@ -9805,18 +9917,46 @@ function tmVentasSetFiltro(tipo, valor){
   _tmVSincronizarFiltrosUI();
   renderVentas();
 }
-function tmInicioAbrirAlmacen(clave){
+function tmVentasSetPeriodo(per){
+  const normP = _tmNormPeriodo(per);
+  const selVal = _tmPeriodoASelect(normP);
+  const pEl = $('#ventas-periodo');
+  if(pEl) pEl.value = selVal;
+  if(normP === 'hoy' || normP === '7d' || normP === 'mes' || normP === 'todo'){
+    _tmInicioPeriodo = normP;
+    document.querySelectorAll('#inicio-hero .hi-period-btn').forEach(b=>{
+      const act = b.getAttribute('data-hi-per') === normP;
+      b.classList.toggle('active', act);
+      b.setAttribute('aria-pressed', act ? 'true' : 'false');
+    });
+  }
+  renderVentas();
+  if(typeof renderInicio === 'function') renderInicio();
+}
+function tmAbrirVentasPeriodo(per, opts){
+  const o = opts || {};
   _tmVFiltroEstado = 'todas';
   _tmVFiltroExtra = 'todas';
-  _tmVFiltroAlmacen = (clave === 'vedado' || clave === 'piezas') ? clave : 'todas';
+  _tmVFiltroAlmacen = (o.almacen === 'vedado' || o.almacen === 'piezas') ? o.almacen : 'todas';
   const qEl = $('#ventas-q'); if(qEl) qEl.value = '';
+  const normP = _tmNormPeriodo(per);
   const pEl = $('#ventas-periodo');
-  if(pEl){
-    pEl.value = (_tmInicioPeriodo === 'hoy') ? 'hoy' : (_tmInicioPeriodo === '7d') ? 'semana' : (_tmInicioPeriodo === 'mes') ? 'mes' : 'all';
+  if(pEl) pEl.value = _tmPeriodoASelect(normP);
+  if(normP === 'hoy' || normP === '7d' || normP === 'mes' || normP === 'todo'){
+    _tmInicioPeriodo = normP;
   }
   go('ventas');
   _tmVSincronizarFiltrosUI();
   renderVentas();
+  if(o.scrollComis){
+    setTimeout(()=>{
+      const cb = document.getElementById('comis-box');
+      if(cb) cb.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 80);
+  }
+}
+function tmInicioAbrirAlmacen(clave){
+  tmAbrirVentasPeriodo(_tmInicioPeriodo, { almacen: clave });
 }
 function tmVentasLimpiarFiltros(){
   _tmVFiltroEstado = 'todas';
@@ -9824,8 +9964,10 @@ function tmVentasLimpiarFiltros(){
   _tmVFiltroAlmacen = 'todas';
   const qEl = $('#ventas-q'); if(qEl) qEl.value = '';
   const pEl = $('#ventas-periodo'); if(pEl) pEl.value = 'all';
+  _tmInicioPeriodo = 'todo';
   _tmVSincronizarFiltrosUI();
   renderVentas();
+  if(typeof renderInicio === 'function') renderInicio();
 }
 document.addEventListener('click', function(ev){
   const pop = $('#ventas-filtros-pop');
@@ -9952,11 +10094,16 @@ function tmVentasAbrirDetalle(id){
   if(!v || !mod || !body) return;
   const d = ventaFecha(v);
   const t = ventaTotales(v);
-  const g = ventaGanancia(v);
+  const gDet = gananciasDe([v]);
+  const g = { usd: gDet.usd, mn: gDet.mn };
   const pend = (typeof tmVentaEsPendiente === 'function') && tmVentaEsPendiente(v.id);
   const cobrada = (typeof comisCobrada === 'function') && comisCobrada(v);
   const items = (v.productos || v.items || []);
-  const lista = items.length ? items : [{ producto: v.producto || v.nombre || 'Producto', cantidad: v.cantidad || 1, precio: v.precio || t.usd || t.mn, moneda: t.mn > 0 && t.usd === 0 ? 'MN' : 'USD' }];
+  const esLegacy = !items.length;
+  const gLegacy = (v.comisionMoneda === 'MN' && v.gananciaMN != null && v.gananciaMN !== '')
+    ? v.gananciaMN
+    : (v.ganancia != null && v.ganancia !== '' ? v.ganancia : v.comision);
+  const lista = items.length ? items : [{ producto: v.producto || v.nombre || 'Producto', productoId: v.productoId, cantidad: v.cantidad || 1, precio: v.precio || t.usd || t.mn, moneda: t.mn > 0 && t.usd === 0 ? 'MN' : 'USD', comision: v.comision, comisionMoneda: v.comisionMoneda, ganancia: gLegacy }];
   const tj = (typeof window.tmTarjetaDeVenta === 'function') ? window.tmTarjetaDeVenta(v) : '';
   const telLimpio = String(v.telefono || v.tel || '').replace(/\D/g, '');
   const canal = v.origen ? ((typeof AN_FUENTE_ETIQUETA !== 'undefined' && AN_FUENTE_ETIQUETA[v.origen]) || v.origen) : '';
@@ -9973,7 +10120,23 @@ function tmVentasAbrirDetalle(id){
     const sub = it.total != null ? Number(it.total) : pu * qty;
     const subTxt = mon === 'MN' ? Math.round(sub).toLocaleString('es-ES') + ' MN' : money(sub);
     const puTxt = mon === 'MN' ? Math.round(pu).toLocaleString('es-ES') + ' MN' : money(pu);
-    return `<div class="tmv-vm-item"><div class="tmv-vm-item-nm">${esc(nm)}<small>${qty} × ${esc(puTxt)}</small></div><b>${esc(subTxt)}</b></div>`;
+    const prod = PRODUCTOS.find(x => String(x.id) === String(it.productoId)) || PRODUCTOS.find(x => norm(x.nombre) === norm(nm)) || {};
+    let gIt = _numOpcional(it.ganancia);
+    let origenCom = esLegacy ? 'venta antigua' : 'en venta';
+    if (isNaN(gIt)) {
+      let cIt = _numOpcional(it.comision);
+      if (isNaN(cIt)) {
+        cIt = Number(prod.comisionPct) > 0 ? ((Number(it.precio) || Number(prod.precioActual) || 0) * (Number(prod.comisionPct) || 5) / 100) : (Number(prod.comision) || 0);
+        origenCom = 'del catálogo';
+      }
+      gIt = cIt * qty;
+    }
+    gIt = gIt || 0;
+    const monCom = String(it.comisionMoneda || prod.comisionMoneda || 'USD').trim().toUpperCase();
+    const comTxt = gIt !== 0
+      ? (`comisión: ${monCom === 'MN' ? moneyMN(gIt) : money(gIt)} (${origenCom})`)
+      : 'sin comisión';
+    return `<div class="tmv-vm-item"><div class="tmv-vm-item-nm">${esc(nm)}<small>${qty} × ${esc(puTxt)} · ${esc(comTxt)}</small></div><b>${esc(subTxt)}</b></div>`;
   }).join('');
 
   body.innerHTML = `
@@ -9986,8 +10149,11 @@ function tmVentasAbrirDetalle(id){
       <button type="button" class="tmv-vm-close" aria-label="Cerrar" onclick="tmVentasCerrarDetalle()">✕</button>
     </div>
     <div class="tmv-vm-row"><span>Estado de sincronización</span>${stPill}</div>
+    ${v.fecha ? `<div class="tmv-vm-row"><span>Fecha guardada</span><b style="font-weight:600;color:var(--tmv-text-dim)">${esc(String(v.fecha))}</b></div>` : ''}
     <div class="tmv-vm-row"><span>Total de la venta</span><b style="color:#c4b5fd">${esc(dosMonedas(t))}</b></div>
-    ${(g.usd || g.mn) ? `<div class="tmv-vm-row"><span>Comisión</span><b style="color:var(--tmv-gold)">${esc(dosMonedas(g))} ${cobrada ? '· Cobrada' : '· Por cobrar'}</b></div>` : ''}
+    ${gDet.descTarjetaMN > 0 ? `<div class="tmv-vm-row"><span>Comisión productos</span><b>${esc(dosMonedas({usd:gDet.usd, mn:gDet.mnBruto}))}</b></div>` : ''}
+    ${gDet.descTarjetaMN > 0 ? `<div class="tmv-vm-row"><span>Desc. Tarjeta TiendaMax</span><b style="color:#ff8a8a">-${esc(moneyMN(gDet.descTarjetaMN))}</b></div>` : ''}
+    ${(g.usd || g.mn) ? `<div class="tmv-vm-row"><span>Comisión neta</span><b style="color:var(--tmv-gold)">${esc(dosMonedas(g))} ${cobrada ? '· Cobrada' : '· Por cobrar'}</b></div>` : ''}
     ${canal ? `<div class="tmv-vm-row"><span>Canal</span><b>${esc(canal)}</b></div>` : ''}
     ${telLimpio ? `<div class="tmv-vm-row"><span>WhatsApp</span><a href="https://wa.me/${esc(telLimpio)}" target="_blank" rel="noopener" style="color:#4ade80;font-weight:700;text-decoration:none">${esc(v.telefono || v.tel)} ↗</a></div>` : ''}
     ${tj ? `<div class="tmv-vm-row"><span>Tarjeta</span><span class="tmv-vc-chips" style="margin:0">${tj}</span></div>` : ''}
@@ -10045,11 +10211,16 @@ function renderVentas(){
   const comisEl = $('#ventas-comis');
   if(comisEl) comisEl.innerHTML = comisArr.length ? comisArr.map(([nm,c])=>`<div style="display:flex;align-items:center;gap:10px;padding:8px 10px;background:rgba(255,255,255,0.03);border-radius:9px;margin-bottom:6px"><div style="flex:1;font-size:13px;color:#fff;font-weight:700">${esc(nm)}</div><span style="font-size:12px;color:var(--gold);font-weight:800">${dosMonedas(c)}</span></div>`).join('') : `<div class="empty" style="padding:18px"><div class="ico">💵</div>Las comisiones aparecen cuando tus ventas registran la comisión por producto.</div>`;
 
-  // Filtro del historial: texto (producto/cliente/ID/tarjeta) + periodo + estado + detalle
+  // Filtro del historial: período compartido con Inicio + texto + estado + detalle + almacén
   const q = norm($('#ventas-q') && $('#ventas-q').value);
-  const per = ($('#ventas-periodo') && $('#ventas-periodo').value) || 'all';
-  const ahora = Date.now();
-  const rango = per==='hoy' ? 864e5 : per==='semana' ? 7*864e5 : per==='mes' ? 30*864e5 : 0;
+  const perRaw = ($('#ventas-periodo') && $('#ventas-periodo').value) || 'all';
+  const perNorm = _tmNormPeriodo(perRaw);
+  const _metaV = _tmMetaPeriodo(perNorm, VENTAS);
+  document.querySelectorAll('#ventas-hero .hi-period-btn').forEach(b=>{
+    const act = b.getAttribute('data-vp-per') === perNorm;
+    b.classList.toggle('active', act);
+    b.setAttribute('aria-pressed', act ? 'true' : 'false');
+  });
   const ventaTxt = v => norm([
     (v.cliente||v.nombre||''),
     ((v.productos||v.items||[]).map(it=>it.producto||it.nombre||it.nm||'').join(' ')),
@@ -10058,9 +10229,7 @@ function renderVentas(){
     String(v.tarjeta||''),
     String(v.telefono||v.tel||'')
   ].join(' '));
-  let filtradas = [...VENTAS];
-  if(per === 'hoy'){ const hoy = hoyKey(); filtradas = filtradas.filter(v=>{ const d=ventaFecha(v); return d && fechaLocalKey(d)===hoy; }); }
-  else if(rango){ filtradas = filtradas.filter(v=>{ const d=ventaFecha(v); return d && (ahora-d.getTime())<=rango; }); }
+  let filtradas = _metaV.vPer.slice();
   if(q){ filtradas = filtradas.filter(v=>ventaTxt(v).includes(q)); }
   if(_tmVFiltroEstado !== 'todas'){
     filtradas = filtradas.filter(v=>{
@@ -10090,25 +10259,78 @@ function renderVentas(){
   }
   filtradas.sort((a,b)=>(ventaFecha(b)||0)-(ventaFecha(a)||0));
 
-  // KPIs dinámicos sobre las ventas filtradas (USD y MN siempre por separado, usando gananciasDe)
+  // Resumen hero idéntico al de Inicio sobre las ventas filtradas (USD y MN siempre separados)
   const totPer = sumaMonedas(filtradas, ventaTotales);
   const comisPer = gananciasDe(filtradas);
+  const gPrevV = _metaV.comparar ? gananciasDe(_metaV.vPrev) : { usd: 0, mn: 0 };
+  const haySubFiltro = !!q || _tmVFiltrosActivos() > 0;
   const nF = filtradas.length;
+  const _vMesL = $('#ventas-mes-l');
+  if(_vMesL) _vMesL.textContent = _metaV.tituloPer + ' · ' + (nF ? (nF + ' venta' + (nF!==1?'s':'')) : 'sin ventas todavía');
   const cntEl = $('#ventas-kpi-count'); if(cntEl) cntEl.textContent = String(nF);
   const totKpi = $('#ventas-kpi-total'), totKpiMN = $('#ventas-kpi-total-mn');
   const avgKpi = $('#ventas-kpi-avg'), avgKpiMN = $('#ventas-kpi-avg-mn');
   const cUsd = Number(comisPer.usd) || 0;
   const cMn = Number(comisPer.mn) || 0;
-  if(totKpi) totKpi.textContent = cUsd < 0 ? ('-' + _tmVFormatMoneyTotal(Math.abs(cUsd))) : _tmVFormatMoneyTotal(cUsd);
+  if(totKpi) totKpi.textContent = money(cUsd);
   if(totKpiMN) totKpiMN.textContent = '';
-  if(avgKpi) avgKpi.textContent = cMn < 0 ? ('-' + moneyMN(Math.abs(cMn))) : moneyMN(cMn);
+  if(avgKpi) avgKpi.textContent = moneyMN(cMn);
   if(avgKpiMN) avgKpiMN.textContent = '';
-  const bins = _tmVKpiBuckets(filtradas);
-  const spC = $('#ventas-kpi-spark-count'); if(spC) spC.innerHTML = _tmVSparkSVG(bins.count, '#b366ff', 'tmvSpC');
-  const spT = $('#ventas-kpi-spark-total'); if(spT) spT.innerHTML = _tmVSparkSVG(bins.usd,   '#1de9a0', 'tmvSpT');
-  const spA = $('#ventas-kpi-spark-avg');   if(spA) spA.innerHTML = _tmVSparkSVG(bins.mn,    '#ff8a33', 'tmvSpA');
+  const _cUsdCard = $('#ventas-kpi-card-usd'); if(_cUsdCard) _cUsdCard.classList.toggle('cero', !cUsd);
+  const _cMnCard = $('#ventas-kpi-card-mn'); if(_cMnCard) _cMnCard.classList.toggle('cero', !cMn);
+  if(_metaV.comparar && !haySubFiltro){
+    _pintarDiferencia($('#ventas-dif-usd'), comisPer.usd, gPrevV.usd, money, _metaV.prevLbl, _metaV.sinBaseTxt);
+  } else {
+    const _vdu = $('#ventas-dif-usd'); if(_vdu){ _vdu.textContent = ''; _vdu.className = ''; }
+  }
+  _tmPintarDifMn($('#ventas-dif-mn'), comisPer, gPrevV, _metaV.prevLbl, _metaV.sinBaseTxt, _metaV.comparar && !haySubFiltro);
+  _tmPintarPillUsd($('#ventas-pct-pill'), comisPer, gPrevV, _metaV.comparar && !haySubFiltro);
+  const _vVendL = $('#ventas-vendido-l'); if(_vVendL) _vVendL.textContent = _metaV.vendidoLbl;
+  const _vVend = $('#ventas-vendido'); if(_vVend) _vVend.textContent = dosMonedas(totPer);
+  {
+    const _R = comisResumen();
+    const _vpc = $('#ventas-porcobrar');
+    if(_vpc) _vpc.textContent = _R.pend.n ? dosMonedas({usd:_R.pend.usd, mn:_R.pend.mn}) : money(0);
+    const _vacioAlm = () => ({ventas:0,usd:0,mn:0,comisionUsd:0,comisionMn:0});
+    let _perAlm = {vedado:_vacioAlm(),piezas:_vacioAlm()}, _pendAlm = {vedado:_vacioAlm(),piezas:_vacioAlm()};
+    try {
+      _perAlm = resumenPorAlmacen(_metaV.vPer);
+      _pendAlm = resumenPorAlmacen((_R.meses||[]).flatMap(m=>m.ventas||[]));
+    } catch(e) { console.error('resumen por almacen ventas', e); }
+    const _fmtAlmV = k => {
+      const a = _perAlm[k] || _vacioAlm(), p = _pendAlm[k] || _vacioAlm();
+      return `<div class="hi-alm-row"><span>vendido</span><strong>${dosMonedas({usd:a.usd,mn:a.mn})}</strong></div>`
+           + `<div class="hi-alm-row"><span>${_metaV.comisLbl}</span><strong>${dosMonedas({usd:a.comisionUsd,mn:a.comisionMn})}</strong></div>`
+           + `<div class="hi-alm-row cobrar"><span>por cobrar</span><strong>${dosMonedas({usd:p.comisionUsd,mn:p.comisionMn})}</strong></div>`;
+    };
+    const _fmtCntV = n => (Number(n)||0) + ' venta' + (Number(n)===1?'':'s');
+    const _vv = $('#ventas-vedado'), _vp = $('#ventas-piezas');
+    const _vvc = $('#ventas-vedado-cnt'), _vpc2 = $('#ventas-piezas-cnt');
+    if(_vv) _vv.innerHTML = _fmtAlmV('vedado');
+    if(_vp) _vp.innerHTML = _fmtAlmV('piezas');
+    if(_vvc) _vvc.textContent = _fmtCntV(_perAlm.vedado.ventas);
+    if(_vpc2) _vpc2.textContent = _fmtCntV(_perAlm.piezas.ventas);
+    const _vcVed = $('#ventas-vedado-card'), _vcPie = $('#ventas-piezas-card');
+    if(_vcVed) _vcVed.classList.toggle('active', _tmVFiltroAlmacen === 'vedado');
+    if(_vcPie) _vcPie.classList.toggle('active', _tmVFiltroAlmacen === 'piezas');
+  }
+  const _fNota = $('#ventas-filtro-nota');
+  if(_fNota){
+    const bits = [];
+    if(_tmVFiltroAlmacen !== 'todas') bits.push('Almacén: ' + (_tmVFiltroAlmacen === 'vedado' ? 'Vedado' : 'Piezas'));
+    if(_tmVFiltroEstado !== 'todas') bits.push('Estado: ' + (_tmVFiltroEstado === 'pend' ? 'Pendientes' : 'Completadas'));
+    if(_tmVFiltroExtra !== 'todas') bits.push('Detalle: ' + _tmVFiltroExtra.toUpperCase());
+    if(q) bits.push('Búsqueda: "' + q + '"');
+    if(bits.length){
+      _fNota.hidden = false;
+      _fNota.innerHTML = `<span>Filtrado · ${esc(bits.join(' · '))}</span><button type="button" onclick="tmVentasLimpiarFiltros()">Limpiar</button>`;
+    } else {
+      _fNota.hidden = true;
+      _fNota.innerHTML = '';
+    }
+  }
 
-  const hayFiltro = per!=='all' || !!q || _tmVFiltrosActivos()>0;
+  const hayFiltro = perNorm!=='todo' || !!q || _tmVFiltrosActivos()>0;
   const totEl=$('#ventas-periodo-tot');
   const listaEl = $('#ventas-lista');
   if(!listaEl) return;
@@ -10123,6 +10345,8 @@ function renderVentas(){
     const items = ((v.productos||v.items||[]).map(it=>esc(it.producto||it.nombre||it.nm||'')).filter(Boolean).join(', ')) || esc(v.producto||v.nombre||'—');
     const pend = (typeof tmVentaEsPendiente==='function') && tmVentaEsPendiente(v.id);
     const tj = (typeof window.tmTarjetaDeVenta==='function') ? window.tmTarjetaDeVenta(v) : '';
+    const gV = gananciasDe([v]);
+    const tieneGan = gV.usd !== 0 || gV.mn !== 0;
     const idq = escJsAttr(String(v.id));
     const stHTML = pend
       ? `<span class="tmv-st-pill pend" title="Esta venta aún no se subió a Firebase">${pendSVG}Pendiente</span>`
@@ -10134,6 +10358,8 @@ function renderVentas(){
         <div class="tmv-vc-prod">${items||'—'}</div>
         <div class="tmv-vc-chips">
           <span class="tmv-chip-price">${tagSVG}${esc(dosMonedas(ventaTotales(v)))}</span>
+          ${tieneGan ? `<span class="tmv-chip-gan${gV.mn<0?' is-neg':''}">tuyo ${esc(dosMonedas({usd:gV.usd,mn:gV.mn}))}</span>` : ''}
+          ${gV.descTarjetaMN>0 ? `<span class="tmv-chip-desc">tarjeta -${esc(moneyMN(gV.descTarjetaMN))}</span>` : ''}
           ${tj}
         </div>
       </div>
@@ -13420,6 +13646,8 @@ if(typeof TMAuth!=='undefined'){ TMAuth.init().then(()=>{
 window.anSubsDedup=anSubsDedup; window.anSubsLimpiarTokens=anSubsLimpiarTokens; window.anSubsBorrarTodos=anSubsBorrarTodos; window.anSubsBorrarUno=anSubsBorrarUno;
 window.tmInicioSetPeriodo=tmInicioSetPeriodo;
 window.tmInicioAbrirAlmacen=tmInicioAbrirAlmacen;
+window.tmVentasSetPeriodo=tmVentasSetPeriodo;
+window.tmAbrirVentasPeriodo=tmAbrirVentasPeriodo;
 window.tmVentasSetVista=tmVentasSetVista;
 window.anSubsProbar=anSubsProbar;
 })();
