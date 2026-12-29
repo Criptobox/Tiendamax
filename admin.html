@@ -10020,68 +10020,6 @@ function _tmVThumbHTML(v){
   if(!img) return `<div class="tmv-vc-thumb is-fallback">${fallbackSVG}</div>`;
   return `<div class="tmv-vc-thumb"><img src="${esc(img)}" alt="" loading="lazy" decoding="async" onerror="this.parentElement.classList.add('is-fallback');this.remove();"></div>`;
 }
-function _tmVSparkSVG(vals, color, gradId){
-  const w = 260, h = 48, padT = 10, padB = 7;
-  const arr = (vals && vals.length >= 2) ? vals.slice(-10) : [2, 3, 2.5, 4, 3.2, 5, 4.4];
-  const min = Math.min.apply(null, arr);
-  const max = Math.max.apply(null, arr);
-  const span = (max - min) || 1;
-  const pts = arr.map((val, i) => {
-    const x = (i / (arr.length - 1)) * w;
-    const normY = (max === min) ? 0.45 : (val - min) / span;
-    const y = (h - padB) - normY * (h - padT - padB);
-    return [x, y];
-  });
-  let d = `M${pts[0][0].toFixed(1)},${pts[0][1].toFixed(1)}`;
-  for(let i = 1; i < pts.length; i++){
-    const px = pts[i-1][0], py = pts[i-1][1];
-    const cx = pts[i][0], cy = pts[i][1];
-    const mx = ((px + cx) / 2).toFixed(1);
-    d += ` C${mx},${py.toFixed(1)} ${mx},${cy.toFixed(1)} ${cx.toFixed(1)},${cy.toFixed(1)}`;
-  }
-  const area = `${d} L${w},${h} L0,${h} Z`;
-  return `<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-hidden="true">
-    <defs>
-      <linearGradient id="${gradId}" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="${color}" stop-opacity="0.40"/>
-        <stop offset="100%" stop-color="${color}" stop-opacity="0.02"/>
-      </linearGradient>
-    </defs>
-    <path d="${area}" fill="url(#${gradId})"/>
-    <path d="${d}" fill="none" stroke="${color}" stroke-width="6.5" stroke-opacity="0.22" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="${d}" fill="none" stroke="${color}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-  </svg>`;
-}
-function _tmVKpiBuckets(lista){
-  const nBins = 8;
-  const valid = (lista || []).map(v => ({ v, d: ventaFecha(v) })).filter(x => x.d);
-  if(valid.length < 2){
-    const gAll = valid.reduce((s, x) => {
-      const g = gananciasDe([x.v]);
-      return { usd: s.usd + g.usd, mn: s.mn + g.mn };
-    }, { usd: 0, mn: 0 });
-    return {
-      count: [0,0,0,0,0,0,0, valid.length],
-      usd:   [0,0,0,0,0,0,0, gAll.usd],
-      mn:    [0,0,0,0,0,0,0, gAll.mn]
-    };
-  }
-  valid.sort((a,b) => a.d - b.d);
-  const t0 = valid[0].d.getTime();
-  const t1 = valid[valid.length - 1].d.getTime();
-  const span = Math.max(1, t1 - t0);
-  const count = new Array(nBins).fill(0);
-  const usd = new Array(nBins).fill(0);
-  const mn = new Array(nBins).fill(0);
-  valid.forEach(({v, d}) => {
-    const idx = Math.min(nBins - 1, Math.floor(((d.getTime() - t0) / span) * nBins));
-    const g = gananciasDe([v]);
-    count[idx] += 1;
-    usd[idx] += g.usd;
-    mn[idx] += g.mn;
-  });
-  return { count, usd, mn };
-}
 function _tmVFormatMoneyTotal(val){
   const r = Number(val) || 0;
   return '$' + r.toLocaleString('en-US', { minimumFractionDigits: r % 1 !== 0 ? 2 : 0, maximumFractionDigits: 2 });
