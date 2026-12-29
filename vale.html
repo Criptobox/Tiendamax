@@ -1531,7 +1531,7 @@ function goStep(n){
   try{ window.scrollTo({top:0,behavior:'smooth'}); }catch(e){}
 }
 function resetForm(){
-  _descAuto=true; _descTarjeta=null;
+  _descManual=false; _descManualPara=null; _descTarjeta=null;
   ['vCliente','vTelefono','vDireccion','vMensajeria','vArticulo','vGarantia','vUSD','vCUP','vRecibido','vVuelto','vDescuento'].forEach(id=>{
     document.getElementById(id).value='';
     document.getElementById(id).classList.remove('auto');
@@ -1618,11 +1618,11 @@ function _valeTarjetaViva(){
 
 /* El descuento se REFLEJA en el vale (el dueño): campo libre «1000 MN» o
    «$5». Si el cliente tiene tarjeta con descuentos y la compra llega al
-   tramo, se propone solo el del tramo; si el gestor lo cambia o lo borra,
+   tramo, NO se aplica solo: solo si el gestor lo marca con el botón; si lo cambia o lo borra,
    manda lo suyo. La venta sigue pasando por el panel, que vuelve a
    comprobar la tarjeta al registrarla (tmTarjetaPreguntar). */
-let _descAuto=true, _descTarjeta=null;
-function _valeDescTocado(){ _descAuto=false; _descTarjeta=null; recalc(); }
+let _descManual=false, _descManualPara=null, _descTarjeta=null;
+function _valeDescTocado(){ _descManual=false; _descManualPara=null; _descTarjeta=null; recalc(); } function _valeDescTarjetaToggle(){ _descManual=!_descManual; _descManualPara=_descManual?((_valeTarjetaViva()||{}).c||null):null; if(!_descManual){ _descTarjeta=null; var el=document.getElementById('vDescuento'); if(el) el.value=''; } recalc(); } function _valeDescTarjetaToggle(){ _descManual=!_descManual; _descManualPara=_descManual?((_valeTarjetaViva()||{}).c||null):null; if(!_descManual){ _descTarjeta=null; const el=document.getElementById('vDescuento'); if(el) el.value=''; } recalc(); }
 function _valeTramo(usd){ for(const t of VALE_TARJETA.TRAMOS) if(usd>=t[0]) return t[1]; return 0; }
 function _valeSugerirDesc(){
   const el=document.getElementById('vDescuento'); if(!el) return;
@@ -1630,14 +1630,14 @@ function _valeSugerirDesc(){
   const tj=_valeTarjetaViva();
   const usd=parseFloat(document.getElementById('vUSD')?.value)||0;
   const tramo=(tj && tj.quedan>0) ? _valeTramo(usd) : 0;
-  if(_descAuto){
+  if(_descManual && (!_descManualPara || !tj || _descManualPara!==tj.c)){ _descManual=false; _descManualPara=null; if(_descTarjeta){ _descTarjeta=null; el.value=''; } } if(_descManual){   if(_descManual){
     el.value = tramo ? tramo+' MN' : '';
     _descTarjeta = tramo ? tj.c : null;
   }
   if(info){
-    if(tj && tj.quedan>0) info.textContent = 'Tarjeta '+tj.c.slice(0,2)+'-'+tj.c.slice(2)+': le quedan '+tj.quedan+'. '
-      + (tramo ? (_descTarjeta?'Se le aplica '+tramo+' MN (sale de tu comisión). Bórralo si no se lo das.':'Le tocarían '+tramo+' MN por la tarjeta.') : 'Esta compra no llega a $'+VALE_TARJETA.TRAMOS[VALE_TARJETA.TRAMOS.length-1][0]+': no se gasta la tarjeta.');
-    else info.textContent='';
+    if(tj && tj.quedan>0) info.innerHTML = 'Tarjeta '+tj.c.slice(0,2)+'-'+tj.c.slice(2)+': le quedan '+tj.quedan+'. '
+      + (tramo ? (_descTarjeta?'Se le aplica '+tramo+' MN (sale de tu comisión). Marcado por ti; quítalo con el botón si no se lo das.':'Le tocarían '+tramo+' MN por la tarjeta.') : 'Esta compra no llega a $'+VALE_TARJETA.TRAMOS[VALE_TARJETA.TRAMOS.length-1][0]+': no se gasta la tarjeta.');
+    else info.innerHTML='';     if(tj && tj.quedan>0 && tramo) info.innerHTML+=' <button type="button" onclick="_valeDescTarjetaToggle()">'+(_descManual?'Quitar descuento de tarjeta':'Aplicar descuento de tarjeta (-'+tramo+' MN)')+'</button>';
   }
 }
 function _valeDescuento(){
