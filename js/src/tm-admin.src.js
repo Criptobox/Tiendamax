@@ -455,6 +455,55 @@ function _agregarTramosValidar(){
   });
   return {tramos: tramos, errores: errores};
 }
+
+// Modal propio en vez de confirm() nativo (mejor en móvil y dentro de iframes).
+function _tmAdminConfirmar(titulo, mensaje, textoOk) {
+    return new Promise((resolve) => {
+        const prev = document.getElementById('tm-admin-confirm-ov');
+        if (prev) prev.remove();
+        const ov = document.createElement('div');
+        ov.id = 'tm-admin-confirm-ov';
+        ov.setAttribute('role', 'dialog');
+        ov.setAttribute('aria-modal', 'true');
+        ov.style.cssText = 'position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.62);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:18px;';
+        const box = document.createElement('div');
+        box.style.cssText = 'width:100%;max-width:400px;background:#16141a;color:#f5f3f7;border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:20px;box-shadow:0 24px 60px rgba(0,0,0,.55);font-family:inherit;';
+        const h = document.createElement('h3');
+        h.textContent = titulo || 'Confirmar';
+        h.style.cssText = 'margin:0 0 10px;font-size:17px;font-weight:700;';
+        const p = document.createElement('p');
+        p.textContent = mensaje || '';
+        p.style.cssText = 'margin:0 0 18px;font-size:14px;line-height:1.5;color:rgba(245,243,247,.8);';
+        const row = document.createElement('div');
+        row.style.cssText = 'display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;';
+        const btnNo = document.createElement('button');
+        btnNo.type = 'button';
+        btnNo.textContent = 'Cancelar';
+        btnNo.style.cssText = 'padding:10px 16px;border-radius:10px;border:1px solid rgba(255,255,255,.18);background:transparent;color:#f5f3f7;font-size:13.5px;font-weight:600;cursor:pointer;';
+        const btnSi = document.createElement('button');
+        btnSi.type = 'button';
+        btnSi.textContent = textoOk || 'Confirmar';
+        btnSi.style.cssText = 'padding:10px 16px;border-radius:10px;border:0;background:linear-gradient(135deg,#FF6A1F,#D24E0F);color:#fff;font-size:13.5px;font-weight:700;cursor:pointer;';
+        const cerrar = (val) => {
+            document.removeEventListener('keydown', onKey);
+            ov.remove();
+            resolve(val);
+        };
+        const onKey = (ev) => { if (ev.key === 'Escape') cerrar(false); };
+        btnNo.onclick = () => cerrar(false);
+        btnSi.onclick = () => cerrar(true);
+        ov.onclick = (ev) => { if (ev.target === ov) cerrar(false); };
+        document.addEventListener('keydown', onKey);
+        row.appendChild(btnNo);
+        row.appendChild(btnSi);
+        box.appendChild(h);
+        box.appendChild(p);
+        box.appendChild(row);
+        ov.appendChild(box);
+        document.body.appendChild(ov);
+        btnNo.focus();
+    });
+}
 async function agregarProductoForm(event) {
     event.preventDefault();
     const fileInput = document.getElementById('productImage');
@@ -467,10 +516,11 @@ async function agregarProductoForm(event) {
     const _norm = s => (s || '').toLowerCase().trim().replace(/\s+/g, ' ');
     const _dup = (Array.isArray(productos) ? productos : []).find(p => _norm(p.nombre) === _norm(_nombreNuevo));
     if (_dup) {
-        const ok = confirm(
-            '⚠️ Ya existe un producto llamado:\n\n"' + _dup.nombre + '"  ($' + (_dup.precioActual || 0) + ' USD)\n\n' +
-            'Si es un equipo DISTINTO, ponle un nombre más específico (marca/modelo) ' +
-            'para no confundirlos en la tienda.\n\n¿Agregarlo de todos modos?'
+        const ok = await _tmAdminConfirmar(
+            'Nombre duplicado',
+            'Ya existe un producto llamado "' + _dup.nombre + '" ($' + (_dup.precioActual || 0) + ' USD). ' +
+            'Si es un equipo distinto, ponle un nombre más específico (marca o modelo) para no confundirlos en la tienda. ¿Agregarlo de todos modos?',
+            'Agregar de todos modos'
         );
         if (!ok) { mostrarNotificacion('Cancelado — ponle un nombre distinto para diferenciarlo', 'info'); return; }
     }
@@ -645,7 +695,7 @@ function _tmEspacioUsado() {
             const k = localStorage.key(i);
             n += k.length + (localStorage.getItem(k) || '').length;
         }
-    } catch (e) {}
+    } catch (e) { console.warn('[TM admin] error leyendo espacio', e); }
     return n;
 }
 
@@ -658,7 +708,7 @@ function tmDiagnosticoAlmacenamiento() {
             const k = localStorage.key(i);
             filas.push({ clave: k, kb: Math.round((localStorage.getItem(k) || '').length / 1024 * 10) / 10 });
         }
-    } catch (e) {}
+    } catch (e) { console.warn('[TM admin] error diagnosticando espacio', e); }
     filas.sort((a, b) => b.kb - a.kb);
     return { totalKB: Math.round(_tmEspacioUsado() / 1024), top: filas.slice(0, 12) };
 }
@@ -684,7 +734,7 @@ function guardarProductos() {
             try {
                 const v = localStorage.getItem(k);
                 if (v) { liberado += v.length; localStorage.removeItem(k); }
-            } catch (e2) {}
+            } catch (e2) { console.warn('[TM admin] no se pudo limpiar caché', e2); }
         });
         try {
             localStorage.setItem('productos', datos);
@@ -737,7 +787,7 @@ function tmLiberarEspacio() {
         try {
             const v = localStorage.getItem(k);
             if (v) { liberado += v.length + k.length; localStorage.removeItem(k); }
-        } catch (e) {}
+        } catch (e) { console.warn('[TM admin] no se pudo liberar caché', e); }
     });
     tmMostrarEspacio();
     const kb = Math.round(liberado / 1024);

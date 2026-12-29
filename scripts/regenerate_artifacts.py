@@ -1698,9 +1698,8 @@ def regenerate_home_nav(cat_names: list[str], slugs: dict[str, str]) -> bool:
         print("⚠️  index.html sin las marcas tm:cats-*; no se actualiza el pie", file=sys.stderr)
         return False
 
-    estilo = "color:rgba(255,255,255,.45);font-size:12px;margin:0 8px;display:inline-block;"
     enlaces = [
-        f'<a href="/c/{slugs[c]}.html" style="{estilo}">{escape(category_display_name(c))}</a>'
+        f'<a href="/c/{slugs[c]}.html">{escape(category_display_name(c))}</a>'
         for c in cat_names
     ]
     # Solo categorías. «Preguntas frecuentes» iba aquí y se leía como una
@@ -1708,8 +1707,7 @@ def regenerate_home_nav(cat_names: list[str], slugs: dict[str, str]) -> bool:
     # las marcas porque no depende del catálogo.
     nav = (
         CATS_INICIO + "\n"
-        '            <nav aria-label="Categorías" class="footer-nav" style="text-align:center;padding:14px 0;'
-        'border-top:1px solid rgba(255,255,255,.06);margin-top:8px;">\n                <details class="footer-acordeon">\n                '
+        '            <nav aria-label="Categorías" class="footer-nav">\n                <details class="footer-acordeon">\n                '
         '<summary class="footer-acordeon-tit"><span>Categorías</span><span class="footer-acordeon-chev">›</span></summary>\n                '
         '<div class="footer-acordeon-lista">\n                '
         + "\n                ".join(enlaces)

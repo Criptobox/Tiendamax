@@ -711,7 +711,17 @@ body.light-mode #tm-push-no:hover{color:#1A1A1A !important}
             try { document.body.classList.remove('tm-push-banner-visible'); } catch (e) {}
             setTimeout(() => { try { if (typeof window._tmMostrarInstall === 'function') window._tmMostrarInstall(); } catch(e){} }, 5000);
             if (estaDenegado) {
-                alert('Para activar las notificaciones:\n\n1. Toca los 3 puntos del navegador\n2. Ajustes → Configuración del sitio\n3. Notificaciones → Permitir');
+                if (typeof openLegalModal === 'function') {
+                    openLegalModal(
+                        'Activar notificaciones',
+                        '<p>Para activar las notificaciones en este navegador:</p>' +
+                        '<p><strong>1.</strong> Toca los 3 puntos o el icono de ajustes del sitio.</p>' +
+                        '<p><strong>2.</strong> Ajustes → Configuración del sitio.</p>' +
+                        '<p><strong>3.</strong> Notificaciones → Permitir.</p>'
+                    );
+                } else if (typeof mostrarNotificacion === 'function') {
+                    mostrarNotificacion('Activa las notificaciones en Configuración del sitio → Permitir.', 'info');
+                }
                 return;
             }
             const perm = await Notification.requestPermission();
@@ -722,11 +732,11 @@ body.light-mode #tm-push-no:hover{color:#1A1A1A !important}
                 try {
                     const swReg = await navigator.serviceWorker.ready;
                     if (swReg && swReg.active) swReg.active.postMessage({ type: 'TM_CLEAR_DESUSCRITO' });
-                } catch(e) {}
+                } catch(e) { console.warn('[TM push] no se pudo avisar al SW', e); }
                 // 2. Registrar token FCM
                 try {
                     await tmRegistrarTokenFCMSiPermitido();
-                } catch(e) {}
+                } catch(e) { console.warn('[TM push] error registrando token FCM', e); }
                 // 3. Esperar a que el token se guarde y mostrar resultado.
                 //    Tener el token de FCM no es estar suscrito: hace falta que
                 //    la entrada haya entrado en /tokens, o el servidor no sabrá

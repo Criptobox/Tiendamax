@@ -1529,7 +1529,7 @@ details.fdet>summary{cursor:pointer;font-size:12.5px;color:var(--muted);font-wei
 .cli-tj .btn{padding:6px 12px;font-size:12px;white-space:nowrap}
 .tj-tag{display:inline-block;margin-top:4px;padding:2px 8px;border-radius:999px;border:1px solid rgba(255,107,53,.4);background:rgba(255,107,53,.1);color:#FF8A5B;font-family:inherit;font-weight:700;font-size:11px;cursor:pointer;white-space:nowrap}
 </style>
-<link rel="stylesheet" href="/css/admin-theme.css?v=46c01576">
+<link rel="stylesheet" href="/css/admin-theme.css?v=b7ecbfa1">
 </head>
 <body>
 
@@ -1807,10 +1807,16 @@ details.fdet>summary{cursor:pointer;font-size:12.5px;color:var(--muted);font-wei
         <div class="hero-inv" id="inicio-hero">
           <div class="hi-head">
             <div class="hi-head-l">
-              <svg class="hi-bars-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3" y="12" width="4.5" height="9" rx="1.5"/><rect x="9.75" y="7" width="4.5" height="14" rx="1.5"/><rect x="16.5" y="3" width="4.5" height="18" rx="1.5"/></svg>
+              <span class="hi-bars-wrap" aria-hidden="true"><svg class="hi-bars-ico" viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="12" width="4.5" height="9" rx="1.5"/><rect x="9.75" y="7" width="4.5" height="14" rx="1.5"/><rect x="16.5" y="3" width="4.5" height="18" rx="1.5"/></svg></span>
               <div class="hi-lbl" id="hi-mes-l">Resumen del mes</div>
             </div>
             <span class="hi-pct-pill igual" id="hi-pct-pill">0%</span>
+          </div>
+          <div class="hi-period-bar" role="group" aria-label="Período del resumen">
+            <button type="button" class="hi-period-btn" data-hi-per="hoy" aria-pressed="false" onclick="tmInicioSetPeriodo('hoy')">Hoy</button>
+            <button type="button" class="hi-period-btn" data-hi-per="7d" aria-pressed="false" onclick="tmInicioSetPeriodo('7d')">7 días</button>
+            <button type="button" class="hi-period-btn active" data-hi-per="mes" aria-pressed="true" onclick="tmInicioSetPeriodo('mes')">Mes</button>
+            <button type="button" class="hi-period-btn" data-hi-per="todo" aria-pressed="false" onclick="tmInicioSetPeriodo('todo')">Todo</button>
           </div>
           <div class="hi-gan">
             <div>
@@ -1823,9 +1829,25 @@ details.fdet>summary{cursor:pointer;font-size:12.5px;color:var(--muted);font-wei
             </div>
           </div>
           <div class="hi-pie">
-            <div><span class="hi-pie-l"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/></svg>Vendido este mes</span><b id="hi-vendido">—</b></div>
+            <div><span class="hi-pie-l"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/></svg><span id="hi-vendido-l">Vendido este mes</span></span><b id="hi-vendido">—</b></div>
             <div><span class="hi-pie-l"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>Ganancia total</span><b id="hi-total">—</b></div>
-            <div id="hi-porcobrar-fila"><span class="hi-pie-l gold"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2 4 5v6.1c0 5.05 3.41 9.77 8 10.9 4.59-1.13 8-5.85 8-10.9V5l-8-3zm-1.1 13.6L7.4 12.1l1.4-1.4 2.1 2.1 4.6-4.6 1.4 1.4-6 6z"/></svg>Por cobrar al dueño</span><b id="hi-porcobrar" class="gold" style="cursor:pointer" onclick="go('ventas')" title="Ver el detalle en Ventas">$0</b></div>           <div id="hi-vedado-fila"><span class="hi-pie-l">🏬 Vedado · mes / por cobrar</span><b id="hi-vedado" style="text-align:right">—</b></div>           <div id="hi-piezas-fila"><span class="hi-pie-l">🏍️ Piezas · mes / por cobrar</span><b id="hi-piezas" style="text-align:right">—</b></div>
+            <div id="hi-porcobrar-fila"><span class="hi-pie-l gold"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2 4 5v6.1c0 5.05 3.41 9.77 8 10.9 4.59-1.13 8-5.85 8-10.9V5l-8-3zm-1.1 13.6L7.4 12.1l1.4-1.4 2.1 2.1 4.6-4.6 1.4 1.4-6 6z"/></svg>Por cobrar al dueño</span><b id="hi-porcobrar" class="gold" style="cursor:pointer" onclick="go('ventas')" title="Ver el detalle en Ventas">$0</b></div>
+          </div>
+          <div class="hi-alm-grid">
+            <div class="hi-alm-card vedado" id="hi-vedado-fila" role="button" tabindex="0" title="Ver ventas de Vedado" onclick="tmInicioAbrirAlmacen('vedado')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();tmInicioAbrirAlmacen('vedado');}">
+              <div class="hi-alm-head">
+                <span class="hi-alm-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/><path d="M9 9h1M9 13h1M9 17h1"/></svg>Vedado</span>
+                <span class="hi-alm-cnt" id="hi-vedado-cnt">0 ventas</span>
+              </div>
+              <div class="hi-alm-stats" id="hi-vedado"></div>
+            </div>
+            <div class="hi-alm-card piezas" id="hi-piezas-fila" role="button" tabindex="0" title="Ver ventas de Piezas" onclick="tmInicioAbrirAlmacen('piezas')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();tmInicioAbrirAlmacen('piezas');}">
+              <div class="hi-alm-head">
+                <span class="hi-alm-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5.5" cy="17.5" r="3.5"/><circle cx="18.5" cy="17.5" r="3.5"/><path d="M15 6a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm-3 11.5V14l-3-3 4-3 2 3h2"/></svg>Piezas</span>
+                <span class="hi-alm-cnt" id="hi-piezas-cnt">0 ventas</span>
+              </div>
+              <div class="hi-alm-stats" id="hi-piezas"></div>
+            </div>
           </div>
           <svg class="tmv-wave" viewBox="0 0 400 48" preserveAspectRatio="none" aria-hidden="true"><path d="M0 32 C 80 12, 160 46, 250 22 C 315 6, 365 26, 400 18 L 400 48 L 0 48 Z" fill="rgba(139,92,246,0.10)"/><path d="M0 36 C 95 20, 175 44, 260 28 C 325 16, 370 32, 400 26" fill="none" stroke="rgba(167,139,250,0.22)" stroke-width="1.5"/></svg>
         </div>
@@ -2309,11 +2331,25 @@ details.fdet>summary{cursor:pointer;font-size:12.5px;color:var(--muted);font-wei
                 <button type="button" class="tmv-vf-chip" data-vf-extra="mn" onclick="tmVentasSetFiltro('extra','mn')">MN</button>
               </div>
             </div>
+            <div class="tmv-v-filt-sec">
+              <div class="tmv-v-filt-lbl">Almacén</div>
+              <div class="tmv-v-filt-chips">
+                <button type="button" class="tmv-vf-chip active" data-vf-almacen="todas" onclick="tmVentasSetFiltro('almacen','todas')">Todos</button>
+                <button type="button" class="tmv-vf-chip" data-vf-almacen="vedado" onclick="tmVentasSetFiltro('almacen','vedado')">Vedado</button>
+                <button type="button" class="tmv-vf-chip" data-vf-almacen="piezas" onclick="tmVentasSetFiltro('almacen','piezas')">Piezas</button>
+              </div>
+            </div>
             <button type="button" class="tmv-v-filt-clear" onclick="tmVentasLimpiarFiltros()">Limpiar filtros</button>
           </div>
         </div>
 
-        <div id="ventas-periodo-tot"></div>
+        <div class="tmv-v-viewbar">
+          <div class="tmv-v-seg" role="tablist" aria-label="Modo de vista de ventas">
+            <button type="button" role="tab" class="tmv-v-seg-btn active" data-vv-modo="venta" aria-selected="true" onclick="tmVentasSetVista('venta')">Por venta</button>
+            <button type="button" role="tab" class="tmv-v-seg-btn" data-vv-modo="cliente" aria-selected="false" onclick="tmVentasSetVista('cliente')">Por cliente</button>
+          </div>
+          <div id="ventas-periodo-tot"></div>
+        </div>
         <div id="ventas-lista"></div>
 
         <div id="comis-box"></div>
@@ -2959,7 +2995,7 @@ details.fdet>summary{cursor:pointer;font-size:12.5px;color:var(--muted);font-wei
      agregarProductoForm, sincronizarTodoConGitHub, registrarVenta, etc. -->
 <!-- Bundle único (mismo orden: config→data→state→admin→product→catalog→init→ui→toast→iife→patches),
      generado por scripts/build_js_bundle.py a partir de js/src/*.src.js -->
-<script src="js/tm-bundle.js?v=cea2507a"></script>
+<script src="js/tm-bundle.js?v=e1cedb38"></script>
 <script>
 // Las pestañas se escriben con emoji para que el HTML se lea, pero se pintan
 // con el ícono de línea de tm-iconos, que es el mismo dibujo que usa la
@@ -4042,8 +4078,8 @@ async function cargarVentasFirebase(){
     ventasSubirFaltantes(data);
     // Las marcadas como pendientes se reintentan con venta + cliente y solo
     // se desmarcan si suben las dos cosas (ventasSubirFaltantes no toca la marca).
-    if(typeof tmVentasSubirPendientes==='function') tmVentasSubirPendientes().catch(()=>{});
-  }catch(e){ if(typeof tmVentasSubirPendientes==='function') tmVentasSubirPendientes().catch(()=>{}); }
+    if(typeof tmVentasSubirPendientes==='function') tmVentasSubirPendientes().catch(err=>console.warn('Error reintentando ventas pendientes:', err));
+  }catch(e){ console.warn('Error cargando ventas remotas:', e); if(typeof tmVentasSubirPendientes==='function') tmVentasSubirPendientes().catch(err=>console.warn('Error reintentando ventas pendientes:', err)); }
 }
 /* /ventas solo admite altas firmadas por el dueño (antes las aceptaba de
    cualquiera, y una venta inventada —inmutable— se pintaba aquí). Una alta
@@ -5921,7 +5957,7 @@ function gananciasDe(ventas){
   });
   return {usd, mn, porProducto, unidades};
 }
-/* ═══ 🏬 Resumen por almacén: Vedado / Piezas ═══════════════════════════════    Piezas es el almacén de moto (esMoto); el resto —incluido el producto sin    almacén, que es el principal— cuenta como Vedado. Una venta mixta cuenta en    ambos almacenes, pero su importe y su comisión se reparten por línea, así    que Vedado + Piezas coincide con ventaTotales()/gananciasDe(). */ function _normTxt(s){return String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');} function almacenClaveDeProducto(prod){const a=prod&&prod.almacenId?(Array.isArray(ALMACENES)?ALMACENES:Object.entries(ALMACENES||{}).map(([id,v])=>({id,...v}))).find(x=>String(x.id)===String(prod.almacenId)):null;const n=_normTxt(a&&a.nombre||'');   return (a.esMoto||n.includes('pieza')||n.includes('moto'))?'piezas':'vedado'; } function resumenPorAlmacen(ventas){   const out={vedado:{ventas:0,usd:0,mn:0,comisionUsd:0,comisionMn:0},piezas:{ventas:0,usd:0,mn:0,comisionUsd:0,comisionMn:0}};   (ventas||[]).forEach(v=>{     let items=(v.productos||v.items||[]);     if((!items||!items.length)&&(v.producto||v.nombre)) items=[{producto:v.producto||v.nombre,cantidad:v.cantidad||1,precio:v.precio,total:v.total,moneda:v.moneda}];     if(!items||!items.length){ const t=ventaTotales(v); out.vedado.ventas++; out.vedado.usd+=t.usd; out.vedado.mn+=t.mn; return; }     const claves=new Set();     items.forEach(it=>{       const prod=PRODUCTOS.find(x=>String(x.id)===String(it.productoId))||PRODUCTOS.find(x=>_normTxt(x.nombre)===_normTxt(it.producto||it.nombre||it.nm||''))||{};       const k=almacenClaveDeProducto(prod); claves.add(k);       const q=Number(it.cantidad||it.qty||1)||1;       const imp=(it.total!=null&&!isNaN(Number(it.total)))?Number(it.total):(Number(it.precio)||0)*q;       out[k][it.moneda==='MN'?'mn':'usd']+=imp;     });     claves.forEach(k=>out[k].ventas++);   });   const g=gananciasDe(ventas||[]); let sumaUsd=0,sumaMn=0;   Object.entries(g.porProducto||{}).forEach(([nm,x])=>{     const prod=PRODUCTOS.find(p=>_normTxt(p.nombre)===_normTxt(nm))||{};     const k=almacenClaveDeProducto(prod);     out[k].comisionUsd+=x.usd||0; out[k].comisionMn+=x.mn||0; sumaUsd+=x.usd||0; sumaMn+=x.mn||0;   });   /* descTarjetaMN se carga a Vedado: Vedado + Piezas = total por cobrar. */   out.vedado.comisionUsd+=(g.usd||0)-sumaUsd;   out.vedado.comisionMn+=(g.mn||0)-sumaMn;   return out; } // Las ventas de un mes concreto (0-11). Sin mes, las del mes en curso.
+/* ═══ 🏬 Resumen por almacén: Vedado / Piezas ═══════════════════════════════    Piezas es el almacén de moto (esMoto); el resto —incluido el producto sin    almacén, que es el principal— cuenta como Vedado. Una venta mixta cuenta en    ambos almacenes, pero su importe y su comisión se reparten por línea, así    que Vedado + Piezas coincide con ventaTotales()/gananciasDe(). */ function _normTxt(s){return String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');} function almacenClaveDeProducto(prod){const a=prod&&prod.almacenId?(Array.isArray(ALMACENES)?ALMACENES:Object.entries(ALMACENES||{}).map(([id,v])=>({id,...v}))).find(x=>String(x.id)===String(prod.almacenId)):null;const n=_normTxt(a&&a.nombre||'');   return (a&&(a.esMoto||n.includes('pieza')||n.includes('moto')))?'piezas':'vedado'; } function resumenPorAlmacen(ventas){   const out={vedado:{ventas:0,usd:0,mn:0,comisionUsd:0,comisionMn:0},piezas:{ventas:0,usd:0,mn:0,comisionUsd:0,comisionMn:0}};   (ventas||[]).forEach(v=>{     let items=(v.productos||v.items||[]);     if((!items||!items.length)&&(v.producto||v.nombre)) items=[{producto:v.producto||v.nombre,cantidad:v.cantidad||1,precio:v.precio,total:v.total,moneda:v.moneda}];     if(!items||!items.length){ const t=ventaTotales(v); out.vedado.ventas++; out.vedado.usd+=t.usd; out.vedado.mn+=t.mn; return; }     const claves=new Set();     items.forEach(it=>{       const prod=PRODUCTOS.find(x=>String(x.id)===String(it.productoId))||PRODUCTOS.find(x=>_normTxt(x.nombre)===_normTxt(it.producto||it.nombre||it.nm||''))||{};       const k=almacenClaveDeProducto(prod); claves.add(k);       const q=Number(it.cantidad||it.qty||1)||1;       const imp=(it.total!=null&&!isNaN(Number(it.total)))?Number(it.total):(Number(it.precio)||0)*q;       out[k][it.moneda==='MN'?'mn':'usd']+=imp;     });     claves.forEach(k=>out[k].ventas++);   });   const g=gananciasDe(ventas||[]); let sumaUsd=0,sumaMn=0;   Object.entries(g.porProducto||{}).forEach(([nm,x])=>{     const prod=PRODUCTOS.find(p=>_normTxt(p.nombre)===_normTxt(nm))||{};     const k=almacenClaveDeProducto(prod);     out[k].comisionUsd+=x.usd||0; out[k].comisionMn+=x.mn||0; sumaUsd+=x.usd||0; sumaMn+=x.mn||0;   });   /* descTarjetaMN se carga a Vedado: Vedado + Piezas = total por cobrar. */   out.vedado.comisionUsd+=(g.usd||0)-sumaUsd;   out.vedado.comisionMn+=(g.mn||0)-sumaMn;   return out; } // Las ventas de un mes concreto (0-11). Sin mes, las del mes en curso.
 function ventasDelMes(ventas, anio, mes){
   const hoy=new Date();
   const a=(anio==null?hoy.getFullYear():anio), m=(mes==null?hoy.getMonth():mes);
@@ -5945,7 +5981,7 @@ function ventasDelMes(ventas, anio, mes){
    · El mes en curso aún se está acumulando; el dueño paga el cerrado. Por eso
      un mes ya terminado se marca como «te lo deben» y el actual no. */
 const COMIS_LS='tm_comis_cobradas';
-function comisLeer(){ try{ const o=JSON.parse(localStorage.getItem(COMIS_LS)||'{}'); return (o&&typeof o==='object'&&!Array.isArray(o))?o:{}; }catch(e){ return {}; } }
+function comisLeer(){ try{ const o=JSON.parse(localStorage.getItem(COMIS_LS)||'{}'); return (o&&typeof o==='object'&&!Array.isArray(o))?o:{}; }catch(e){ console.warn('Error leyendo comisiones locales:', e); return {}; } }
 function comisCobrada(v){ const m=comisLeer()[String(v.id)]; return !!(m&&m.p); }
 function comisFusionar(a,b){
   const out=Object.assign({},a||{});
@@ -6290,11 +6326,11 @@ window.tmInicioAgenda = renderAgendaInicio;
    único: subir en dólares y bajar en pesos es un caso real, y un porcentaje
    mezclado lo escondería. Sin nada con qué comparar, no se inventa una
    flecha — se dice que es el primer mes. */
-function _pintarDiferencia(el, ahora, antes, fmt, mesAnt){
+function _pintarDiferencia(el, ahora, antes, fmt, mesAnt, sinBaseTxt){
   if(!el) return;
   const a = Number(ahora)||0, b = Number(antes)||0;
   if(!a && !b){ el.textContent=''; el.className=''; return; }
-  if(!b){ el.textContent = 'primer mes con ganancia'; el.className = 'igual'; return; }
+  if(!b){ el.textContent = sinBaseTxt || 'primer mes con ganancia'; el.className = 'igual'; return; }
   const dif = a - b;
   if(Math.abs(dif) < 0.005){ el.textContent = 'igual que ' + mesAnt; el.className='igual'; return; }
   const pct = Math.round(Math.abs(dif) / b * 100);
@@ -6415,11 +6451,25 @@ function renderLoQueMasDeja(porProducto){
   }).join('');
 }
 
+let _tmInicioPeriodo = 'mes'; // hoy | 7d | mes | todo
+function tmInicioSetPeriodo(per){
+  const valido = (per === 'hoy' || per === '7d' || per === 'mes' || per === 'todo') ? per : 'mes';
+  _tmInicioPeriodo = valido;
+  document.querySelectorAll('#inicio-hero .hi-period-btn').forEach(b=>{
+    const act = b.getAttribute('data-hi-per') === valido;
+    b.classList.toggle('active', act);
+    b.setAttribute('aria-pressed', act ? 'true' : 'false');
+  });
+  renderInicio();
+}
+
 function renderInicio(){
   $('#inicio-fecha').textContent = new Date().toLocaleDateString('es-CU',{weekday:'long',day:'numeric',month:'long'}) + ' · vista general';
   const hoy = hoyKey();
-  let ventasHoy={usd:0,mn:0}, nHoy=0;
-  VENTAS.forEach(v=>{ const d=ventaFecha(v); if(d && d.toISOString().slice(0,10)===hoy){ const t=ventaTotales(v); ventasHoy.usd+=t.usd; ventasHoy.mn+=t.mn; nHoy++; } });
+  const vHoy = VENTAS.filter(v => { const d = ventaFecha(v); return d && d.toISOString().slice(0,10) === hoy; });
+  const nHoy = vHoy.length;
+  const gHoy = gananciasDe(vHoy);
+  const tHoy = vHoy.reduce((acc, v) => { const t = ventaTotales(v); acc.usd += t.usd; acc.mn += t.mn; return acc; }, { usd: 0, mn: 0 });
 
   /* ── Mi ganancia ────────────────────────────────────────────────────────
      La tarjeta grande enseñaba el valor del inventario. Quien usa este panel
@@ -6428,45 +6478,115 @@ function renderInicio(){
      columnas y no se suman nunca. */
   const gTotal = gananciasDe(VENTAS);
   const vMes   = ventasDelMes(VENTAS);
-  const gMes   = gananciasDe(vMes);
   const mesNombre = new Date().toLocaleDateString('es-CU',{month:'long'});
   const _mesAnt = new Date(new Date().getFullYear(), new Date().getMonth()-1, 1);
-  const gPrev = gananciasDe(ventasDelMes(VENTAS, _mesAnt.getFullYear(), _mesAnt.getMonth()));
   const mesAntNombre = _mesAnt.toLocaleDateString('es-CU',{month:'long'});
-  // Lo grande es EL MES, no el acumulado: el total no se mueve con lo que
-  // hagas hoy y el mes sí. El acumulado baja al pie, que es donde va lo que
-  // se consulta de vez en cuando.
-  $('#hi-mes-l').textContent = mesNombre.charAt(0).toUpperCase() + mesNombre.slice(1) + ' · ' + (vMes.length
-    ? (vMes.length + ' venta' + (vMes.length!==1?'s':'')) : 'sin ventas todavía');
-  $('#hi-gan-usd').textContent = money(gMes.usd);
-  $('#hi-gan-mn').textContent  = moneyMN(gMes.mn);
+
+  // Sincroniza selector visual de período
+  document.querySelectorAll('#inicio-hero .hi-period-btn').forEach(b=>{
+    const act = b.getAttribute('data-hi-per') === _tmInicioPeriodo;
+    b.classList.toggle('active', act);
+    b.setAttribute('aria-pressed', act ? 'true' : 'false');
+  });
+
+  // Selección de ventas según el período activo
+  let vPer = vMes, vPrev = [], tituloPer = '', vendidoLbl = 'Vendido este mes', comisLbl = 'comisión mes', prevLbl = mesAntNombre, sinBaseTxt = 'primer mes con ganancia', comparar = true;
+  if(_tmInicioPeriodo === 'hoy'){
+    const ayerKey = new Date(Date.now() - 864e5).toISOString().slice(0,10);
+    vPer = vHoy;
+    vPrev = VENTAS.filter(v => { const d = ventaFecha(v); return d && d.toISOString().slice(0,10) === ayerKey; });
+    tituloPer = 'Hoy';
+    vendidoLbl = 'Vendido hoy';
+    comisLbl = 'comisión hoy';
+    prevLbl = 'ayer';
+    sinBaseTxt = 'sin ventas ayer';
+  } else if(_tmInicioPeriodo === '7d'){
+    const ahoraMs = Date.now(), h7 = ahoraMs - 7*864e5, h14 = ahoraMs - 14*864e5;
+    vPer = VENTAS.filter(v => { const d = ventaFecha(v); return d && d.getTime() >= h7; });
+    vPrev = VENTAS.filter(v => { const d = ventaFecha(v); return d && d.getTime() >= h14 && d.getTime() < h7; });
+    tituloPer = 'Últimos 7 días';
+    vendidoLbl = 'Vendido (7 días)';
+    comisLbl = 'comisión 7d';
+    prevLbl = '7d ant.';
+    sinBaseTxt = 'sin ventas 7d ant.';
+  } else if(_tmInicioPeriodo === 'todo'){
+    vPer = VENTAS;
+    tituloPer = 'Total acumulado';
+    vendidoLbl = 'Vendido en total';
+    comisLbl = 'comisión total';
+    comparar = false;
+  } else {
+    vPer = vMes;
+    vPrev = ventasDelMes(VENTAS, _mesAnt.getFullYear(), _mesAnt.getMonth());
+    tituloPer = mesNombre.charAt(0).toUpperCase() + mesNombre.slice(1);
+  }
+  const gPer = gananciasDe(vPer);
+  const gPrev = comparar ? gananciasDe(vPrev) : { usd: 0, mn: 0 };
+
+  $('#hi-mes-l').textContent = tituloPer + ' · ' + (vPer.length
+    ? (vPer.length + ' venta' + (vPer.length!==1?'s':'')) : 'sin ventas todavía');
+  $('#hi-gan-usd').textContent = money(gPer.usd);
+  $('#hi-gan-mn').textContent  = moneyMN(gPer.mn);
   const _col = (el,v)=>{ const d=el&&el.closest('.hi-gan > div'); if(d) d.classList.toggle('cero', !v); };
-  _col($('#hi-gan-usd'), gMes.usd);
-  _col($('#hi-gan-mn'),  gMes.mn);
-  _pintarDiferencia($('#hi-dif-usd'), gMes.usd, gPrev.usd, money, mesAntNombre);
-  _pintarDiferencia($('#hi-dif-mn'),  gMes.mn,  gPrev.mn,  moneyMN, mesAntNombre);
-  // Pastilla superior de variación mensual USD
+  _col($('#hi-gan-usd'), gPer.usd);
+  _col($('#hi-gan-mn'),  gPer.mn);
+  if(comparar){
+    _pintarDiferencia($('#hi-dif-usd'), gPer.usd, gPrev.usd, money, prevLbl, sinBaseTxt);
+    _pintarDiferencia($('#hi-dif-mn'),  gPer.mn,  gPrev.mn,  moneyMN, prevLbl, sinBaseTxt);
+  } else {
+    const _du=$('#hi-dif-usd'), _dm=$('#hi-dif-mn');
+    if(_du){ _du.textContent=''; _du.className=''; }
+    if(_dm){ _dm.textContent=''; _dm.className=''; }
+  }
+  // Pastilla superior de variación USD
   const _pill = $('#hi-pct-pill');
   if(_pill){
-    const _a=Number(gMes.usd)||0, _b=Number(gPrev.usd)||0;
-    if(_b>0){
-      const _p=Math.round((_a-_b)/_b*100);
-      _pill.textContent = (_p>0?'↗ +':_p<0?'↘ ':'') + _p + '%';
-      _pill.className = 'hi-pct-pill ' + (_p>0?'sube':_p<0?'baja':'igual');
-    } else if(_a>0){
-      _pill.textContent = '↗ Nuevo';
-      _pill.className = 'hi-pct-pill sube';
-    } else {
-      _pill.textContent = '0%';
+    if(!comparar){
+      _pill.textContent = 'Todo';
       _pill.className = 'hi-pct-pill igual';
+    } else {
+      const _a=Number(gPer.usd)||0, _b=Number(gPrev.usd)||0;
+      if(_b>0){
+        const _p=Math.round((_a-_b)/_b*100);
+        _pill.textContent = (_p>0?'↗ +':_p<0?'↘ ':'') + _p + '%';
+        _pill.className = 'hi-pct-pill ' + (_p>0?'sube':_p<0?'baja':'igual');
+      } else if(_a>0){
+        _pill.textContent = '↗ Nuevo';
+        _pill.className = 'hi-pct-pill sube';
+      } else {
+        _pill.textContent = '0%';
+        _pill.className = 'hi-pct-pill igual';
+      }
     }
   }
-  $('#hi-vendido').textContent = dosMonedas(sumaMonedas(vMes, ventaTotales));
+  const _vl = $('#hi-vendido-l'); if(_vl) _vl.textContent = vendidoLbl;
+  $('#hi-vendido').textContent = dosMonedas(sumaMonedas(vPer, ventaTotales));
   $('#hi-total').textContent   = dosMonedas({usd:gTotal.usd, mn:gTotal.mn});
   // Por cobrar al dueño: siempre visible en el resumen para mantener la lectura clara.
   { const _R=comisResumen(), _f=$('#hi-porcobrar-fila'), _pc=$('#hi-porcobrar');
     if(_f) _f.style.display = 'flex';
-    if(_pc) _pc.textContent = _R.pend.n ? dosMonedas({usd:_R.pend.usd, mn:_R.pend.mn}):money(0);     /* Mes (ventas + comisión) y pendiente por cobrar, por almacén Vedado/Piezas. */     let _mesAlm={vedado:{usd:0,mn:0,unidades:0},piezas:{usd:0,mn:0,unidades:0}},_pendAlm={vedado:{usd:0,mn:0,unidades:0},piezas:{usd:0,mn:0,unidades:0}};try{_mesAlm=resumenPorAlmacen(vMes);_pendAlm=resumenPorAlmacen((_R.meses||[]).flatMap(m=>m.ventas||[]));}catch(e){console.error('resumen por almacen',e);}     const _fmtAlm=k=>{ const a=_mesAlm[k],p=_pendAlm[k];       return a.ventas+' venta(s) · '+dosMonedas({usd:a.usd,mn:a.mn})+'<br>comisión mes '+dosMonedas({usd:a.comisionUsd,mn:a.comisionMn})+' · por cobrar '+dosMonedas({usd:p.comisionUsd,mn:p.comisionMn}); };     const _ved=document.querySelector('#hi-vedado'),_pie=document.querySelector('#hi-piezas');     if(_ved) _ved.innerHTML=_fmtAlm('vedado');     if(_pie) _pie.innerHTML=_fmtAlm('piezas'); }
+    if(_pc) _pc.textContent = _R.pend.n ? dosMonedas({usd:_R.pend.usd, mn:_R.pend.mn}):money(0);
+    /* Período seleccionado (ventas + comisión) y pendiente por cobrar, por almacén Vedado/Piezas. */
+    const _vacioAlm = () => ({ventas:0,usd:0,mn:0,comisionUsd:0,comisionMn:0});
+    let _mesAlm={vedado:_vacioAlm(),piezas:_vacioAlm()}, _pendAlm={vedado:_vacioAlm(),piezas:_vacioAlm()};
+    try {
+      _mesAlm = resumenPorAlmacen(vPer);
+      _pendAlm = resumenPorAlmacen((_R.meses||[]).flatMap(m=>m.ventas||[]));
+    } catch(e) { console.error('resumen por almacen', e); }
+    const _fmtAlm = k => {
+      const a = _mesAlm[k] || _vacioAlm(), p = _pendAlm[k] || _vacioAlm();
+      return `<div class="hi-alm-row"><span>vendido</span><strong>${dosMonedas({usd:a.usd,mn:a.mn})}</strong></div>`
+           + `<div class="hi-alm-row"><span>${comisLbl}</span><strong>${dosMonedas({usd:a.comisionUsd,mn:a.comisionMn})}</strong></div>`
+           + `<div class="hi-alm-row cobrar"><span>por cobrar</span><strong>${dosMonedas({usd:p.comisionUsd,mn:p.comisionMn})}</strong></div>`;
+    };
+    const _fmtCnt = n => (Number(n)||0) + ' venta' + (Number(n)===1?'':'s');
+    const _ved=document.querySelector('#hi-vedado'), _pie=document.querySelector('#hi-piezas');
+    const _vedCnt=document.querySelector('#hi-vedado-cnt'), _pieCnt=document.querySelector('#hi-piezas-cnt');
+    if(_ved) _ved.innerHTML = _fmtAlm('vedado');
+    if(_pie) _pie.innerHTML = _fmtAlm('piezas');
+    if(_vedCnt) _vedCnt.textContent = _fmtCnt(_mesAlm.vedado.ventas);
+    if(_pieCnt) _pieCnt.textContent = _fmtCnt(_mesAlm.piezas.ventas);
+  }
 
   /* ── Tarjetas 2x2 con iconos, flecha y marca de agua ──────────────────── */
   const conStock = PRODUCTOS.filter(p=>Number(p.stock)>0).length;
@@ -6484,7 +6604,7 @@ function renderInicio(){
   const k = [
     { cls:'tmv-c-purple', go:'ventas', ico:'<path fill="currentColor" d="M6 3h12v3h3v3a5 5 0 0 1-4.1 4.92A6 6 0 0 1 13 17.9V20h4v2H7v-2h4v-2.1a6 6 0 0 1-3.9-3.98A5 5 0 0 1 3 9V6h3V3zm0 5H5v1a3 3 0 0 0 1 2.24V8zm12 0v3.24A3 3 0 0 0 19 9V8h-1z"/>', lbl:'Ganancia '+mesAntCap, val:dosMonedas({usd:gAnt.usd, mn:gAnt.mn}), sub:vAnt.length+' venta'+(vAnt.length!==1?'s':''), art:_wmBars },
     { cls:'tmv-c-slate', go:'clientes', ico:'<path fill="currentColor" d="M16 11a4 4 0 1 0-3.99-4A4 4 0 0 0 16 11zm-8 0a3 3 0 1 0-3-3 3 3 0 0 0 3 3zm0 2c-2.67 0-8 1.34-8 4v2h10v-2c0-1.15.44-2.2 1.2-3.05A12.4 12.4 0 0 0 8 13zm8 0c-.29 0-.62.02-.97.05A5.3 5.3 0 0 1 18 17v2h6v-2c0-2.66-5.33-4-8-4z"/>', lbl:'Por contactar hoy', val:nSeg, sub:'seguimientos en Clientes', art:_wmUsers },
-    { cls:'tmv-c-purple', go:'ventas', ico:'<path fill="currentColor" d="M12 5C6.5 5 2 9.5 1 12c1 2.5 5.5 7 11 7s10-4.5 11-7c-1-2.5-5.5-7-11-7zm0 11.5A4.5 4.5 0 1 1 16.5 12 4.5 4.5 0 0 1 12 16.5zm0-7A2.5 2.5 0 1 0 14.5 12 2.5 2.5 0 0 0 12 9.5z"/>', lbl:'Ventas hoy', val:dosMonedas(ventasHoy), sub:nHoy+' venta'+(nHoy!==1?'s':''), art:_wmBag },
+    { cls:'tmv-c-purple', go:'ventas', ico:'<path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M23 6l-9.5 9.5-5-5L1 18"/><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M17 6h6v6"/>', lbl:'Ganancia hoy', val:dosMonedas({usd:gHoy.usd, mn:gHoy.mn}), sub:nHoy?(nHoy+' venta'+(nHoy!==1?'s':'')+' · vendido '+dosMonedas(tHoy)):'0 ventas hoy', art:_wmBag },
     { cls:'tmv-c-orange', go:'productos', ico:'<path fill="currentColor" d="M13.5 2s.8 3.2-1.8 6c-1.1 1.2-2.2 2-2.2 3.8 0 1.4.9 2.6 2.2 3-.6-1.4-.2-2.8.8-3.8 1.5 1.3 2.5 3.1 2.5 5.1A4.8 4.8 0 0 1 10.2 21 6.7 6.7 0 0 1 4 14.4c0-3.5 2.1-5.8 4.3-8.1C10.5 4 13.5 2 13.5 2zm3.2 7.5c2 1.7 3.3 4.1 3.3 6.5a6.8 6.8 0 0 1-5 6.4 5.5 5.5 0 0 0 2.1-4.6c0-2.6-1.1-4.9-2.9-6.6 1-.5 1.9-1.1 2.5-1.7z"/>', lbl:'A la venta', val:conStock, sub:'de '+PRODUCTOS.length+' productos', art:_anilloSVG(pctVenta,'#ff7a2f').replace('width="40" height="40"','width="48" height="48"') },
     { cls:'tmv-c-slate', go:'analytics', ico:'<path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M2 12h4l3-8 4 16 3-8h6"/>', lbl:'Visitas a la web', val:'<span id="inicio-visitas">…</span>', sub:'7 días', art:'<span id="inicio-visitas-spark"></span>' },
     { cls:'tmv-c-orange', go:'productos', ico:'<path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><circle cx="7" cy="7" r="1.5" fill="currentColor"/>', lbl:'En oferta', val:enOferta, sub:'con precio rebajado', art:'' },
@@ -6532,12 +6652,12 @@ function renderInicio(){
         try{
           const r = typeof sincronizarTodoConGitHub === 'function' ? sincronizarTodoConGitHub() : null;
           const marcar = () => {
-            try{ localStorage.setItem('tm_ultima_sync', String(Date.now())); }catch(e){}
-            try{ if(typeof renderInicio === 'function') renderInicio(); }catch(e){}
+            try{ localStorage.setItem('tm_ultima_sync', String(Date.now())); }catch(e){ console.warn('No se pudo guardar tm_ultima_sync:', e); }
+            try{ if(typeof renderInicio === 'function') renderInicio(); }catch(e){ console.error('Error refrescando Inicio:', e); }
           };
-          if(r && typeof r.then === 'function') r.then(marcar).catch(()=>{});
+          if(r && typeof r.then === 'function') r.then(marcar).catch(err=>console.warn('Error en sincronizarTodoConGitHub:', err));
           else marcar();
-        }catch(e){}
+        }catch(e){ console.warn('Error iniciando sincronización:', e); }
       };
     }
     _syncBox.innerHTML = `<div class="tmv-act-row">
@@ -9576,12 +9696,18 @@ window.cmpAbrirEnProductos = cmpAbrirEnProductos;
 window.cmpRellenar = cmpRellenar;
 
 /* ============ VENTAS ============ */
-// Filtros del historial (estado de sincronización + detalle)
-let _tmVFiltroEstado = 'todas'; // todas | ok | pend
-let _tmVFiltroExtra = 'todas';  // todas | tarjeta | wa | usd | mn
+// Filtros del historial (estado de sincronización + detalle + almacén)
+let _tmVFiltroEstado = 'todas';  // todas | ok | pend
+let _tmVFiltroExtra = 'todas';   // todas | tarjeta | wa | usd | mn
+let _tmVFiltroAlmacen = 'todas'; // todas | vedado | piezas
+let _tmVVistaModo = 'venta';     // venta | cliente
 
+function tmVentasSetVista(modo){
+  _tmVVistaModo = (modo === 'cliente') ? 'cliente' : 'venta';
+  renderVentas();
+}
 function _tmVFiltrosActivos(){
-  return (_tmVFiltroEstado !== 'todas' ? 1 : 0) + (_tmVFiltroExtra !== 'todas' ? 1 : 0);
+  return (_tmVFiltroEstado !== 'todas' ? 1 : 0) + (_tmVFiltroExtra !== 'todas' ? 1 : 0) + (_tmVFiltroAlmacen !== 'todas' ? 1 : 0);
 }
 function _tmVSincronizarFiltrosUI(){
   document.querySelectorAll('#ventas-filtros-pop [data-vf-estado]').forEach(b=>{
@@ -9589,6 +9715,14 @@ function _tmVSincronizarFiltrosUI(){
   });
   document.querySelectorAll('#ventas-filtros-pop [data-vf-extra]').forEach(b=>{
     b.classList.toggle('active', b.getAttribute('data-vf-extra') === _tmVFiltroExtra);
+  });
+  document.querySelectorAll('#ventas-filtros-pop [data-vf-almacen]').forEach(b=>{
+    b.classList.toggle('active', b.getAttribute('data-vf-almacen') === _tmVFiltroAlmacen);
+  });
+  document.querySelectorAll('.tmv-v-seg [data-vv-modo]').forEach(b=>{
+    const act = b.getAttribute('data-vv-modo') === _tmVVistaModo;
+    b.classList.toggle('active', act);
+    b.setAttribute('aria-selected', act ? 'true' : 'false');
   });
   const n = _tmVFiltrosActivos();
   const badge = $('#ventas-filtros-badge');
@@ -9623,12 +9757,27 @@ function tmVentasToggleFiltros(ev){
 function tmVentasSetFiltro(tipo, valor){
   if(tipo === 'estado') _tmVFiltroEstado = valor || 'todas';
   else if(tipo === 'extra') _tmVFiltroExtra = valor || 'todas';
+  else if(tipo === 'almacen') _tmVFiltroAlmacen = valor || 'todas';
+  _tmVSincronizarFiltrosUI();
+  renderVentas();
+}
+function tmInicioAbrirAlmacen(clave){
+  _tmVFiltroEstado = 'todas';
+  _tmVFiltroExtra = 'todas';
+  _tmVFiltroAlmacen = (clave === 'vedado' || clave === 'piezas') ? clave : 'todas';
+  const qEl = $('#ventas-q'); if(qEl) qEl.value = '';
+  const pEl = $('#ventas-periodo');
+  if(pEl){
+    pEl.value = (_tmInicioPeriodo === 'hoy') ? 'hoy' : (_tmInicioPeriodo === '7d') ? 'semana' : 'all';
+  }
+  go('ventas');
   _tmVSincronizarFiltrosUI();
   renderVentas();
 }
 function tmVentasLimpiarFiltros(){
   _tmVFiltroEstado = 'todas';
   _tmVFiltroExtra = 'todas';
+  _tmVFiltroAlmacen = 'todas';
   const qEl = $('#ventas-q'); if(qEl) qEl.value = '';
   const pEl = $('#ventas-periodo'); if(pEl) pEl.value = 'all';
   _tmVSincronizarFiltrosUI();
@@ -9883,6 +10032,17 @@ function renderVentas(){
   }else if(_tmVFiltroExtra === 'mn'){
     filtradas = filtradas.filter(v => ventaTotales(v).mn > 0);
   }
+  if(_tmVFiltroAlmacen === 'vedado' || _tmVFiltroAlmacen === 'piezas'){
+    filtradas = filtradas.filter(v => {
+      try {
+        const r = resumenPorAlmacen([v]);
+        return r[_tmVFiltroAlmacen] && r[_tmVFiltroAlmacen].ventas > 0;
+      } catch(e) {
+        console.warn('Error filtrando venta por almacén:', e);
+        return _tmVFiltroAlmacen === 'vedado';
+      }
+    });
+  }
   filtradas.sort((a,b)=>(ventaFecha(b)||0)-(ventaFecha(a)||0));
 
   // KPIs dinámicos sobre las ventas filtradas (USD y MN siempre por separado, usando gananciasDe)
@@ -9905,13 +10065,6 @@ function renderVentas(){
 
   const hayFiltro = per!=='all' || !!q || _tmVFiltrosActivos()>0;
   const totEl=$('#ventas-periodo-tot');
-  if(totEl){
-    totEl.innerHTML = (hayFiltro && nF)
-      ? `Mostrando <b style="color:#c4b5fd">${nF}</b> venta${nF===1?'':'s'} · <b style="color:#4ade80">${esc(dosMonedas(totPer))}</b>`
-      : '';
-  }
-
-  const ult=filtradas.slice(0,200);
   const listaEl = $('#ventas-lista');
   if(!listaEl) return;
   const tagSVG = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><defs><mask id="tmvTagM"><rect width="24" height="24" fill="#fff"/><circle cx="7.4" cy="7.4" r="1.9" fill="#000"/></mask></defs><path mask="url(#tmvTagM)" d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/></svg>';
@@ -9920,7 +10073,7 @@ function renderVentas(){
   const pendSVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>';
   const chevSVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>';
 
-  listaEl.innerHTML = ult.length ? `<div class="vh-list">${ult.map(v=>{
+  const renderFilaVenta = v => {
     const d = ventaFecha(v);
     const items = ((v.productos||v.items||[]).map(it=>esc(it.producto||it.nombre||it.nm||'')).filter(Boolean).join(', ')) || esc(v.producto||v.nombre||'—');
     const pend = (typeof tmVentaEsPendiente==='function') && tmVentaEsPendiente(v.id);
@@ -9945,7 +10098,88 @@ function renderVentas(){
       </div>
       <button type="button" class="tmv-vc-chev" aria-label="Ver detalles de la venta" onclick="event.stopPropagation();tmVentasAbrirDetalle('${idq}')">${chevSVG}</button>
     </div>`;
-  }).join('')}</div>` : `<div class="empty"><div class="ico">🧾</div>${hayFiltro?'Ninguna venta coincide con el filtro.':'Sin ventas registradas en este dispositivo.<br><small>Las ventas se guardan al usar "Registrar venta" en el admin.</small>'}</div>`;
+  };
+
+  if(_tmVVistaModo === 'cliente'){
+    const grupos = new Map();
+    filtradas.forEach(v => {
+      const telRaw = String(v.telefono || v.tel || '').trim();
+      const telDig = telRaw.replace(/\D/g, '');
+      const nomRaw = String(v.cliente || v.nombre || '').trim();
+      const nomNorm = norm(nomRaw);
+      const esSinNom = !nomNorm || nomNorm === 'sin nombre';
+      const key = telDig.length >= 6
+        ? 'tel:' + telDig.slice(-8)
+        : (!esSinNom ? 'nom:' + nomNorm : '__sin_cliente__');
+      let g = grupos.get(key);
+      if(!g){
+        g = { key, sinCliente: key === '__sin_cliente__', nombre: '', tel: '', ventas: [], tot: {usd:0, mn:0}, gan: {usd:0, mn:0}, ultima: null };
+        grupos.set(key, g);
+      }
+      if(!g.nombre && !esSinNom) g.nombre = nomRaw;
+      if(!g.tel && telRaw) g.tel = telRaw;
+      g.ventas.push(v);
+      const vt = ventaTotales(v); g.tot.usd += vt.usd || 0; g.tot.mn += vt.mn || 0;
+      const vg = ventaGanancia(v); g.gan.usd += vg.usd || 0; g.gan.mn += vg.mn || 0;
+      const fd = ventaFecha(v);
+      if(fd && (!g.ultima || fd > g.ultima)) g.ultima = fd;
+    });
+    const listaGrupos = [...grupos.values()].sort((a,b) => {
+      if(a.sinCliente !== b.sinCliente) return a.sinCliente ? 1 : -1;
+      if(b.ventas.length !== a.ventas.length) return b.ventas.length - a.ventas.length;
+      if(b.tot.usd !== a.tot.usd) return b.tot.usd - a.tot.usd;
+      return (b.ultima||0) - (a.ultima||0);
+    });
+    const nRec = listaGrupos.filter(g => !g.sinCliente && g.ventas.length >= 2).length;
+    if(totEl){
+      totEl.innerHTML = nF
+        ? `<b style="color:#c4b5fd">${listaGrupos.length}</b> cliente${listaGrupos.length===1?'':'s'}${nRec?` · <b style="color:#fbbf24">${nRec}</b> recurrente${nRec===1?'':'s'}`:''} · <b style="color:#4ade80">${esc(dosMonedas(totPer))}</b>`
+        : '';
+    }
+    listaEl.innerHTML = listaGrupos.length ? `<div class="tmv-cli-list">${listaGrupos.map(g => {
+      const titulo = g.sinCliente ? 'Sin cliente asignado' : (g.nombre || g.tel || 'Sin nombre');
+      const ini = g.sinCliente ? '👤' : esc(titulo.trim().slice(0,1).toUpperCase());
+      const esRec = !g.sinCliente && g.ventas.length >= 2;
+      const telDig = g.tel.replace(/\D/g,'');
+      const waHref = telDig.length >= 7 ? 'https://wa.me/' + (telDig.length === 8 ? '53' + telDig : telDig) : '';
+      const subBits = [];
+      if(g.tel) subBits.push(esc(g.tel));
+      if(g.ultima) subBits.push('Última: ' + esc(_tmVFechaCorta(g.ultima)));
+      return `<details class="tmv-cli-card${esRec?' is-rec':''}${g.sinCliente?' is-anon':''}"${esRec?' open':''}>
+        <summary class="tmv-cli-sum">
+          <div class="tmv-cli-ava" aria-hidden="true">${ini}</div>
+          <div class="tmv-cli-info">
+            <div class="tmv-cli-name-row">
+              <span class="tmv-cli-name">${esc(titulo)}</span>
+              ${esRec
+                ? `<span class="tmv-cli-badge rec">Recurrente · ${g.ventas.length} compras</span>`
+                : `<span class="tmv-cli-badge">${g.ventas.length} compra${g.ventas.length===1?'':'s'}</span>`}
+            </div>
+            ${subBits.length ? `<div class="tmv-cli-sub">${subBits.join(' · ')}</div>` : ''}
+          </div>
+          <div class="tmv-cli-tot">
+            <div class="tmv-cli-tot-val">${esc(dosMonedas(g.tot))}</div>
+            ${(g.gan.usd>0||g.gan.mn>0) ? `<div class="tmv-cli-tot-gan">Ganancia: ${esc(dosMonedas(g.gan))}</div>` : ''}
+          </div>
+          <span class="tmv-cli-chev" aria-hidden="true">${chevSVG}</span>
+        </summary>
+        <div class="tmv-cli-body">
+          ${waHref ? `<div class="tmv-cli-actions"><a class="tmv-cli-wa" href="${waHref}" target="_blank" rel="noopener noreferrer">💬 Escribir por WhatsApp</a></div>` : ''}
+          <div class="vh-list">${g.ventas.map(renderFilaVenta).join('')}</div>
+        </div>
+      </details>`;
+    }).join('')}</div>` : `<div class="empty"><div class="ico">👥</div>${hayFiltro?'Ningún cliente coincide con el filtro.':'Sin ventas registradas en este dispositivo.'}</div>`;
+    return;
+  }
+
+  if(totEl){
+    totEl.innerHTML = (hayFiltro && nF)
+      ? `Mostrando <b style="color:#c4b5fd">${nF}</b> venta${nF===1?'':'s'} · <b style="color:#4ade80">${esc(dosMonedas(totPer))}</b>`
+      : '';
+  }
+
+  const ult=filtradas.slice(0,200);
+  listaEl.innerHTML = ult.length ? `<div class="vh-list">${ult.map(renderFilaVenta).join('')}</div>` : `<div class="empty"><div class="ico">🧾</div>${hayFiltro?'Ninguna venta coincide con el filtro.':'Sin ventas registradas en este dispositivo.<br><small>Las ventas se guardan al usar "Registrar venta" en el admin.</small>'}</div>`;
 }
 // Anular una venta: la borra (local + Firebase) y DEVUELVE el stock descontado.
 function ventaAnular(id){

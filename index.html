@@ -80,7 +80,7 @@
   };
 })();
 </script>
-<meta name="tm-tema-css" content="css/tema-estacional.css?v=3b827b1f">
+<meta name="tm-tema-css" content="css/tema-estacional.css?v=acd08354">
 <script>
 /* Se viste de temporada antes de pintar, con lo último que dijo config.json.
    ?tema=navidad|halloween|no es la vista previa del panel: no se guarda.
@@ -364,7 +364,7 @@ window.tmTemaCSS = function(){
     <noscript><link rel="stylesheet" href="css/fonts.css?v=8b616cbe"></noscript>
 
     <!-- Preload del bundle JS del núcleo (generado por scripts/build_js_bundle.py) -->
-    <link rel="preload" href="js/tm-bundle.js?v=cea2507a" as="script">
+    <link rel="preload" href="js/tm-bundle.js?v=e1cedb38" as="script">
 
     <!-- Preload del catálogo: la foto hero (fetchpriority=high) no puede pedirse
          hasta que este JSON responda y arme el <img>; sin este preload, el
@@ -375,7 +375,7 @@ window.tmTemaCSS = function(){
     <!-- CSS unido + minificado (generado por scripts/build_css.py vía GitHub Action).
          Para editar estilos, edita los CSS fuente en /css y la Action regenera este bundle. -->
 
-    <link rel="stylesheet" href="css/bundle.css?v=515a5867">
+    <link rel="stylesheet" href="css/bundle.css?v=886a67ca">
     <script>if (document.documentElement.getAttribute('data-tema')) tmTemaCSS();</script>
 
     <!-- Styles moved to bundle.css -->
@@ -1677,8 +1677,8 @@ html body #productDetailModal .tm-gift>span{min-width:0!important;white-space:no
             <div class="footer-mobile-links">
                 <a href="#" data-action="mostrarVistaInicio">Inicio</a>
                 <a href="#" data-action="mostrarVistaCategoria" data-arg="Todas">Productos</a>
-                <a href="https://wa.me/5354320170" target="_blank" rel="noopener noreferrer">WhatsApp</a>
-                <a href="https://www.facebook.com/profile.php?id=100095406885506" target="_blank" rel="noopener noreferrer">Facebook</a>
+                <a href="/faq.html">Preguntas</a>
+                <a href="#" onclick="event.preventDefault();openLegalModal('🛒 Cómo comprar','<p>Comprar en TiendaMax es muy fácil:</p><p><strong>1.</strong> Elige tus productos y agrégalos al carrito.</p><p><strong>2.</strong> Coordina por WhatsApp: confirmamos disponibilidad, precio del día y la entrega. La mensajería es en La Habana y su precio depende de la zona; te lo decimos antes de enviar.</p><p><strong>3.</strong> Pagas al recibir (contra entrega), en USD o MN según la tasa del día.</p>');">Cómo comprar</a>
             </div>
             <!-- Enlaces reales (no #hash) a las páginas de categoría — ayuda a que
                  Google las indexe y sirven de navegación de respaldo sin JS.
@@ -1689,21 +1689,21 @@ html body #productDetailModal .tm-gift>span{min-width:0!important;white-space:no
                  que para Google eran páginas de segunda. No edites entre las dos
                  marcas: se sobrescribe en cada regeneración. -->
             <!-- tm:cats-inicio -->
-            <nav aria-label="Categorías" class="footer-nav" style="text-align:center;padding:14px 0;border-top:1px solid rgba(255,255,255,.06);margin-top:8px;">
+            <nav aria-label="Categorías" class="footer-nav">
                 <details class="footer-acordeon">
                 <summary class="footer-acordeon-tit"><span>Categorías</span><span class="footer-acordeon-chev">›</span></summary>
                 <div class="footer-acordeon-lista">
-                <a href="/c/lubricantes.html" style="color:rgba(255,255,255,.45);font-size:12px;margin:0 8px;display:inline-block;">Lubricantes</a>
-                <a href="/c/energia.html" style="color:rgba(255,255,255,.45);font-size:12px;margin:0 8px;display:inline-block;">Energía</a>
-                <a href="/c/wifi.html" style="color:rgba(255,255,255,.45);font-size:12px;margin:0 8px;display:inline-block;">WiFi</a>
-                <a href="/c/motos.html" style="color:rgba(255,255,255,.45);font-size:12px;margin:0 8px;display:inline-block;">Motos</a>
-                <a href="/c/utiles.html" style="color:rgba(255,255,255,.45);font-size:12px;margin:0 8px;display:inline-block;">Útiles</a>
-                <a href="/c/seguridad.html" style="color:rgba(255,255,255,.45);font-size:12px;margin:0 8px;display:inline-block;">Seguridad</a>
-                <a href="/c/hogar.html" style="color:rgba(255,255,255,.45);font-size:12px;margin:0 8px;display:inline-block;">Hogar</a>
-                <a href="/c/carros.html" style="color:rgba(255,255,255,.45);font-size:12px;margin:0 8px;display:inline-block;">Carros</a>
-                <a href="/c/celulares.html" style="color:rgba(255,255,255,.45);font-size:12px;margin:0 8px;display:inline-block;">Celulares</a>
-                <a href="/c/gym.html" style="color:rgba(255,255,255,.45);font-size:12px;margin:0 8px;display:inline-block;">Gym</a>
-                <a href="/c/audio.html" style="color:rgba(255,255,255,.45);font-size:12px;margin:0 8px;display:inline-block;">Audio</a>
+                <a href="/c/lubricantes.html">Lubricantes</a>
+                <a href="/c/energia.html">Energía</a>
+                <a href="/c/wifi.html">WiFi</a>
+                <a href="/c/motos.html">Motos</a>
+                <a href="/c/utiles.html">Útiles</a>
+                <a href="/c/seguridad.html">Seguridad</a>
+                <a href="/c/hogar.html">Hogar</a>
+                <a href="/c/carros.html">Carros</a>
+                <a href="/c/celulares.html">Celulares</a>
+                <a href="/c/gym.html">Gym</a>
+                <a href="/c/audio.html">Audio</a>
                 </div>
             </details>
             </nav>
@@ -1725,8 +1725,8 @@ html body #productDetailModal .tm-gift>span{min-width:0!important;white-space:no
             <div class="footer-bottom">
                 <p>© 2026 TiendaMax</p>
                 <p>Todos los derechos reservados</p>
-                <p style="color:rgba(255,255,255,0.15);font-size:11px;">tiendamax.org · Pago contra entrega</p>
-                <p style="color:rgba(255,255,255,0.15);font-size:11px;">Hecho en Cuba 🇨🇺</p>
+                <p class="footer-bottom-meta">tiendamax.org · Pago contra entrega</p>
+                <p class="footer-bottom-meta">Hecho en Cuba 🇨🇺</p>
             </div>
         </div>
     </footer>
@@ -2284,7 +2284,7 @@ html body #productDetailModal .tm-gift>span{min-width:0!important;white-space:no
         </button>
     </nav>
 
-    <script src="js/tm-bundle.js?v=cea2507a" defer></script>
+    <script src="js/tm-bundle.js?v=e1cedb38" defer></script>
 
     <!-- Agente de chat: separado del bundle (62 KB min) porque no hace falta
          para el primer render del catálogo. Carga con su propio <script defer>

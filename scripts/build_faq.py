@@ -273,35 +273,42 @@ FAQ_PAGE_TEMPLATE = """<!DOCTYPE html>
 }}
 </script>
 
+<link rel="preload" href="{site}/fonts/playfair-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+  @font-face{{font-family:'Playfair Display';font-style:normal;font-weight:400 900;font-display:swap;src:url({site}/fonts/playfair-latin.woff2) format('woff2')}}
+  @font-face{{font-family:'Inter';font-style:normal;font-weight:100 900;font-display:swap;src:url({site}/fonts/inter-normal-latin.woff2) format('woff2')}}
   *{{margin:0;padding:0;box-sizing:border-box}}
-  body{{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#0C0806;color:#fff;min-height:100vh}}
+  :root{{--bg:#08060a;--card:#110f13;--line:rgba(255,255,255,.1);--txt:#f2f2f5;--mut:#b4b4c4;--o:#FF6A1F;--serif:'Playfair Display',Georgia,serif}}
+  body{{font-family:Inter,system-ui,-apple-system,'Segoe UI',sans-serif;background:var(--bg);color:var(--txt);min-height:100vh;-webkit-font-smoothing:antialiased;background-image:radial-gradient(900px 420px at 50% -120px,rgba(255,106,31,.2),transparent 70%);background-repeat:no-repeat}}
   a{{color:inherit;text-decoration:none}}
-  .tm-hdr{{display:flex;align-items:center;padding:14px 20px;background:#0D0806;border-bottom:1px solid rgba(201,169,110,.15)}}
-  .tm-logo{{font-size:20px;font-weight:800;letter-spacing:-.5px}}
-  .tm-logo .t{{color:#C9A96E}}.tm-logo .m{{color:#FF6B35}}
-  .tm-back{{margin-left:auto;font-size:13px;color:#C9A96E;border:1px solid rgba(201,169,110,.3);padding:6px 14px;border-radius:20px;white-space:nowrap}}
-  .tm-wrap{{max-width:760px;margin:0 auto;padding:28px 16px 60px}}
-  h1{{font-size:clamp(22px,4vw,30px);font-weight:800;margin-bottom:8px}}
-  .tm-sub{{color:#a09080;font-size:14px;margin-bottom:24px}}
-  .tm-cta{{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:12px;font-size:14px;font-weight:700;background:linear-gradient(135deg,#FF6B35,#E8501E);color:#fff;margin-bottom:28px}}
-  .tm-faq-list{{display:flex;flex-direction:column;gap:10px}}
-  .tm-faq-item{{background:#181310;border:1px solid rgba(255,255,255,.06);border-radius:14px;padding:16px 18px}}
-  .tm-faq-q{{font-size:15px;font-weight:700;margin-bottom:6px;color:#C9A96E}}
-  .tm-faq-a{{font-size:13.5px;line-height:1.55;color:#d8d0c8}}
-  .tm-ftr{{text-align:center;padding:24px 16px;color:#555;font-size:12px;border-top:1px solid rgba(255,255,255,.06);margin-top:12px}}
-  .tm-ftr a{{color:#C9A96E}}
+  .tm-hdr{{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;margin:10px 12px 0;padding:10px 14px;border-radius:20px;background:rgba(14,12,16,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line)}}
+  .tm-logo{{display:flex;align-items:center;gap:10px}}
+  .tm-logo img{{width:34px;height:34px;border-radius:10px;display:block}}
+  .tm-logo span{{font-family:var(--serif);font-size:21px;font-weight:800;letter-spacing:-.3px;color:var(--txt)}}
+  .tm-logo b{{color:var(--o);font-style:italic}}
+  .tm-back{{margin-left:auto;font-size:13px;font-weight:600;color:var(--txt);border:1px solid var(--line);background:rgba(255,255,255,.04);padding:8px 14px;border-radius:12px;white-space:nowrap}}
+  .tm-wrap{{max-width:780px;margin:0 auto;padding:28px 16px 60px}}
+  h1{{font-family:var(--serif);font-size:clamp(28px,5vw,40px);line-height:1.1;font-weight:800;margin-bottom:10px}}
+  h1 em{{color:var(--o);font-style:italic}}
+  .tm-sub{{color:var(--mut);font-size:14.5px;line-height:1.5;margin-bottom:22px}}
+  .tm-cta{{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:14px;font-size:14px;font-weight:700;background:linear-gradient(135deg,#FF6A1F,#D24E0F);color:#fff;margin-bottom:26px;box-shadow:0 8px 22px rgba(255,106,31,.28)}}
+  .tm-faq-list{{display:flex;flex-direction:column;gap:12px}}
+  .tm-faq-item{{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px}}
+  .tm-faq-q{{font-size:15.5px;font-weight:700;margin-bottom:7px;color:#fff}}
+  .tm-faq-a{{font-size:14px;line-height:1.6;color:#d6d6e0}}
+  .tm-ftr{{text-align:center;padding:24px 16px;color:var(--mut);font-size:12.5px;border-top:1px solid var(--line);margin-top:28px}}
+  .tm-ftr a{{color:#FF9560}}
 </style>
 </head>
 <body>
 
 <header class="tm-hdr">
-  <a href="{site}" class="tm-logo"><span class="t">TIENDA</span><span class="m">MAX</span></a>
-  <a href="{site}" class="tm-back">← Ver catálogo</a>
+  <a href="{site}" class="tm-logo"><img src="{site}/iconos/icon-192.png" alt="" width="34" height="34"><span>Tienda<b>Max</b></span></a>
+  <a href="{site}" class="tm-back">← Volver al catálogo</a>
 </header>
 
 <div class="tm-wrap">
-  <h1>❓ Preguntas frecuentes</h1>
+  <h1>Preguntas <em>frecuentes</em></h1>
   <p class="tm-sub">Respuestas rápidas a lo que más nos preguntan por WhatsApp. ¿No está tu duda? Escríbenos directo.</p>
   <a href="{wa_url}" class="tm-cta">💬 Preguntar por WhatsApp</a>
   <div class="tm-faq-list">

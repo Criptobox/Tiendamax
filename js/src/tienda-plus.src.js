@@ -131,23 +131,48 @@
         if (!grid) return;
         var bar = document.createElement('div');
         bar.id = 'tmPlusBar'; bar.className = 'tmplus-bar';
+        var OPCIONES_ORDEN = [
+            { value: 'relevancia', label: 'Relevancia', short: 'Relevancia' },
+            { value: 'precio-asc', label: 'Precio: menor a mayor', short: 'Menor precio' },
+            { value: 'precio-desc', label: 'Precio: mayor a menor', short: 'Mayor precio' },
+            { value: 'nuevos', label: 'Más nuevos', short: 'Más nuevos' },
+            { value: 'vendidos', label: 'Más vendidos', short: 'Más vendidos' }
+        ];
+        var icoOrden = '<svg class="tmplus-dd-ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h12"/><path d="M3 12h9"/><path d="M3 18h6"/><path d="M18 6v12"/><path d="m15 15 3 3 3-3"/></svg>';
+        var icoChev = '<svg class="tmplus-dd-chev" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
+        var icoOk = '<svg class="tmplus-dd-ok" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
+        var optsHtml = OPCIONES_ORDEN.map(function(o) {
+            return '<option value="' + o.value + '">' + o.label + '</option>';
+        }).join('');
+        var menuHtml = OPCIONES_ORDEN.map(function(o, idx) {
+            var act = idx === 0;
+            return '<button type="button" role="option" class="tmplus-dd-opt' + (act ? ' is-active' : '') + '" data-value="' + o.value + '" aria-selected="' + (act ? 'true' : 'false') + '">' +
+                '<span>' + o.label + '</span>' + icoOk +
+            '</button>';
+        }).join('');
         bar.innerHTML =
             '<div class="tmplus-orden">' +
-                '<label class="tmplus-label" for="tmOrden">Ordenar:</label>' +
-                '<select id="tmOrden" class="tmplus-select">' +
-                    '<option value="relevancia">Relevancia</option>' +
-                    '<option value="precio-asc">Precio: menor a mayor</option>' +
-                    '<option value="precio-desc">Precio: mayor a menor</option>' +
-                    '<option value="nuevos">Más nuevos</option>' +
-                    '<option value="vendidos">Más vendidos</option>' +
+                '<label class="tmplus-label tmplus-sr" for="tmOrden">Ordenar:</label>' +
+                '<select id="tmOrden" class="tmplus-select tmplus-select-native" tabindex="-1" aria-hidden="true">' +
+                    optsHtml +
                 '</select>' +
+                '<div class="tmplus-dd" id="tmOrdenDD">' +
+                    '<button type="button" id="tmOrdenBtn" class="tmplus-dd-btn" aria-haspopup="listbox" aria-expanded="false" aria-controls="tmOrdenMenu" aria-label="Ordenar productos">' +
+                        icoOrden +
+                        '<span class="tmplus-dd-val">Relevancia</span>' +
+                        icoChev +
+                    '</button>' +
+                    '<div id="tmOrdenMenu" class="tmplus-dd-menu" role="listbox" aria-label="Ordenar por" hidden>' +
+                        menuHtml +
+                    '</div>' +
+                '</div>' +
             '</div>' +
-            '<label class="tmplus-check" for="tmSoloStock">' +
+            '<label class="tmplus-check" for="tmSoloStock" title="Mostrar solo productos disponibles">' +
+                '<span class="tmplus-check-txt">Disponibles</span>' +
                 '<span class="tmplus-toggle-wrap">' +
-                    '<input type="checkbox" id="tmSoloStock" class="tmplus-toggle-input">' +
+                    '<input type="checkbox" id="tmSoloStock" class="tmplus-toggle-input" aria-label="Solo disponibles">' +
                     '<span class="tmplus-toggle-thumb"></span>' +
                 '</span>' +
-                ' Solo disponibles' +
             '</label>';
         grid.parentNode.insertBefore(bar, grid);
         // El orden y el filtro se aplican a los DATOS (variables que lee
@@ -161,8 +186,73 @@
             'nuevos': 'nuevos',
             'vendidos': 'vendidos'
         };
-        $('tmOrden').addEventListener('change', function() {
+        var sel = $('tmOrden');
+        var dd = $('tmOrdenDD');
+        var btn = $('tmOrdenBtn');
+        var menu = $('tmOrdenMenu');
+        var valEl = btn.querySelector('.tmplus-dd-val');
+
+        function sincronizarDD(val) {
+            var found = OPCIONES_ORDEN[0];
+            for (var i = 0; i < OPCIONES_ORDEN.length; i++) {
+                if (OPCIONES_ORDEN[i].value === val) { found = OPCIONES_ORDEN[i]; break; }
+            }
+            valEl.textContent = found.short;
+            menu.querySelectorAll('.tmplus-dd-opt').forEach(function(el) {
+                var act = el.getAttribute('data-value') === found.value;
+                el.classList.toggle('is-active', act);
+                el.setAttribute('aria-selected', act ? 'true' : 'false');
+            });
+        }
+        function cerrarMenu() {
+            menu.hidden = true;
+            dd.classList.remove('is-open');
+            btn.setAttribute('aria-expanded', 'false');
+        }
+        function abrirMenu() {
+            menu.hidden = false;
+            dd.classList.add('is-open');
+            btn.setAttribute('aria-expanded', 'true');
+            var act = menu.querySelector('.tmplus-dd-opt.is-active') || menu.querySelector('.tmplus-dd-opt');
+            if (act) try { act.focus({ preventScroll: true }); } catch (e) {}
+        }
+        btn.addEventListener('click', function(ev) {
+            ev.stopPropagation();
+            if (menu.hidden) abrirMenu(); else cerrarMenu();
+        });
+        menu.addEventListener('click', function(ev) {
+            var opt = ev.target.closest('.tmplus-dd-opt');
+            if (!opt) return;
+            var nuevo = opt.getAttribute('data-value');
+            cerrarMenu();
+            btn.focus({ preventScroll: true });
+            if (sel.value !== nuevo) {
+                sel.value = nuevo;
+                sincronizarDD(nuevo);
+                sel.dispatchEvent(new Event('change', { bubbles: true }));
+            }
+        });
+        menu.addEventListener('keydown', function(ev) {
+            var opts = Array.prototype.slice.call(menu.querySelectorAll('.tmplus-dd-opt'));
+            var idx = opts.indexOf(document.activeElement);
+            if (ev.key === 'ArrowDown') {
+                ev.preventDefault();
+                opts[(idx + 1) % opts.length].focus();
+            } else if (ev.key === 'ArrowUp') {
+                ev.preventDefault();
+                opts[(idx - 1 + opts.length) % opts.length].focus();
+            } else if (ev.key === 'Escape') {
+                ev.preventDefault();
+                cerrarMenu();
+                btn.focus();
+            }
+        });
+        document.addEventListener('click', function(ev) {
+            if (!menu.hidden && !dd.contains(ev.target)) cerrarMenu();
+        });
+        sel.addEventListener('change', function() {
             ordenActual = this.value;
+            sincronizarDD(this.value);
             try { _heroOrden = MAPA_ORDEN[this.value] || ''; } catch (e) {}
             if (typeof renderizarProductos === 'function') renderizarProductos();
         });

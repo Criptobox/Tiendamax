@@ -271,7 +271,7 @@
       "⚡ Voltaje Nominal: 12V DC",
       "🔋 Capacidad: 75 Ah",
       "🔋 Calcio-Calcio",
-      "📐278 mm de largo × 175 mm de ancho × 190 mm de alto"
+      "📐 278 mm de largo × 175 mm de ancho × 190 mm de alto"
     ],
     "ficha": [
       {
@@ -431,7 +431,9 @@
     "slug": "cargador-inteligente-15a",
     "comision": 5,
     "specs": [
-      "⚡ Voltaje: 12V"
+      "⚡ Voltaje: 12V / 24V (15A / 8A)",
+      "🔋 Carga: Inteligente por pulsos en 9 etapas",
+      "📟 Pantalla digital con cables y pinzas incluidos"
     ],
     "seoTitle": "Cargador Inteligente 15A en Cuba | TiendaMax",
     "seoDescription": "Cargador inteligente de batería de 15A (12V) / 8A (24V), carga por pulsos de 9 etapas con pantalla digital. Carga y repara baterías de ácido-plomo…",
@@ -587,7 +589,9 @@
     "slug": "cargador-10-amperes",
     "comision": 5,
     "specs": [
-      "⚡ Voltaje: 12V / 24V"
+      "⚡ Voltaje: 12V / 24V · Entrada 110V / 220V (10A)",
+      "🔋 Compatibilidad: Litio, LiFePO4 y plomo-ácido",
+      "📟 Carga inteligente en 10 etapas con pantalla digital"
     ],
     "seoTitle": "Cargador 10 Amperes en Cuba | TiendaMax",
     "seoDescription": "Cargador/ reparador Inteligente de Batería de 12V y 24V a 10Amperios , auto voltaje (110 y 220). Aplicable para Baterías Plomo-Ácido, calcio, gel, Litio y…",
@@ -833,7 +837,9 @@
     "slug": "inversor-solar-powmr-5000w",
     "comision": 35,
     "specs": [
-      "⚡ Alta Capacidad: 5000W"
+      "⚡ Potencia: 5000W continuos (pico 10000W)",
+      "🔋 Batería: 48V DC · Salida 110V/120V AC Onda Pura",
+      "🔗 Paralelizable: Hasta 6 unidades en paralelo"
     ],
     "seoTitle": "Inversor Solar Híbrido POWMR 5000W en Cuba | TiendaMax",
     "seoDescription": "1. Inversor de onda sinusoidal pura fuera de la red. 2.El máximo número de conexiones paralelas es 6. 3.Potencia de salida más alta hasta 500OW. 4.Salida…",
@@ -1080,7 +1086,9 @@
     "slug": "bluetti-ac-180p",
     "comision": 20,
     "specs": [
-      "⚡ Potencia: 1800W"
+      "⚡ Potencia: 1800W continuos (Onda Pura)",
+      "🔋 Capacidad: 1440Wh (batería LiFePO4)",
+      "🔌 Salidas: 4 AC 120V, USB-C 100W, USB-A y DC 12V"
     ],
     "seoTitle": "BLUETTI AC 180P en Cuba | TiendaMax",
     "seoDescription": "Más horas de luz en el apagón: la estación BLUETTI AC180P entrega 1800W y guarda 1440Wh, con 4 tomas AC, USB-C y carga solar.",
@@ -1596,8 +1604,8 @@
     "nombre": "Mannol Special Plus 10W - 30 7512. 5L",
     "precioActual": 30,
     "imagen": "https://tiendamax.org/imagenes/img_1783918610323.webp",
-    "categoria": "CARROS",
-    "subcategoria": "LUBRICANTES",
+    "categoria": "LUBRICANTES",
+    "subcategoria": "ACEITE DE MOTOR",
     "stock": 0,
     "masVendido": false,
     "usado": false,
@@ -1611,7 +1619,9 @@
     "comision": 0,
     "comisionMoneda": "USD",
     "specs": [
-      "⚙ Viscosidad (SAE): 10W-30"
+      "⚙ Viscosidad (SAE): 10W-30",
+      "🛢️ Contenido: 5 litros (sintético con Ester)",
+      "🛡️ Normas: API SN / ACEA A3/B4"
     ],
     "imagenes": [
       "https://tiendamax.org/imagenes/img_1783918610323.webp"
@@ -1737,7 +1747,9 @@
       "https://tiendamax.org/imagenes/img_1780510827238.webp"
     ],
     "specs": [
-      "⚡ 1000 Mbps"
+      "⚡ Velocidad: 10/100/1000 Mbps (Gigabit)",
+      "🔌 Puertos: 5× RJ45 (Plug & Play, no administrado)",
+      "🔋 Alimentación: 5V DC por cable USB"
     ],
     "ficha": [
       {
@@ -2250,7 +2262,12 @@
     ],
     "rev": 1797009775590,
     "descripcion": "Portacelular para bicicleta, marca ThinkRider, se monta en el tubo delantero del cuadro. Ventana táctil transparente para usar el teléfono sin sacarlo, cierre con cremallera, resistente al agua. Con bolsillo de almacenamiento.",
-    "specs": []
+    "specs": [
+      "🏷️ Marca: ThinkRider",
+      "🚲 Montaje: Tubo delantero del cuadro de bicicleta",
+      "📱 Pantalla: Ventana táctil transparente",
+      "💧 Protección: Resistente al agua, cierre con cremallera"
+    ]
   },
   {
     "id": 1778384507302,
@@ -2268,7 +2285,9 @@
     "slug": "linterna-cabeza",
     "comision": 1500,
     "specs": [
-      "⚡ 30w"
+      "⚡ Potencia: 30W LED (zoom ajustable)",
+      "🔋 Batería: 3 baterías de litio recargables",
+      "⏱️ Autonomía: Hasta 12 horas con indicador de carga"
     ],
     "seoTitle": "Linterna de Cabeza en Cuba | TiendaMax",
     "seoDescription": "Luz con las manos libres para el apagón o el trabajo de noche: linterna de cabeza LED de 30W con 3 baterías recargables.",
@@ -2317,7 +2336,9 @@
     "slug": "adaptador-poe-ubiquiti-24v",
     "comision": 1500,
     "specs": [
-      "⚡ Ubiquiti Original"
+      "⚡ Salida: 24V DC · 0.3A (7.2W PoE pasivo)",
+      "🔌 Puertos: 2× RJ45 blindados (LAN + PoE)",
+      "🚀 Velocidad: 10/100/1000 Mbps Gigabit"
     ],
     "seoTitle": "Adaptador PoE Ubiquiti (24V - 0.3A) en Cuba | TiendaMax",
     "seoDescription": "Alimenta tu Ubiquiti por el mismo cable de red: inyector PoE original de Ubiquiti de 24V y 0.3A, para puntos de acceso y radios.",
@@ -3185,7 +3206,12 @@
     ],
     "rev": 1797009775590,
     "descripcion": "Linterna de buceo Hecloud, modelo HCF1187, para buceo, pesca submarina y exploración en aguas profundas. Tiene 3 niveles de brillo: baja, alta y estroboscópica. Incluye batería recargable, cargador, cable USB y correa de mano.",
-    "specs": []
+    "specs": [
+      "🏷️ Marca / Modelo: Hecloud HCF1187",
+      "🔦 Uso: Buceo y pesca submarina",
+      "💡 Modos: 3 niveles (baja, alta y estroboscópica)",
+      "📦 Incluye: Batería recargable, cargador, cable USB y correa"
+    ]
   },
   {
     "id": 1778906455757,
@@ -3402,7 +3428,9 @@
     "devolucion": false,
     "rev": 1797436987732,
     "specs": [
-      "⚡ Voltaje: 12V / 24V / 36V / 48V"
+      "⚡ Corriente: 60A continuo (tecnología MPPT)",
+      "🔋 Voltaje: 12V / 24V / 36V / 48V (autodetección)",
+      "📟 Pantalla LCD con monitoreo en tiempo real"
     ],
     "seoTitle": "Controlador Solar de 60 Amp POWMR M60 ULTRA | TiendaMax",
     "seoDescription": "♻️CONTROLADOR SOLAR DE 60 AMP POWMR M60 ULTRA♻️ 🔴PARA BATERIAS DE 12V,24V,36V,48V🔴 ♻️Características Principales y Técnicas♻️ 1. ♻️Tecnología MPPT…",
@@ -3547,7 +3575,9 @@
     "slug": "xiaomi-sound-outdoor",
     "comision": 5,
     "specs": [
-      "⚡ 30W"
+      "🔊 Potencia: 30W RMS (Bluetooth 5.4)",
+      "🔋 Autonomía: Hasta 12 horas de reproducción",
+      "💧 Protección: IP67 (agua y polvo) · Carga USB-C"
     ],
     "seoTitle": "Xiaomi Sound Outdoor en Cuba | TiendaMax",
     "seoDescription": "Música al aire libre con 30W: bocina portátil Xiaomi Sound Outdoor, nueva en caja, para el patio, la playa o una reunión.",
@@ -3724,7 +3754,9 @@
     "seoDescription": "Ojo en la casa de día y de noche: cámara bullet Zosi con LEDs infrarrojos, en negro o blanco, para interiores y exteriores protegidos.",
     "comisionMoneda": "MN",
     "specs": [
-      "🎯 Uso: Videovigilancia residencial y comercial"
+      "🎯 Uso: Videovigilancia residencial y comercial",
+      "🌙 Visión nocturna: LEDs infrarrojos",
+      "🌧️ Carcasa resistente a la intemperie (interior/exterior)"
     ],
     "imagenes": [
       "https://tiendamax.org/imagenes/img_1780344655996_bb0312.webp"
@@ -3977,7 +4009,7 @@
     "devolucion": false,
     "rev": 1798119401520,
     "specs": [
-      "📏 Peso: 3 mm",
+      "📏 Grosor: 3 mm",
       "⚙ Tecnología / Tipo: Gorro / Capucha de buceo"
     ],
     "descripcion": "Capucha de buceo Gianso de neopreno de 3mm que cubre cabeza, orejas y cuello y retiene el calor bajo el agua. Flexible y cómoda para inmersiones y deportes acuáticos, en varias tallas. Su diseño ergonómico se ajusta sin apretar y deja moverse con libertad bajo el agua.",
@@ -3989,7 +4021,7 @@
         "v": "GIANSO"
       },
       {
-        "k": "Peso",
+        "k": "Grosor",
         "v": "3 mm"
       },
       {
@@ -4764,7 +4796,9 @@
     "devolucion": false,
     "rev": 1797523195813,
     "specs": [
-      "⚡ Gigabit"
+      "📶 Estándar: Wi-Fi 6 AX1450 doble banda (2.4 / 5 GHz)",
+      "🔌 Puertos: 1× WAN + 4× LAN Gigabit",
+      "📡 4 antenas externas con tecnología Beamforming"
     ],
     "nombreNormalizadoAt": "2026-06-27T12:16:34.731Z",
     "seoTitle": "TP-Link Archer AX1450 en Cuba | TiendaMax",
@@ -5099,7 +5133,12 @@
     "usado": false,
     "garantia": "1 mes",
     "devolucion": false,
-    "specs": [],
+    "specs": [
+      "🏷️ Marca / Modelo: Milexus ML-L602",
+      "🫙 Jarra: Cristal grueso",
+      "🧱 Base: Acero inoxidable con motor negro",
+      "🧊 Uso: Batidos, jugos y triturar hielo"
+    ],
     "fechaAgregado": "2026-06-27T04:46:34.832Z",
     "seoTitle": "Batidora Milexus Cristal en Cuba | TiendaMax",
     "seoDescription": "Batidos, jugos y hielo triturado: batidora Milexus ML-L602 con jarra de cristal grueso y base de acero inoxidable con motor negro.",
@@ -5147,7 +5186,12 @@
     "usado": false,
     "garantia": "3 meses",
     "devolucion": false,
-    "specs": [],
+    "specs": [
+      "📺 Pantalla: 43 pulgadas LED",
+      "📱 Sistema: Google TV integrado (Netflix, YouTube, Disney+)",
+      "🔌 Conectividad: WiFi, Bluetooth y HDMI",
+      "🎙️ Control: Por voz con Hey Google"
+    ],
     "fechaAgregado": "2026-06-27T04:50:36.193Z",
     "seoTitle": "Smart TV Milexus 43\" en Cuba | TiendaMax",
     "seoDescription": "Tele para la sala o el cuarto con todo incluido: Smart TV Milexus de 43 pulgadas con Google TV, WiFi, Bluetooth y control por voz.",
@@ -5197,7 +5241,12 @@
     "usado": false,
     "garantia": "3 meses",
     "devolucion": false,
-    "specs": [],
+    "specs": [
+      "🏷️ Marca / Modelo: Milexus ML-WM-9KGS",
+      "⚖️ Capacidad: 9 kg (doble tina)",
+      "🌀 Centrifugado: Sistema Air-Dry",
+      "🎛️ Controles: Manuales por perillas"
+    ],
     "fechaAgregado": "2026-06-27T04:54:38.989Z",
     "seoTitle": "Lavadora Milexus de Doble Tina (9 kg) en Cuba | TiendaMax",
     "seoDescription": "Lava y centrifuga por separado: lavadora Milexus de doble tina y 9 kilos, con Air-Dry y controles manuales de perilla, sin electrónica.",
@@ -5247,7 +5296,12 @@
     "usado": false,
     "garantia": "3 meses",
     "devolucion": false,
-    "specs": [],
+    "specs": [
+      "🏷️ Marca: Milexus",
+      "❄️ Capacidad: 1 tonelada (tipo split)",
+      "🛡️ Recubrimiento: Gold Fin (protección contra humedad y salitre)",
+      "📦 Formato: Unidad interior y exterior para pared"
+    ],
     "fechaAgregado": "2026-06-27T04:57:39.878Z",
     "seoTitle": "Split Milexus 1T en Cuba | TiendaMax",
     "seoDescription": "Frío para el cuarto que aguanta el salitre: split Milexus de 1 tonelada con recubrimiento Gold Fin anticorrosivo contra el salitre.",
@@ -5294,7 +5348,12 @@
     "usado": false,
     "garantia": "3 meses",
     "devolucion": false,
-    "specs": [],
+    "specs": [
+      "🏷️ Marca: Milexus",
+      "📏 Capacidad: 13 pies (vertical)",
+      "🚪 Puerta: 1 puerta de cristal templado antiempañante",
+      "✨ Extras: Copete iluminado y parrillas ajustables"
+    ],
     "fechaAgregado": "2026-06-27T05:03:57.390Z",
     "seoTitle": "Exhibidor Vertical Milexus 13 Pies en Cuba | TiendaMax",
     "seoDescription": "Refrescos y cervezas frías a la vista del cliente: exhibidor vertical Milexus de 13 pies con puerta de cristal templado y copete iluminado.",
@@ -5341,7 +5400,12 @@
     "usado": false,
     "garantia": "3 meses",
     "devolucion": false,
-    "specs": [],
+    "specs": [
+      "🏷️ Marca: Milexus",
+      "📏 Capacidad: 20 pies (vertical)",
+      "🚪 Puertas: Doble puerta de cristal templado",
+      "📦 Interior: Parrillas ajustables"
+    ],
     "fechaAgregado": "2026-06-27T05:10:24.286Z",
     "seoTitle": "Exhibidor Vertical de Doble Puerta Milexus 20 Pies",
     "seoDescription": "El doble de mercancía fría y ordenada: exhibidor vertical Milexus de doble puerta y 20 pies, con cristal templado y parrillas ajustables.",
@@ -5389,7 +5453,12 @@
     "usado": false,
     "garantia": "3 meses",
     "devolucion": false,
-    "specs": [],
+    "specs": [
+      "🏷️ Marca / Modelo: Milexus ML-CF-200",
+      "📏 Capacidad: 7 pies (200 litros, horizontal)",
+      "🎨 Color: Gris oscuro",
+      "📦 Interior: Canastillo organizador y tapa superior con manija"
+    ],
     "fechaAgregado": "2026-06-27T05:15:41.725Z",
     "seoTitle": "Nevera Horizontal Milexus 7 Pies en Cuba | TiendaMax",
     "seoDescription": "Carnes y helados congelados sin ocupar la cocina: nevera horizontal Milexus de 7 pies y 200 litros, con canastillo interior y tapa con manija.",
@@ -6994,7 +7063,9 @@
     "devolucion": false,
     "rev": 1797431115194,
     "specs": [
-      "🎯 Uso: Vigilancia exterior residencial o comercial"
+      "📷 Diseño: Doble lente para vigilancia exterior",
+      "☀️ Alimentación: Panel solar integrado (inalámbrica)",
+      "📶 Conectividad: Wi-Fi"
     ],
     "seoTitle": "Cámara Solar QW8-WIFI en Cuba | TiendaMax",
     "seoDescription": "Cámara de vigilancia exterior con sistema de doble lente que permite cubrir dos campos de visión diferentes al mismo tiempo. Funciona de manera…",
@@ -8936,7 +9007,12 @@
     "usado": false,
     "garantia": "",
     "devolucion": false,
-    "specs": [],
+    "specs": [
+      "📦 Presentación: 10 pares (conectores MC4)",
+      "🧱 Material: Polímero PPO ignífugo de alta densidad",
+      "🌡️ Temperatura: -40°C a +90°C",
+      "☀️ Resistencia: Rayos UV e intemperie"
+    ],
     "fechaAgregado": "2026-09-02T16:59:49.009Z",
     "ficha": [
       {
@@ -9824,7 +9900,7 @@
     "devolucion": false,
     "rev": 1798435495815,
     "specs": [
-      "​🔊 16W Sonido Estéreo",
+      "🔊 16W Sonido Estéreo",
       "🔋 Batería hasta 20 Horas",
       "💧 Protección IPX7 Impermeable"
     ],
@@ -9873,6 +9949,34 @@
       "1× Bocina portátil Bluetooth soundcore Select 3",
       "1× Cable de carga USB-C a USB-C",
       "1× Guía de inicio rápido y manual de seguridad"
+    ],
+    "ficha": [
+      {
+        "k": "Marca",
+        "v": "Anker"
+      },
+      {
+        "k": "Modelo",
+        "v": "Soundcore Select 3"
+      },
+      {
+        "k": "Potencia de salida",
+        "v": "16W estéreo",
+        "nota": "Tecnología BassUp"
+      },
+      {
+        "k": "Conectividad",
+        "v": "Bluetooth"
+      },
+      {
+        "k": "Autonomía",
+        "v": "Hasta 20 horas"
+      },
+      {
+        "k": "Protección",
+        "v": "IPX7",
+        "nota": "Impermeable"
+      }
     ]
   },
   {
@@ -9895,7 +9999,9 @@
     "garantia": "",
     "devolucion": false,
     "specs": [
-      "📏2 x 7"
+      "📏 Dimensiones: 2 × 7 m",
+      "☀️ Sombreo: 85% – 90% (bloqueo UV hasta 90% – 95%)",
+      "🧵 Material: Polietileno HDPE con ojales metálicos"
     ],
     "fechaAgregado": "2026-09-10T19:00:47.524Z",
     "ficha": [
@@ -10134,8 +10240,8 @@
     "garantia": "",
     "devolucion": false,
     "specs": [
-      "⚡110V",
-      "⭐Tecnología Inverter IGBT",
+      "⚡ 110V",
+      "⭐ Tecnología Inverter IGBT",
       "💡 Control sinérgico inteligente",
       "📟 Pantalla digital LED"
     ],
@@ -12675,7 +12781,7 @@
       },
       {
         "k": "Peso Total del Kit",
-        "v": "Léger",
+        "v": "Ligero",
         "nota": "~700g – 900g, ideal para mochileros"
       }
     ],
@@ -12750,7 +12856,7 @@
       "⚡ Voltaje: 12V / Capacidad: 60Ah",
       "🚗 Tecnología Plomo-Calcio (Ca/Ca)",
       "🔄 Libre de Mantenimiento / Formato DIN",
-      "📐242 mm de largo × 175 mm de ancho × 190 mm de alto"
+      "📐 242 mm de largo × 175 mm de ancho × 190 mm de alto"
     ],
     "descripcion": "Batería automotriz Lubrim de 12V y 60Ah, para arrancar carros de gasolina y diésel de cilindrada pequeña a mediana. Sus placas de plomo-calcio se descargan poco solas, dan más fuerza de arranque en frío y resisten la corrosión y el calor del motor. Libre de mantenimiento, formato DIN.",
     "seoTitle": "Batería Automotriz Lubrim 12V 60Ah en Cuba | TiendaMax",
@@ -13323,7 +13429,7 @@
     "garantia": "",
     "devolucion": false,
     "specs": [
-      "​🔌 Voltaje Nominal: 220V AC",
+      "🔌 Voltaje Nominal: 220V AC",
       "⚡ Corriente Máxima: 80A",
       "🖥️ Pantalla Digital Dual (Voltaje y Amperaje)"
     ],
@@ -14631,8 +14737,8 @@
     "garantia": "",
     "devolucion": false,
     "specs": [
-      "⚡ Potencia Máxima (P_{max}): 620W (0~+3%)",
-      "🔋 Voltaje (V_{mp}): 40.95V / Corriente (I_{mp}): 15.15A",
+      "⚡ Potencia Máxima (Pmax): 620W (0~+3%)",
+      "🔋 Voltaje (Vmp): 40.95V / Corriente (Imp): 15.15A",
       "🛡️ Voltaje Máximo del Sistema: 1500V DC | Fusible Máximo en Serie: 30A"
     ],
     "fechaAgregado": "2026-11-22T18:20:07.825Z",
@@ -14646,25 +14752,25 @@
         "v": "GCL-NT12/66GD-620W"
       },
       {
-        "k": "Potencia Máxima (P_{max})",
+        "k": "Potencia Máxima (Pmax)",
         "v": "620 W",
         "nota": "Tolerancia 0~+3%"
       },
       {
-        "k": "Voltaje de Máxima Potencia (V_{mp})",
+        "k": "Voltaje de Máxima Potencia (Vmp)",
         "v": "40.95 V"
       },
       {
-        "k": "Corriente de Máxima Potencia (I_{mp})",
+        "k": "Corriente de Máxima Potencia (Imp)",
         "v": "15.15 A"
       },
       {
-        "k": "Voltaje en Circuito Abierto (V_{oc})",
+        "k": "Voltaje en Circuito Abierto (Voc)",
         "v": "48.40 V",
         "nota": "+/-3%"
       },
       {
-        "k": "Corriente de Cortocircuito (I_{sc})",
+        "k": "Corriente de Cortocircuito (Isc)",
         "v": "15.95 A",
         "nota": "+/-4%"
       },
@@ -16824,7 +16930,34 @@
     ],
     "seoTitle": "Cargador de Batería de Litio BIEN 72V 7A en Cuba | TiendaMax",
     "seoDescription": "El Cargador BIEN 72V 7A (Li) está diseñado específicamente para baterías de litio de 72V en motocicletas y triciclos eléctricos, ofreciendo una carga…",
-    "descripcion": "El Cargador BIEN 72V 7A (Li) está diseñado específicamente para baterías de litio de 72V en motocicletas y triciclos eléctricos, ofreciendo una carga rápida, estable y segura. Su carcasa robusta con ventilación activa y circuito inteligente de control regula la entrega de corriente para cuidar las celdas y prolongar la vida útil del banco de baterías."
+    "descripcion": "El Cargador BIEN 72V 7A (Li) está diseñado específicamente para baterías de litio de 72V en motocicletas y triciclos eléctricos, ofreciendo una carga rápida, estable y segura. Su carcasa robusta con ventilación activa y circuito inteligente de control regula la entrega de corriente para cuidar las celdas y prolongar la vida útil del banco de baterías.",
+    "ficha": [
+      {
+        "k": "Marca",
+        "v": "BIEN"
+      },
+      {
+        "k": "Compatibilidad",
+        "v": "Baterías de litio (Li) de 72V",
+        "nota": "Motos y triciclos eléctricos"
+      },
+      {
+        "k": "Salida",
+        "v": "72V / 7A"
+      },
+      {
+        "k": "Protecciones",
+        "v": "6 protecciones integradas"
+      },
+      {
+        "k": "Conector",
+        "v": "Enchufe plano Tipo A (NEMA 1-15P)"
+      },
+      {
+        "k": "Refrigeración",
+        "v": "Carcasa robusta con ventilación activa"
+      }
+    ]
   },
   {
     "id": 1797482313570,
@@ -19112,7 +19245,7 @@
     "devolucion": false,
     "slug": "freno-delantero-sin-disco",
     "fechaAgregado": "2026-12-21T19:50:00.000Z",
-    "comision": 2.0,
+    "comision": 2,
     "comisionMoneda": "USD",
     "specs": [
       "✨ Sistema de freno delantero completo, sin disco"
@@ -19330,7 +19463,7 @@
     "devolucion": false,
     "slug": "sensor-k49e",
     "fechaAgregado": "2026-12-21T19:50:00.000Z",
-    "comision": 10.0,
+    "comision": 10,
     "comisionMoneda": "MN",
     "specs": [
       "✨ Sensor K49E para moto eléctrica"
@@ -19412,8 +19545,8 @@
     "imagenes": [
       "https://tiendamax.org/imagenes/img_1797869006000.webp"
     ],
-    "categoria": "MOTOS",
-    "subcategoria": "ACCESORIOS",
+    "categoria": "UTILES",
+    "subcategoria": "HERRAMIENTAS",
     "stock": 29,
     "masVendido": false,
     "usado": false,
@@ -19869,7 +20002,7 @@
     "devolucion": false,
     "slug": "timon-robotico-rojo",
     "fechaAgregado": "2026-12-21T19:50:00.000Z",
-    "comision": 2.0,
+    "comision": 2,
     "comisionMoneda": "USD",
     "specs": [
       "✨ Timón robótico para moto, color rojo"
@@ -19920,7 +20053,7 @@
     "devolucion": false,
     "slug": "timon-robotico-plateado",
     "fechaAgregado": "2026-12-21T19:50:00.000Z",
-    "comision": 2.0,
+    "comision": 2,
     "comisionMoneda": "USD",
     "specs": [
       "✨ Timón robótico para moto, color plateado"

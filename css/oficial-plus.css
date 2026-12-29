@@ -1010,20 +1010,19 @@ html body .cta-final .btn-large.tm-btn-tg:hover{
    FOOTER — centrado, marca serif, sociales en cuadrados de vidrio
    ================================================================ */
 html body .footer-premium{
-  border-top:0 !important;
-  padding:64px 0 32px !important;margin-top:80px !important;
-  background:linear-gradient(180deg,transparent,rgba(0,0,0,.3)) !important;
+  padding:42px 0 calc(96px + env(safe-area-inset-bottom, 0px)) !important;margin-top:56px !important;
   /* sin backdrop-filter: el borde del área de blur dibuja una línea
-     horizontal justo donde empieza el footer */
+     horizontal justo donde empieza el footer; fondo y border-top se definen
+     una sola vez en el bloque unificado al final del archivo. */
   backdrop-filter:none !important;-webkit-backdrop-filter:none !important;
 }
 html body .footer-premium .footer-premium-grid{display:none !important}
 html body .footer-premium .footer-mobile-brand{
-  display:block !important;text-align:center !important;margin-bottom:20px !important;
+  display:block !important;text-align:center !important;margin-bottom:16px !important;
 }
 html body .footer-premium .footer-mobile-brand h3{
   font-family:var(--op-serif) !important;font-size:32px !important;font-weight:800 !important;
-  letter-spacing:-.02em !important;margin:0 0 8px !important;color:var(--op-ink) !important;
+  letter-spacing:-.02em !important;margin:0 0 6px !important;color:var(--op-ink) !important;
 }
 html body .footer-premium .footer-mobile-brand h3 em{
   background:linear-gradient(135deg,#FFB585,#FF6A1F) !important;
@@ -1031,12 +1030,12 @@ html body .footer-premium .footer-mobile-brand h3 em{
   -webkit-text-fill-color:transparent !important;font-style:italic !important;
 }
 html body .footer-premium .footer-mobile-brand p{
-  color:var(--op-ink-2) !important;font-size:15px !important;margin:0 0 24px !important;
-  letter-spacing:.02em !important;font-family:var(--font-sans-glass) !important;
+  color:var(--op-ink-2) !important;font-size:14px !important;margin:0 0 18px !important;
+  letter-spacing:.01em !important;font-family:var(--font-sans-glass) !important;
 }
 
 html body .footer-premium .footer-social{
-  display:flex !important;justify-content:center !important;gap:12px !important;margin:0 0 32px !important;
+  display:flex !important;justify-content:center !important;gap:12px !important;margin:0 0 22px !important;
 }
 html body .footer-premium .footer-social a{
   width:44px !important;height:44px !important;border-radius:14px !important;
@@ -1045,6 +1044,15 @@ html body .footer-premium .footer-social a{
   backdrop-filter:blur(12px) !important;-webkit-backdrop-filter:blur(12px) !important;
   transition:all .25s var(--op-ease) !important;font-size:18px !important;
 }
+html body .footer-premium .footer-social a[aria-label*="WhatsApp"]{
+  background:rgba(37,211,102,.12) !important;border-color:rgba(37,211,102,.32) !important;color:#34d871 !important;
+}
+html body .footer-premium .footer-social a[aria-label="Telegram"]{
+  background:rgba(42,171,238,.12) !important;border-color:rgba(42,171,238,.32) !important;color:#3cb5f0 !important;
+}
+html body .footer-premium .footer-social a[aria-label="Facebook"]{
+  background:rgba(76,119,230,.12) !important;border-color:rgba(76,119,230,.32) !important;color:#6c92ee !important;
+}
 html body .footer-premium .footer-social a:hover{
   background:linear-gradient(135deg,#FF6A1F,#D24E0F) !important;color:#fff !important;
   border-color:transparent !important;transform:translateY(-3px) !important;
@@ -1052,7 +1060,7 @@ html body .footer-premium .footer-social a:hover{
 }
 html body .footer-premium .footer-mobile-links{
   display:grid !important;grid-template-columns:1fr 1fr !important;justify-items:center !important;
-  gap:10px 12px !important;margin:0 auto 16px !important;max-width:800px !important;
+  gap:6px 12px !important;margin:0 auto 14px !important;max-width:800px !important;
 }
 html body .footer-premium .footer-mobile-links a,
 html body .footer-premium nav[aria-label="Categorías"] a{
@@ -1060,6 +1068,9 @@ html body .footer-premium nav[aria-label="Categorías"] a{
   padding:6px 12px !important;border-radius:8px !important;
   font-family:var(--font-sans-glass) !important;
   transition:all .2s var(--op-ease) !important;text-decoration:none !important;
+}
+html body .footer-premium .footer-mobile-links a{
+  text-align:center !important;line-height:1.25 !important;
 }
 html body .footer-premium .footer-mobile-links a:hover,
 html body .footer-premium nav[aria-label="Categorías"] a:hover{
@@ -1074,7 +1085,7 @@ html body .footer-premium nav[aria-label="Categorías"]{
    categorías lo genera regenerate_artifacts.py; el de ayuda es fijo. */
 html body .footer-premium nav.footer-nav{
   display:block !important;text-align:center !important;
-  max-width:800px;margin:0 auto 20px !important;padding:0 !important;border-top:0 !important;
+  max-width:800px;margin:0 auto 4px !important;padding:0 !important;border-top:0 !important;
 }
 html body .footer-premium .footer-nav-tit{
   font-family:var(--font-sans-glass) !important;font-size:11px !important;font-weight:700 !important;
@@ -1095,21 +1106,30 @@ html body .footer-premium nav[aria-label="Ayuda"] a:hover{
 }
 html body .footer-premium .footer-bottom{
   text-align:center !important;border-top:1px solid var(--glass-border) !important;
-  padding-top:18px !important;
+  padding-top:16px !important;margin-top:8px !important;
   display:flex !important;flex-direction:column !important;
   align-items:center !important;gap:4px !important;
 }
 html body .footer-premium .footer-bottom p{
-  color:var(--op-muted) !important;font-size:13px !important;margin:0 !important;
+  color:rgba(255,255,255,.68) !important;font-size:12.5px !important;margin:0 !important;
   letter-spacing:.02em !important;font-family:var(--font-sans-glass) !important;
 }
+html body .footer-premium .footer-bottom p.footer-bottom-meta{
+  color:rgba(255,255,255,.48) !important;font-size:11.5px !important;
+}
+html body.light-mode .footer-premium .footer-bottom p{
+  color:rgba(58,46,34,.78) !important;
+}
+html body.light-mode .footer-premium .footer-bottom p.footer-bottom-meta{
+  color:rgba(58,46,34,.58) !important;
+}
 
-html body .footer-premium details.footer-acordeon{display:block !important;max-width:800px;margin:0 auto 10px !important;padding:0 !important;border-top:1px solid var(--glass-border) !important}
-html body .footer-premium summary.footer-acordeon-tit{display:flex !important;justify-content:space-between !important;align-items:center !important;padding:11px 2px !important;font-weight:600 !important;font-size:15px !important;font-family:var(--font-sans-glass) !important;color:var(--op-ink-2) !important;cursor:pointer !important;list-style:none !important}
+html body .footer-premium details.footer-acordeon{display:block !important;max-width:800px;margin:0 auto 2px !important;padding:0 !important;border-top:1px solid var(--glass-border) !important}
+html body .footer-premium summary.footer-acordeon-tit{display:flex !important;justify-content:space-between !important;align-items:center !important;padding:12px 2px !important;font-weight:600 !important;font-size:14.5px !important;font-family:var(--font-sans-glass) !important;color:var(--op-ink-2) !important;cursor:pointer !important;list-style:none !important}
 html body .footer-premium summary.footer-acordeon-tit::-webkit-details-marker{display:none !important}
 html body .footer-premium .footer-acordeon-chev{color:var(--op-muted) !important;font-size:18px !important;transition:transform .2s var(--op-ease) !important}
 html body .footer-premium details.footer-acordeon[open ] summary .footer-acordeon-chev{transform:rotate(90deg) !important}
-html body .footer-premium .footer-acordeon-lista a{display:block !important;margin:0 !important;padding:11px 2px !important;border-bottom:1px solid rgba(255,255,255,.05) !important;color:var(--op-ink-2) !important;font-size:14px !important;text-align:left !important;text-decoration:none !important}
+html body .footer-premium .footer-acordeon-lista a{display:block !important;margin:0 !important;padding:10px 2px !important;border-bottom:1px solid rgba(255,255,255,.05) !important;color:var(--op-ink-2) !important;font-size:14px !important;text-align:left !important;text-decoration:none !important}
 html body .footer-premium .footer-bottom p{text-wrap:balance !important}
 /* La nieve (tema-estacional.css, z-index:1000) tapaba el pie: con z-index:1001 y fondo opaco, el pie queda encima. El chat (.tm-bot-bubble) sube a 1100 para que el pie no lo tape. */
 html body .footer-premium{position:relative !important; z-index:1001 !important}
@@ -1161,12 +1181,18 @@ html body.light-mode .cta-final .container{
   border:1px solid rgba(255,106,31,.18) !important;
   box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 18px 50px -28px rgba(90,64,40,.35) !important;
 }
-html body.light-mode .footer-premium{
-  background:linear-gradient(180deg,transparent,rgba(0,0,0,.04)) !important;
-  border-top-color:rgba(0,0,0,.08) !important;
-}
+/* Fondo y border-top de light-mode .footer-premium se consolidan en el bloque final. */
 html body.light-mode .footer-premium .footer-social a{
   background:rgba(0,0,0,.03) !important;border-color:rgba(0,0,0,.08) !important;
+}
+html body.light-mode .footer-premium .footer-social a[aria-label*="WhatsApp"]{
+  background:rgba(37,211,102,.12) !important;border-color:rgba(37,211,102,.32) !important;color:#128c45 !important;
+}
+html body.light-mode .footer-premium .footer-social a[aria-label="Telegram"]{
+  background:rgba(42,171,238,.12) !important;border-color:rgba(42,171,238,.32) !important;color:#0e7cb8 !important;
+}
+html body.light-mode .footer-premium .footer-social a[aria-label="Facebook"]{
+  background:rgba(76,119,230,.12) !important;border-color:rgba(76,119,230,.32) !important;color:#3058b8 !important;
 }
 /* Marca del footer legible en ambos modos: gana también a las reglas con
    body:not(.light-mode) de nuevo-diseno y al footer{color:#fff} de light-mode */
@@ -1467,16 +1493,29 @@ html body.light-mode .detail-resenas-section .resena-item{
 /* ================================================================
    VISTA DE CATEGORÍA — pestañas, título y orden al mismo idioma
    ================================================================ */
+html body #vistaCategoria .productos-categoria{
+  position:relative !important;z-index:1 !important;
+  padding-top:14px !important;
+}
+html body .nav-cat-row{
+  gap:10px !important;margin-bottom:10px !important;align-items:center !important;
+}
+html body .categoria-header{
+  margin:0 0 10px !important;gap:6px 10px !important;
+  display:flex !important;flex-wrap:wrap !important;align-items:center !important;justify-content:center !important;
+}
 html body .categoria-header h2,
 html body #tituloCategoriaActual,
 html body:not(.light-mode) .categoria-header h2,
 html body.light-mode .categoria-header h2{
   font-family:var(--op-serif) !important;
-  font-size:clamp(26px,3vw,38px) !important;font-weight:800 !important;
+  font-size:clamp(22px,3vw,34px) !important;font-weight:800 !important;
   letter-spacing:-.025em !important;color:var(--op-ink) !important;
+  margin:0 !important;line-height:1.1 !important;
 }
 html body .categoria-stats{
-  color:var(--op-muted) !important;font-family:var(--font-sans-glass) !important;font-size:13.5px !important;
+  color:var(--op-muted) !important;font-family:var(--font-sans-glass) !important;
+  font-size:12px !important;padding:4px 11px !important;margin:0 !important;line-height:1.25 !important;
 }
 /* Pestañas de categoría y subcategoría: píldoras de vidrio */
 html body .categoria-btn,
@@ -1508,7 +1547,7 @@ html body.light-mode .categoria-btn.active,
 html body.light-mode .subcategoria-tab.active{
   background:linear-gradient(135deg,#FF8A47 0%,#FF6A1F 50%,#D24E0F 100%) !important;
   color:#fff !important;border-color:transparent !important;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 8px 22px rgba(255,106,31,.35) !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 4px 12px rgba(255,106,31,.28) !important;
 }
 html body .subcategoria-tabs{border-bottom:0 !important;gap:8px !important}
 /* "← Volver" y el selector de orden, en vidrio */
@@ -1519,47 +1558,154 @@ html body.light-mode .btn-volver{
   color:var(--op-ink) !important;border-radius:999px !important;
   font-family:var(--font-sans-glass) !important;font-size:13px !important;font-weight:700 !important;
   backdrop-filter:blur(10px) !important;-webkit-backdrop-filter:blur(10px) !important;
-  transition:all .25s var(--op-ease) !important;
+  transition:all .25s var(--op-ease) !important;flex-shrink:0 !important;
 }
 html body.light-mode .btn-volver{background:rgba(0,0,0,.03) !important;border-color:rgba(0,0,0,.1) !important}
 html body .btn-volver:hover{border-color:rgba(255,106,31,.45) !important;color:var(--coral-2) !important}
-html body .tmplus-orden{
-  background:var(--glass) !important;border:1px solid var(--glass-border) !important;
-  border-radius:var(--op-r) !important;
-  backdrop-filter:blur(12px) !important;-webkit-backdrop-filter:blur(12px) !important;
+/* Barra de orden y disponibilidad: limpia, espaciosa y con desplegable propio */
+html body .tmplus-sr{
+  position:absolute !important;width:1px !important;height:1px !important;
+  padding:0 !important;margin:-1px !important;overflow:hidden !important;
+  clip:rect(0,0,0,0) !important;white-space:nowrap !important;border:0 !important;
 }
-html body.light-mode .tmplus-orden{background:rgba(0,0,0,.02) !important;border-color:rgba(0,0,0,.07) !important}
-html body .tmplus-select,
-html body:not(.light-mode) .tmplus-select,
-html body.light-mode .tmplus-select{
-  background:var(--glass-2) !important;border:1px solid var(--glass-border-strong) !important;
-  color:var(--op-ink) !important;border-radius:999px !important;
-  font-family:var(--font-sans-glass) !important;font-size:13px !important;font-weight:600 !important;
-  padding:9px 16px !important;
+html body #tmPlusBar .tmplus-select-native{
+  position:absolute !important;width:1px !important;height:1px !important;
+  opacity:0 !important;pointer-events:none !important;margin:0 !important;padding:0 !important;
 }
-html body.light-mode .tmplus-select{background:#fff !important;border-color:rgba(0,0,0,.12) !important}
-html body .tmplus-select:focus{
-  outline:none !important;border-color:rgba(255,106,31,.5) !important;
-  box-shadow:0 0 0 3px rgba(255,106,31,.14) !important;
-}
-/* La barra de filtros: sin el filete naranja grueso del diseño anterior */
 html body #tmPlusBar.tmplus-bar,
 html body .tmplus-bar{
+  position:relative !important;z-index:30 !important;overflow:visible !important;
+  display:flex !important;align-items:center !important;justify-content:space-between !important;
+  flex-wrap:nowrap !important;gap:10px !important;
+  padding:6px 10px !important;margin:0 0 14px !important;
   border:1px solid var(--glass-border) !important;
   border-left:1px solid var(--glass-border) !important;
-  background:var(--glass) !important;border-radius:var(--op-r-lg) !important;
+  background:var(--glass) !important;border-radius:16px !important;
   backdrop-filter:blur(12px) !important;-webkit-backdrop-filter:blur(12px) !important;
 }
 html body.light-mode #tmPlusBar.tmplus-bar,
 html body.light-mode .tmplus-bar{
-  background:rgba(0,0,0,.02) !important;
-  border:1px solid rgba(0,0,0,.07) !important;border-left:1px solid rgba(0,0,0,.07) !important;
+  background:rgba(255,255,255,.72) !important;
+  border:1px solid rgba(0,0,0,.08) !important;border-left:1px solid rgba(0,0,0,.08) !important;
 }
-html body .tmplus-bar label,
-html body .tmplus-orden label{
-  color:var(--op-muted) !important;font-family:var(--font-sans-glass) !important;
-  font-size:12.5px !important;font-weight:600 !important;
-  text-transform:uppercase !important;letter-spacing:.1em !important;
+html body .tmplus-orden{
+  background:transparent !important;border:0 !important;padding:0 !important;
+  border-radius:0 !important;box-shadow:none !important;
+  backdrop-filter:none !important;-webkit-backdrop-filter:none !important;
+  display:inline-flex !important;align-items:center !important;
+  min-width:0 !important;flex:1 1 auto !important;
+}
+html body.light-mode .tmplus-orden{background:transparent !important;border:0 !important}
+html body .tmplus-dd{position:relative !important;display:inline-flex !important;max-width:100% !important}
+html body .tmplus-dd-btn{
+  display:inline-flex !important;align-items:center !important;gap:7px !important;
+  background:rgba(255,255,255,.06) !important;color:var(--op-ink) !important;
+  border:1px solid rgba(255,255,255,.12) !important;border-radius:12px !important;
+  padding:7px 11px !important;font-family:var(--font-sans-glass) !important;
+  font-size:13px !important;font-weight:600 !important;line-height:1.2 !important;
+  cursor:pointer !important;white-space:nowrap !important;min-width:0 !important;
+  max-width:100% !important;box-shadow:none !important;outline:none !important;
+  transition:background .18s var(--op-ease),border-color .18s var(--op-ease),box-shadow .18s var(--op-ease) !important;
+}
+html body.light-mode .tmplus-dd-btn{
+  background:#fff !important;color:#221c16 !important;
+  border-color:rgba(0,0,0,.1) !important;
+}
+html body .tmplus-dd-btn:hover,
+html body .tmplus-dd.is-open .tmplus-dd-btn{
+  background:rgba(255,255,255,.1) !important;
+  border-color:rgba(255,106,31,.48) !important;
+}
+html body.light-mode .tmplus-dd-btn:hover,
+html body.light-mode .tmplus-dd.is-open .tmplus-dd-btn{
+  background:#fff !important;border-color:rgba(210,78,15,.48) !important;
+}
+html body .tmplus-dd-btn:focus-visible{
+  outline:none !important;border-color:var(--tema-a,var(--coral,#FF6A1F)) !important;
+  box-shadow:0 0 0 3px rgba(255,106,31,.2) !important;
+}
+html body .tmplus-dd-ico{color:var(--tema-a,var(--coral-2,#FF9560)) !important;flex:0 0 auto !important;opacity:.92}
+html body .tmplus-dd-val{overflow:hidden !important;text-overflow:ellipsis !important;white-space:nowrap !important}
+html body .tmplus-dd-chev{color:var(--op-muted) !important;flex:0 0 auto !important;transition:transform .2s var(--op-ease) !important}
+html body .tmplus-dd.is-open .tmplus-dd-chev{transform:rotate(180deg) !important;color:var(--tema-a,var(--coral-2,#FF9560)) !important}
+html body .tmplus-dd-menu{
+  position:absolute !important;top:calc(100% + 8px) !important;left:0 !important;
+  min-width:220px !important;padding:6px !important;border-radius:16px !important;
+  background:rgba(18,16,22,.96) !important;border:1px solid rgba(255,255,255,.12) !important;
+  box-shadow:0 20px 50px rgba(0,0,0,.58),0 2px 8px rgba(0,0,0,.35) !important;
+  backdrop-filter:blur(20px) !important;-webkit-backdrop-filter:blur(20px) !important;
+  display:flex !important;flex-direction:column !important;gap:2px !important;
+  z-index:60 !important;animation:tmOrdenIn .14s var(--op-ease) !important;
+}
+html body .tmplus-dd-menu[hidden]{display:none !important}
+html body.light-mode .tmplus-dd-menu{
+  background:rgba(255,252,248,.98) !important;border-color:rgba(0,0,0,.1) !important;
+  box-shadow:0 18px 44px rgba(55,40,24,.16) !important;
+}
+@keyframes tmOrdenIn{
+  from{opacity:0;transform:translateY(-4px) scale(.98)}
+  to{opacity:1;transform:translateY(0) scale(1)}
+}
+html body .tmplus-dd-opt{
+  display:flex !important;align-items:center !important;justify-content:space-between !important;
+  gap:12px !important;width:100% !important;padding:10px 12px !important;
+  border:0 !important;border-radius:11px !important;background:transparent !important;
+  color:rgba(245,243,247,.88) !important;font-family:var(--font-sans-glass) !important;
+  font-size:13.5px !important;font-weight:500 !important;text-align:left !important;
+  cursor:pointer !important;box-shadow:none !important;outline:none !important;
+  transition:background .14s,color .14s !important;
+}
+html body.light-mode .tmplus-dd-opt{color:#2f261e !important}
+html body .tmplus-dd-opt:hover,
+html body .tmplus-dd-opt:focus-visible{
+  background:rgba(255,255,255,.08) !important;color:#fff !important;
+}
+html body.light-mode .tmplus-dd-opt:hover,
+html body.light-mode .tmplus-dd-opt:focus-visible{
+  background:rgba(0,0,0,.05) !important;color:#18120c !important;
+}
+html body .tmplus-dd-opt.is-active{
+  background:rgba(255,106,31,.15) !important;color:#fff !important;font-weight:700 !important;
+}
+html body.light-mode .tmplus-dd-opt.is-active{
+  background:rgba(255,106,31,.12) !important;color:#b83d09 !important;
+}
+html body .tmplus-dd-ok{opacity:0 !important;color:var(--tema-a,var(--coral-2,#FF9560)) !important;flex:0 0 auto !important}
+html body .tmplus-dd-opt.is-active .tmplus-dd-ok{opacity:1 !important}
+html body #tmPlusBar .tmplus-check{
+  display:inline-flex !important;align-items:center !important;gap:8px !important;
+  white-space:nowrap !important;flex-shrink:0 !important;cursor:pointer !important;
+  padding:4px 2px 4px 8px !important;margin:0 !important;
+}
+html body #tmPlusBar .tmplus-check-txt{
+  color:var(--op-ink-2) !important;font-family:var(--font-sans-glass) !important;
+  font-size:12px !important;font-weight:600 !important;letter-spacing:.01em !important;
+  text-transform:none !important;
+}
+html body #tmPlusBar .tmplus-toggle-wrap{
+  width:34px !important;height:20px !important;flex-shrink:0 !important;
+}
+html body #tmPlusBar .tmplus-toggle-thumb{
+  border-radius:999px !important;background:rgba(255,255,255,.16) !important;
+  border:1px solid rgba(255,255,255,.08) !important;
+}
+html body.light-mode #tmPlusBar .tmplus-toggle-thumb{
+  background:rgba(0,0,0,.14) !important;border-color:rgba(0,0,0,.06) !important;
+}
+html body #tmPlusBar .tmplus-toggle-thumb::before{
+  width:14px !important;height:14px !important;left:2px !important;top:2px !important;
+}
+html body #tmPlusBar .tmplus-toggle-input:checked + .tmplus-toggle-thumb{
+  background:linear-gradient(135deg,var(--tema-a,#FF6A1F),var(--tema-a2,#D24E0F)) !important;
+  border-color:transparent !important;box-shadow:0 0 10px rgba(255,106,31,.38) !important;
+}
+html body #tmPlusBar .tmplus-toggle-input:checked + .tmplus-toggle-thumb::before{
+  transform:translateX(14px) !important;
+}
+@media (max-width:340px){
+  html body #tmPlusBar.tmplus-bar{padding:6px 8px !important;gap:6px !important}
+  html body .tmplus-dd-btn{padding:6px 9px !important;font-size:12.5px !important}
+  html body #tmPlusBar .tmplus-check-txt{font-size:11.5px !important}
 }
 /* Aire al final de la ficha: la barra fija de compra (74px) tapaba el
    último bloque de contenido */
@@ -1642,10 +1788,15 @@ html body .detail-relacionados-grid .producto-card .btn-pedir-card{
 }
 
 /* La raya sobre el pie: nuevo-diseno.css le pone border-top con
-   body:not(.light-mode), que gana en especificidad a un 'html body'. */
-html body:not(.light-mode) .footer-premium,
+   body:not(.light-mode), que gana en especificidad a un 'html body'.
+   Mantenemos el fondo degradado opaco aquí para que la nieve no atraviese el pie. */
+html body:not(.light-mode) .footer-premium{
+  border-top:0 !important;
+  background:linear-gradient(180deg,rgba(12,8,6,0.35) 0%,rgba(12,8,6,0.96) 16%,#0a0808 100%) !important;
+}
 html body.light-mode .footer-premium{
-  border-top:0 !important;background:transparent !important;
+  border-top:0 !important;
+  background:linear-gradient(180deg,rgba(250,247,242,0.35) 0%,rgba(246,241,234,0.96) 16%,#f4eee4 100%) !important;
 }
 
 /* Tarjetas de confianza trasladadas bajo las miniaturas (tablet y escritorio) */
@@ -1676,13 +1827,14 @@ html body:not(.light-mode) .categorias-home-inner{
    JS; si no queda nada por ver, _tmBordesTira() lo apaga. */
 html body .categoria-filtro{
   position:relative !important;
+  padding:6px 4px 10px !important;
   --tm-fade-izq:0px;
-  --tm-fade-der:44px;
+  --tm-fade-der:32px;
   -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 var(--tm-fade-izq),#000 calc(100% - var(--tm-fade-der)),transparent 100%);
   mask-image:linear-gradient(90deg,transparent 0,#000 var(--tm-fade-izq),#000 calc(100% - var(--tm-fade-der)),transparent 100%);
   scrollbar-width:none !important;
 }
-html body .categoria-filtro.tm-tira-izq{ --tm-fade-izq:26px; }
+html body .categoria-filtro.tm-tira-izq{ --tm-fade-izq:14px; }
 html body .categoria-filtro:not(.tm-tira-der){ --tm-fade-der:0px; }
 html body .categoria-filtro::-webkit-scrollbar{display:none !important}
 /* En claro las píldoras quedaban gris sobre crema, casi sin contraste */
@@ -1782,7 +1934,6 @@ html body .categoria-btn:focus-visible,
 html body .subcategoria-tab:focus-visible,
 html body .cat-vermas-btn:focus-visible,
 html body .btn-volver:focus-visible,
-html body .tmplus-select:focus-visible,
 html body .mv-nav:focus-visible,
 html body .dgal-nav:focus-visible,
 html body .mv-dots button:focus-visible,
@@ -1793,8 +1944,7 @@ html body .detail-qty-stepper button:focus-visible{
   box-shadow:0 0 0 4px rgba(255,106,31,.20) !important;
 }
 html body.light-mode .categoria-btn:focus-visible,
-html body.light-mode .subcategoria-tab:focus-visible,
-html body.light-mode .tmplus-select:focus-visible{
+html body.light-mode .subcategoria-tab:focus-visible{
   outline-color:#D24E0F !important;
 }
 
