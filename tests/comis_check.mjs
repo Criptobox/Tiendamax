@@ -50,7 +50,7 @@ const VENTAS = (() => {
 })();
 const ID_ACTUAL = VENTAS[0].id, ID_MES_PASADO = VENTAS[1].id, ID_MN = VENTAS[2].id, ID_ANTES = VENTAS[4].id;
 
-const navegador = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium' });
+const navegador = await chromium.launch({ executablePath:process.env.PW_CHROMIUM||undefined });
 const ctx = await navegador.newContext({ viewport: { width: 412, height: 915 }, serviceWorkers: 'block' });
 for (const h of ['googleapis.com','gstatic.com','firebaseio.com','google-analytics.com','raw.githubusercontent.com','tiendamax.org'])
     await ctx.route(u => u.hostname.includes(h), r => r.abort());
