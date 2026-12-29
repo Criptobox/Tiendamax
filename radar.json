@@ -1,6 +1,6 @@
 {
-  "actualizado": "2026-12-28T21:22:56.797736+00:00",
-  "fecha": "2026-12-28",
+  "actualizado": "2026-12-29T18:32:21.936891+00:00",
+  "fecha": "2026-12-29",
   "fuentes": [
     "revolico",
     "porlalivre",
@@ -8,9 +8,9 @@
   ],
   "tasa": 970.0,
   "resumen": {
-    "vigilados": 7,
+    "vigilados": 6,
     "encimaMercado": 0,
-    "bajadasComp": 1,
+    "bajadasComp": 0,
     "sinDatos": 0
   },
   "productos": [
@@ -24,18 +24,12 @@
         "mediana": 585.0,
         "n": 8
       },
-      "deltaAyerMediana": -25.0,
+      "deltaAyerMediana": 0.0,
       "estado": "competitivo",
       "sugerencia": {
         "texto": "Precio competitivo respecto al mercado"
       },
       "historial": [
-        {
-          "fecha": "2026-12-15",
-          "mediana": 620.0,
-          "min": 500.0,
-          "tu": 565.0
-        },
         {
           "fecha": "2026-12-16",
           "mediana": 620.0,
@@ -110,6 +104,12 @@
         },
         {
           "fecha": "2026-12-28",
+          "mediana": 585.0,
+          "min": 565.0,
+          "tu": 565.0
+        },
+        {
+          "fecha": "2026-12-29",
           "mediana": 585.0,
           "min": 565.0,
           "tu": 565.0
@@ -210,12 +210,6 @@
       },
       "historial": [
         {
-          "fecha": "2026-12-15",
-          "mediana": 115.0,
-          "min": 115.0,
-          "tu": 115.0
-        },
-        {
           "fecha": "2026-12-16",
           "mediana": 115.0,
           "min": 115.0,
@@ -292,6 +286,12 @@
           "mediana": 115.0,
           "min": 115.0,
           "tu": 115.0
+        },
+        {
+          "fecha": "2026-12-29",
+          "mediana": 115.0,
+          "min": 115.0,
+          "tu": 115.0
         }
       ],
       "muestras": [
@@ -334,12 +334,6 @@
         "texto": "Precio competitivo respecto al mercado"
       },
       "historial": [
-        {
-          "fecha": "2026-12-15",
-          "mediana": 125.0,
-          "min": 51.0,
-          "tu": 75.0
-        },
         {
           "fecha": "2026-12-16",
           "mediana": 100.0,
@@ -414,6 +408,12 @@
         },
         {
           "fecha": "2026-12-28",
+          "mediana": 100.0,
+          "min": 75.0,
+          "tu": 75.0
+        },
+        {
+          "fecha": "2026-12-29",
           "mediana": 100.0,
           "min": 75.0,
           "tu": 75.0
@@ -512,6 +512,15 @@
         },
         {
           "fuente": "revolico",
+          "titulo": "115 USD Controlador Solar Boost Q7-LUMINA MPPT 1200W  ✅ Potencia máxima: 1200W. ✅ Tecnolog",
+          "precio": 115.0,
+          "url": "https://www.revolico.com/item/controlador-solar-boost-q7-lumina-mppt-1200w-potencia-maxima-1200w-tecnologia-mppt-para-mayor-eficiencia-de-carga-59895120",
+          "dias": null,
+          "moneda": "USD",
+          "orig": 115.0
+        },
+        {
+          "fuente": "revolico",
           "titulo": "120 USD Controlador Solar Boost Q7-LUMINA MPPT 1200W",
           "precio": 120.0,
           "url": "https://www.revolico.com/item/controlador-solar-boost-q7-lumina-mppt-1200w-59658374",
@@ -533,15 +542,6 @@
           "titulo": "130 USD Controlador Solar Boost Q7-LUMINA MPPT 1200W",
           "precio": 130.0,
           "url": "https://www.revolico.com/item/controlador-solar-boost-q7-lumina-mppt-1200w-59361609",
-          "dias": null,
-          "moneda": "USD",
-          "orig": 130.0
-        },
-        {
-          "fuente": "revolico",
-          "titulo": "130 USD Controlador Solar Boost Q7-LUMINA MPPT 1200W  ✅ Potencia máxima: 1200W. ✅ Tecnolog",
-          "precio": 130.0,
-          "url": "https://www.revolico.com/item/controlador-solar-boost-q7-lumina-mppt-1200w-potencia-maxima-1200w-tecnologia-mppt-para-mayor-eficiencia-de-carga-59093206",
           "dias": null,
           "moneda": "USD",
           "orig": 130.0
@@ -612,12 +612,6 @@
         "texto": "Precio competitivo respecto al mercado"
       },
       "historial": [
-        {
-          "fecha": "2026-12-15",
-          "mediana": 110.0,
-          "min": 78.0,
-          "tu": 105.0
-        },
         {
           "fecha": "2026-12-16",
           "mediana": 110.0,
@@ -692,6 +686,12 @@
         },
         {
           "fecha": "2026-12-28",
+          "mediana": 107.5,
+          "min": 78.0,
+          "tu": 105.0
+        },
+        {
+          "fecha": "2026-12-29",
           "mediana": 107.5,
           "min": 78.0,
           "tu": 105.0
@@ -846,12 +846,6 @@
       },
       "historial": [
         {
-          "fecha": "2026-12-15",
-          "mediana": 60.0,
-          "min": 60.0,
-          "tu": 45.0
-        },
-        {
           "fecha": "2026-12-16",
           "mediana": 60.0,
           "min": 60.0,
@@ -925,6 +919,12 @@
         },
         {
           "fecha": "2026-12-28",
+          "mediana": 60.0,
+          "min": 60.0,
+          "tu": 45.0
+        },
+        {
+          "fecha": "2026-12-29",
           "mediana": 60.0,
           "min": 60.0,
           "tu": 45.0
@@ -946,212 +946,6 @@
       "descartados": 0
     },
     {
-      "id": 1792172735426,
-      "nombre": "Interruptor de Transferencia Automática (ATS) LSP M2R63-110/3 | Transfer de 3 Polos 63A (Control 110V)",
-      "tuPrecio": 65.0,
-      "convertidos": 0,
-      "mercado": {
-        "min": 45.0,
-        "mediana": 65.0,
-        "n": 11
-      },
-      "deltaAyerMediana": 0.0,
-      "estado": "competitivo",
-      "sugerencia": {
-        "texto": "Precio competitivo respecto al mercado"
-      },
-      "historial": [
-        {
-          "fecha": "2026-12-15",
-          "mediana": 67.0,
-          "min": 45.0,
-          "tu": 65.0
-        },
-        {
-          "fecha": "2026-12-16",
-          "mediana": 67.0,
-          "min": 45.0,
-          "tu": 65.0
-        },
-        {
-          "fecha": "2026-12-17",
-          "mediana": 67.0,
-          "min": 45.0,
-          "tu": 65.0
-        },
-        {
-          "fecha": "2026-12-18",
-          "mediana": 67.0,
-          "min": 45.0,
-          "tu": 65.0
-        },
-        {
-          "fecha": "2026-12-19",
-          "mediana": 67.0,
-          "min": 45.0,
-          "tu": 65.0
-        },
-        {
-          "fecha": "2026-12-20",
-          "mediana": 67.0,
-          "min": 45.0,
-          "tu": 65.0
-        },
-        {
-          "fecha": "2026-12-21",
-          "mediana": 67.0,
-          "min": 45.0,
-          "tu": 65.0
-        },
-        {
-          "fecha": "2026-12-22",
-          "mediana": 67.0,
-          "min": 45.0,
-          "tu": 65.0
-        },
-        {
-          "fecha": "2026-12-23",
-          "mediana": 67.0,
-          "min": 45.0,
-          "tu": 65.0
-        },
-        {
-          "fecha": "2026-12-24",
-          "mediana": 67.0,
-          "min": 45.0,
-          "tu": 65.0
-        },
-        {
-          "fecha": "2026-12-25",
-          "mediana": 67.0,
-          "min": 45.0,
-          "tu": 65.0
-        },
-        {
-          "fecha": "2026-12-26",
-          "mediana": 65.0,
-          "min": 45.0,
-          "tu": 65.0
-        },
-        {
-          "fecha": "2026-12-27",
-          "mediana": 65.0,
-          "min": 45.0,
-          "tu": 65.0
-        },
-        {
-          "fecha": "2026-12-28",
-          "mediana": 65.0,
-          "min": 45.0,
-          "tu": 65.0
-        }
-      ],
-      "muestras": [
-        {
-          "fuente": "revolico",
-          "titulo": "45 USD interruptor de transferencia automática",
-          "precio": 45.0,
-          "url": "https://www.revolico.com/item/interruptor-de-transferencia-automatica-59053083",
-          "dias": null,
-          "moneda": "USD",
-          "orig": 45.0
-        },
-        {
-          "fuente": "revolico",
-          "titulo": "45 USD Interruptor de Transferencia ATS_100A",
-          "precio": 45.0,
-          "url": "https://www.revolico.com/item/interruptor-de-transferencia-ats_100a-59096355",
-          "dias": null,
-          "moneda": "USD",
-          "orig": 45.0
-        },
-        {
-          "fuente": "revolico",
-          "titulo": "50 USD Interruptor transferencia automática ATS SACO 3 polos 100 A $50 USD",
-          "precio": 50.0,
-          "url": "https://www.revolico.com/item/interruptor-transferencia-automatica-ats-saco-3-polos-100-a-50-usd-59816890",
-          "dias": null,
-          "moneda": "USD",
-          "orig": 50.0
-        },
-        {
-          "fuente": "revolico",
-          "titulo": "65 USD Interruptor De Transferencia Automática (ATS) Dual 2P 63A 110V Automático Y Manual ",
-          "precio": 65.0,
-          "url": "https://www.revolico.com/item/interruptor-de-transferencia-automatica-ats-dual-2p-63a-110v-automatico-y-manual-con-carcasa-metalica-modelo-gcq2-63-55113724",
-          "dias": null,
-          "moneda": "USD",
-          "orig": 65.0
-        },
-        {
-          "fuente": "revolico",
-          "titulo": "65 USD Interruptor de (ATS) LSP M2R63-110/3 | Transfer de 3 Polos 63A 110V)",
-          "precio": 65.0,
-          "url": "https://www.revolico.com/item/interruptor-de-ats-lsp-m2r63-1103-transfer-de-3-polos-63a-110v-58583198",
-          "dias": null,
-          "moneda": "USD",
-          "orig": 65.0
-        },
-        {
-          "fuente": "revolico",
-          "titulo": "65 USD ✅️Interruptor  de transferencia  automático de doble potencia tipo PC 4P🔥🔥🔥",
-          "precio": 65.0,
-          "url": "https://www.revolico.com/item/interruptor-de-transferencia-automatico-de-doble-potencia-tipo-pc-4p-59234713",
-          "dias": null,
-          "moneda": "USD",
-          "orig": 65.0
-        },
-        {
-          "fuente": "revolico",
-          "titulo": "69 USD Interruptor De Transferencia Automática (ATS) NLQ3-125 4P 63A Automático Y Manual P",
-          "precio": 69.0,
-          "url": "https://www.revolico.com/item/interruptor-de-transferencia-automatica-ats-nlq3-125-4p-63a-automatico-y-manual-para-generador-e-inversor-55113400",
-          "dias": null,
-          "moneda": "USD",
-          "orig": 69.0
-        },
-        {
-          "fuente": "revolico",
-          "titulo": "70 USD ⚡Interruptor de transferencia automático / Transfer Switch Automático (ATS)⚡110 y 2",
-          "precio": 70.0,
-          "url": "https://www.revolico.com/item/interruptor-de-transferencia-automatico-transfer-switch-automatico-ats110-y-220-voltios-100-a-58618129",
-          "dias": null,
-          "moneda": "USD",
-          "orig": 70.0
-        },
-        {
-          "fuente": "revolico",
-          "titulo": "80 USD *INTERRUPTOR DE TRANSFERENCIA AUTOMÁTICA (TRANSFER)*",
-          "precio": 80.0,
-          "url": "https://www.revolico.com/item/interruptor-de-transferencia-automatica-transfer-56761793",
-          "dias": null,
-          "moneda": "USD",
-          "orig": 80.0
-        },
-        {
-          "fuente": "revolico",
-          "titulo": "80 USD Interruptor de transferencia automático / 110 y 220 V  /  2P y 3P / 100 A",
-          "precio": 80.0,
-          "url": "https://www.revolico.com/item/interruptor-de-transferencia-automatico-110-y-220-v-2p-y-3p-100-a-58769007",
-          "dias": null,
-          "moneda": "USD",
-          "orig": 80.0
-        },
-        {
-          "fuente": "revolico",
-          "titulo": "190 USD Tablero de Transferencia Automática SACO (ATS) para Planta / 190 USD",
-          "precio": 190.0,
-          "url": "https://www.revolico.com/item/tablero-de-transferencia-automatica-saco-ats-para-planta-190-usd-59188232",
-          "dias": null,
-          "moneda": "USD",
-          "orig": 190.0
-        }
-      ],
-      "busqueda": "interruptor transferencia automática ats lsp",
-      "firma": "981c7ce4dc",
-      "descartados": 5
-    },
-    {
       "id": 1793733803341,
       "nombre": "Smartphone itel A100C (128GB ROM / 8GB RAM 3+5GB)",
       "tuPrecio": 120.0,
@@ -1168,12 +962,6 @@
       },
       "historial": [
         {
-          "fecha": "2026-12-15",
-          "mediana": 145.0,
-          "min": 115.0,
-          "tu": 120.0
-        },
-        {
           "fecha": "2026-12-16",
           "mediana": 145.0,
           "min": 115.0,
@@ -1247,6 +1035,12 @@
         },
         {
           "fecha": "2026-12-28",
+          "mediana": 120.0,
+          "min": 115.0,
+          "tu": 120.0
+        },
+        {
+          "fecha": "2026-12-29",
           "mediana": 120.0,
           "min": 115.0,
           "tu": 120.0
