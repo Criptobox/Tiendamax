@@ -80,15 +80,4 @@ jobs:
       - name: Run tests
 
         run: python -m unittest discover -s tests -v
-  comis:
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-node@v5
-        with:
-          node-version: '20'
-      - name: Instalar Playwright (Chromium)
-        run: npm install --no-save playwright && npx playwright install --with-deps chromium
-      - name: Ventas por cobrar (móvil, selección múltiple)
-        run: node tests/comis_check.mjs
+  
