@@ -11351,28 +11351,33 @@
   {
     "id": 1792172735426,
     "nombre": "Interruptor de Transferencia Automática (ATS) LSP M2R63-110/3 | Transfer de 3 Polos 63A (Control 110V)",
+    "precioActual": 65,
+    "precioOriginal": 0,
+    "descuento": 0,
     "imagen": "https://tiendamax.org/imagenes/img_1792172731312.webp",
     "imagenes": [
       "https://tiendamax.org/imagenes/img_1792172731312.webp"
     ],
-    "precioActual": 65,
-    "precioOriginal": 0,
-    "descuento": 0,
-    "stock": 8,
-    "comision": 5,
-    "comisionMoneda": "USD",
     "categoria": "ENERGIA",
     "subcategoria": "ACCESORIOS",
+    "stock": 0,
     "masVendido": false,
     "usado": false,
+    "slug": "interruptor-m2r63-110-3-3",
+    "fechaAgregado": "2026-10-16T17:45:35.426Z",
+    "comision": 5,
+    "comisionMoneda": "USD",
     "garantia": "",
     "devolucion": false,
+    "rev": 1798563784356,
     "specs": [
       "⚡ Capacidad Nominal: 63A (3 Polos)",
       "⏱️ Conmutación Rápida ≤ 100 ms",
       "🔌 Voltaje Operativo 220V / Control 110V"
     ],
-    "fechaAgregado": "2026-10-16T17:45:35.426Z",
+    "descripcion": "Interruptor de transferencia automática LSP M2R63-110/3, de 3 polos y 63A, que alterna entre la red y el respaldo en 100 milisegundos o menos. Para sistemas con red pública e inversor solar, planta o banco de respaldo, con voltaje operativo de 220V y control de 110V.",
+    "seoTitle": "Interruptor de Transferencia Automática (ATS)… | TiendaMax",
+    "seoDescription": "La luz no se corta aunque se vaya la red: interruptor automático M2R63 de 63A que cambia solo entre dos fuentes en 100 ms.",
     "ficha": [
       {
         "k": "Marca",
@@ -11466,12 +11471,7 @@
       "2× Regletas terminales verdes para conexiones auxiliares y de sensado (preinstaladas)",
       "1× Cubierta protectora de acrílico transparente para bornes de potencia",
       "1× Guía básica con diagrama de cableado y especificaciones técnicas"
-    ],
-    "slug": "interruptor-m2r63-110-3-3",
-    "rev": 1797009775590,
-    "seoTitle": "Interruptor de Transferencia Automática (ATS)… | TiendaMax",
-    "seoDescription": "La luz no se corta aunque se vaya la red: interruptor automático M2R63 de 63A que cambia solo entre dos fuentes en 100 ms.",
-    "descripcion": "Interruptor de transferencia automática LSP M2R63-110/3, de 3 polos y 63A, que alterna entre la red y el respaldo en 100 milisegundos o menos. Para sistemas con red pública e inversor solar, planta o banco de respaldo, con voltaje operativo de 220V y control de 110V."
+    ]
   },
   {
     "id": 1792173216703,
@@ -11721,28 +11721,33 @@
   {
     "id": 1792173999747,
     "nombre": "Disyuntor Termomagnético DC TEDDYELE MCB2P-63 (2P 40A / 440V DC) | Breaker Bipolar para Sistemas Solares Fotovoltaicos y Baterías",
+    "precioActual": 20,
+    "precioOriginal": 0,
+    "descuento": 0,
     "imagen": "https://tiendamax.org/imagenes/img_1792173996442.webp",
     "imagenes": [
       "https://tiendamax.org/imagenes/img_1792173996442.webp"
     ],
-    "precioActual": 20,
-    "precioOriginal": 0,
-    "descuento": 0,
-    "stock": 13,
-    "comision": 5,
-    "comisionMoneda": "USD",
     "categoria": "ENERGIA",
     "subcategoria": "ACCESORIOS",
+    "stock": 0,
     "masVendido": false,
     "usado": false,
+    "slug": "disyuntor-dc-mcb2p-63",
+    "fechaAgregado": "2026-10-16T18:06:39.748Z",
+    "comision": 5,
+    "comisionMoneda": "USD",
     "garantia": "",
     "devolucion": false,
+    "rev": 1798563784356,
     "specs": [
       "⚡ Capacidad Nominal: 40A (Curva C)",
       "🔌 Voltaje Operativo: 440V DC (2 Polos)",
       "🛡️ Poder de Corte: 3000A (3 kA)"
     ],
-    "fechaAgregado": "2026-10-16T18:06:39.748Z",
+    "descripcion": "El disyuntor termomagnético de corriente continua TEDDYELE MCB2P-63 (C40) es un interruptor bipolar especializado de 40 Amperios y 440V DC, diseñado específicamente para brindar protección integral contra sobrecargas y cortocircuitos en instalaciones solares fotovoltaicas, bancos de acumuladores y circuitos de energía continua. A diferencia de los breakers comunes para corriente alterna (AC), este dispositivo incorpora una cámara interna de extinción magnética de arco eléctrico calibrada para sofocar de forma inmediata el arco continuo que genera la corriente directa al abrirse bajo carga, evitando el desgaste prematuro de los contactos y previniendo riesgos de incendio en el tablero eléctrico.",
+    "seoTitle": "Disyuntor Termomagnético DC TEDDYELE MCB2P-63… | TiendaMax",
+    "seoDescription": "El disyuntor termomagnético de corriente continua TEDDYELE MCB2P-63 (C40) es un interruptor bipolar especializado de 40 Amperios y 440V DC, diseñado…",
     "ficha": [
       {
         "k": "Marca",
@@ -11836,12 +11841,7 @@
     ],
     "incluye": [
       "1× Disyuntor Termomagnético DC TEDDYELE MCB2P-63 (2P 40A / 440V DC)"
-    ],
-    "slug": "disyuntor-dc-mcb2p-63",
-    "rev": 1797009775590,
-    "seoTitle": "Disyuntor Termomagnético DC TEDDYELE MCB2P-63… | TiendaMax",
-    "seoDescription": "El disyuntor termomagnético de corriente continua TEDDYELE MCB2P-63 (C40) es un interruptor bipolar especializado de 40 Amperios y 440V DC, diseñado…",
-    "descripcion": "El disyuntor termomagnético de corriente continua TEDDYELE MCB2P-63 (C40) es un interruptor bipolar especializado de 40 Amperios y 440V DC, diseñado específicamente para brindar protección integral contra sobrecargas y cortocircuitos en instalaciones solares fotovoltaicas, bancos de acumuladores y circuitos de energía continua. A diferencia de los breakers comunes para corriente alterna (AC), este dispositivo incorpora una cámara interna de extinción magnética de arco eléctrico calibrada para sofocar de forma inmediata el arco continuo que genera la corriente directa al abrirse bajo carga, evitando el desgaste prematuro de los contactos y previniendo riesgos de incendio en el tablero eléctrico."
+    ]
   },
   {
     "id": 1793400000001,
@@ -14128,28 +14128,34 @@
   {
     "id": 1793740692702,
     "nombre": "Lámpara Ventilador de Techo Flower Fan Light E27 (40W) | Ventilador de Rosca Tipo Bombillo",
+    "precioActual": 30,
+    "precioOriginal": 0,
+    "descuento": 0,
     "imagen": "https://tiendamax.org/imagenes/img_1793740689654.webp",
     "imagenes": [
       "https://tiendamax.org/imagenes/img_1793740689654.webp"
     ],
-    "precioActual": 30,
-    "precioOriginal": 0,
-    "descuento": 0,
-    "stock": 5,
-    "comision": 5,
-    "comisionMoneda": "USD",
     "categoria": "HOGAR",
     "subcategoria": "ELECTRODOMÉSTICOS",
+    "stock": 5,
     "masVendido": false,
     "usado": false,
+    "slug": "lampara-fan-e27-40w-rosca",
+    "fechaAgregado": "2026-11-03T21:18:12.703Z",
+    "comision": 5,
+    "comisionMoneda": "USD",
+    "almacenId": "alm_1796605239010",
     "garantia": "",
     "devolucion": false,
+    "rev": 1798563784356,
     "specs": [
       "💡 Potencia: 40W (AC 85-265V)",
       "🌀 Rosca Estándar E27 + Extensor Incluido",
       "🎛️ Control Remoto (CCT 3000K–6500K y Velocidades de Viento)"
     ],
-    "fechaAgregado": "2026-11-03T21:18:12.703Z",
+    "descripcion": "Lámpara ventilador Flower Fan de 40W que combina un ventilador de techo de 6 aspas con una lámpara LED regulable, en un solo equipo. Se rosca directo en cualquier portalámparas E27, sin cablear nada, y se maneja con control remoto para cambiar la luz de 3000K a 6500K y la velocidad.",
+    "seoTitle": "Lámpara Ventilador de Techo Flower Fan Light… | TiendaMax",
+    "seoDescription": "Ventilador y lámpara en un solo bombillo: Flower Fan de 40W con 6 aspas, rosca E27 y control remoto, sin cableado ni instalación.",
     "ficha": [
       {
         "k": "Modelo / Serie",
@@ -14234,13 +14240,7 @@
       "1× Control remoto multifunción",
       "1× Extensor de rosca E27",
       "1× Manual de usuario e instrucciones de montaje"
-    ],
-    "slug": "lampara-fan-e27-40w-rosca",
-    "rev": 1797009775590,
-    "seoTitle": "Lámpara Ventilador de Techo Flower Fan Light… | TiendaMax",
-    "seoDescription": "Ventilador y lámpara en un solo bombillo: Flower Fan de 40W con 6 aspas, rosca E27 y control remoto, sin cableado ni instalación.",
-    "almacenId": "alm_1796605239010",
-    "descripcion": "Lámpara ventilador Flower Fan de 40W que combina un ventilador de techo de 6 aspas con una lámpara LED regulable, en un solo equipo. Se rosca directo en cualquier portalámparas E27, sin cablear nada, y se maneja con control remoto para cambiar la luz de 3000K a 6500K y la velocidad."
+    ]
   },
   {
     "id": 1796197574613,
@@ -14593,28 +14593,34 @@
   {
     "id": 1795330662692,
     "nombre": "Batería Recargable de Litio LiFePO4 POERUNI 12.8V 100Ah (1280Wh) | Batería de Ciclo Profundo con BMS Integrado",
+    "precioActual": 210,
+    "precioOriginal": 0,
+    "descuento": 0,
     "imagen": "https://tiendamax.org/imagenes/img_1795330660956.webp",
     "imagenes": [
       "https://tiendamax.org/imagenes/img_1795330660956.webp"
     ],
-    "precioActual": 210,
-    "precioOriginal": 0,
-    "descuento": 0,
-    "stock": 6,
-    "comision": 10,
-    "comisionMoneda": "USD",
     "categoria": "ENERGIA",
     "subcategoria": "BATERÍAS",
+    "stock": 0,
     "masVendido": false,
     "usado": false,
+    "slug": "bateria-lifepo4-12-8v-100ah",
+    "fechaAgregado": "2026-11-22T06:57:42.693Z",
+    "comision": 10,
+    "comisionMoneda": "USD",
+    "almacenId": "alm_1796605239010",
     "garantia": "1 mes",
     "devolucion": false,
+    "rev": 1798563784356,
     "specs": [
       "⚡ Capacidad: 100Ah / 1280Wh (12.8V)",
       "🛡️ BMS Inteligente Integrado (100A)",
       "🔄 Ciclo Profundo de Larga Vida Útil + Expansión en Serie/Paralelo (4S/4P)"
     ],
-    "fechaAgregado": "2026-11-22T06:57:42.693Z",
+    "descripcion": "Batería POERUNI de litio LiFePO4 de 12.8V y 100Ah, 1280Wh, de ciclo profundo, con BMS inteligente de 100A. Pesa cerca de la mitad que una de plomo-ácido, unos 10.9 kilos, y se aprovecha toda su capacidad, para sistemas solares, respaldo en la casa, RV y uso marino. Se amplía en serie y paralelo, 4S y 4P.",
+    "seoTitle": "Batería Recargable de Litio LiFePO4 POERUNI… | TiendaMax",
+    "seoDescription": "Energía para toda la noche en la mitad de peso: batería POERUNI LiFePO4 de 12.8V y 100Ah, 1280Wh, con BMS inteligente de 100A.",
     "ficha": [
       {
         "k": "Marca",
@@ -14709,13 +14715,7 @@
       "1× Batería Recargable LiFePO4 POERUNI 12.8V 100Ah",
       "1× Juego de tornillos/bornes terminales",
       "1× Manual de usuario e instrucciones de conexión"
-    ],
-    "slug": "bateria-lifepo4-12-8v-100ah",
-    "rev": 1797009775590,
-    "seoTitle": "Batería Recargable de Litio LiFePO4 POERUNI… | TiendaMax",
-    "seoDescription": "Energía para toda la noche en la mitad de peso: batería POERUNI LiFePO4 de 12.8V y 100Ah, 1280Wh, con BMS inteligente de 100A.",
-    "almacenId": "alm_1796605239010",
-    "descripcion": "Batería POERUNI de litio LiFePO4 de 12.8V y 100Ah, 1280Wh, de ciclo profundo, con BMS inteligente de 100A. Pesa cerca de la mitad que una de plomo-ácido, unos 10.9 kilos, y se aprovecha toda su capacidad, para sistemas solares, respaldo en la casa, RV y uso marino. Se amplía en serie y paralelo, 4S y 4P."
+    ]
   },
   {
     "id": 1795371607824,
@@ -20126,5 +20126,117 @@
     "slugsAnteriores": [
       "espiga-de-timon-robotico-roja-con-soporte"
     ]
+  },
+  {
+    "id": 1798563780538,
+    "nombre": "iPhone 18 Pro Max 256 GB Borgoña",
+    "descripcion": "El iPhone 18 Pro Max (256 GB) en acabado Borgoña (Burgundy), versión libre de fábrica con ranura para SIM física, combina un cuerpo unibody de aluminio forjado con protección Ceramic Shield 2 frontal y trasera. Está impulsado por el chip A20 Pro con cámara de vapor de nueva generación y pantalla Super Retina XDR OLED de 6.9 pulgadas con ProMotion adaptativo de hasta 120 Hz.",
+    "imagen": "https://tiendamax.org/imagenes/img_1798563771267.webp",
+    "imagenes": [
+      "https://tiendamax.org/imagenes/img_1798563771267.webp",
+      "https://tiendamax.org/imagenes/img_1798563774464.webp",
+      "https://tiendamax.org/imagenes/img_1798563776528.webp",
+      "https://tiendamax.org/imagenes/img_1798563778714.webp"
+    ],
+    "precioActual": 1850,
+    "precioOriginal": 0,
+    "descuento": 0,
+    "stock": 1,
+    "comision": 50,
+    "comisionMoneda": "USD",
+    "categoria": "CELULARES",
+    "subcategoria": "",
+    "masVendido": false,
+    "usado": false,
+    "garantia": "",
+    "devolucion": false,
+    "specs": [
+      "💾 256 GB | SIM Física (Libre)",
+      "📸 Cámara 48 MP | Zoom 8x",
+      "🎁 Pack 4 Accesorios de Regalo"
+    ],
+    "fechaAgregado": "2026-12-29T17:03:00.539Z",
+    "ficha": [
+      {
+        "k": "• Marca / Modelo",
+        "v": "Apple iPhone 18 Pro Max"
+      },
+      {
+        "k": "• Almacenamiento / RAM",
+        "v": "256 GB NVMe / 12 GB LPDDR5X"
+      },
+      {
+        "k": "• Color",
+        "v": "Borgoña",
+        "nota": "Burgundy"
+      },
+      {
+        "k": "• Red y SIM",
+        "v": "Libre de fábrica (desbloqueado para cualquier operadora), versión con SIM física, 5G, Wi-Fi 7 y Bluetooth 6"
+      },
+      {
+        "k": "• Pantalla",
+        "v": "6.9\" Super Retina XDR OLED (2868 × 1320 px, 460 ppi), ProMotion hasta 120 Hz, brillo pico de hasta 3,000 nits en exteriores"
+      },
+      {
+        "k": "• Procesador",
+        "v": "Chip Apple A20 Pro",
+        "nota": "CPU de 6 núcleos, GPU de 7 núcleos con aceleradores neuronales y doble Neural Engine de 16 núcleos"
+      },
+      {
+        "k": "• Sistema de Cámaras Traseras",
+        "v": "Triple cámara Pro Fusion de 48 MP (Principal con apertura variable, Ultra Gran Angular y Teleobjetivo tetraprisma con zoom óptico de 8x) + Escáner LiDAR"
+      },
+      {
+        "k": "• Cámara Frontal",
+        "v": "18 MP con Encuadre Centrado (Center Stage) y captura dual"
+      },
+      {
+        "k": "• Batería y Carga",
+        "v": "Hasta 45 horas de reproducción de video; carga rápida por USB-C (hasta 50 % en ~15 min con adaptador compatible) y carga inalámbrica MagSafe / Qi2 de hasta 25 W"
+      },
+      {
+        "k": "• Resistencia",
+        "v": "Certificación IP68 contra agua y polvo",
+        "nota": "hasta 6 m durante 30 min"
+      },
+      {
+        "k": "• Sistema Operativo",
+        "v": "iOS 27 con Apple Intelligence y Siri AI"
+      }
+    ],
+    "caracteristicas": [
+      {
+        "t": "• Libre de Fábrica con SIM Física",
+        "d": "compatibilidad inmediata con tarjetas nano-SIM físicas sin restricciones de operadora."
+      },
+      {
+        "t": "• Cámara con Apertura Variable Física",
+        "d": "mayor control de profundidad de campo y entrada de luz para fotografía nocturna y video profesional en 4K Dolby Vision / ProRes."
+      },
+      {
+        "t": "• Potencia Gráfica y de IA",
+        "d": "chip A20 Pro diseñado para edición pesada, videojuegos con trazado de rayos y funciones avanzadas de Apple Intelligence."
+      },
+      {
+        "t": "• Autonomía Extendida",
+        "d": "la mayor duración de batería en un iPhone, acompañada de disipación térmica por cámara de vapor."
+      }
+    ],
+    "idealPara": [
+      "Usuarios que buscan el modelo tope de gama de Apple en versión SIM física desbloqueada y color exclusivo Borgoña.",
+      "Creadores de contenido, fotografía móvil profesional, gaming exigente y productividad intensiva.",
+      "Quienes desean recibir el equipo completamente protegido y equipado sin gastos adicionales en accesorios."
+    ],
+    "incluye": [
+      "1× iPhone 18 Pro Max 256 GB Color Borgoña (Libre de fábrica, SIM física) en su caja original con cable USB-C de fábrica",
+      "1× Regalo: Estuche protector marca Gear4",
+      "1× Regalo: Vidrio templado premium",
+      "1× Regalo: Cargador original Apple",
+      "1× Regalo: Cable USB-C adicional de 1 metro"
+    ],
+    "almacenId": "alm_1796605239010",
+    "slug": "iphone-18-pro-max-256-gb",
+    "rev": 1798563784356
   }
 ]
