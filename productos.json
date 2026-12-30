@@ -13532,7 +13532,7 @@
     ],
     "categoria": "LUBRICANTES",
     "subcategoria": "LÍQUIDO DE FRENOS",
-    "stock": 11,
+    "stock": 10,
     "masVendido": false,
     "usado": false,
     "slug": "liquido-fluid-dot-4-3002-1l",
@@ -13542,12 +13542,15 @@
     "almacenId": "alm_1796605239010",
     "garantia": "",
     "devolucion": false,
-    "rev": 1798643924220,
+    "rev": 1798648174097,
     "specs": [
       "💧 Contenido: 1 L",
       "🛡️ DOT-4 / FMVSS 116",
       "🌡️ Ebullición: > 240 °C"
     ],
+    "descripcion": "Para frenar firme, sin burbujas por el calor: líquido de frenos Mannol Brake Fluid DOT-4, 1 L. Hierve a > 240 °C y sirve para cambiar o rellenar el líquido de frenos de carros que piden DOT-4.",
+    "seoTitle": "Líquido de Frenos Sintético Mannol Brake Fluid DOT-4 3002 1L",
+    "seoDescription": "Mannol Brake Fluid DOT-4 1 L, DOT-4 / FMVSS 116 en Cuba. Cambiar o rellenar el líquido de frenos de carros que piden DOT-4; garantiza una respuesta.",
     "ficha": [
       {
         "k": "Marca",
@@ -13589,10 +13592,7 @@
     ],
     "incluye": [
       "1× Botella de Líquido de Frenos Sintético MANNOL Brake Fluid DOT-4 3002"
-    ],
-    "seoTitle": "Líquido de Frenos Sintético Mannol Brake Fluid DOT-4 3002 1L",
-    "seoDescription": "Mannol Brake Fluid DOT-4 1 L, DOT-4 / FMVSS 116 en Cuba. Cambiar o rellenar el líquido de frenos de carros que piden DOT-4; garantiza una respuesta.",
-    "descripcion": "Para frenar firme, sin burbujas por el calor: líquido de frenos Mannol Brake Fluid DOT-4, 1 L. Hierve a > 240 °C y sirve para cambiar o rellenar el líquido de frenos de carros que piden DOT-4."
+    ]
   },
   {
     "id": 1795539259264,
