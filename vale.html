@@ -1630,7 +1630,7 @@ function _valeSugerirDesc(){
   const tj=_valeTarjetaViva();
   const usd=parseFloat(document.getElementById('vUSD')?.value)||0;
   const tramo=(tj && tj.quedan>0) ? _valeTramo(usd) : 0;
-  if(_descManual && (!_descManualPara || !tj || _descManualPara!==tj.c)){ _descManual=false; _descManualPara=null; if(_descTarjeta){ _descTarjeta=null; el.value=''; } } if(_descManual){   if(_descManual){
+  if(_descManual && (!_descManualPara || !tj || _descManualPara!==tj.c)){ _descManual=false; _descManualPara=null; if(_descTarjeta){ _descTarjeta=null; el.value=''; } } if(_descManual){
     el.value = tramo ? tramo+' MN' : '';
     _descTarjeta = tramo ? tj.c : null;
   }
