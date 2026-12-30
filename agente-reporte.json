@@ -1,10 +1,10 @@
 {
-  "generado": "2026-12-29T16:53:37.587978+00:00",
-  "productos": 242,
-  "urgentes": 57,
+  "generado": "2026-12-30T16:43:04.592661+00:00",
+  "productos": 243,
+  "urgentes": 58,
   "advertencias": 0,
-  "info": 20,
-  "resumen": "Anoche revisé tus 242 productos y encontré 57 urgente(s), 20 de info.",
+  "info": 22,
+  "resumen": "Anoche revisé tus 243 productos y encontré 58 urgente(s), 22 de info.",
   "detalle": [
     {
       "tipo": "nombre",
@@ -292,6 +292,11 @@
       "detalle": "→ Espiga de Timón Robótico Roja Con Soporte"
     },
     {
+      "tipo": "nombre",
+      "nombre": "iPhone 18 Pro Max 256 GB Borgoña",
+      "detalle": "→ IPhone 18 PRO MAX 256 GB Borgoña"
+    },
+    {
       "tipo": "stock_bajo",
       "nombre": "Controlador MPPT 100A POWMR",
       "detalle": "quedan 2"
@@ -300,11 +305,6 @@
       "tipo": "stock_bajo",
       "nombre": "Mannol 5W30 5L LONGLIFE",
       "detalle": "quedan 3"
-    },
-    {
-      "tipo": "stock_bajo",
-      "nombre": "Cerradura Inteligente Biométrica con Huella y Teclado",
-      "detalle": "quedan 2"
     }
   ]
 }
