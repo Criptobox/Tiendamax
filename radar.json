@@ -1,6 +1,6 @@
 {
-  "actualizado": "2026-12-30T18:18:12.111347+00:00",
-  "fecha": "2026-12-30",
+  "actualizado": "2026-12-31T18:26:12.371002+00:00",
+  "fecha": "2026-12-31",
   "fuentes": [
     "revolico",
     "porlalivre",
@@ -21,21 +21,15 @@
       "convertidos": 0,
       "mercado": {
         "min": 565.0,
-        "mediana": 585.0,
-        "n": 8
+        "mediana": 600.0,
+        "n": 9
       },
-      "deltaAyerMediana": 0.0,
+      "deltaAyerMediana": 15.0,
       "estado": "competitivo",
       "sugerencia": {
         "texto": "Precio competitivo respecto al mercado"
       },
       "historial": [
-        {
-          "fecha": "2026-12-16",
-          "mediana": 620.0,
-          "min": 500.0,
-          "tu": 565.0
-        },
         {
           "fecha": "2026-12-17",
           "mediana": 630.0,
@@ -111,6 +105,12 @@
         {
           "fecha": "2026-12-30",
           "mediana": 585.0,
+          "min": 565.0,
+          "tu": 565.0
+        },
+        {
+          "fecha": "2026-12-31",
+          "mediana": 600.0,
           "min": 565.0,
           "tu": 565.0
         }
@@ -163,6 +163,15 @@
         },
         {
           "fuente": "revolico",
+          "titulo": "630 USD Estación de energía portátil / Generador solar bluetti ac180",
+          "precio": 630.0,
+          "url": "https://www.revolico.com/item/estacion-de-energia-portatil-generador-solar-bluetti-ac180-59921382",
+          "dias": null,
+          "moneda": "USD",
+          "orig": 630.0
+        },
+        {
+          "fuente": "revolico",
           "titulo": "640 USD ESTACION DE CARGA PORTÁTIL [BATERÍAS] Estacion de carga portátil BLUETTI AC 180. 🔹",
           "precio": 640.0,
           "url": "https://www.revolico.com/item/estacion-de-carga-portatil-baterias-estacion-de-carga-portatil-bluetti-ac-180-potencia-de-salida-de-1800w-continuo-58734277",
@@ -209,12 +218,6 @@
         "texto": "Precio competitivo respecto al mercado"
       },
       "historial": [
-        {
-          "fecha": "2026-12-16",
-          "mediana": 115.0,
-          "min": 115.0,
-          "tu": 115.0
-        },
         {
           "fecha": "2026-12-17",
           "mediana": 115.0,
@@ -292,6 +295,12 @@
           "mediana": 115.0,
           "min": 115.0,
           "tu": 115.0
+        },
+        {
+          "fecha": "2026-12-31",
+          "mediana": 115.0,
+          "min": 115.0,
+          "tu": 115.0
         }
       ],
       "muestras": [
@@ -325,21 +334,15 @@
       "convertidos": 0,
       "mercado": {
         "min": 75.0,
-        "mediana": 100.0,
-        "n": 19
+        "mediana": 107.5,
+        "n": 20
       },
-      "deltaAyerMediana": 0.0,
+      "deltaAyerMediana": 7.5,
       "estado": "competitivo",
       "sugerencia": {
         "texto": "Precio competitivo respecto al mercado"
       },
       "historial": [
-        {
-          "fecha": "2026-12-16",
-          "mediana": 100.0,
-          "min": 51.0,
-          "tu": 75.0
-        },
         {
           "fecha": "2026-12-17",
           "mediana": 100.0,
@@ -415,6 +418,12 @@
         {
           "fecha": "2026-12-30",
           "mediana": 100.0,
+          "min": 75.0,
+          "tu": 75.0
+        },
+        {
+          "fecha": "2026-12-31",
+          "mediana": 107.5,
           "min": 75.0,
           "tu": 75.0
         }
@@ -575,6 +584,15 @@
         },
         {
           "fuente": "revolico",
+          "titulo": "140 USD Controlador Solar Boost Q7-LUMINA MPPT 1200W",
+          "precio": 140.0,
+          "url": "https://www.revolico.com/item/controlador-solar-boost-q7-lumina-mppt-1200w-56278890",
+          "dias": null,
+          "moneda": "USD",
+          "orig": 140.0
+        },
+        {
+          "fuente": "revolico",
           "titulo": "145 USD Controlador solar Boost lumina mppt 1200w",
           "precio": 145.0,
           "url": "https://www.revolico.com/item/controlador-solar-boost-lumina-mppt-1200w-59293408",
@@ -612,12 +630,6 @@
         "texto": "Precio competitivo respecto al mercado"
       },
       "historial": [
-        {
-          "fecha": "2026-12-16",
-          "mediana": 110.0,
-          "min": 78.0,
-          "tu": 105.0
-        },
         {
           "fecha": "2026-12-17",
           "mediana": 115.0,
@@ -692,6 +704,12 @@
         },
         {
           "fecha": "2026-12-30",
+          "mediana": 107.5,
+          "min": 78.0,
+          "tu": 105.0
+        },
+        {
+          "fecha": "2026-12-31",
           "mediana": 107.5,
           "min": 78.0,
           "tu": 105.0
@@ -846,12 +864,6 @@
       },
       "historial": [
         {
-          "fecha": "2026-12-16",
-          "mediana": 60.0,
-          "min": 60.0,
-          "tu": 45.0
-        },
-        {
           "fecha": "2026-12-17",
           "mediana": 60.0,
           "min": 60.0,
@@ -925,6 +937,12 @@
         },
         {
           "fecha": "2026-12-30",
+          "mediana": 60.0,
+          "min": 60.0,
+          "tu": 45.0
+        },
+        {
+          "fecha": "2026-12-31",
           "mediana": 60.0,
           "min": 60.0,
           "tu": 45.0
@@ -962,12 +980,6 @@
       },
       "historial": [
         {
-          "fecha": "2026-12-16",
-          "mediana": 145.0,
-          "min": 115.0,
-          "tu": 120.0
-        },
-        {
           "fecha": "2026-12-17",
           "mediana": 145.0,
           "min": 115.0,
@@ -1041,6 +1053,12 @@
         },
         {
           "fecha": "2026-12-30",
+          "mediana": 120.0,
+          "min": 115.0,
+          "tu": 120.0
+        },
+        {
+          "fecha": "2026-12-31",
           "mediana": 120.0,
           "min": 115.0,
           "tu": 120.0
