@@ -1,10 +1,10 @@
 {
-  "generado": "2026-12-30T16:43:04.592661+00:00",
+  "generado": "2026-12-31T16:54:42.956366+00:00",
   "productos": 243,
   "urgentes": 58,
   "advertencias": 0,
-  "info": 22,
-  "resumen": "Anoche revisé tus 243 productos y encontré 58 urgente(s), 22 de info.",
+  "info": 21,
+  "resumen": "Anoche revisé tus 243 productos y encontré 58 urgente(s), 21 de info.",
   "detalle": [
     {
       "tipo": "nombre",
