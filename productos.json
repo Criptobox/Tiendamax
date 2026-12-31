@@ -13066,7 +13066,7 @@
     ],
     "categoria": "WIFI",
     "subcategoria": "ROUTERS",
-    "stock": 2,
+    "stock": 1,
     "masVendido": false,
     "usado": false,
     "slug": "tplink-c50-5-ac1200-3en1",
@@ -13075,12 +13075,15 @@
     "comisionMoneda": "USD",
     "garantia": "",
     "devolucion": false,
-    "rev": 1798589114459,
+    "rev": 1798687854747,
     "specs": [
       "📶 Wi-Fi AC1200 (867 Mbps + 300 Mbps)",
       "⚡ Consumo Eficiente 5W – 9W (12V DC / 0.8A5)",
       "🔄 Modo 3 en 1 (Router / AP / Extensor)"
     ],
+    "descripcion": "Router TP-Link Archer C50 de doble banda AC1200, 867 Mbps en 5 GHz y 300 Mbps en 2.4 GHz, para la casa o la oficina pequeña. Es 3 en 1: router, punto de acceso y extensor, y gasta de 5W a 9W, para andar sin parar con una batería de 12V o un mini UPS.",
+    "seoTitle": "TP-Link Archer C50 | Router Wi-Fi 5 de Doble… | TiendaMax",
+    "seoDescription": "WiFi doble banda que gasta casi nada: TP-Link Archer C50 AC1200, 3 en 1, con 5W a 9W para andar con batería de 12V o mini UPS.",
     "ficha": [
       {
         "k": "Marca",
@@ -13170,10 +13173,7 @@
       "1× Adaptador de corriente AC/DC",
       "1× Cable de red Ethernet RJ-45",
       "1× Guía de instalación rápida"
-    ],
-    "seoTitle": "TP-Link Archer C50 | Router Wi-Fi 5 de Doble… | TiendaMax",
-    "seoDescription": "WiFi doble banda que gasta casi nada: TP-Link Archer C50 AC1200, 3 en 1, con 5W a 9W para andar con batería de 12V o mini UPS.",
-    "descripcion": "Router TP-Link Archer C50 de doble banda AC1200, 867 Mbps en 5 GHz y 300 Mbps en 2.4 GHz, para la casa o la oficina pequeña. Es 3 en 1: router, punto de acceso y extensor, y gasta de 5W a 9W, para andar sin parar con una batería de 12V o un mini UPS."
+    ]
   },
   {
     "id": 1793662537113,
