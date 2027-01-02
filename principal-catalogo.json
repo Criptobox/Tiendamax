@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-30T18:22:38Z",
+ "actualizado": "2027-01-02T00:34:03Z",
  "origen": "https://axontech92.github.io/AXONTECH/",
  "total": 122,
  "productos": [
@@ -445,7 +445,7 @@
    "nombre": "Creatina Monohidratada Luckycare® (5000 mg)",
    "precio": 25.0,
    "precioMoneda": "USD",
-   "stock": 4,
+   "stock": 3,
    "categoria": "Gym",
    "comision": 1000.0,
    "comisionMoneda": "MN",
@@ -976,7 +976,7 @@
    "nombre": "Repetidor TP-Link TL-WA801N / TL-WA801ND",
    "precio": 45.0,
    "precioMoneda": "USD",
-   "stock": 2,
+   "stock": 0,
    "categoria": "Wifi",
    "comision": 1500.0,
    "comisionMoneda": "MN",
@@ -1366,6 +1366,5 @@
   }
  ],
  "reservasDesconocidas": true,
- "origenActualizado": "2026-12-28T20:32:29.328Z",
- "origenViejo": true
+ "origenActualizado": "2027-01-01T22:58:45.575Z"
 }
